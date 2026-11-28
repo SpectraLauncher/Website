@@ -37,7 +37,7 @@ export async function pruneShares(): Promise<number> {
   )
   for (const row of abandoned) {
     if (r2 && !(await r2Delete(r2, row.pending_key))) continue
-    await exec('UPDATE shares SET pending_key = NULL, pending_at = NULL WHERE code = $1', [row.code])
+    await exec('UPDATE shares SET pending_key = NULL, pending_at = NULL, pending_by = NULL WHERE code = $1', [row.code])
     freed++
   }
 

@@ -51,6 +51,20 @@ describe('konflikt rewizji', () => {
     expect(pushRefusal(abandoned, { role: 'collaborator', userId: 'a', base: 4, now })).toBeNull()
   })
 
+  // pruneShares clears pending_at; a leftover pending_by must not lock anyone out.
+  it('posprzatany upload nikogo nie blokuje', () => {
+    const cleaned = { ...live, pending_by: 'b', pending_at: null }
+    expect(pushRefusal(cleaned, { role: 'owner', userId: 'o', base: 4, now })).toBeNull()
+
+    const ticket = readFileSync('server/api/share/upload-url.post.ts', 'utf8')
+    expect(ticket).toContain('OR pending_at IS NULL OR pending_at < $10')
+    for (const file of ['server/utils/share.ts', 'server/api/share/[code]/complete.post.ts']) {
+      const cleanups = readFileSync(file, 'utf8').match(/SET pending_key = NULL[^`']*WHERE code/g) ?? []
+      expect(cleanups.length).toBeGreaterThan(0)
+      for (const sql of cleanups) expect(sql).toContain('pending_by = NULL')
+    }
+  })
+
   it('pierwszy, jeszcze nieukonczony upload nie ma rewizji do porownania', () => {
     const fresh = { revision: 1, uploaded: false, pending_by: null, pending_at: null }
     expect(pushRefusal(fresh, { role: 'owner', userId: 'o', base: 0, now })).toBeNull()

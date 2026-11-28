@@ -84,11 +84,12 @@ export default defineEventHandler(async (event) => {
     revision = existing.uploaded ? existing.revision + 1 : existing.revision
     // The name stays the owner's: a collaborator's copy may be called anything.
     // The pending_by condition repeats the busy check inside the UPDATE, so two
-    // tickets asked for at the same instant cannot both claim the upload.
+    // tickets asked for at the same instant cannot both claim the upload. A
+    // pending_by with no pending_at is a cleaned-up upload and holds nothing.
     const claimed = await one(
       `UPDATE shares SET name = CASE WHEN $8::boolean THEN $1 ELSE name END, mc_version = $2,
               loader = $3, mods = $4, pending_key = $5, pending_at = $6, pending_by = $9
-       WHERE code = $7 AND (pending_by IS NULL OR pending_by = $9 OR pending_at < $10)
+       WHERE code = $7 AND (pending_by IS NULL OR pending_by = $9 OR pending_at IS NULL OR pending_at < $10)
        RETURNING code`,
       [meta.name, meta.mc_version, meta.loader, meta.mods, packKey(code, revision), now, code,
         role === 'owner', owner.id, now - UPLOAD_URL_TTL * 1000],

@@ -47,7 +47,7 @@ export default defineEventHandler(async (event) => {
   }
   if (stored > MAX_PACK_BYTES) {
     await r2Delete(r2, row.pending_key)
-    await exec('UPDATE shares SET pending_key = NULL, pending_at = NULL WHERE code = $1', [code])
+    await exec('UPDATE shares SET pending_key = NULL, pending_at = NULL, pending_by = NULL WHERE code = $1', [code])
     throw createError({
       statusCode: 413,
       statusMessage: `pack too large (${Math.round(stored / 1048576)} MB, max ${MAX_PACK_BYTES / 1073741824} GB)`,
