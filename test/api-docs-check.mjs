@@ -22,6 +22,8 @@ const PRIVATE = [
   /^\/api\/__sitemap__/,
   /^\/api\/telemetry$/,
   /^\/api\/internal\//,
+  // The launcher's chat: signed-in sessions only, never API tokens.
+  /^\/api\/chats/,
   // Development only: it answers 404 anywhere else.
   /^\/api\/dev-cache$/,
 ]
