@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import { chatMessageId, cleanChatIds, cleanChatName, cleanChatText, dmKey, MAX_CHAT_MEMBERS, MAX_CHAT_TEXT } from '../../server/utils/chat'
+import { chatMessageId, cleanChatEmoji, cleanChatIds, cleanChatName, cleanChatText, dmKey, MAX_CHAT_MEMBERS, MAX_CHAT_TEXT } from '../../server/utils/chat'
 import { openChat, sealChat } from '../../server/utils/chat-crypto'
 
 describe('szyfrowanie wiadomosci', () => {
@@ -78,6 +78,13 @@ describe('co przechodzi jako wiadomosc', () => {
     expect(chatMessageId('12')).toBe(12)
     for (const bad of ['0', '-1', '1.5', 'x', '1; DROP TABLE chat', null, undefined, '9007199254740993']) {
       expect(chatMessageId(bad), String(bad)).toBeNull()
+    }
+  })
+
+  it('reakcja to dokladnie jedno emoji', () => {
+    for (const ok of ['👍', '❤️', '👨‍👩‍👧‍👦', '🇵🇱', '👍🏽', '1️⃣']) expect(cleanChatEmoji(ok), ok).toBe(ok)
+    for (const bad of ['', 'a', '1', '👍👍', '👍 ', '<b>', '❤', null, 5, '👍'.repeat(50)]) {
+      expect(cleanChatEmoji(bad), String(bad)).toBeNull()
     }
   })
 

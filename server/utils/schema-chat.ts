@@ -41,5 +41,18 @@ export async function ensureChatSchema() {
       created   BIGINT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_chat_message_chat ON chat_message (chat_id, id);
+
+    ALTER TABLE chat_message ADD COLUMN IF NOT EXISTS reply_to BIGINT REFERENCES chat_message(id) ON DELETE SET NULL;
+    -- A pack sent as a message. Only the code: the pack itself lives in shares.
+    ALTER TABLE chat_message ADD COLUMN IF NOT EXISTS share_code TEXT;
+    CREATE INDEX IF NOT EXISTS idx_chat_message_reply ON chat_message (reply_to) WHERE reply_to IS NOT NULL;
+
+    -- Everything one person put under one message, as one sealed list.
+    CREATE TABLE IF NOT EXISTS chat_reaction (
+      message_id BIGINT NOT NULL REFERENCES chat_message(id) ON DELETE CASCADE,
+      user_id    TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+      emoji      BYTEA NOT NULL,
+      PRIMARY KEY (message_id, user_id)
+    );
   `)
 }

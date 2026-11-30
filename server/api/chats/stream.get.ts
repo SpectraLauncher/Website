@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
   let queue = Promise.resolve()
   const unsubscribe = subscribeChat(me.id, (change) => {
     queue = queue.then(async () => {
-      const message = change.type === 'message' ? await chatMessageFor(me.id, change.chat, change.id!) : undefined
+      const message = change.type === 'message' || change.type === 'changed' ? await chatMessageFor(me.id, change.chat, change.id!) : undefined
       // Written by somebody this person blocked.
       if (message === null) return
       await stream.push({ event: 'chat', data: JSON.stringify({ ...change, message }) })

@@ -15,7 +15,7 @@ describe.skipIf(!url)('czat na prawdziwej bazie', () => {
     `INSERT INTO "user" (id, name, email, "emailVerified", "createdAt", "updatedAt", username)
      VALUES ($1, $1, $1 || '@example.com', TRUE, now(), now(), $1)`, [id])
   const texts = async (who: string, id: string) =>
-    (await chat.chatMessages(who, id)).messages.filter(m => m.kind === 'text').map(m => m.body)
+    (await chat.chatMessages(who, id)).messages.filter(m => m.kind === 'text' && m.body !== null).map(m => m.body)
 
   beforeAll(async () => {
     process.env.DATABASE_URL = url
@@ -51,7 +51,7 @@ describe.skipIf(!url)('czat na prawdziwej bazie', () => {
     // Opened but empty: nobody has anything to see yet.
     expect(await chat.chatsFor('bob')).toEqual([])
 
-    const sent = await chat.sendChatMessage('ala', first.id, 'cześć')
+    const sent = await chat.sendChatMessage('ala', first.id, { text: 'cześć' })
     expect(sent).toMatchObject({ body: 'cześć', author: { id: 'ala' }, kind: 'text' })
 
     const [seen] = await chat.chatsFor('bob')
@@ -60,7 +60,7 @@ describe.skipIf(!url)('czat na prawdziwej bazie', () => {
 
     await chat.readChat('bob', first.id, sent.id + 1_000_000)
     expect((await chat.chatsFor('bob'))[0]!.unread).toBe(0)
-    await chat.sendChatMessage('ala', first.id, 'jesteś?')
+    await chat.sendChatMessage('ala', first.id, { text: 'jesteś?' })
     expect((await chat.chatsFor('bob'))[0]!.unread, 'zmyslony numer nie polyka nastepnych').toBe(1)
   })
 
@@ -74,7 +74,7 @@ describe.skipIf(!url)('czat na prawdziwej bazie', () => {
     const [dm] = await chat.chatsFor('ala')
     for (const attempt of [
       () => chat.chatMessages('dan', dm!.id),
-      () => chat.sendChatMessage('dan', dm!.id, 'x'),
+      () => chat.sendChatMessage('dan', dm!.id, { text: 'x' }),
       () => chat.readChat('dan', dm!.id, 1),
       () => chat.deleteChatMessage('dan', dm!.id, dm!.last!.id),
       () => chat.addToGroup('ala', dm!.id, ['cyd']),
@@ -85,7 +85,7 @@ describe.skipIf(!url)('czat na prawdziwej bazie', () => {
 
   it('usunac mozna tylko swoje, i tresc naprawde znika', async () => {
     const [dm] = await chat.chatsFor('ala')
-    const { id } = await chat.sendChatMessage('ala', dm!.id, 'pomylka')
+    const { id } = await chat.sendChatMessage('ala', dm!.id, { text: 'pomylka' })
     await expect(chat.deleteChatMessage('bob', dm!.id, id)).rejects.toMatchObject({ statusCode: 404 })
     await chat.deleteChatMessage('ala', dm!.id, id)
     expect((await db.one<any>('SELECT body FROM chat_message WHERE id = $1', [id])).body).toBeNull()
@@ -98,9 +98,9 @@ describe.skipIf(!url)('czat na prawdziwej bazie', () => {
     expect(group).toMatchObject({ kind: 'group', name: 'Ekipa', ownerId: 'ala' })
     expect(group.members.map(m => m.id).sort()).toEqual(['ala', 'bob'])
 
-    await chat.sendChatMessage('bob', group.id, 'przed cyd')
+    await chat.sendChatMessage('bob', group.id, { text: 'przed cyd' })
     await chat.addToGroup('ala', group.id, ['cyd'])
-    await chat.sendChatMessage('bob', group.id, 'po cyd')
+    await chat.sendChatMessage('bob', group.id, { text: 'po cyd' })
 
     expect(await texts('cyd', group.id)).toEqual(['po cyd'])
     expect(await texts('ala', group.id)).toEqual(['przed cyd', 'po cyd'])
@@ -111,25 +111,105 @@ describe.skipIf(!url)('czat na prawdziwej bazie', () => {
     expect((await chat.renameGroup('ala', group.id, 'Nowa')).name).toBe('Nowa')
   })
 
+  it('odpowiedz pokazuje cytat, ale nie komus, kto go nie mial prawa widziec', async () => {
+    const [group] = (await chat.chatsFor('ala')).filter(c => c.kind === 'group')
+    const old = (await chat.chatMessages('ala', group!.id)).messages.find(m => m.body === 'przed cyd')!
+    const { id, reply } = await chat.sendChatMessage('ala', group!.id, { text: 'odpowiadam', replyTo: old.id })
+    expect(reply).toMatchObject({ id: old.id, author: { id: 'bob' }, body: 'przed cyd' })
+    expect((await chat.chatMessageFor('cyd', group!.id, id))!.reply).toEqual({ id: old.id, author: null, body: null })
+
+    // Neither a message from before they joined nor one from another chat.
+    const [dm] = (await chat.chatsFor('ala')).filter(c => c.kind === 'dm')
+    await expect(chat.sendChatMessage('cyd', group!.id, { text: 'x', replyTo: old.id })).rejects.toMatchObject({ statusCode: 404 })
+    await expect(chat.sendChatMessage('ala', group!.id, { text: 'x', replyTo: dm!.last!.id })).rejects.toMatchObject({ statusCode: 404 })
+
+    const fresh = await chat.sendChatMessage('bob', group!.id, { text: 'zaraz znikne' })
+    const answer = await chat.sendChatMessage('cyd', group!.id, { text: 'na co?', replyTo: fresh.id })
+    await chat.deleteChatMessage('bob', group!.id, fresh.id)
+    expect((await chat.chatMessageFor('cyd', group!.id, answer.id))!.reply).toMatchObject({ author: { id: 'bob' }, body: null })
+    await chat.deleteChatMessage('cyd', group!.id, answer.id)
+    await chat.deleteChatMessage('ala', group!.id, id)
+  })
+
+  it('reakcje: kazdy swoje, zaszyfrowane, znikaja z wiadomoscia', async () => {
+    const [group] = (await chat.chatsFor('ala')).filter(c => c.kind === 'group')
+    const { id } = await chat.sendChatMessage('ala', group!.id, { text: 'dobre?' })
+    await chat.reactToChat('cyd', group!.id, id, '👍', true)
+    await chat.reactToChat('cyd', group!.id, id, '👍', true)
+    await chat.reactToChat('bob', group!.id, id, '👍', true)
+    const seen = await chat.reactToChat('bob', group!.id, id, '🔥', true)
+    expect(seen.reactions).toEqual([{ emoji: '👍', users: ['bob', 'cyd'] }, { emoji: '🔥', users: ['bob'] }])
+    expect((await chat.chatMessages('ala', group!.id)).messages.at(-1)!.reactions).toHaveLength(2)
+
+    for (const row of await db.q<{ emoji: Buffer }>('SELECT emoji FROM chat_reaction')) {
+      expect(row.emoji.toString('utf8')).not.toContain('👍')
+    }
+
+    const fewer = await chat.reactToChat('bob', group!.id, id, '👍', false)
+    expect(fewer.reactions[0]!.users).toEqual(['cyd'])
+    await expect(chat.reactToChat('dan', group!.id, id, '👍', true)).rejects.toMatchObject({ statusCode: 404 })
+
+    await chat.deleteChatMessage('ala', group!.id, id)
+    expect(await db.q('SELECT 1 FROM chat_reaction WHERE message_id = $1', [id])).toEqual([])
+    await expect(chat.reactToChat('bob', group!.id, id, '👍', true)).rejects.toMatchObject({ statusCode: 404 })
+  })
+
+  it('paczka w czacie: migawka, zywa wersja, wygasniecie, cudzy kod', async () => {
+    const [group] = (await chat.chatsFor('ala')).filter(c => c.kind === 'group')
+    const soon = Date.now() + 60_000
+    await db.exec(`DELETE FROM shares WHERE code IN ('CHATAA', 'CHATBB')`)
+    await db.exec(
+      `INSERT INTO shares (code, created, expires, name, mc_version, loader, mods, owner_id, revision, uploaded)
+       VALUES ('CHATAA', $1, $2, 'Paczka', '1.21.1', 'fabric', 12, 'ala', 3, TRUE)`, [Date.now() - 1000, soon])
+
+    const sent = await chat.sendChatMessage('ala', group!.id, { share: 'chataa' })
+    expect(sent).toMatchObject({
+      kind: 'instance', body: 'Paczka',
+      share: { code: 'CHATAA', name: 'Paczka', mcVersion: '1.21.1', loader: 'fabric', mods: 12, revision: 3 },
+    })
+    const expires = async () => Number((await db.one<any>(`SELECT expires FROM shares WHERE code = 'CHATAA'`)).expires)
+    expect(await expires(), 'wyslanie przez wlasciciela odnawia').toBeGreaterThan(soon + 86_400_000)
+
+    // Somebody passing it on does not keep another person's files alive.
+    await db.exec(`UPDATE shares SET expires = $1, revision = 4 WHERE code = 'CHATAA'`, [soon])
+    const passed = await chat.sendChatMessage('cyd', group!.id, { share: 'CHATAA' })
+    expect(await expires()).toBe(soon)
+    expect((await chat.chatMessageFor('bob', group!.id, sent.id))!.share!.revision, 'karta zna najnowsza rewizje').toBe(4)
+    expect((await chat.chatFor('bob', group!.id)).last).toMatchObject({ kind: 'instance', body: 'Paczka' })
+
+    await db.exec(`UPDATE shares SET expires = 1 WHERE code = 'CHATAA'`)
+    expect((await chat.chatMessageFor('bob', group!.id, sent.id))!.share).toMatchObject({ name: 'Paczka', revision: null })
+    await expect(chat.sendChatMessage('ala', group!.id, { share: 'CHATAA' })).rejects.toMatchObject({ statusCode: 404 })
+
+    // The same letters given to somebody else's pack later on.
+    await db.exec(`UPDATE shares SET created = $1, expires = $1 WHERE code = 'CHATAA'`, [Date.now() + 60_000])
+    expect((await chat.chatMessageFor('bob', group!.id, sent.id))!.share!.revision).toBeNull()
+
+    await chat.deleteChatMessage('cyd', group!.id, passed.id)
+    expect((await chat.chatMessageFor('bob', group!.id, passed.id))).toMatchObject({ body: null, share: null })
+    await chat.deleteChatMessage('ala', group!.id, sent.id)
+    await expect(chat.sendChatMessage('ala', group!.id, {})).rejects.toMatchObject({ statusCode: 400 })
+  })
+
   it('zablokowany w grupie jest niewidoczny, a rozmowa z nim zamknieta', async () => {
     const [group] = (await chat.chatsFor('ala')).filter(c => c.kind === 'group')
     const [dm] = (await chat.chatsFor('ala')).filter(c => c.kind === 'dm')
     await db.exec(`INSERT INTO user_block (user_id, blocked_id, created) VALUES ('ala', 'bob', 1)`)
     await db.exec(`DELETE FROM friendship WHERE requester_id = 'ala' AND addressee_id = 'bob'`)
 
-    const { id } = await chat.sendChatMessage('bob', group!.id, 'halo')
+    const { id } = await chat.sendChatMessage('bob', group!.id, { text: 'halo' })
     expect(await texts('ala', group!.id)).toEqual([])
     expect(await chat.chatMessageFor('ala', group!.id, id)).toBeNull()
     expect(await chat.chatMessageFor('cyd', group!.id, id)).toMatchObject({ body: 'halo' })
     expect((await chat.chatFor('ala', group!.id)).unread).toBe(0)
 
-    await expect(chat.sendChatMessage('bob', dm!.id, 'x')).rejects.toMatchObject({ statusCode: 403 })
+    await expect(chat.sendChatMessage('bob', dm!.id, { text: 'x' })).rejects.toMatchObject({ statusCode: 403 })
     expect((await chat.chatFor('bob', dm!.id)).writable).toBe(false)
   })
 
   it('stronicowanie wstecz', async () => {
     const [group] = (await chat.chatsFor('cyd')).filter(c => c.kind === 'group')
-    for (let i = 0; i < 60; i++) await chat.sendChatMessage('cyd', group!.id, `n${i}`)
+    for (let i = 0; i < 60; i++) await chat.sendChatMessage('cyd', group!.id, { text: `n${i}` })
     const page = await chat.chatMessages('cyd', group!.id)
     expect(page.messages).toHaveLength(50)
     expect(page.more).toBe(true)
@@ -146,7 +226,7 @@ describe.skipIf(!url)('czat na prawdziwej bazie', () => {
     const stopDan = hub.subscribeChat('dan', e => got.push(`dan:${e.type}`), () => {})
     const [group] = (await chat.chatsFor('cyd')).filter(c => c.kind === 'group')
 
-    await chat.sendChatMessage('bob', group!.id, 'na zywo')
+    await chat.sendChatMessage('bob', group!.id, { text: 'na zywo' })
     expect(got).toEqual(['cyd:message'])
 
     await new Promise(r => setTimeout(r, 500))

@@ -5,7 +5,7 @@ import { newId } from './ids'
 // Ids only. The text is read from the database by whichever replica holds the
 // stream, so it never travels through NOTIFY (8 kB limit, visible in pg logs).
 export interface ChatEvent {
-  type: 'message' | 'deleted' | 'read' | 'chat'
+  type: 'message' | 'changed' | 'deleted' | 'read' | 'chat'
   chat: string
   id?: number
   /** Echoed back so the window that sent a message can match its own copy. */

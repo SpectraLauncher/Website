@@ -2,20 +2,33 @@ import { openChat, requireChatKey, sealChat } from './chat-crypto'
 import { publishChat } from './chat-hub'
 import { exec, one, q } from './db'
 import { newId } from './ids'
+import { expiryFor, normalizeCode, shareRole } from './share'
 import { areFriends } from './social'
 
 export const MAX_CHAT_TEXT = 2000
 export const MAX_CHAT_NAME = 60
 export const MAX_CHAT_MEMBERS = 20
 export const CHAT_PAGE = 50
+export const MAX_CHAT_REACTIONS = 10
 
-export type ChatMessageKind = 'text' | 'created' | 'added' | 'left' | 'removed' | 'renamed'
+export type ChatMessageKind = 'text' | 'instance' | 'created' | 'added' | 'left' | 'removed' | 'renamed'
 
 export interface ChatPerson {
   id: string
   name: string | null
   username: string | null
   image: string | null
+}
+
+/** A pack sent as a message: what it was then, and whether it can be had now. */
+export interface ChatShare {
+  code: string
+  name: string
+  mcVersion: string | null
+  loader: string | null
+  mods: number
+  /** Null once the pack has expired or was taken back. */
+  revision: number | null
 }
 
 export interface ChatMessageView {
@@ -25,6 +38,10 @@ export interface ChatMessageView {
   kind: ChatMessageKind
   /** Null once deleted. For the kinds that are not text: who or what it is about. */
   body: string | null
+  share: ChatShare | null
+  /** `body` is null when the message answered is gone or was never theirs to see. */
+  reply: { id: number, author: ChatPerson | null, body: string | null } | null
+  reactions: { emoji: string, users: string[] }[]
   created: number
 }
 
@@ -59,6 +76,13 @@ export function cleanChatName(input: unknown): string | null {
   return name ? name.slice(0, MAX_CHAT_NAME).trim() : null
 }
 
+const ONE_EMOJI = new RegExp('^\\p{RGI_Emoji}$', 'v')
+
+/** Exactly one emoji, as everybody's keyboard would type it. */
+export function cleanChatEmoji(input: unknown): string | null {
+  return typeof input === 'string' && input.length <= 40 && ONE_EMOJI.test(input) ? input : null
+}
+
 /** A message id from a request: a positive whole number, or null. */
 export function chatMessageId(input: unknown): number | null {
   const id = Number(input)
@@ -74,18 +98,95 @@ export function cleanChatIds(input: unknown, meId: string): string[] {
 
 const boundMessage = (chatId: string, authorId: string) => `message:${chatId}:${authorId}`
 const boundName = (chatId: string) => `name:${chatId}`
+const boundReaction = (messageId: number, userId: string) => `reaction:${messageId}:${userId}`
+
+const REPLY_PREVIEW = 200
+
+// $1 is always the person looking. What they may see is decided here and
+// nowhere else: nothing from before they joined, nothing by somebody they
+// blocked, and the same for the message being answered.
+const VIEW_COLUMNS = `x.id, x.chat_id, x.author_id, x.kind, x.body, x.created, x.reply_to, x.share_code,
+  u.name AS author_name, u.username AS author_username, u.image AS author_image,
+  r.author_id AS r_author, r.kind AS r_kind, r.body AS r_body,
+  ru.name AS r_name, ru.username AS r_username, ru.image AS r_image,
+  s.revision AS s_revision`
+
+// A code can be handed out again long after a pack is gone, so a pack made
+// later than the message is a different one.
+const VIEW_FROM = `chat_message x
+  JOIN chat_member m ON m.chat_id = x.chat_id AND m.user_id = $1
+  JOIN "user" u ON u.id = x.author_id
+  LEFT JOIN chat_message r ON r.id = x.reply_to AND r.chat_id = x.chat_id AND r.id > m.from_id
+    AND NOT EXISTS (SELECT 1 FROM user_block b WHERE b.user_id = $1 AND b.blocked_id = r.author_id)
+  LEFT JOIN "user" ru ON ru.id = r.author_id
+  LEFT JOIN shares s ON s.code = x.share_code AND s.created <= x.created AND s.uploaded
+    AND s.expires > extract(epoch FROM now()) * 1000`
+
+const VIEW_WHERE = `x.id > m.from_id
+  AND NOT EXISTS (SELECT 1 FROM user_block b WHERE b.user_id = $1 AND b.blocked_id = x.author_id)`
 
 const noChat = () => createError({ statusCode: 404, statusMessage: 'no such chat' })
 
-function toMessage(r: any): ChatMessageView {
+interface Snapshot { name: string, mcVersion: string | null, loader: string | null, mods: number }
+
+/** The text of a stored message, with a pack reduced to its name. */
+function openBody(r: { id: unknown, chat_id: string, author_id: string, kind: string, body: Buffer | null }) {
+  const text = r.body ? openChat(r.body, boundMessage(r.chat_id, r.author_id)) : null
+  if (r.kind !== 'instance' || text === null) return { text, snapshot: null }
+  const snapshot = JSON.parse(text) as Snapshot
+  return { text: snapshot.name, snapshot }
+}
+
+function toMessage(r: any, reactions: ChatMessageView['reactions'] = []): ChatMessageView {
+  const { text, snapshot } = openBody(r)
   return {
     id: Number(r.id),
     chat: r.chat_id,
     author: { id: r.author_id, name: r.author_name, username: r.author_username, image: r.author_image },
     kind: r.kind,
-    body: r.body ? openChat(r.body, boundMessage(r.chat_id, r.author_id)) : null,
+    body: text,
+    share: snapshot && r.share_code
+      ? { code: r.share_code, ...snapshot, revision: r.s_revision ?? null }
+      : null,
+    reply: r.reply_to
+      ? {
+          id: Number(r.reply_to),
+          author: r.r_author ? { id: r.r_author, name: r.r_name, username: r.r_username, image: r.r_image } : null,
+          body: r.r_author
+            ? openBody({ id: r.reply_to, chat_id: r.chat_id, author_id: r.r_author, kind: r.r_kind, body: r.r_body })
+                .text?.slice(0, REPLY_PREVIEW) ?? null
+            : null,
+        }
+      : null,
+    reactions,
     created: Number(r.created),
   }
+}
+
+async function withReactions(userId: string, rows: any[]): Promise<ChatMessageView[]> {
+  if (!rows.length) return []
+  const given = await q<{ message_id: string, user_id: string, emoji: Buffer }>(
+    `SELECT c.message_id, c.user_id, c.emoji FROM chat_reaction c
+     WHERE c.message_id = ANY($2::bigint[])
+       AND NOT EXISTS (SELECT 1 FROM user_block b WHERE b.user_id = $1 AND b.blocked_id = c.user_id)
+     ORDER BY c.message_id, c.user_id`,
+    [userId, rows.map(r => r.id)],
+  )
+  const byMessage = new Map<number, Map<string, string[]>>()
+  for (const g of given) {
+    const id = Number(g.message_id)
+    const list = openChat(g.emoji, boundReaction(id, g.user_id))
+    const emojis = byMessage.get(id) ?? new Map<string, string[]>()
+    byMessage.set(id, emojis)
+    for (const emoji of list ? JSON.parse(list) as string[] : []) {
+      emojis.set(emoji, [...(emojis.get(emoji) ?? []), g.user_id])
+    }
+  }
+  return rows.map(r => toMessage(r,
+    // By the emoji itself, so nothing jumps when people come and go.
+    [...(byMessage.get(Number(r.id)) ?? [])]
+      .map(([emoji, users]) => ({ emoji, users }))
+      .sort((a, b) => (a.emoji < b.emoji ? -1 : 1))))
 }
 
 // Every route goes through this: a chat you are not in does not exist.
@@ -113,7 +214,7 @@ export async function chatsFor(userId: string, chatId: string | null = null): Pr
             (SELECT count(*)::int FROM (
                SELECT 1 FROM chat_message x
                WHERE x.chat_id = c.id AND x.id > greatest(m.last_read, m.from_id)
-                 AND x.kind = 'text' AND x.body IS NOT NULL AND x.author_id <> $1
+                 AND x.kind IN ('text', 'instance') AND x.body IS NOT NULL AND x.author_id <> $1
                  AND NOT EXISTS (SELECT 1 FROM user_block b WHERE b.user_id = $1 AND b.blocked_id = x.author_id)
                LIMIT 100
              ) waiting) AS unread,
@@ -177,30 +278,27 @@ export async function chatFor(userId: string, chatId: string): Promise<ChatView>
 
 export async function chatMessages(userId: string, chatId: string, before = 0) {
   requireChatKey()
-  const { fromId } = await chatMembership(chatId, userId)
+  await chatMembership(chatId, userId)
+  // sql-safe: the VIEW_ fragments are constants above
   const rows = await q<any>(
-    `SELECT x.*, u.name AS author_name, u.username AS author_username, u.image AS author_image
-     FROM chat_message x JOIN "user" u ON u.id = x.author_id
-     WHERE x.chat_id = $1 AND x.id > $2 AND ($3::bigint = 0 OR x.id < $3::bigint)
-       AND NOT EXISTS (SELECT 1 FROM user_block b WHERE b.user_id = $4 AND b.blocked_id = x.author_id)
-     ORDER BY x.id DESC LIMIT $5`,
-    [chatId, fromId, before, userId, CHAT_PAGE + 1],
+    `SELECT ${VIEW_COLUMNS} FROM ${VIEW_FROM}
+     WHERE x.chat_id = $2 AND ($3::bigint = 0 OR x.id < $3::bigint) AND ${VIEW_WHERE}
+     ORDER BY x.id DESC LIMIT $4`,
+    [userId, chatId, before, CHAT_PAGE + 1],
   )
-  return { messages: rows.slice(0, CHAT_PAGE).map(toMessage).reverse(), more: rows.length > CHAT_PAGE }
+  const page = rows.slice(0, CHAT_PAGE).reverse()
+  return { messages: await withReactions(userId, page), more: rows.length > CHAT_PAGE }
 }
 
 /** One message as this person may see it, or null when they may not. */
 export async function chatMessageFor(userId: string, chatId: string, id: number): Promise<ChatMessageView | null> {
-  const row = await one<any>(
-    `SELECT x.*, u.name AS author_name, u.username AS author_username, u.image AS author_image
-     FROM chat_message x
-     JOIN "user" u ON u.id = x.author_id
-     JOIN chat_member m ON m.chat_id = x.chat_id AND m.user_id = $1
-     WHERE x.chat_id = $2 AND x.id = $3 AND x.id > m.from_id
-       AND NOT EXISTS (SELECT 1 FROM user_block b WHERE b.user_id = $1 AND b.blocked_id = x.author_id)`,
+  // sql-safe: the VIEW_ fragments are constants above
+  const rows = await q<any>(
+    `SELECT ${VIEW_COLUMNS} FROM ${VIEW_FROM} WHERE x.chat_id = $2 AND x.id = $3 AND ${VIEW_WHERE}`,
     [userId, chatId, id],
   )
-  return row ? toMessage(row) : null
+  const [message] = await withReactions(userId, rows)
+  return message ?? null
 }
 
 export async function openDm(meId: string, peerId: string): Promise<ChatView> {
@@ -370,7 +468,37 @@ export async function leaveAllChats(userId: string): Promise<void> {
   )
 }
 
-export async function sendChatMessage(meId: string, chatId: string, body: string, nonce?: string) {
+/** The pack behind a code, as it is now. Sending one keeps it alive for a while longer. */
+async function packForChat(meId: string, input: string) {
+  const code = normalizeCode(input)
+  const now = Date.now()
+  const share = await one<any>(
+    `SELECT s.name, s.mc_version, s.loader, s.mods, s.owner_id, r.can_push
+     FROM shares s LEFT JOIN share_recipient r ON r.code = s.code AND r.user_id = $2
+     WHERE s.code = $1 AND s.expires > $3 AND s.uploaded`,
+    [code, meId, now],
+  )
+  if (!share) throw createError({ statusCode: 404, statusMessage: 'this code does not exist or has expired' })
+
+  // Only for whoever could extend it anyway: passing a pack on is not a reason
+  // to keep somebody else's files.
+  if (shareRole(share.owner_id, meId, share.can_push)) {
+    await exec('UPDATE shares SET expires = greatest(expires, $1) WHERE code = $2', [expiryFor(now), code])
+  }
+  const snapshot: Snapshot = {
+    name: share.name ?? code, mcVersion: share.mc_version, loader: share.loader, mods: share.mods,
+  }
+  return { code, snapshot }
+}
+
+export interface ChatDraft {
+  text?: string | null
+  share?: string | null
+  replyTo?: number | null
+  nonce?: string
+}
+
+export async function sendChatMessage(meId: string, chatId: string, draft: ChatDraft) {
   requireChatKey()
   const { kind } = await chatMembership(chatId, meId)
   const everyone = await chatMemberIds(chatId)
@@ -379,11 +507,18 @@ export async function sendChatMessage(meId: string, chatId: string, body: string
   if (kind === 'dm' && (!peer || !await areFriends(meId, peer))) {
     throw createError({ statusCode: 403, statusMessage: 'you can only write to friends' })
   }
+  if (draft.replyTo && !await chatMessageFor(meId, chatId, draft.replyTo)) {
+    throw createError({ statusCode: 404, statusMessage: 'no such message' })
+  }
+
+  const pack = draft.share ? await packForChat(meId, draft.share) : null
+  const body = pack ? JSON.stringify(pack.snapshot) : draft.text
+  if (!body) throw createError({ statusCode: 400, statusMessage: 'the message is empty or too long' })
 
   const row = await one<{ id: string }>(
     `WITH written AS (
-       INSERT INTO chat_message (chat_id, author_id, body, created)
-       SELECT $1, $2, $3::bytea, $4::bigint
+       INSERT INTO chat_message (chat_id, author_id, kind, body, created, reply_to, share_code)
+       SELECT $1, $2, $5, $3::bytea, $4::bigint, $6::bigint, $7
        WHERE EXISTS (SELECT 1 FROM chat_member WHERE chat_id = $1 AND user_id = $2)
        RETURNING id
      ), touched AS (
@@ -393,20 +528,53 @@ export async function sendChatMessage(meId: string, chatId: string, body: string
        WHERE chat_id = $1 AND user_id = $2 AND EXISTS (SELECT 1 FROM written)
      )
      SELECT id FROM written`,
-    [chatId, meId, sealChat(body, boundMessage(chatId, meId)), Date.now()],
+    [chatId, meId, sealChat(body, boundMessage(chatId, meId)), Date.now(),
+      pack ? 'instance' : 'text', draft.replyTo ?? null, pack?.code ?? null],
   )
   if (!row) throw noChat()
 
   const id = Number(row.id)
-  await publishChat(everyone, { type: 'message', chat: chatId, id, nonce })
+  await publishChat(everyone, { type: 'message', chat: chatId, id, nonce: draft.nonce })
+  return (await chatMessageFor(meId, chatId, id))!
+}
+
+export async function reactToChat(meId: string, chatId: string, id: number, emoji: string, on: boolean) {
+  requireChatKey()
+  const message = await chatMessageFor(meId, chatId, id)
+  if (!message || message.body === null || !['text', 'instance'].includes(message.kind)) {
+    throw createError({ statusCode: 404, statusMessage: 'no such message' })
+  }
+
+  const mine = message.reactions.filter(r => r.users.includes(meId)).map(r => r.emoji)
+  const next = on ? [...new Set([...mine, emoji])] : mine.filter(e => e !== emoji)
+  if (next.length > MAX_CHAT_REACTIONS) {
+    throw createError({ statusCode: 409, statusMessage: 'too many reactions on this message' })
+  }
+  if (next.length === mine.length) return message
+
+  if (next.length) {
+    await exec(
+      `INSERT INTO chat_reaction (message_id, user_id, emoji) VALUES ($1, $2, $3)
+       ON CONFLICT (message_id, user_id) DO UPDATE SET emoji = EXCLUDED.emoji`,
+      [id, meId, sealChat(JSON.stringify(next), boundReaction(id, meId))],
+    )
+  } else {
+    await exec('DELETE FROM chat_reaction WHERE message_id = $1 AND user_id = $2', [id, meId])
+  }
+  await publishChat(await chatMemberIds(chatId), { type: 'changed', chat: chatId, id })
   return (await chatMessageFor(meId, chatId, id))!
 }
 
 export async function deleteChatMessage(meId: string, chatId: string, id: number): Promise<void> {
   await chatMembership(chatId, meId)
   const changed = await exec(
-    `UPDATE chat_message SET body = NULL
-     WHERE id = $1 AND chat_id = $2 AND author_id = $3 AND kind = 'text' AND body IS NOT NULL`,
+    `WITH gone AS (
+       UPDATE chat_message SET body = NULL, share_code = NULL, reply_to = NULL
+       WHERE id = $1 AND chat_id = $2 AND author_id = $3
+         AND kind IN ('text', 'instance') AND body IS NOT NULL
+       RETURNING id
+     ), bare AS (DELETE FROM chat_reaction WHERE message_id IN (SELECT id FROM gone))
+     SELECT id FROM gone`,
     [id, chatId, meId],
   )
   if (!changed) throw createError({ statusCode: 404, statusMessage: 'no such message' })
