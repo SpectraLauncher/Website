@@ -5,7 +5,7 @@ import { one, q, exec } from './db'
 import { optionalUser } from './auth'
 import { rateLimit, clientIp } from './rateLimit'
 
-export const COSMETIC_IDS = ['crystal_crown', 'moth_wings', 'fox_tail', 'wisp'] as const
+export const COSMETIC_IDS = ['crystal_crown', 'moth_wings', 'fox_tail', 'wisp', 'stardust_aura', 'stardust_trail'] as const
 export const COSMETIC_SESSION_MS = 24 * 60 * 60 * 1000
 export const COSMETIC_PRESENCE_MS = 90_000
 

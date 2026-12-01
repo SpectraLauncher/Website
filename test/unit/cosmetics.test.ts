@@ -35,6 +35,14 @@ describe('identyfikacja i katalog kosmetykow', () => {
     expect(() => cosmeticPlayers(Array(129).fill(uuid))).toThrow()
     expect(cosmeticPlayers([uuid, uuid])).toEqual([uuid])
   })
+  it('akceptuje niezalezne efekty particles i zachowuje je w odpowiedzi dla drugiego gracza', async () => {
+    expect(cosmeticWear(['stardust_aura', 'stardust_trail'])).toEqual(['stardust_aura', 'stardust_trail'])
+    vi.mocked(one).mockResolvedValueOnce({ uuid, role: 'admin' })
+    vi.mocked(q).mockResolvedValueOnce([{ uuid: remote, wear: ['stardust_trail'] }])
+    const result = await updateCosmeticState(event, read({ wear: ['stardust_aura'], players: [remote] }))
+    expect(exec).toHaveBeenCalledWith(expect.stringContaining('WHERE uuid = $3'), [['stardust_aura'], expect.any(Number), uuid])
+    expect(result.players).toEqual([{ uuid: remote, wear: ['stardust_trail'], badge: true }])
+  })
 })
 
 describe('sesja API', () => {
