@@ -17,7 +17,7 @@ export const cachedDecorationRender = defineCachedFunction(async (_hash: string,
   const result = trimCatalogRender(renderCatalogDecoration(skin, { ...bundle, textures }, size, alternate))
   return encodePng(result.data, result.width, result.height).toString('base64')
 }, {
-  name: 'decoration-render-v1',
+  name: 'decoration-render-v2',
   maxAge: 60 * 60 * 24 * 30,
   getKey: (hash: string, _content: Buffer, size: number, alternate: boolean) => `${hash}:${size}:${alternate}`,
 })

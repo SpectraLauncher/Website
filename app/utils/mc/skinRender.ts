@@ -1,4 +1,4 @@
-import { boxFaces, capeScale, limbFaces, OVERLAY_INFLATE, SKIN_SIZE, type SkinModel, type UvRect } from './skin.ts'
+import { boxFaces, capeScale, limbFaces, overlayInflate, SKIN_SIZE, type SkinModel, type UvRect } from './skin.ts'
 import { capeAttachment, nametag, torsoJoints } from './skinExtras.ts'
 import {
   CROPS, cameraFor, mitreOffset, posedParts,
@@ -276,7 +276,7 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
       continue
     }
 
-    const inflate = posed.overlay ? OVERLAY_INFLATE : 0
+    const inflate = posed.overlay ? overlayInflate(posed.part.id) : 0
     const half: PoseVec = [
       (posed.size[0] + inflate) / 2,
       (posed.size[1] + inflate) / 2,
@@ -404,6 +404,7 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
 
   const data = new Uint8ClampedArray(width * height * 4)
   const depth = new Float32Array(width * height).fill(-Infinity)
+  const translucent = new Map<number, Array<[number, number, number, number, number, number]>>()
   const shadow = opts.groundShadow ? new Float32Array(width * height) : null
 
   const project = (c: PoseVec, uv: [number, number]): Vertex => ({
@@ -422,7 +423,7 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
     return [src.data[o]!, src.data[o + 1]!, src.data[o + 2]!, src.data[o + 3]!]
   }
 
-  const triangle = (a: Vertex, b: Vertex, c: Vertex, shade: Rgb, gloss: number, tex: number, shadowPass = false, emissive?: Texture | null) => {
+  const triangle = (a: Vertex, b: Vertex, c: Vertex, shade: Rgb, gloss: number, tex: number, surface: number, shadowPass = false, emissive?: Texture | null) => {
     const area = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y)
     if (Math.abs(area) < 1e-9) return
 
@@ -452,24 +453,35 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
 
         if (shadowPass && shadow) { shadow[index] = Math.max(shadow[index]!, alpha! / 255); continue }
 
-        depth[index] = z
-        const o = index * 4
-        data[o] = r! * shade[0] + gloss
-        data[o + 1] = g! * shade[1] + gloss
-        data[o + 2] = bl! * shade[2] + gloss
-        data[o + 3] = alpha!
+        const color = [r! * shade[0] + gloss, g! * shade[1] + gloss, bl! * shade[2] + gloss]
         if (emissive) {
           const x = Math.min(emissive.width - 1, Math.max(0, Math.floor(u)))
           const y = Math.min(emissive.height - 1, Math.max(0, Math.floor(v)))
           const p = (y * emissive.width + x) * 4
           const a = emissive.data[p + 3]! / 255
-          for (let channel = 0; channel < 3; channel++) data[o + channel] = Math.min(255, data[o + channel]! + emissive.data[p + channel]! * a * 0.5)
+          for (let channel = 0; channel < 3; channel++) color[channel] = color[channel]! + emissive.data[p + channel]! * a * 0.5
         }
+        for (let channel = 0; channel < 3; channel++) color[channel] = Math.min(255, Math.max(0, color[channel]!))
+        if (alpha! < 255) {
+          const layers = translucent.get(index) ?? []
+          // Both triangles include their shared edge; it is one surface sample.
+          if (!layers.some(layer => layer[5] === surface && Math.abs(layer[0] - z) < 1e-7)) layers.push([z, color[0]!, color[1]!, color[2]!, alpha! / 255, surface])
+          translucent.set(index, layers)
+          continue
+        }
+        depth[index] = z
+        const o = index * 4
+        data[o] = color[0]!
+        data[o + 1] = color[1]!
+        data[o + 2] = color[2]!
+        data[o + 3] = 255
       }
     }
   }
 
+  let surface = 0
   const drawQuad = (quad: typeof quads[number], shadowPass = false) => {
+    const identity = surface++
     const { x, y, w, h, flipV } = quad.uv
     const top = flipV ? y + h : y
     const bottom = flipV ? y : y + h
@@ -483,8 +495,8 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
       project(quad.corners[3]!, [x + w - 0.01, v(bottom - 0.01, 3)])
     ]
 
-    triangle(verts[0]!, verts[1]!, verts[2]!, quad.shade, quad.gloss, quad.tex, shadowPass, quad.emissive)
-    triangle(verts[1]!, verts[3]!, verts[2]!, quad.shade, quad.gloss, quad.tex, shadowPass, quad.emissive)
+    triangle(verts[0]!, verts[1]!, verts[2]!, quad.shade, quad.gloss, quad.tex, identity, shadowPass, quad.emissive)
+    triangle(verts[1]!, verts[3]!, verts[2]!, quad.shade, quad.gloss, quad.tex, identity, shadowPass, quad.emissive)
   }
   for (const quad of shadowQuads) drawQuad(quad, true)
   if (shadow) {
@@ -492,6 +504,22 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
     for (let index = 0; index < blurred.length; index++) data[index * 4 + 3] = Math.round(blurred[index]! * 70)
   }
   for (const quad of quads) drawQuad(quad)
+
+  for (const [index, layers] of translucent) {
+    layers.sort((a, b) => a[0] - b[0])
+    const opaqueDepth = depth[index]!
+    const offset = index * 4
+    for (const [z, r, g, b, alpha] of layers) {
+      if (z <= opaqueDepth) continue
+      const behind = data[offset + 3]! / 255 * (1 - alpha)
+      const combined = alpha + behind
+      data[offset] = (r * alpha + data[offset]! * behind) / combined
+      data[offset + 1] = (g * alpha + data[offset + 1]! * behind) / combined
+      data[offset + 2] = (b * alpha + data[offset + 2]! * behind) / combined
+      data[offset + 3] = combined * 255
+      depth[index] = z
+    }
+  }
 
   applyEffect(opts.effect ?? 'none', { data, depth, width, height })
 

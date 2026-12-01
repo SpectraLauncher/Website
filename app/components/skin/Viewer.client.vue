@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import {
-  PARTS, SKIN_SIZE, OVERLAY_INFLATE, boxFaces, capeFaces, capeScale, partGeometry,
+  PARTS, SKIN_SIZE, overlayInflate, boxFaces, capeFaces, capeScale, partGeometry,
   type SkinModel, type UvRect
 } from '~/utils/mc/skin'
 import { PIVOTS } from '~/utils/mc/skinPose'
@@ -183,15 +183,18 @@ function buildPlayer() {
 
     if (!part.overlayUv) continue
 
-    const outer = new THREE.BoxGeometry(w + OVERLAY_INFLATE, h + OVERLAY_INFLATE, d + OVERLAY_INFLATE)
+    const inflate = overlayInflate(part.id)
+    const outer = new THREE.BoxGeometry(w + inflate, h + inflate, d + inflate)
     applyUv(outer, boxFaces(part.overlayUv[0]!, part.overlayUv[1]!, w, h, d), SKIN_SIZE, SKIN_SIZE)
     const outerMesh = new THREE.Mesh(outer, new THREE.MeshBasicMaterial({
       map: skinTexture,
       transparent: true,
-      alphaTest: 0.05,
+      alphaTest: 0.2,
+      depthWrite: false,
       side: THREE.DoubleSide
     }))
     outerMesh.position.copy(local)
+    outerMesh.renderOrder = 1
     group.add(outerMesh)
   }
 

@@ -61,7 +61,7 @@ export const cachedRender = defineCachedFunction(
     return encodePng(result.data, result.width, result.height).toString('base64')
   },
   {
-    name: 'skin-render',
+    name: 'skin-render-v2',
     maxAge: 60 * 60 * 6,
     getKey: (
       type: string, player: string, crop: string, size: number,

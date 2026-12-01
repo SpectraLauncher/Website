@@ -60,6 +60,10 @@ export const PARTS: PartSpec[] = [
 
 export const OVERLAY_INFLATE = 0.5
 
+export function overlayInflate(partId: string): number {
+  return partId === 'head' ? 1 : OVERLAY_INFLATE
+}
+
 export function partGeometry(part: PartSpec, model: SkinModel) {
   const width = model === 'slim' && part.slimWidth ? part.slimWidth : part.size[0]
   const shift = part.size[0] - width
