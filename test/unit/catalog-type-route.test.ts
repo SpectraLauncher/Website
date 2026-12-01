@@ -51,7 +51,7 @@ describe('nieznany segment nie jest typem', () => {
       .filter(entry => entry.name !== '[type]')
       .map(entry => entry.name.replace(/\.vue$/, ''))
 
-    const clashes = CATALOG_TYPES.filter(entry => taken.includes(entry.prefix))
+    const clashes = CATALOG_TYPES.filter(entry => entry.type !== 'cosmetic' && taken.includes(entry.prefix))
     expect(clashes.map(entry => entry.prefix)).toEqual([])
   })
 })

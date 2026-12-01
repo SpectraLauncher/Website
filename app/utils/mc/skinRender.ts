@@ -12,6 +12,16 @@ export interface Texture {
   height: number
 }
 
+export interface RenderFace {
+  corners: PoseVec[]
+  uvs: Array<[number, number]>
+  texture: Texture
+  joints?: Joint[]
+  unlit?: boolean
+  castsShadow?: boolean
+  emissive?: Texture | null
+}
+
 export interface RenderOptions {
   skin: Texture
   pose: Pose
@@ -26,6 +36,9 @@ export interface RenderOptions {
   yaw?: number
   pitch?: number
   rim?: number
+  faces?: RenderFace[]
+  groundShadow?: boolean
+  margin?: number
 }
 
 export interface SkinRenderResult {
@@ -90,7 +103,7 @@ function shadeFace(normal: PoseVec, light: Light, eye: PoseVec): { mul: Rgb, glo
     const diffuse = normal[0] * lamp.dir[0] + normal[1] * lamp.dir[1] + normal[2] * lamp.dir[2]
     if (diffuse <= 0) continue
 
-    for (let c = 0; c < 3; c++) mul[c] += diffuse * lamp.intensity * lamp.colour[c]!
+    for (let c = 0; c < 3; c++) mul[c] = mul[c]! + diffuse * lamp.intensity * lamp.colour[c]!
 
     if (lamp.specular <= 0) continue
 
@@ -163,12 +176,13 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
   const parts = posedParts(opts.pose, opts.model, spec.overlay)
     .filter(p => !spec.parts || spec.parts.includes(p.part.id))
 
-  const quads: Array<{ corners: PoseVec[], uv: UvRect, shade: Rgb, gloss: number, vShift: number[], tex: number }> = []
+  const quads: Array<{ corners: PoseVec[], solid: PoseVec[], uv: UvRect, shade: Rgb, gloss: number, vShift: number[], tex: number, uvs?: Array<[number, number]>, castsShadow?: boolean, emissive?: Texture | null }> = []
+  const textures = [opts.skin, opts.cape ?? opts.skin]
 
   const emit = (local: PoseVec[], joints: Joint[], uv: UvRect, faceIndex: number, tex: number) => {
     const solid = local.map(p => place(p, joints))
     const { shade, gloss } = litFace(solid, faceIndex)
-    quads.push({ corners: solid.map(view), uv, shade, gloss, vShift: [0, 0, 0, 0], tex })
+    quads.push({ corners: solid.map(view), solid, uv, shade, gloss, vShift: [0, 0, 0, 0], tex })
   }
 
   const FACE_OUT: PoseVec[] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]
@@ -320,7 +334,7 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
 
       const { shade, gloss } = litFace(solid, faceIndex)
 
-      quads.push({ corners: world, uv: faces[faceIndex]!, shade, gloss, vShift: shifts, tex: 0 })
+      quads.push({ corners: world, solid, uv: faces[faceIndex]!, shade, gloss, vShift: shifts, tex: 0 })
     })
   }
 
@@ -343,8 +357,25 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
     }
   }
 
+  for (const face of opts.faces ?? []) {
+    const solid = face.corners.map(point => place(point, face.joints ?? []))
+    const { shade, gloss } = face.unlit ? { shade: [1, 1, 1] as Rgb, gloss: 0 } : litFace(solid, 4)
+    let tex = textures.indexOf(face.texture)
+    if (tex < 0) { tex = textures.length; textures.push(face.texture) }
+    quads.push({ corners: solid.map(view), solid, uv: { x: 0, y: 0, w: 0, h: 0 }, shade, gloss, vShift: [0, 0, 0, 0], tex, uvs: face.uvs, castsShadow: face.castsShadow, emissive: face.emissive })
+  }
+
+  const ground = Math.min(...quads.filter(quad => quad.castsShadow !== false).flatMap(quad => quad.solid.map(point => point[1]))) - 0.02
+  const source = keyDir(lamp)
+  const shadowPoint = (point: PoseVec): PoseVec => view([
+    point[0] - (point[1] - ground) * source[0] * 0.4 / Math.max(0.5, source[1]),
+    ground,
+    point[2] - (point[1] - ground) * source[2] * 0.4 / Math.max(0.5, source[1]),
+  ])
+  const shadowQuads = opts.groundShadow ? quads.filter(quad => quad.castsShadow !== false).map(quad => ({ ...quad, corners: quad.solid.map(shadowPoint) })) : []
+
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
-  for (const quad of quads) {
+  for (const quad of [...quads, ...shadowQuads]) {
     for (const c of quad.corners) {
       if (c[0] < minX) minX = c[0]
       if (c[0] > maxX) maxX = c[0]
@@ -365,7 +396,7 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
 
   const spanX = Math.max(0.001, maxX - minX)
   const spanY = Math.max(0.001, maxY - minY)
-  const margin = 0.94
+  const margin = opts.margin ?? 0.94
   const scale = Math.min(width / spanX, (height - reserve) / spanY) * margin * camera.zoom
 
   const cx = width / 2 - ((minX + maxX) / 2) * scale
@@ -373,6 +404,7 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
 
   const data = new Uint8ClampedArray(width * height * 4)
   const depth = new Float32Array(width * height).fill(-Infinity)
+  const shadow = opts.groundShadow ? new Float32Array(width * height) : null
 
   const project = (c: PoseVec, uv: [number, number]): Vertex => ({
     x: cx + c[0] * scale,
@@ -383,14 +415,14 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
   })
 
   const sample = (u: number, v: number, tex: number) => {
-    const src = tex === 1 && capeTex ? capeTex : opts.skin
+    const src = textures[tex]!
     const tx = Math.min(src.width - 1, Math.max(0, Math.floor(u)))
     const ty = Math.min(src.height - 1, Math.max(0, Math.floor(v)))
     const o = (ty * src.width + tx) * 4
     return [src.data[o]!, src.data[o + 1]!, src.data[o + 2]!, src.data[o + 3]!]
   }
 
-  const triangle = (a: Vertex, b: Vertex, c: Vertex, shade: Rgb, gloss: number, tex: number) => {
+  const triangle = (a: Vertex, b: Vertex, c: Vertex, shade: Rgb, gloss: number, tex: number, shadowPass = false, emissive?: Texture | null) => {
     const area = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y)
     if (Math.abs(area) < 1e-9) return
 
@@ -418,33 +450,48 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
         const [r, g, bl, alpha] = sample(u, v, tex)
         if (alpha! < 16) continue
 
+        if (shadowPass && shadow) { shadow[index] = Math.max(shadow[index]!, alpha! / 255); continue }
+
         depth[index] = z
         const o = index * 4
         data[o] = r! * shade[0] + gloss
         data[o + 1] = g! * shade[1] + gloss
         data[o + 2] = bl! * shade[2] + gloss
         data[o + 3] = alpha!
+        if (emissive) {
+          const x = Math.min(emissive.width - 1, Math.max(0, Math.floor(u)))
+          const y = Math.min(emissive.height - 1, Math.max(0, Math.floor(v)))
+          const p = (y * emissive.width + x) * 4
+          const a = emissive.data[p + 3]! / 255
+          for (let channel = 0; channel < 3; channel++) data[o + channel] = Math.min(255, data[o + channel]! + emissive.data[p + channel]! * a * 0.5)
+        }
       }
     }
   }
 
-  for (const quad of quads) {
+  const drawQuad = (quad: typeof quads[number], shadowPass = false) => {
     const { x, y, w, h, flipV } = quad.uv
     const top = flipV ? y + h : y
     const bottom = flipV ? y : y + h
 
     const v = (edge: number, i: number) => edge - quad.vShift[i]!
 
-    const verts = [
+    const verts = quad.uvs ? quad.corners.map((point, index) => project(point, quad.uvs![index]!)) : [
       project(quad.corners[0]!, [x + 0.01, v(top + 0.01, 0)]),
       project(quad.corners[1]!, [x + w - 0.01, v(top + 0.01, 1)]),
       project(quad.corners[2]!, [x + 0.01, v(bottom - 0.01, 2)]),
       project(quad.corners[3]!, [x + w - 0.01, v(bottom - 0.01, 3)])
     ]
 
-    triangle(verts[0]!, verts[1]!, verts[2]!, quad.shade, quad.gloss, quad.tex)
-    triangle(verts[1]!, verts[3]!, verts[2]!, quad.shade, quad.gloss, quad.tex)
+    triangle(verts[0]!, verts[1]!, verts[2]!, quad.shade, quad.gloss, quad.tex, shadowPass, quad.emissive)
+    triangle(verts[1]!, verts[3]!, verts[2]!, quad.shade, quad.gloss, quad.tex, shadowPass, quad.emissive)
   }
+  for (const quad of shadowQuads) drawQuad(quad, true)
+  if (shadow) {
+    const blurred = softenShadow(shadow, width, height, Math.max(2, Math.round(width / 110)))
+    for (let index = 0; index < blurred.length; index++) data[index * 4 + 3] = Math.round(blurred[index]! * 70)
+  }
+  for (const quad of quads) drawQuad(quad)
 
   applyEffect(opts.effect ?? 'none', { data, depth, width, height })
 
@@ -472,6 +519,29 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
   }
 
   return { data, width, height }
+}
+
+function softenShadow(mask: Float32Array, width: number, height: number, radius: number) {
+  let source = mask
+  for (let pass = 0; pass < 4; pass++) {
+    const target = new Float32Array(source.length)
+    const horizontal = pass % 2 === 0
+    const rows = horizontal ? height : width
+    const columns = horizontal ? width : height
+    const at = (row: number, column: number) => horizontal ? row * width + column : column * width + row
+    for (let row = 0; row < rows; row++) {
+      let sum = 0
+      for (let column = -radius; column < columns; column++) {
+        const entering = column + radius
+        if (entering < columns) sum += source[at(row, entering)]!
+        const leaving = column - radius - 1
+        if (leaving >= 0) sum -= source[at(row, leaving)]!
+        if (column >= 0) target[at(row, column)] = sum / (radius * 2 + 1)
+      }
+    }
+    source = target
+  }
+  return source
 }
 
 export const emptySkinTexture = (): Texture => ({

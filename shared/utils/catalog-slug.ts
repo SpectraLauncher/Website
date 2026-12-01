@@ -13,6 +13,7 @@ export const SLUG_MAX = 64
 // test/unit/catalog-slug.test.ts reads app/pages and will not let a new page
 // through if it is missing from this list.
 const ROUTES = [
+  'decorations',
   'account', 'admin', 'auth', 'badges', 'cart', 'cookies', 'launcher', 'library', 'login',
   'dashboard', 'order', 'privacy', 'reset-password', 'revenue', 's', 'secret', 'seller', 'terms',
   'tools',
@@ -20,6 +21,7 @@ const ROUTES = [
 ]
 
 const TYPE_PREFIXES = [
+  'decorations',
   'mod', 'plugin', 'pack', 'shader', 'resourcepack', 'schematic', 'addon', 'org',
 ]
 

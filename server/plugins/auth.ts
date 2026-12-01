@@ -8,6 +8,7 @@ import { ensureChatSchema } from '../utils/schema-chat'
 import { ensureStaffSchema } from '../utils/schema-staff'
 import { ensurePostSchema } from '../utils/schema-post'
 import { backfillUsernames } from '../utils/username'
+import { ensureDecorationsSchema } from '../utils/schema-decorations'
 
 export default defineNitroPlugin(async () => {
   if (import.meta.prerender) return
@@ -31,6 +32,7 @@ export default defineNitroPlugin(async () => {
     await runMigrations()
     await ensureSchema()
     await ensureCatalogSchema()
+    await ensureDecorationsSchema()
     await ensurePostSchema()
     await ensureAuditSchema()
     await ensureStaffSchema()

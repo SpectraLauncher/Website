@@ -246,6 +246,7 @@ export function requireLicense(input: { license?: unknown, licenseUrl?: unknown,
 }
 
 export async function createProject(input: ProjectInput, ownerId: string): Promise<ProjectRow> {
+  if (input.type === 'cosmetic') throw createError({ statusCode: 400, statusMessage: 'Use the decoration publisher to validate the model and textures' })
   if (!isActiveType(input.type)) {
     throw createError({ statusCode: 400, statusMessage: 'unknown project type' })
   }
@@ -314,6 +315,8 @@ export async function updateProject(id: string | number, input: ProjectInput): P
   const current = await one<ProjectRow>(
     `SELECT ${PROJECT_COLUMNS} FROM project WHERE id = $1`, [id])
   if (!current) throw createError({ statusCode: 404, statusMessage: 'no such project' })
+
+  if (current.type === 'cosmetic') throw createError({ statusCode: 400, statusMessage: 'Use the decoration publisher' })
 
   let slug = current.slug
   if (typeof input.slug === 'string' && input.slug.trim()) {

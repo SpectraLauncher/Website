@@ -27,7 +27,7 @@ const LEGAL_PATHS = LEGAL_DOCUMENTS.map(doc => doc.path).filter(path => path.sta
 // markdown mirrors nuxt-ai-ready writes for prerendered pages.
 const CATALOG_PATHS = [
   '/mod', '/plugin', '/pack', '/shader', '/resourcepack', '/schematic', '/addon', '/org', '/project',
-  '/collection'
+  '/collection', '/decorations'
 ]
 
 // One person's own pages. These never belong in a sitemap, whatever the catalog
@@ -121,6 +121,7 @@ export default defineNuxtConfig({
   ],
 
   nitro: {
+    serverAssets: [{ baseName: 'cosmetics', dir: './assets/cosmetics' }, { baseName: 'skins', dir: '../public/skins' }],
     // Nitro compiles the server down to es2019 by default, which predates
     // BigInt. Schematic unpacking is built on 64-bit literals (1n, 63n) because
     // that is the shape Minecraft stores block states in, and esbuild cannot
@@ -136,6 +137,7 @@ export default defineNuxtConfig({
 
     hooks: {
       async compiled(nitro) {
+        if (nitro.options.dev) return
         const { copyFile, mkdir } = await import('node:fs/promises')
         const { dirname, join } = await import('node:path')
         const { createRequire } = await import('node:module')

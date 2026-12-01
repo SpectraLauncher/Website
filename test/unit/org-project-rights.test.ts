@@ -8,7 +8,7 @@ vi.mock('../../server/utils/organization', () => ({ orgStanding: vi.fn() }))
 const db = await import('../../server/utils/db')
 const organization = await import('../../server/utils/organization')
 const { permissionsOf, rankOf } = await import('../../shared/utils/org-permissions')
-const { projectStanding } = await import('../../server/utils/project-rights')
+const { projectStanding, requireProjectPermission } = await import('../../server/utils/project-rights')
 const {
   ALL_PROJECT_PERMISSIONS,
   ORG_INHERITED_PROJECT_PERMISSIONS,
@@ -18,6 +18,14 @@ const {
 
 const project = { id: 'p1', owner_id: null, org_id: 'o1' } as never
 const user = { id: 'u1', role: null }
+
+describe('cosmetic bundle validation cannot be bypassed by generic project routes', () => {
+  it.each(['edit_details', 'upload_version', 'delete_version'] as const)('rejects generic %s for both owner and administrator', async permission => {
+    const cosmetic = { id: 'cosmetic', type: 'cosmetic', owner_id: user.id } as never
+    await expect(requireProjectPermission(cosmetic, user, permission)).rejects.toMatchObject({ statusCode: 404 })
+    await expect(requireProjectPermission(cosmetic, { id: 'admin', role: 'admin' }, permission)).rejects.toMatchObject({ statusCode: 404 })
+  })
+})
 
 const inOrg = (role: string, permissions: number | null = null) => {
   vi.mocked(organization.orgStanding).mockResolvedValue({

@@ -25,8 +25,8 @@ beforeEach(() => {
 })
 
 describe('ACTIVE_TYPES', () => {
-  it('na razie otwiera tylko addony', () => {
-    expect(ACTIVE_TYPES).toEqual(['addon'])
+  it('otwiera addony i dekoracje', () => {
+    expect(ACTIVE_TYPES).toEqual(['addon', 'cosmetic'])
   })
 
   it('zawiera wylacznie znane typy', () => {

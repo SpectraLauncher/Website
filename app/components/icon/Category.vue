@@ -9,6 +9,12 @@ const props = defineProps<{ name: string }>()
 // Swapping in another set — Modrinth ships its own category marks — is a
 // rewrite of this map and nothing else.
 const ICONS: Record<string, string> = {
+  'head': 'crown',
+  'back': 'cloud',
+  'tail': 'zap',
+  'companion': 'heart',
+  'particles': 'sparkles',
+  'animation': 'play',
   // mod
   'adventure': 'compass',
   'cursed': 'alien',

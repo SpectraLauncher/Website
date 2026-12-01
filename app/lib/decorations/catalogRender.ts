@@ -1,0 +1,131 @@
+import { Euler, Matrix4, Quaternion, Vector3 } from 'three'
+import { renderSkin, type RenderFace, type SkinRenderResult, type Texture } from '../../utils/mc/skinRender'
+import { cameraFor, poseById, posedParts, type Pose, type PoseVec } from '../../utils/mc/skinPose'
+import { parseAnimation, parseGeometry, PART_PIVOT, poseBone, type BedrockBone } from './bedrock'
+import { compileMolang, type MolangContext } from './molang'
+
+export interface CatalogRenderSource {
+  slot: string
+  files: Record<string, any>
+  textures: Record<string, Texture>
+}
+
+export function catalogPose(slot: string, alternate = false): Pose {
+  const pose = poseById(slot === 'particles' ? 'walking' : slot === 'companion' ? 'waving' : 'default')!
+  return {
+    ...pose,
+    parts: { ...pose.parts, ...(slot === 'head' ? { rightArm: [-8, 0, 8], leftArm: [6, 0, -8], rightLeg: [8, 0, 0], leftLeg: [-8, 0, 0] } : {}) },
+    camera: { ...pose.camera, yaw: slot === 'back' || slot === 'tail' ? (alternate ? 148 : 210) : (alternate ? -28 : 28), pitch: 10, zoom: 1 },
+  }
+}
+
+export function decorationRenderFaces(source: CatalogRenderSource, pose: Pose): RenderFace[] {
+  if (source.slot === 'particles') return particleFaces(source, pose)
+  const bones = parseGeometry(source.files['geometry.json'])
+  const idle = source.files['animations.json'] ? parseAnimation(source.files['animations.json'], 'idle') : null
+  const groups = new Map<string, { matrix: Matrix4, bone: BedrockBone }>()
+  const texture = source.textures['texture.png']!
+  const emissive = source.textures['emissive.png']
+  const parts = posedParts(pose, 'classic', false)
+  for (const bone of bones) {
+    const pivot = bone.part ? PART_PIVOT[bone.part] : bone.pivot
+    const at = bone.part ? pivot : bone.pivot
+    const rest = bone.part ? [0, 0, 0] : bone.rotation
+    const animated = idle && poseBone(idle, bone.name, 1.15)
+    const matrix = new Matrix4().compose(
+      new Vector3(at[0]! + (animated?.position[0] ?? 0), at[1]! - (animated?.position[1] ?? 0), at[2]! + (animated?.position[2] ?? 0)),
+      new Quaternion().setFromEuler(new Euler(rest[0]! + (animated?.rotation[0] ?? 0), rest[1]! + (animated?.rotation[1] ?? 0), rest[2]! + (animated?.rotation[2] ?? 0), 'ZYX')),
+      new Vector3(...(animated?.scale ?? [1, 1, 1])),
+    ).multiply(new Matrix4().makeTranslation(-pivot[0], -pivot[1], -pivot[2]))
+    groups.set(bone.name, { matrix, bone })
+  }
+  const transform = (bone: BedrockBone): Matrix4 => {
+    const group = groups.get(bone.name)!
+    const parent = bone.parent && !bone.part ? groups.get(bone.parent) : undefined
+    return parent ? transform(parent.bone).multiply(group.matrix) : group.matrix.clone()
+  }
+  const attachment = (bone: BedrockBone): BedrockBone['part'] => bone.part || (bone.parent && groups.has(bone.parent) ? attachment(groups.get(bone.parent)!.bone) : null)
+  const faces: RenderFace[] = []
+  for (const bone of bones) {
+    const matrix = transform(bone)
+    const part = attachment(bone)
+    const joints = part && part !== 'root' ? parts.find(item => item.id === part)?.joints : undefined
+    for (let offset = 0; offset < bone.positions.length; offset += 12) {
+      const corners: PoseVec[] = [], uvs: Array<[number, number]> = []
+      for (const index of [1, 0, 2, 3]) {
+        const point = new Vector3().fromArray(bone.positions, offset + index * 3).applyMatrix4(matrix)
+        corners.push([point.x, 24 - point.y, -point.z])
+        const uv = offset / 3 * 2 + index * 2
+        uvs.push([bone.uvs[uv]! * texture.width, bone.uvs[uv + 1]! * texture.height])
+      }
+      faces.push({ corners, uvs, texture, emissive, joints })
+    }
+  }
+  return faces
+}
+
+function particleFaces(source: CatalogRenderSource, pose: Pose): RenderFace[] {
+  const components = source.files['particle.json'].particle_effect.components
+  const sphere = components['minecraft:emitter_shape_sphere']
+  const local = components['minecraft:emitter_local_space']?.position === true
+  const rate = Math.min(64, components['minecraft:emitter_rate_steady'].spawn_rate)
+  const count = Math.min(128, components['minecraft:emitter_rate_steady'].max_particles)
+  const expression = (value: string | number) => typeof value === 'number' ? () => value : compileMolang(value)
+  const lifetime = expression(components['minecraft:particle_lifetime_expression'].max_lifetime)
+  const sizes = components['minecraft:particle_appearance_billboard'].size.map(expression)
+  const colors = components['minecraft:particle_appearance_tinting'].color.map(expression)
+  const rotation = expression(components['minecraft:particle_initial_spin'].rotation)
+  const rotationRate = expression(components['minecraft:particle_initial_spin'].rotation_rate)
+  const tex = source.textures['particle.png']!
+  const camera = cameraFor(pose)
+  const yaw = camera.yaw * Math.PI / 180, pitch = camera.pitch * Math.PI / 180
+  const right = new Vector3(Math.cos(yaw), 0, -Math.sin(yaw))
+  const up = new Vector3(Math.sin(yaw) * Math.sin(pitch), Math.cos(pitch), Math.cos(yaw) * Math.sin(pitch))
+  const random = (seed: number) => { const n = Math.sin(seed * 127.1 + 311.7) * 43758.5453; return n - Math.floor(n) }
+  const faces: RenderFace[] = []
+  const time = 2.4, latest = Math.floor(time * rate)
+  for (let birth = Math.max(0, latest - count + 1); birth <= latest; birth++) {
+    const age = time - birth / rate
+    const variables: Record<string, number> = { particle_age: age, particle_lifetime: 1, ...Object.fromEntries([1, 2, 3, 4].map(n => [`particle_random_${n}`, random(birth * 7 + n)])) }
+    const context: MolangContext = { animTime: time, lifeTime: time, distanceMoved: 0, moveSpeed: 0, variables }
+    variables.particle_lifetime = Math.min(10, Math.max(0.05, lifetime(context)))
+    if (age >= variables.particle_lifetime) continue
+    const angle = random(birth * 7 + 5) * Math.PI * 2, y = random(birth * 7 + 6) * 2 - 1
+    const radius = sphere.radius * Math.cbrt(random(birth * 7 + 7)), circle = Math.sqrt(1 - y * y) * radius
+    const center = new Vector3((sphere.offset[0] + Math.cos(angle) * circle) * 16, (sphere.offset[1] + y * radius) * 16, (sphere.offset[2] + Math.sin(angle) * circle) * 16)
+    center.addScaledVector(new Vector3(...sphere.direction as PoseVec).normalize(), components['minecraft:particle_initial_speed'] * age * 16)
+    center.addScaledVector(new Vector3(...components['minecraft:particle_motion_dynamic'].linear_acceleration as PoseVec), age * age * 8)
+    if (!local) center.x -= age * 12
+    const spin = (rotation(context) + rotationRate(context) * age) * Math.PI / 180
+    const r = right.clone().multiplyScalar(Math.cos(spin)).addScaledVector(up, Math.sin(spin)).multiplyScalar(sizes[0](context) * 16)
+    const u = up.clone().multiplyScalar(Math.cos(spin)).addScaledVector(right, -Math.sin(spin)).multiplyScalar(sizes[1](context) * 16)
+    const texture: Texture = { ...tex, data: new Uint8ClampedArray(tex.data) }
+    const rgba = colors.map((color: (context: MolangContext) => number) => Math.min(1, Math.max(0, color(context))))
+    for (let pixel = 0; pixel < texture.data.length; pixel++) texture.data[pixel] = texture.data[pixel]! * rgba[pixel % 4]!
+    faces.push({ corners: [[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([x, y]) => center.clone().addScaledVector(r, x!).addScaledVector(u, y!).toArray() as PoseVec), uvs: [[0, 0], [tex.width, 0], [0, tex.height], [tex.width, tex.height]], texture, unlit: true, castsShadow: false })
+  }
+  return faces
+}
+
+export function renderCatalogDecoration(skin: Texture, source: CatalogRenderSource, size = 512, alternate = false): SkinRenderResult {
+  const pose = catalogPose(source.slot, alternate)
+  return renderSkin({ skin, pose, crop: 'full', model: 'classic', size, light: 'studio', groundShadow: true, margin: 0.84, faces: decorationRenderFaces(source, pose) })
+}
+
+export function trimCatalogRender(result: SkinRenderResult): SkinRenderResult {
+  const { width, height, data } = result
+  let left = width, top = height, right = 0, bottom = 0
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    if (data[(y * width + x) * 4 + 3]! < 2) continue
+    left = Math.min(left, x); right = Math.max(right, x)
+    top = Math.min(top, y); bottom = Math.max(bottom, y)
+  }
+  if (left > right) return result
+  const padding = Math.ceil(width * .025)
+  left = Math.max(0, left - padding); top = Math.max(0, top - padding)
+  right = Math.min(width - 1, right + padding); bottom = Math.min(height - 1, bottom + padding)
+  const w = right - left + 1, h = bottom - top + 1
+  const cropped = new Uint8ClampedArray(w * h * 4)
+  for (let y = 0; y < h; y++) cropped.set(data.subarray(((top + y) * width + left) * 4, ((top + y) * width + right + 1) * 4), y * w * 4)
+  return { data: cropped, width: w, height: h }
+}

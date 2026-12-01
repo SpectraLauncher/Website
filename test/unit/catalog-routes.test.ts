@@ -19,6 +19,9 @@ const GATED_DIRS = [
 // requireCatalogRead and then resolves what the caller may do. They are accepted
 // here only because the tests below pin that they really do call one.
 const GATES = [
+  'requireDecorationsRead(event)',
+  'requireDecorationCreator(event)',
+  'requireDecorationAdmin(event)',
   'requireCatalogWrite(event)',
   'requireCatalogAuthor(event)',
   'requireModeration(event)',

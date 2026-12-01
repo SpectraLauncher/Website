@@ -83,6 +83,8 @@ export async function requireProjectPermission(
   user: { id: string, role?: string | null } | null,
   permission: ProjectPermission,
 ): Promise<ProjectStanding> {
+  // Generic version and file mutations would bypass cosmetic bundle validation.
+  if (project.type === 'cosmetic') throw createError({ statusCode: 404, statusMessage: 'no such project' })
   const standing = await projectStanding(project, user)
 
   // Somebody with no rights at all is told the project does not exist; somebody

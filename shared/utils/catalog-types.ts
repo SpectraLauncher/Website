@@ -1,10 +1,10 @@
 
 export const PROJECT_TYPES = [
-  'mod', 'plugin', 'modpack', 'shader', 'resourcepack', 'schematic', 'addon',
+  'mod', 'plugin', 'modpack', 'shader', 'resourcepack', 'schematic', 'addon', 'cosmetic',
 ] as const
 export type ProjectType = typeof PROJECT_TYPES[number]
 
-export const ACTIVE_TYPES: readonly ProjectType[] = ['addon']
+export const ACTIVE_TYPES: readonly ProjectType[] = ['addon', 'cosmetic']
 
 export const LAUNCHER_TYPES: readonly ProjectType[] = ['addon']
 
@@ -22,6 +22,7 @@ export const TYPE_PREFIX: Record<ProjectType, string> = {
   resourcepack: 'resourcepack',
   schematic: 'schematic',
   addon: 'addon',
+  cosmetic: 'decorations',
 }
 
 export const VERSION_CHANNELS = ['release', 'beta', 'alpha'] as const
@@ -245,6 +246,7 @@ export type Environment = typeof ENVIRONMENTS[number]
 // Registry: the categories offered per project type. Adding one is a line here
 // plus a translation under catalog.categoryNames; nothing else reads the list.
 export const CATEGORIES: Record<ProjectType, readonly string[]> = {
+  cosmetic: ['head', 'back', 'tail', 'companion', 'particles', 'animation'],
   mod: [
     'adventure', 'cursed', 'decoration', 'economy', 'equipment', 'food',
     'game-mechanics', 'library', 'magic', 'management', 'minigame', 'mobs',

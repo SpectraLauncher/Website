@@ -20,7 +20,7 @@ export function publicFile(row: FileRow): PublicFile {
     size: num(row.size),
     hashes: { sha1: row.sha1, sha512: row.sha512 },
     primary: row.is_primary,
-    url: publicContentUrl(row.object_key),
+    url: row.object_key?.startsWith('cosmetics:') ? `/api/catalog/decorations/files/${row.sha512}/bundle.spectra-cosmetic` : publicContentUrl(row.object_key),
   }
 }
 

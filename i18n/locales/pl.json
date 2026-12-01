@@ -34,11 +34,15 @@
       "organizations": "Organizacje",
       "analytics": "Analityka",
       "signOut": "Wyloguj",
-      "admin": "Panel admina"
+      "admin": "Panel admina",
+      "decorations": "My wardrobe",
+      "creator": "Creator studio"
     },
     "publish": "Opublikuj",
     "addons": "Addony",
-    "addonsDesc": "Motywy i rozszerzenia do launchera."
+    "addonsDesc": "Motywy i rozszerzenia do launchera.",
+    "decorations": "Decorations",
+    "decorationsDesc": "Explore character decorations and animated effects."
   },
   "hero": {
     "opensource": "open source",
@@ -2462,7 +2466,7 @@
     "avatarUploaded": "Awatar zmieniony.",
     "avatarTooBig": "Wybierz obrazek mniejszy niż 8 MB.",
     "avatarUnsupported": "Tylko PNG, JPEG lub WebP.",
-    "uploadHint": "Najlepiej kwadrat — zdjęcie jest zmniejszane do 256px jeszcze na Twoim komputerze.",
+    "uploadHint": "Use a square image for your profile. You can update it at any time.",
     "verified": "Potwierdzony",
     "on": "Włączona",
     "off": "Wyłączona",
@@ -3271,7 +3275,8 @@
         "mod": "Mod",
         "modpack": "Modpack",
         "plugin": "Plugin",
-        "addon": "Addon"
+        "addon": "Addon",
+        "cosmetic": "Decoration"
       },
       "statuses": {
         "draft": "Szkic — tylko dla właściciela",
@@ -3456,7 +3461,13 @@
       "appearance": "Wygląd",
       "instances": "Instancje",
       "integrations": "Integracje",
-      "theme": "Motyw launchera"
+      "theme": "Motyw launchera",
+      "head": "Headwear",
+      "back": "Wings & back",
+      "tail": "Tails",
+      "companion": "Companions",
+      "particles": "Particles",
+      "animation": "Animations"
     },
     "follows": "Obserwujących: {n}",
     "gallery": "Galeria",
@@ -3707,6 +3718,10 @@
         "resourcepacksRead": "Zagląda do wnętrza twoich paczek zasobów",
         "resourcepacksWrite": "Zapisuje edytowane kopie twoich paczek zasobów"
       }
+    },
+    "decorations": {
+      "title": "Decorations",
+      "sub": "Find your next look. Explore character decorations and animated effects."
     }
   },
   "verification": {
@@ -4648,7 +4663,10 @@
     "square": "Najlepiej {size} px, kwadrat — inne proporcje zostaną przycięte. Do {mb}, {types}.",
     "longest": "Najlepiej dłuższy bok {size} px; proporcje zostają zachowane. Do {mb}, {types}.",
     "animated": "Animowany GIF zostaje ruchomy.",
-    "banner": "Najlepiej {size} px — w takim kształcie się wyświetla. Wyższe zostanie przycięte. Do {mb}, {types}."
+    "banner": "Najlepiej {size} px — w takim kształcie się wyświetla. Wyższe zostanie przycięte. Do {mb}, {types}.",
+    "specs": {
+      "cosmeticTexture": "Decoration texture"
+    }
   },
   "reactions": {
     "like": "Podoba mi się",

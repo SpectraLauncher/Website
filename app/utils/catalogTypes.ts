@@ -23,6 +23,7 @@ export interface CatalogTypeInfo {
 }
 
 export const CATALOG_TYPES: CatalogTypeInfo[] = [
+  { type: 'cosmetic', prefix: 'decorations', icon: 'i-pixelarticons-sparkles', key: 'decorations' },
   { type: 'addon', prefix: 'addon', icon: 'i-pixelarticons-add-box', key: 'addons' },
   { type: 'mod', prefix: 'mod', icon: 'i-pixelarticons-shapes', key: 'mods' },
   { type: 'plugin', prefix: 'plugin', icon: 'i-pixelarticons-plug', key: 'plugins' },

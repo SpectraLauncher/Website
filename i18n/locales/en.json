@@ -34,11 +34,15 @@
       "organizations": "Organizations",
       "analytics": "Analytics",
       "signOut": "Sign out",
-      "admin": "Admin"
+      "admin": "Admin",
+      "decorations": "My wardrobe",
+      "creator": "Creator studio"
     },
     "publish": "Publish",
     "addons": "Addons",
-    "addonsDesc": "Themes and extensions for the launcher."
+    "addonsDesc": "Themes and extensions for the launcher.",
+    "decorations": "Decorations",
+    "decorationsDesc": "Explore character decorations and animated effects."
   },
   "hero": {
     "opensource": "open source",
@@ -2462,7 +2466,7 @@
     "avatarUploaded": "Avatar updated.",
     "avatarTooBig": "Pick an image under 8 MB.",
     "avatarUnsupported": "PNG, JPEG or WebP only.",
-    "uploadHint": "Square works best — the picture is scaled down to 256px before it leaves your computer.",
+    "uploadHint": "Use a square image for your profile. You can update it at any time.",
     "verified": "Verified",
     "on": "On",
     "off": "Off",
@@ -3271,7 +3275,8 @@
         "mod": "Mod",
         "modpack": "Modpack",
         "plugin": "Plugin",
-        "addon": "Addon"
+        "addon": "Addon",
+        "cosmetic": "Decoration"
       },
       "statuses": {
         "draft": "Draft — owner only",
@@ -3456,7 +3461,13 @@
       "appearance": "Appearance",
       "instances": "Instances",
       "integrations": "Integrations",
-      "theme": "Launcher theme"
+      "theme": "Launcher theme",
+      "head": "Headwear",
+      "back": "Wings & back",
+      "tail": "Tails",
+      "companion": "Companions",
+      "particles": "Particles",
+      "animation": "Animations"
     },
     "follows": "{n} follows",
     "gallery": "Gallery",
@@ -3707,6 +3718,10 @@
         "resourcepacksRead": "Looks inside your resource packs",
         "resourcepacksWrite": "Saves edited copies of your resource packs"
       }
+    },
+    "decorations": {
+      "title": "Decorations",
+      "sub": "Find your next look. Explore character decorations and animated effects."
     }
   },
   "verification": {
@@ -4648,7 +4663,10 @@
     "square": "Best at {size} px, square — anything else is cropped to fit. Up to {mb}, {types}.",
     "longest": "Best with the longer side at {size} px; the shape is kept. Up to {mb}, {types}.",
     "animated": "An animated GIF keeps moving.",
-    "banner": "Best at {size} px — that is the shape it is drawn in. Anything taller is cropped. Up to {mb}, {types}."
+    "banner": "Best at {size} px — that is the shape it is drawn in. Anything taller is cropped. Up to {mb}, {types}.",
+    "specs": {
+      "cosmeticTexture": "Decoration texture"
+    }
   },
   "reactions": {
     "like": "Nice one",
