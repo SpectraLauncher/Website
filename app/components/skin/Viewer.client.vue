@@ -6,6 +6,7 @@ import {
   type SkinModel, type UvRect
 } from '~/utils/mc/skin'
 import { PIVOTS } from '~/utils/mc/skinPose'
+import { wearCosmetic, type CosmeticSelection, type SkinParts, type WornCosmetic } from '~/lib/decorations/cosmeticModel'
 
 const props = withDefaults(defineProps<{
   skin: HTMLCanvasElement | null
@@ -15,7 +16,63 @@ const props = withDefaults(defineProps<{
   parts?: string[] | null
   animation?: SkinAnimation
   yaw?: number
-}>(), { cape: null, spin: true, parts: null, animation: 'none', yaw: 0 })
+  cosmetics?: CosmeticSelection[]
+  outline?: boolean
+  transparent?: boolean
+  interactive?: boolean
+  distance?: number
+  travel?: boolean
+}>(), { cape: null, spin: true, parts: null, animation: 'none', yaw: 0, cosmetics: () => [], outline: false, transparent: false, interactive: true, distance: 52, travel: false })
+
+const emit = defineEmits<{ previewError: [message: string] }>()
+let worn: WornCosmetic[] = []
+let cosmeticGeneration = 0
+let cosmeticAnchor: THREE.Group | undefined
+let inView = true
+let visibility: IntersectionObserver | undefined
+let reducedMotion = false
+
+function clearCosmetics() {
+  cosmeticGeneration++
+  for (const effect of worn) effect.remove()
+  worn = []
+  cosmeticAnchor?.removeFromParent()
+  cosmeticAnchor = undefined
+}
+
+async function buildCosmetics() {
+  clearCosmetics()
+  if (!player) return
+  const generation = cosmeticGeneration
+  const anchor = new THREE.Group() as SkinParts
+  anchor.position.y = 24
+  cosmeticAnchor = anchor
+  player.add(anchor)
+  for (const [part, group] of Object.entries(joints)) anchor[part as keyof Pick<SkinParts, 'head' | 'body' | 'rightArm' | 'leftArm' | 'rightLeg' | 'leftLeg'>] = group
+  const effects = await Promise.allSettled(props.cosmetics.map(id => wearCosmetic(id, anchor, props.outline)))
+  for (const result of effects) {
+    if (result.status === 'fulfilled') {
+      if (generation !== cosmeticGeneration) result.value.remove()
+      else worn.push(result.value)
+    } else if (generation === cosmeticGeneration) emit('previewError', 'The 3D decoration could not load. Please try again.')
+  }
+  if (generation !== cosmeticGeneration) anchor.removeFromParent()
+  else if (props.cosmetics.length && player && camera && controls) {
+    for (const effect of worn) effect.update(0)
+    player.updateWorldMatrix(true, true)
+    const bounds = new THREE.Box3().setFromObject(player)
+    const size = bounds.getSize(new THREE.Vector3())
+    const center = bounds.getCenter(new THREE.Vector3())
+    const halfFov = Math.tan(camera.fov * Math.PI / 360)
+    const distance = Math.max(props.distance, size.y / (2 * halfFov), size.x / (2 * halfFov * camera.aspect)) * 1.12
+    controls.target.copy(center)
+    controls.maxDistance = Math.max(120, distance * 2)
+    camera.position.set(center.x, center.y + 3, distance)
+    camera.far = Math.max(500, distance * 3)
+    camera.updateProjectionMatrix()
+    controls.update()
+  }
+}
 
 const host = ref<HTMLElement>()
 
@@ -83,6 +140,7 @@ const disposeGroup = (group: THREE.Object3D | undefined) => {
 function buildPlayer() {
   if (!scene || !props.skin) return
 
+  clearCosmetics()
   disposeGroup(player)
   skinTexture?.dispose()
   skinTexture = pixelTexture(props.skin)
@@ -141,6 +199,7 @@ function buildPlayer() {
 
   scene.add(player)
   buildCape()
+  void buildCosmetics()
 }
 
 function buildCape() {
@@ -177,13 +236,14 @@ function animate(time: number) {
 
   const rest = () => {
     torso!.rotation.set(0, 0, 0)
-    player!.position.y = 0
+    player!.position.set(0, 0, 0)
     for (const group of Object.values(joints)) group.rotation.set(0, 0, 0)
   }
 
   if (props.animation === 'walk') {
     rest()
     const swing = Math.sin(time * 5.2) * 0.75
+    if (props.travel) player.position.x = Math.sin(time * 1.1) * 5
 
     if (joints.rightArm) joints.rightArm.rotation.x = swing
     if (joints.leftArm) joints.leftArm.rotation.x = -swing
@@ -229,7 +289,7 @@ function applyPunch() {
 function frameCamera() {
   if (!camera || !controls) return
   const headOnly = props.parts?.length === 1 && props.parts[0] === 'head'
-  camera.position.set(0, headOnly ? 29 : 20, headOnly ? 22 : 52)
+  camera.position.set(0, headOnly ? 29 : 20, headOnly ? 22 : props.distance)
   controls.target.set(0, headOnly ? 28 : 16, 0)
   controls.update()
 }
@@ -246,6 +306,8 @@ function init(el: HTMLElement) {
   controls = new OrbitControls(camera, renderer.domElement)
   controls.enableDamping = true
   controls.enablePan = false
+  controls.enabled = props.interactive
+  controls.enableZoom = false
   controls.minDistance = 24
   controls.maxDistance = 120
   frameCamera()
@@ -255,9 +317,11 @@ function init(el: HTMLElement) {
   const loop = (now: number) => {
     frame = requestAnimationFrame(loop)
     if (!started) started = now
-
-    if (props.spin && player) player.rotation.y += 0.006
-    animate((now - started) / 1000)
+    if (!inView || document.hidden) return
+    const seconds = reducedMotion ? 0 : (now - started) / 1000
+    if (props.spin && player && !reducedMotion) player.rotation.y += 0.006
+    animate(seconds)
+    for (const effect of worn) effect.update(seconds)
     applyPunch()
     controls?.update()
     if (renderer && scene && camera) renderer.render(scene, camera)
@@ -295,18 +359,25 @@ function init(el: HTMLElement) {
     renderer.render(scene, camera)
   })
   observer.observe(el)
+  reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  visibility = new IntersectionObserver(([entry]) => { inView = Boolean(entry?.isIntersecting) })
+  visibility.observe(el)
 }
 
 watch(host, (el) => {
   if (!el || renderer) return
-  init(el)
+  try { init(el) } catch { emit('previewError', '3D preview is unavailable in this browser. Check hardware acceleration and try again.') }
 }, { immediate: true, flush: 'post' })
 
 watch(() => [props.skin, props.model, props.parts, props.yaw], buildPlayer)
 watch(() => props.cape, buildCape)
+watch(() => [props.cosmetics, props.outline], buildCosmetics, { deep: true })
+watch(() => props.distance, frameCamera)
 
 onBeforeUnmount(() => {
   observer?.disconnect()
+  visibility?.disconnect()
+  clearCosmetics()
   cancelAnimationFrame(frame)
   controls?.dispose()
   disposeGroup(player)
@@ -321,5 +392,5 @@ defineExpose({ frameCamera })
 </script>
 
 <template>
-  <div ref="host" class="h-[420px] w-full cursor-pointer rounded-2xl bg-[#0b0f16]" />
+  <div ref="host" class="h-[420px] w-full rounded-2xl" :class="[transparent ? 'bg-transparent' : 'bg-[#0b0f16]', interactive ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none']" />
 </template>

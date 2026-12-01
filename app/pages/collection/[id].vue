@@ -66,7 +66,7 @@ async function remove(projectId: string) {
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
 
       <section class="mx-auto max-w-4xl px-4 pb-24 pt-40">
         <div v-if="loadError" class="rounded-2xl border border-white/10 p-10 text-center">

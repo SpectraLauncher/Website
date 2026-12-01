@@ -1,0 +1,65 @@
+<script setup lang="ts">
+import { DECORATION_SLOTS, type Decoration } from '~~/shared/utils/decorations'
+const localePath = useLocalePath()
+const { data, refresh } = await useFetch('/api/catalog/decorations/creator')
+const form = reactive({ title: '', slug: '', summary: '', slot: 'head', authorship: false })
+const files = shallowRef<File[]>([])
+const busy = ref(false)
+const problem = ref('')
+const result = ref<{ id: string, slug: string, status: string, sha512: string } | null>(null)
+const preview = computed<Decoration | null>(() => result.value ? { id: result.value.id, slug: result.value.slug, title: form.title, summary: form.summary, slot: form.slot as Decoration['slot'], priceMinor: 0, currency: 'USD', assetUrl: `/api/catalog/decorations/files/${result.value.sha512}/bundle.spectra-cosmetic`, assetFiles: files.value.map(file => file.name) } : null)
+function selectFiles(event: Event) { files.value = [...((event.target as HTMLInputElement).files || [])]; result.value = null; problem.value = '' }
+function followTitle() { if (!result.value) form.slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64) }
+async function saveDraft() {
+  busy.value = true; problem.value = ''
+  try {
+    const assets: Record<string, unknown> = {}
+    for (const file of files.value) {
+      if (file.size > 525_000 || assets[file.name]) throw new Error('Each file must be unique and smaller than 512 KB.')
+      if (file.name.endsWith('.json')) assets[file.name] = JSON.parse(await file.text())
+      else if (file.name.endsWith('.png')) { const bytes = new Uint8Array(await file.arrayBuffer()); let binary = ''; for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]!); assets[file.name] = btoa(binary) }
+      else throw new Error('Upload the exported JSON and PNG files.')
+    }
+    result.value = await $fetch('/api/catalog/decorations/publish', { method: 'POST', body: { ...form, publish: false, bundle: { format: 1, slot: form.slot, files: assets } } })
+    await refresh()
+  } catch (error: any) { problem.value = error.data?.statusMessage || error.message || 'The decoration could not be saved.' }
+  finally { busy.value = false }
+}
+async function changeStatus(id: string, publish: boolean) {
+  busy.value = true; problem.value = ''
+  try { await $fetch('/api/catalog/decorations/status', { method: 'POST', body: { id, publish } }); if (result.value?.id === id) result.value.status = publish ? 'published' : 'draft'; await refresh() }
+  catch (error: any) { problem.value = error.data?.statusMessage || 'The publication status could not change.' }
+  finally { busy.value = false }
+}
+</script>
+
+<template>
+  <div class="publisher-grid">
+    <form class="publisher-form" @submit.prevent="saveDraft">
+      <h2>Publish a decoration</h2><p class="form-intro">Upload your exported model or particle effect. Save a draft to validate the files and preview it before publishing.</p>
+      <UFormField label="Name" required><UInput v-model="form.title" class="w-full" maxlength="80" :disabled="!!result" @input="followTitle" /></UFormField>
+      <UFormField label="URL slug" required hint="Lowercase letters, numbers and hyphens"><UInput v-model="form.slug" class="w-full" maxlength="64" :disabled="!!result" /></UFormField>
+      <UFormField label="Summary" required><UTextarea v-model="form.summary" class="w-full" maxlength="400" :disabled="!!result" /></UFormField>
+      <UFormField label="Category"><USelect v-model="form.slot" :items="DECORATION_SLOTS.map(value => ({ value, label: value.charAt(0).toUpperCase() + value.slice(1) }))" class="w-full" :disabled="!!result" /></UFormField>
+      <UFormField label="Exported files" required><label class="publisher-files"><input type="file" multiple accept=".json,.png" :disabled="!!result" class="sr-only" aria-label="Choose exported decoration files" @change="selectFiles" /><span>Choose files</span><span>{{ files.length ? `${files.length} files selected` : 'No files selected' }}</span></label><p class="file-hint">Models: geometry.json, texture.png, optional animations.json and emissive.png. Particles: particle.json and particle.png.</p><ul v-if="files.length" class="file-list"><li v-for="file in files" :key="file.name">{{ file.name }} <span>{{ Math.ceil(file.size / 1024) }} KB</span></li></ul></UFormField>
+      <UiUploadHint id="cosmeticTexture" />
+      <UCheckbox v-model="form.authorship" :disabled="!!result" label="I created these files or have permission to publish them on Spectra." />
+      <p class="file-hint">All decorations are free. Models use Bedrock exports from Blockbench; particle definitions use the supported sphere emitter format. Custom decorations are available on the website. In-game support for newly uploaded items is coming.</p>
+      <p v-if="problem" role="alert" class="text-sm leading-relaxed text-red-300">{{ problem }}</p>
+      <UButton v-if="!result" type="submit" :loading="busy" :disabled="!form.title || !form.slug || !form.summary || !files.length || !form.authorship" label="Validate & save draft" icon="i-pixelarticons-check" />
+      <div v-else class="flex flex-wrap gap-3"><UButton :loading="busy" :label="result.status === 'published' ? 'Unpublish' : 'Publish decoration'" @click="changeStatus(result.id, result.status !== 'published')" /><UButton color="neutral" variant="subtle" label="Create another" @click="result = null; files = []; form.title = ''; form.slug = ''; form.summary = ''; form.authorship = false" /></div>
+    </form>
+    <div><div class="publisher-preview"><ClientOnly><DecorationsPreview v-if="preview" :cosmetics="[preview]" :yaw="form.slot === 'back' || form.slot === 'tail' ? 155 : -25" /><div v-else class="preview-empty"><UIcon name="i-pixelarticons-blocks" class="size-10" /><p>Your 3D preview appears here after validation.</p></div></ClientOnly></div><p v-if="result" class="mt-3 text-sm text-muted">{{ result.status === 'published' ? 'Published in the catalog.' : 'Draft saved. Review the model before publishing.' }}</p>
+      <section class="publisher-projects"><h2>Your decorations</h2><div v-if="!data?.items.length" class="mt-4 text-sm text-muted">Your saved drafts and published decorations will appear here.</div><div v-for="item in data?.items" :key="item.id" class="publisher-project"><div><NuxtLink v-if="item.status === 'published'" :to="localePath(`/decorations/${item.slug}`)" class="font-semibold hover:text-primary">{{ item.title }}</NuxtLink><span v-else class="font-semibold">{{ item.title }}</span><p>{{ item.status === 'published' ? 'Published' : 'Draft' }} · {{ item.version }}</p></div><UButton color="neutral" variant="subtle" size="sm" :disabled="busy" :label="item.status === 'published' ? 'Unpublish' : 'Publish'" @click="changeStatus(item.projectId || item.id, item.status !== 'published')" /></div></section>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.publisher-files { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; cursor: pointer; }
+.publisher-files > span:first-of-type { padding: 9px 12px; border: 1px solid #3c4651; border-radius: 6px; background: #2a323b; color: #f0f3f6; }
+.publisher-files > span:last-of-type { color: #b5bdc9; font-size: 12px; }
+.publisher-files:focus-within { outline: 2px solid #25c8ec; outline-offset: 4px; border-radius: 6px; }
+.publisher-files:has(input:disabled) { opacity: .5; cursor: default; }
+.publisher-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }.publisher-form { display: flex; flex-direction: column; gap: 22px; background: #1d2025; border: 1px solid #30363f; border-radius: 12px; padding: 28px; }.publisher-grid h2 { font-size: 22px; font-weight: 600; letter-spacing: -.025em; }.form-intro { color: #b5bdc9; font-size: 14px; line-height: 1.8; margin-top: -8px; }.publisher-files { width: 100%; font-size: 13px; }.publisher-files::file-selector-button { cursor: pointer; margin-right: 14px; border: 1px solid #3c4651; border-radius: 6px; background: #2a323b; color: #f0f3f6; padding: 9px 12px; }.file-hint { color: #b5bdc9; font-size: 12px; line-height: 1.8; margin-top: 12px; }.file-list { margin-top: 12px; }.file-list li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 12px; }.file-list span { color: #aeb8c6; }.publisher-preview { height: 440px; border: 1px solid #30363f; background: #1d2025; border-radius: 12px; }.preview-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 20px; padding: 30px; text-align: center; color: #aeb8c6; font-size: 14px; }.publisher-projects { margin-top: 32px; }.publisher-project { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid #30363f; font-size: 14px; }.publisher-project p { margin-top: 6px; font-size: 12px; color: #b5bdc9; }@media(max-width: 900px) { .publisher-grid { grid-template-columns: 1fr; }.publisher-form { padding: 22px; } }
+</style>

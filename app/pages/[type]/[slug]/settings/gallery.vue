@@ -144,7 +144,7 @@ async function saveOrder() {
 
 <template>
   <div
-    class="rounded-2xl border p-6 backdrop-blur-sm transition-colors"
+    class="rounded-2xl border p-6  transition-colors"
     :class="over ? 'border-primary bg-primary/5' : 'border-panel-line bg-panel'"
     @dragenter.prevent="enter"
     @dragover.prevent

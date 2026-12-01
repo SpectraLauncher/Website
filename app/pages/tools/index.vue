@@ -65,7 +65,7 @@ const groups = computed(() =>
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
 
       <section class="container mx-auto px-4 pb-14 pt-48">
         <div class="mb-3 flex items-center gap-3">
@@ -110,7 +110,7 @@ const groups = computed(() =>
           </div>
         </div>
 
-        <div v-else class="rounded-3xl border border-zinc-600/50 bg-black/30 py-20 text-center backdrop-blur-sm">
+        <div v-else class="rounded-xl border border-zinc-600/50 bg-panel py-20 text-center ">
           <UIcon name="i-pixelarticons-search" class="mx-auto mb-3 size-8 text-dimmed" />
           <p class="text-muted">{{ t('toolsPage.empty') }}</p>
         </div>

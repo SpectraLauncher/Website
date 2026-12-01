@@ -107,7 +107,7 @@ useSeoMeta({ title: () => t('verification.title'), robots: 'noindex' })
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
 
       <section class="container mx-auto max-w-3xl px-4 pb-24 pt-40">
         <h1 class="text-3xl font-semibold tracking-tight">{{ t('verification.title') }}</h1>
@@ -124,7 +124,7 @@ useSeoMeta({ title: () => t('verification.title'), robots: 'noindex' })
 
         <div
           v-if="data?.requests.length"
-          class="mt-8 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm"
+          class="mt-8 rounded-xl border border-zinc-600/50 bg-panel p-6 "
         >
           <h2 class="text-lg font-semibold">{{ t('verification.yourApplications') }}</h2>
           <ul class="mt-4 space-y-3">
@@ -160,7 +160,7 @@ useSeoMeta({ title: () => t('verification.title'), robots: 'noindex' })
           </ul>
         </div>
 
-        <div class="mt-8 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="mt-8 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <h2 class="text-lg font-semibold">{{ t('verification.apply') }}</h2>
 
           <div class="mt-4 space-y-3">

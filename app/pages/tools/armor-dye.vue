@@ -72,7 +72,7 @@ const faq = computed(() => (tm('armorDye.faq') as unknown[]).map((x, i) => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -89,14 +89,14 @@ const faq = computed(() => (tm('armorDye.faq') as unknown[]).map((x, i) => ({
       </section>
 
       <section class="container mx-auto px-4 pb-16">
-        <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <div class="mb-4 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('armorDye.palette') }}</div>
           <div class="flex flex-wrap gap-2">
             <button
               v-for="d in DYES"
               :key="d.id"
               type="button"
-              class="cursor-pointer rounded-xl border border-white/10 bg-black/40 p-2 transition-colors hover:border-zinc-400"
+              class="cursor-pointer rounded-xl border border-white/10 bg-panel p-2 transition-colors hover:border-zinc-400"
               :title="t(`banner.colors.${d.id}`)"
               @click="addDye(d.id)"
             >
@@ -106,7 +106,7 @@ const faq = computed(() => (tm('armorDye.faq') as unknown[]).map((x, i) => ({
         </div>
 
         <div class="mt-4 grid gap-4 lg:grid-cols-[1fr_320px]">
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
             <div class="mb-4 flex items-center justify-between gap-4">
               <div class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('armorDye.currentMix') }}</div>
               <UButton
@@ -127,7 +127,7 @@ const faq = computed(() => (tm('armorDye.faq') as unknown[]).map((x, i) => ({
                 v-for="g in grouped"
                 :key="g.dye.id"
                 type="button"
-                class="group flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-black/40 py-1.5 pl-2 pr-3 transition-colors hover:border-zinc-400"
+                class="group flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-panel py-1.5 pl-2 pr-3 transition-colors hover:border-zinc-400"
                 :title="t('armorDye.removeOne')"
                 @click="removeDye(used.indexOf(g.dye.id))"
               >
@@ -157,7 +157,7 @@ const faq = computed(() => (tm('armorDye.faq') as unknown[]).map((x, i) => ({
             </div>
           </div>
 
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
             <div class="mb-4 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('colorCodes.previewLabel') }}</div>
             <div class="grid place-items-center rounded-2xl bg-[#101010] py-6">
               <ToolsArmorPreview :piece="piece" :color="mixed" :scale="9" />
@@ -168,7 +168,7 @@ const faq = computed(() => (tm('armorDye.faq') as unknown[]).map((x, i) => ({
                 v-for="p in ARMOR_PIECES"
                 :key="p"
                 type="button"
-                class="cursor-pointer rounded-xl border bg-black/40 p-1.5 transition-colors"
+                class="cursor-pointer rounded-xl border bg-panel p-1.5 transition-colors"
                 :class="piece === p ? 'border-zinc-400' : 'border-white/10 hover:border-zinc-500'"
                 :title="t(`armorDye.pieces.${p}`)"
                 @click="piece = p"
@@ -179,7 +179,7 @@ const faq = computed(() => (tm('armorDye.faq') as unknown[]).map((x, i) => ({
           </div>
         </div>
 
-        <div class="mt-4 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="mt-4 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <div class="mb-4 flex flex-wrap items-center gap-4">
             <div class="text-sm font-medium">{{ t('armorDye.command') }}</div>
             <USwitch
@@ -199,7 +199,7 @@ const faq = computed(() => (tm('armorDye.faq') as unknown[]).map((x, i) => ({
               @click="copy(command)"
             />
           </div>
-          <pre class="overflow-x-auto whitespace-pre-wrap break-all rounded-2xl bg-black/40 p-3 font-mono text-sm text-muted">{{ command }}</pre>
+          <pre class="overflow-x-auto whitespace-pre-wrap break-all rounded-2xl bg-panel p-3 font-mono text-sm text-muted">{{ command }}</pre>
         </div>
       </section>
 
@@ -207,7 +207,7 @@ const faq = computed(() => (tm('armorDye.faq') as unknown[]).map((x, i) => ({
         <h2 v-reveal class="mb-2 text-2xl font-semibold tracking-tight">{{ t('armorDye.matchTitle') }}</h2>
         <p v-reveal class="mb-5 max-w-[62ch] text-muted">{{ t('armorDye.matchSub') }}</p>
 
-        <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <div class="grid gap-6 lg:grid-cols-[auto_1fr]">
             <div class="flex flex-col gap-3">
               <UColorPicker v-model="wanted" size="md" />
@@ -263,7 +263,7 @@ const faq = computed(() => (tm('armorDye.faq') as unknown[]).map((x, i) => ({
                 <div
                   v-for="g in matchGrouped"
                   :key="g.dye.id"
-                  class="flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 py-1.5 pl-2 pr-3"
+                  class="flex items-center gap-2 rounded-xl border border-white/10 bg-panel py-1.5 pl-2 pr-3"
                 >
                   <ToolsDyeIcon :dye="g.dye" :size="24" />
                   <span class="text-sm">
@@ -301,7 +301,7 @@ const faq = computed(() => (tm('armorDye.faq') as unknown[]).map((x, i) => ({
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

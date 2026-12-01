@@ -32,6 +32,7 @@ export interface ImageSpec {
 }
 
 export const IMAGE_SPECS = {
+  cosmeticTexture: { size: 512, fit: 'inside', maxMb: 0.5, animated: false, types: ['image/png'] },
   avatar: { size: 512, fit: 'cover', maxMb: 2, animated: false, types: STILL_IMAGE_TYPES },
   banner: { size: 1920, fit: 'inside', height: BANNER_HEIGHT, maxMb: 6, animated: true, types: MOVING_IMAGE_TYPES },
   projectBanner: { size: 1920, fit: 'inside', height: BANNER_HEIGHT, maxMb: 6, animated: true, types: MOVING_IMAGE_TYPES },

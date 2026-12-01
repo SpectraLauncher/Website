@@ -71,7 +71,7 @@ const faq = computed(() => (tm('gradient.faq') as unknown[]).map((x, i) => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -88,7 +88,7 @@ const faq = computed(() => (tm('gradient.faq') as unknown[]).map((x, i) => ({
       </section>
 
       <section class="container mx-auto px-4 pb-16">
-        <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <div class="mb-4 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('colorCodes.previewLabel') }}</div>
 
           <div class="overflow-x-auto rounded-2xl bg-[#101010] px-6 py-10">
@@ -144,13 +144,13 @@ const faq = computed(() => (tm('gradient.faq') as unknown[]).map((x, i) => ({
           </div>
         </div>
 
-        <div class="mt-4 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="mt-4 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <label class="mb-2 block text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('gradient.textLabel') }}</label>
           <input
             v-model="text"
             type="text"
             :placeholder="t('gradient.textPh')"
-            class="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-lg outline-none transition-colors placeholder:text-dimmed focus:border-zinc-500"
+            class="w-full rounded-xl border border-white/10 bg-panel px-4 py-3 text-lg outline-none transition-colors placeholder:text-dimmed focus:border-zinc-500"
           >
 
           <div class="mt-6 flex flex-wrap items-center gap-2">
@@ -187,7 +187,7 @@ const faq = computed(() => (tm('gradient.faq') as unknown[]).map((x, i) => ({
           <div
             v-for="out in outputs"
             :key="out.key"
-            class="flex flex-col rounded-3xl border border-zinc-600/50 bg-black/30 p-5 backdrop-blur-sm"
+            class="flex flex-col rounded-xl border border-zinc-600/50 bg-panel p-5 "
           >
             <div class="mb-1 flex items-center justify-between gap-4">
               <div class="text-sm font-medium">{{ out.label }}</div>
@@ -201,7 +201,7 @@ const faq = computed(() => (tm('gradient.faq') as unknown[]).map((x, i) => ({
               />
             </div>
             <div class="mb-3 text-xs text-dimmed">{{ out.hint }}</div>
-            <pre class="flex-1 overflow-x-auto whitespace-pre-wrap break-all rounded-2xl bg-black/40 p-3 font-mono text-xs text-muted">{{ out.value || '—' }}</pre>
+            <pre class="flex-1 overflow-x-auto whitespace-pre-wrap break-all rounded-2xl bg-panel p-3 font-mono text-xs text-muted">{{ out.value || '—' }}</pre>
             <div class="mt-2 text-right text-[10px] text-dimmed">{{ t('gradient.length', { n: out.value.length }) }}</div>
           </div>
         </div>
@@ -223,7 +223,7 @@ const faq = computed(() => (tm('gradient.faq') as unknown[]).map((x, i) => ({
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

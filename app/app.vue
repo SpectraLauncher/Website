@@ -2,6 +2,8 @@
 const { t, locale, locales } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 const { data: release } = useLauncherVersion()
+const route = useRoute()
+const workspace = computed(() => String(route.name || '').split('___')[0] !== 'index')
 
 const siteUrl = String(useRuntimeConfig().public.siteUrl).replace(/\/$/, '')
 
@@ -15,7 +17,7 @@ const ogLocale = computed(() =>
 useHead(() => ({
   htmlAttrs: {
     lang: locale.value,
-    class: 'dark'
+    class: workspace.value ? 'dark spectra-workspace' : 'dark'
   },
   link: [
     { rel: 'canonical', href: canonical.value },
@@ -49,12 +51,14 @@ useSeoMeta({
 <style>
 .layout-enter-active,
 .layout-leave-active {
-  transition: all 0.2s;
+  transition: opacity 0.16s ease-out;
 }
 .layout-enter-from,
 .layout-leave-to {
   opacity: 0;
-  filter: blur(1rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .layout-enter-active, .layout-leave-active { transition: none; }
 }
 </style>
 

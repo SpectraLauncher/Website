@@ -82,7 +82,7 @@ const faq = computed(() => (tm('banner.faq') as unknown[]).map((x, i) => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -101,7 +101,7 @@ const faq = computed(() => (tm('banner.faq') as unknown[]).map((x, i) => ({
       <section class="container mx-auto px-4 pb-16">
         <div class="grid gap-4 lg:grid-cols-[280px_1fr]">
           <div class="flex flex-col gap-4">
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-4 flex items-center justify-between">
                 <div class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('colorCodes.previewLabel') }}</div>
                 <UButton
@@ -119,7 +119,7 @@ const faq = computed(() => (tm('banner.faq') as unknown[]).map((x, i) => ({
               </div>
             </div>
 
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-5 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-5 ">
               <div class="mb-3 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('banner.layers') }}</div>
 
               <p v-if="!layers.length" class="text-sm text-muted">{{ t('banner.noLayers') }}</p>
@@ -128,7 +128,7 @@ const faq = computed(() => (tm('banner.faq') as unknown[]).map((x, i) => ({
                 <div
                   v-for="(layer, i) in [...layers].reverse()"
                   :key="layers.length - 1 - i"
-                  class="flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 p-2"
+                  class="flex items-center gap-2 rounded-xl border border-white/10 bg-panel p-2"
                 >
                   <ToolsBannerPreview :base="'white'" :layers="[layer]" :scale="1" />
                   <span class="min-w-0 flex-1 truncate text-xs text-muted">
@@ -146,7 +146,7 @@ const faq = computed(() => (tm('banner.faq') as unknown[]).map((x, i) => ({
           </div>
 
           <div class="flex flex-col gap-4">
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-3 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('banner.baseColor') }}</div>
               <div class="mb-6 flex flex-wrap gap-2">
                 <button
@@ -178,7 +178,7 @@ const faq = computed(() => (tm('banner.faq') as unknown[]).map((x, i) => ({
               </div>
             </div>
 
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div v-for="g in groups" :key="g.key" class="mb-6 last:mb-0">
                 <div class="mb-3 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t(`banner.groups.${g.key}`) }}</div>
                 <div class="grid grid-cols-6 gap-2 sm:grid-cols-9 lg:grid-cols-12">
@@ -186,7 +186,7 @@ const faq = computed(() => (tm('banner.faq') as unknown[]).map((x, i) => ({
                     v-for="p in g.patterns"
                     :key="p.id"
                     type="button"
-                    class="cursor-pointer rounded-lg border border-white/10 bg-black/40 p-1 transition-colors hover:border-zinc-400"
+                    class="cursor-pointer rounded-lg border border-white/10 bg-panel p-1 transition-colors hover:border-zinc-400"
                     :title="t(`banner.patterns.${p.id}`)"
                     @click="addLayer(p.id)"
                   >
@@ -196,14 +196,14 @@ const faq = computed(() => (tm('banner.faq') as unknown[]).map((x, i) => ({
               </div>
             </div>
 
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-3 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('banner.presets') }}</div>
               <div class="flex flex-wrap gap-3">
                 <button
                   v-for="p in BANNER_PRESETS"
                   :key="p.key"
                   type="button"
-                  class="cursor-pointer rounded-xl border border-white/10 bg-black/40 p-2 transition-colors hover:border-zinc-400"
+                  class="cursor-pointer rounded-xl border border-white/10 bg-panel p-2 transition-colors hover:border-zinc-400"
                   :title="t(`banner.presetNames.${p.key}`)"
                   @click="usePreset(p)"
                 >
@@ -214,14 +214,14 @@ const faq = computed(() => (tm('banner.faq') as unknown[]).map((x, i) => ({
           </div>
         </div>
 
-        <div class="mt-4 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="mt-4 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <div class="mb-4 flex flex-wrap items-center gap-3">
             <span class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('banner.target') }}</span>
             <UInput v-model="target" size="sm" class="w-32 font-mono" />
           </div>
 
           <div class="grid gap-4 lg:grid-cols-2">
-            <div v-for="cmd in commands" :key="cmd.key" class="rounded-2xl border border-white/10 bg-black/40 p-4">
+            <div v-for="cmd in commands" :key="cmd.key" class="rounded-2xl border border-white/10 bg-panel p-4">
               <div class="mb-1 flex items-center justify-between gap-4">
                 <div class="text-sm font-medium">{{ cmd.label }}</div>
                 <UButton
@@ -255,7 +255,7 @@ const faq = computed(() => (tm('banner.faq') as unknown[]).map((x, i) => ({
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

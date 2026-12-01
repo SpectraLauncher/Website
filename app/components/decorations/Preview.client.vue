@@ -1,0 +1,54 @@
+<script setup lang="ts">
+import type { CosmeticSelection } from '~/lib/decorations/cosmeticModel'
+import type { SkinAnimation, SkinModel } from '~/utils/mc/skin'
+import { loadSkinCanvas } from '~/utils/mc/skinCanvas'
+
+const props = withDefaults(defineProps<{ cosmetics: CosmeticSelection[], yaw?: number, spin?: boolean, outline?: boolean, skinUrl?: string, model?: SkinModel, animation?: SkinAnimation, distance?: number }>(), { yaw: -25, spin: false, outline: false, skinUrl: '/skins/steve.png', model: 'classic', animation: 'none', distance: 47 })
+const skin = shallowRef<HTMLCanvasElement | null>(null)
+const error = ref('')
+const near = ref(false)
+const attempt = ref(0)
+const host = ref<HTMLElement>()
+let visibility: IntersectionObserver | undefined
+let generation = 0
+
+async function loadSkin() {
+  const current = ++generation
+  error.value = ''
+  try {
+    const canvas = await loadSkinCanvas(props.skinUrl)
+    if (current !== generation) return
+    skin.value = canvas
+    attempt.value++
+  } catch { if (current === generation) error.value = 'The preview could not load.' }
+}
+onMounted(loadSkin)
+watch(host, el => {
+  visibility?.disconnect()
+  if (!el || near.value) return
+  const bounds = el.getBoundingClientRect()
+  near.value = bounds.width > 0 && bounds.height > 0 && bounds.top < window.innerHeight + 120 && bounds.bottom > -120
+  if (near.value) return
+  visibility = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return
+    near.value = true
+    visibility?.disconnect()
+  }, { rootMargin: '120px' })
+  visibility.observe(el)
+}, { immediate: true, flush: 'post' })
+watch(() => props.skinUrl, loadSkin)
+onBeforeUnmount(() => { generation++; visibility?.disconnect() })
+</script>
+
+<template>
+  <div ref="host" class="decoration-preview" role="img" :aria-label="`Animated 3D preview${cosmetics.length ? ': ' + cosmetics.map(item => typeof item === 'string' ? item : item.id).join(', ').replaceAll('_', ' ') : ''}. Drag to rotate.`">
+    <SkinViewer v-if="skin && near" :key="attempt" :skin="skin" :model="model" :cosmetics="cosmetics" :yaw="yaw" :spin="spin" :outline="outline" :animation="animation" :travel="animation === 'walk'" :distance="distance" transparent class="size-full!" @preview-error="error = $event" />
+    <div v-if="error" class="preview-message" role="status">{{ error }} <button type="button" class="underline" @click="loadSkin">Try again</button></div>
+    <div v-else-if="!skin" class="preview-message" role="status">Loading 3D preview…</div>
+  </div>
+</template>
+
+<style scoped>
+.decoration-preview { position: relative; min-width: 0; height: 100%; }
+.preview-message { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; color: #b8bec7; font-size: 13px; text-align: center; }
+</style>

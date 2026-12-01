@@ -29,7 +29,7 @@ const items = computed<SideNavItem[]>(() => ADMIN_NAV
 const current = computed(() => adminNavCurrent(route.path, route.query))
 
 const ROLE_LABEL: Record<string, string> = {
-  owner: 'właściciel',
+  owner: 'owner',
   admin: 'admin',
   moderator: 'moderator',
 }
@@ -39,8 +39,8 @@ const ROLE_LABEL: Record<string, string> = {
   <!-- Wider than the rest of the site on purpose: the panel is tables and an
        editor, and at max-w-7xl the sidebar plus a list left about 300px to write
        an article in. -->
-  <UiPageShell width="max-w-[1680px]">
-    <div class="grid gap-4 lg:grid-cols-[240px_1fr] lg:items-start">
+  <UiPageShell width="max-w-[1680px]" class="admin-workspace">
+    <div class="grid gap-7 lg:grid-cols-[228px_1fr] lg:items-start lg:gap-9">
       <UiSideNav :model-value="current" :items="items">
         <template #header>
           <NuxtLink
@@ -51,7 +51,7 @@ const ROLE_LABEL: Record<string, string> = {
               <UIcon name="i-pixelarticons-sliders" class="size-5" />
             </span>
             <span class="min-w-0">
-              <span class="block truncate text-sm font-bold text-highlighted">Panel</span>
+              <span class="block truncate text-sm font-semibold text-highlighted">Administration</span>
               <span class="block truncate text-xs text-dimmed">
                 {{ staff?.username || '—' }}<template v-if="role"> · {{ ROLE_LABEL[role] ?? role }}</template>
               </span>

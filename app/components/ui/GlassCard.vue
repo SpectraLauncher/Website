@@ -13,7 +13,7 @@ const tag = computed(() => (props.to ? resolveComponent('NuxtLink') : 'div'))
     :to="to"
     :target="target"
     :rel="target === '_blank' ? 'noreferrer' : undefined"
-    class="group relative block overflow-hidden rounded-3xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm transition-colors hover:border-zinc-500"
+    class="ui-glass-card group relative block overflow-hidden rounded-3xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm transition-colors hover:border-zinc-500"
   >
     <slot />
   </component>

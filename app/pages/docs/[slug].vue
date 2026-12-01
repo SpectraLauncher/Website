@@ -49,7 +49,7 @@ useSeoMeta({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
 
       <section class="mx-auto max-w-6xl px-4 pb-24 pt-40">
         <div class="grid gap-8 lg:grid-cols-[240px_1fr] lg:items-start">
@@ -125,7 +125,7 @@ useSeoMeta({
               </div>
             </template>
 
-            <div v-else class="rounded-3xl border border-white/10 p-12 text-center">
+            <div v-else class="rounded-xl border border-white/10 p-12 text-center">
               <UIcon name="i-pixelarticons-file-alt" class="mx-auto size-10 text-dimmed" />
               <h1 class="mt-4 text-xl font-semibold">{{ t('docs.notFound') }}</h1>
               <UButton

@@ -115,7 +115,7 @@ const faq = computed(() => (tm('rank.faq') as unknown[]).map((x, i) => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -136,7 +136,7 @@ const faq = computed(() => (tm('rank.faq') as unknown[]).map((x, i) => ({
 
         <div class="grid gap-4 lg:grid-cols-[1fr_400px] lg:items-start">
           <div class="flex flex-col gap-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('rank.preview') }}</div>
                 <div class="flex flex-wrap gap-1.5">
@@ -187,7 +187,7 @@ const faq = computed(() => (tm('rank.faq') as unknown[]).map((x, i) => ({
               </div>
             </div>
 
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-3 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('rank.presets') }}</div>
               <div class="flex flex-wrap gap-1.5">
                 <UButton
@@ -203,7 +203,7 @@ const faq = computed(() => (tm('rank.faq') as unknown[]).map((x, i) => ({
               </div>
             </div>
 
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-4 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('rank.export') }}</div>
               <div class="flex flex-wrap items-center gap-3">
                 <div class="flex flex-wrap gap-1.5">
@@ -226,7 +226,7 @@ const faq = computed(() => (tm('rank.faq') as unknown[]).map((x, i) => ({
           </div>
 
           <div class="flex flex-col gap-4">
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-2 flex items-center justify-between">
                 <label class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('rank.label') }}</label>
                 <span class="font-mono text-xs text-dimmed">{{ s.label.length }}/{{ MAX_LABEL }}</span>
@@ -247,7 +247,7 @@ const faq = computed(() => (tm('rank.faq') as unknown[]).map((x, i) => ({
                   :key="st"
                   type="button"
                   class="flex cursor-pointer items-baseline gap-2 rounded-xl border px-3 py-2 text-left transition-colors"
-                  :class="s.style === st ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-black/30 hover:border-zinc-500'"
+                  :class="s.style === st ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-panel hover:border-zinc-500'"
                   @click="s.style = st"
                 >
                   <span class="text-sm font-medium">{{ t(`rank.styles.${st}`) }}</span>
@@ -256,14 +256,14 @@ const faq = computed(() => (tm('rank.faq') as unknown[]).map((x, i) => ({
               </div>
             </div>
 
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-3 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('rank.icon') }}</div>
 
               <div class="mb-4 flex flex-wrap gap-1.5">
                 <button
                   type="button"
                   class="grid size-9 cursor-pointer place-items-center rounded-lg border transition-colors"
-                  :class="!s.icon && !s.customIcon ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-black/30 hover:border-zinc-500'"
+                  :class="!s.icon && !s.customIcon ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-panel hover:border-zinc-500'"
                   :title="t('rank.noIcon')"
                   @click="s.icon = ''; s.customIcon = ''"
                 >
@@ -274,7 +274,7 @@ const faq = computed(() => (tm('rank.faq') as unknown[]).map((x, i) => ({
                   :key="ic.id"
                   type="button"
                   class="grid size-9 cursor-pointer place-items-center rounded-lg border p-1 transition-colors"
-                  :class="s.icon === ic.id && !s.customIcon ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-black/30 hover:border-zinc-500'"
+                  :class="s.icon === ic.id && !s.customIcon ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-panel hover:border-zinc-500'"
                   :title="t(`rank.iconNames.${ic.id}`)"
                   @click="pickIcon(ic.id)"
                 >
@@ -321,7 +321,7 @@ const faq = computed(() => (tm('rank.faq') as unknown[]).map((x, i) => ({
               />
             </div>
 
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-3 flex items-center justify-between gap-3">
                 <span class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('rank.background') }}</span>
                 <USwitch v-model="s.gradient" size="xs" :label="t('rank.gradientMode')" :ui="{ label: 'text-xs text-muted' }" />
@@ -336,7 +336,7 @@ const faq = computed(() => (tm('rank.faq') as unknown[]).map((x, i) => ({
                   <template v-if="!('hidden' in field && field.hidden)">
                     <label class="mb-1.5 block text-[10px] uppercase tracking-[0.12em] text-dimmed">{{ field.label }}</label>
                     <UPopover>
-                      <button type="button" class="flex w-full cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-black/40 p-1.5">
+                      <button type="button" class="flex w-full cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-panel p-1.5">
                         <span class="size-5 shrink-0 rounded border border-white/20" :style="{ background: s[field.key] }" />
                         <span class="font-mono text-[10px] text-muted">{{ s[field.key].toUpperCase() }}</span>
                       </button>
@@ -364,7 +364,7 @@ const faq = computed(() => (tm('rank.faq') as unknown[]).map((x, i) => ({
               </div>
             </div>
 
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-4 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('rank.borders') }}</div>
 
               <div v-for="row in ([
@@ -424,7 +424,7 @@ const faq = computed(() => (tm('rank.faq') as unknown[]).map((x, i) => ({
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

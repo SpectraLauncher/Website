@@ -184,7 +184,7 @@ const loaderOptions = computed(() =>
     />
 
     <div
-      class="rounded-2xl border p-6 backdrop-blur-sm transition-colors"
+      class="rounded-2xl border p-6  transition-colors"
       :class="dropping ? 'border-primary bg-primary/5' : 'border-panel-line bg-panel'"
       @dragenter.prevent="dropping++"
       @dragover.prevent

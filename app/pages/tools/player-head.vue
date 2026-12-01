@@ -169,7 +169,7 @@ onMounted(search)
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -186,7 +186,7 @@ onMounted(search)
       </section>
 
       <section class="container mx-auto px-4 pb-16">
-        <div class="mb-4 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="mb-4 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <form class="flex flex-wrap items-center gap-3" @submit.prevent="search">
             <UInput
               v-model="query"
@@ -212,7 +212,7 @@ onMounted(search)
 
         <div class="grid gap-4 lg:grid-cols-[360px_1fr] lg:items-start">
           <div class="flex flex-col gap-4 lg:sticky lg:top-24">
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-3 flex items-center justify-between gap-3">
                 <div class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('playerHead.preview') }}</div>
                 <USwitch v-model="show3d" size="xs" :label="t('playerHead.view3d')" :ui="{ label: 'text-xs text-muted' }" />
@@ -245,7 +245,7 @@ onMounted(search)
           </div>
 
           <div class="flex flex-col gap-4">
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="grid gap-5 sm:grid-cols-[auto_auto_1fr]">
                 <div>
                   <div class="mb-2 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('playerHead.target') }}</div>
@@ -296,7 +296,7 @@ onMounted(search)
               </div>
             </div>
 
-            <div v-for="cmd in commands" :key="cmd.version" class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div v-for="cmd in commands" :key="cmd.version" class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                   <span class="text-sm font-medium">{{ t(`playerHead.versions.${cmd.version}`) }}</span>
@@ -312,7 +312,7 @@ onMounted(search)
                   @click="copy(cmd.value)"
                 />
               </div>
-              <pre class="overflow-x-auto whitespace-pre-wrap break-all rounded-2xl border border-white/10 bg-black/40 p-4 font-mono text-xs text-muted">{{ cmd.value }}</pre>
+              <pre class="overflow-x-auto whitespace-pre-wrap break-all rounded-2xl border border-white/10 bg-panel p-4 font-mono text-xs text-muted">{{ cmd.value }}</pre>
             </div>
 
             <p class="text-xs/relaxed text-dimmed">{{ t('playerHead.commandNote') }}</p>
@@ -335,7 +335,7 @@ onMounted(search)
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

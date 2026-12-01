@@ -56,7 +56,7 @@ const features = computed(() => (tm('xp.features') as unknown[]).map(x => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -73,7 +73,7 @@ const features = computed(() => (tm('xp.features') as unknown[]).map(x => ({
       </section>
 
       <section class="container mx-auto px-4 pb-16">
-        <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <div class="mb-5 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('xp.convertTitle') }}</div>
 
           <div class="grid items-end gap-5 sm:grid-cols-[1fr_auto_1fr]">
@@ -121,7 +121,7 @@ const features = computed(() => (tm('xp.features') as unknown[]).map(x => ({
           </div>
         </div>
 
-        <div class="mt-4 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="mt-4 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <div class="mb-5 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('xp.betweenTitle') }}</div>
 
           <div class="grid items-end gap-4 sm:grid-cols-[1fr_1fr_2fr]">
@@ -135,7 +135,7 @@ const features = computed(() => (tm('xp.features') as unknown[]).map(x => ({
             </div>
             <button
               type="button"
-              class="cursor-pointer rounded-2xl border border-white/10 bg-black/40 p-4 text-left transition-colors hover:border-zinc-500"
+              class="cursor-pointer rounded-2xl border border-white/10 bg-panel p-4 text-left transition-colors hover:border-zinc-500"
               @click="copy(String(between))"
             >
               <div class="text-[10px] uppercase tracking-[0.12em] text-dimmed">{{ t('xp.needed') }}</div>
@@ -148,7 +148,7 @@ const features = computed(() => (tm('xp.features') as unknown[]).map(x => ({
               { label: t('xp.bottlesAvg'), value: bottles.average, accent: true },
               { label: t('xp.bottlesBest'), value: bottles.best },
               { label: t('xp.bottlesWorst'), value: bottles.worst }
-            ]" :key="b.label" class="rounded-2xl border border-white/10 bg-black/40 p-4">
+            ]" :key="b.label" class="rounded-2xl border border-white/10 bg-panel p-4">
               <div class="text-[10px] uppercase tracking-[0.12em] text-dimmed">{{ b.label }}</div>
               <div class="font-mono" :class="b.accent ? 'text-xl' : 'text-sm text-muted'">{{ b.value }}</div>
             </div>
@@ -164,7 +164,7 @@ const features = computed(() => (tm('xp.features') as unknown[]).map(x => ({
           <div
             v-for="g in groups"
             :key="g.key"
-            class="rounded-3xl border border-zinc-600/50 bg-black/30 p-5 backdrop-blur-sm"
+            class="rounded-xl border border-zinc-600/50 bg-panel p-5 "
           >
             <div class="mb-4 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t(`xp.groups.${g.key}`) }}</div>
             <div class="flex flex-col">
@@ -196,7 +196,7 @@ const features = computed(() => (tm('xp.features') as unknown[]).map(x => ({
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

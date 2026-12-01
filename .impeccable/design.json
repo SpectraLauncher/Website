@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02",
+  "title": "Design System: Spectra Workspace",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Spectra cyan"
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Graphite ground"
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Graphite panel"
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised graphite"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Gallery heading",
+        "purpose": "Catalog and showcase titles."
+      },
+      "page-title": {
+        "displayName": "Task heading",
+        "purpose": "Account and administration page titles."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-navigation",
+        "purpose": "Requested floating global navigation.",
+        "value": "0 12px 36px rgb(0 0 0 / 18%)"
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-state",
+        "value": "background .16s ease, border-color .16s ease",
+        "purpose": "Shared action hover and pressed states."
+      },
+      {
+        "name": "page-transition",
+        "value": "opacity .16s ease-out",
+        "purpose": "Layout transitions; disabled for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "gallery-phone",
+        "value": "640px"
+      },
+      {
+        "name": "wardrobe-stack",
+        "value": "800px"
+      },
+      {
+        "name": "publisher-stack",
+        "value": "900px"
+      },
+      {
+        "name": "gallery-and-settings-stack",
+        "value": "1150px"
+      }
+    ],
+    "focus": {
+      "outline": "2px solid #25c8ec",
+      "offset": "3px"
+    }
+  },
+  "components": [
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "action-secondary",
+      "description": "A clear graphite action with a cyan keyboard-focus state.",
+      "html": "<button class=\"action\">Explore decorations</button>",
+      "css": ".action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;border:1px solid #3c4651;border-radius:8px;background:#2a323b;color:#f0f3f6;font:600 15px/1.2 Inter,sans-serif;cursor:pointer;transition:background .16s ease,border-color .16s ease}.action:hover{background:#334351;border-color:#587386}.action:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}.action:disabled{opacity:.5;cursor:not-allowed}"
+    },
+    {
+      "name": "Selected navigation item",
+      "kind": "nav",
+      "refersTo": "navigation-active",
+      "description": "The same selected treatment for account and administrative navigation.",
+      "html": "<a class=\"nav-item\" aria-current=\"page\" href=\"#\">My wardrobe</a>",
+      "css": ".nav-item{display:flex;align-items:center;padding:10px 12px;border:1px solid #285a68;border-radius:7px;background:#19333c;color:#49d3ee;text-decoration:none;font:500 14px/1.4 Inter,sans-serif}.nav-item:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The launcher, on the web.",
+    "overview": "A graphite workspace shared with Spectra Launcher. Artifact-led galleries and restrained task panels use the same logo, typography, active states and controls.",
+    "keyCharacteristics": [
+      "Graphite task surfaces",
+      "Floating translucent navigation",
+      "Cyan selection and focus",
+      "Studio product renders and live fitting room",
+      "English interface"
+    ],
+    "rules": [
+      {
+        "name": "Selection",
+        "body": "Use a full border, tint and text treatment together.",
+        "section": "colors"
+      },
+      {
+        "name": "Artifacts",
+        "body": "Emissive light belongs to the cosmetic inside its 3D scene.",
+        "section": "elevation"
+      },
+      {
+        "section": "elevation",
+        "name": "Navigation",
+        "body": "The global header is the user-requested exception: 24px backdrop blur, 78% graphite opacity, 16px top and 20px side clearance; phones use 10px."
+      }
+    ],
+    "dos": [
+      "Reuse the workspace palette and shared navigation.",
+      "Keep loading, error, conflict and saved states readable."
+    ],
+    "donts": [
+      "Do not replace interactive previews with mockup crops.",
+      "Do not add decorative glass or one-sided selection stripes to task screens."
+    ]
+  }
+}

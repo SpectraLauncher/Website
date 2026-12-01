@@ -92,7 +92,7 @@ const host = computed(() => {
 
         <div
           v-else-if="info"
-          class="rounded-3xl border border-zinc-600/50 bg-black/30 p-8 backdrop-blur-sm"
+          class="rounded-xl border border-zinc-600/50 bg-panel p-8 "
         >
           <div class="mb-6 flex flex-wrap items-center gap-4">
             <span class="grid size-14 shrink-0 place-items-center overflow-hidden rounded-2xl border border-white/10 bg-white/5">

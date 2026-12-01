@@ -680,7 +680,9 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
            avatar sitting over its lower edge. -->
       <button
         type="button"
-        class="group relative block h-36 w-full cursor-pointer sm:h-44"
+        class="group relative block w-full cursor-pointer"
+        :class="profile.banner ? 'h-28 sm:h-36' : 'h-12'"
+        :aria-label="profile.banner ? 'Change profile banner' : 'Add a profile banner'"
         @click="bannerInput?.click()"
       >
         <img
@@ -691,9 +693,10 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
         >
         <span
           v-else
-          class="grid h-full w-full place-items-center border-b border-dashed border-raised-line bg-raised text-dimmed"
+          class="flex h-full w-full items-center gap-3 border-b border-dashed border-raised-line bg-raised px-5 text-sm text-muted"
         >
-          <UIcon name="i-pixelarticons-image" class="size-7" />
+          <UIcon name="i-pixelarticons-image" class="size-4" />
+          Add a profile banner
         </span>
 
         <span class="absolute inset-0 grid place-items-center bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
@@ -706,7 +709,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
       </button>
 
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-panel-line px-5 py-2.5">
-        <UiUploadHint id="banner" />
+        <details class="text-xs text-muted"><summary class="cursor-pointer">Banner image requirements</summary><UiUploadHint id="banner" class="mt-2 leading-relaxed" /></details>
         <UButton
           v-if="profile.banner"
           size="xs"
@@ -720,7 +723,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
       </div>
 
       <div class="flex flex-wrap items-center gap-5 p-5 sm:p-6">
-        <button type="button" class="group relative shrink-0 cursor-pointer" @click="pickAvatar">
+        <button type="button" aria-label="Change profile picture" class="group relative shrink-0 cursor-pointer" @click="pickAvatar">
           <img
             v-if="profile.image"
             :src="profile.image"
@@ -751,7 +754,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
         <div class="min-w-0 flex-1">
           <p class="truncate text-xl font-bold tracking-tight text-highlighted">{{ profile.name || profile.username || '—' }}</p>
           <p v-if="profile.username" class="truncate font-mono text-sm text-muted">@{{ profile.username }}</p>
-          <UiUploadHint id="avatar" class="mt-1.5" />
+          <details class="mt-2 text-xs text-muted"><summary class="cursor-pointer">Picture requirements</summary><UiUploadHint id="avatar" class="mt-2 leading-relaxed" /></details>
 
           <div class="mt-2 flex flex-wrap items-center gap-2">
             <span class="truncate text-sm text-muted">{{ user?.email }}</span>
@@ -796,12 +799,13 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
 
     <!-- The sub-sections of the account, one panel at a time. Eleven of them
          open at once is the wall of switches this page used to be. -->
-    <nav class="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
+    <div class="settings-content-grid">
+    <nav class="settings-navigation" aria-label="Settings sections">
       <button
         v-for="item in TABS"
         :key="item.id"
         type="button"
-        class="flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border px-3.5 text-sm transition-colors"
+        class="flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-sm transition-colors"
         :class="tab === item.id
           ? 'border-primary/40 bg-primary/10 font-bold text-primary'
           : 'border-panel-line font-medium text-muted hover:border-zinc-600 hover:text-highlighted'"
@@ -820,7 +824,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
       </button>
     </nav>
 
-    <UiPanel class="p-6 lg:p-8">
+    <UiPanel class="min-w-0 p-6 lg:p-8">
       <template v-if="tab === 'profile'">
         <h2 class="mb-1 text-lg font-semibold tracking-tight">{{ t('account.profile') }}</h2>
         <p class="mb-6 text-sm text-muted">{{ t('account.uploadHint') }}</p>
@@ -1250,7 +1254,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           :title="t('tokens.copyNow')"
         >
           <template #description>
-            <code class="mt-2 block break-all rounded-lg bg-black/40 p-3 font-mono text-xs">
+            <code class="mt-2 block break-all rounded-lg bg-panel p-3 font-mono text-xs">
               {{ freshSecret }}
             </code>
             <UButton
@@ -1391,7 +1395,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           :title="t('tokens.copyNow')"
         >
           <template #description>
-            <code class="mt-2 block break-all rounded-lg bg-black/40 p-3 font-mono text-xs">
+            <code class="mt-2 block break-all rounded-lg bg-panel p-3 font-mono text-xs">
               {{ freshToken }}
             </code>
             <UButton
@@ -1641,6 +1645,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
       </template>
     </UiPanel>
 
+    </div>
     <UAlert
       v-if="error"
       color="error"
@@ -1660,3 +1665,10 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
 
   </div>
 </template>
+
+<style scoped>
+.settings-content-grid { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: start; gap: 20px; margin-top: 24px; }
+.settings-navigation { display: flex; flex-direction: column; gap: 5px; position: sticky; top: 120px; }
+.settings-navigation > button { text-align: left; padding-top: 10px; padding-bottom: 10px; }
+@media (max-width: 1150px) { .settings-content-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }.settings-navigation { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 6px; } }
+</style>

@@ -12,6 +12,7 @@ const read = (file: string) => readFileSync(file, 'utf8')
 // banner to what the form promised and it comes back cropped. Each entry is
 // checked against the endpoint it describes.
 const ENDPOINTS: Record<keyof typeof IMAGE_SPECS, string> = {
+  cosmeticTexture: 'server/utils/decoration-bundle.ts',
   avatar: 'server/api/me/avatar.post.ts',
   banner: 'server/api/me/banner.post.ts',
   projectBanner: 'server/api/catalog/project/[slug]/banner.post.ts',
@@ -26,6 +27,13 @@ describe('podpowiedzi zgadzaja sie z serwerem', () => {
   it.each(Object.keys(IMAGE_SPECS) as Array<keyof typeof IMAGE_SPECS>)('%s', (id) => {
     const spec = IMAGE_SPECS[id]
     const source = read(ENDPOINTS[id])
+    if (id === 'cosmeticTexture') {
+      expect(source).toContain(`TEXTURE_SIZE = ${spec.size}`)
+      expect(source).toContain('TEXTURE_MAX_BYTES = 512 * 1024')
+      expect(spec.maxMb).toBe(0.5)
+      expect(spec.types).toEqual(['image/png'])
+      return
+    }
 
     const sizes = [...source.matchAll(/(?:size|SIZE|WIDTH)\s*[:=]\s*(\d+)/g)].map(m => Number(m[1]))
     expect(sizes, `${id}: brak rozmiaru w ${ENDPOINTS[id]}`).toContain(spec.size)
@@ -62,7 +70,7 @@ describe('podpowiedzi zgadzaja sie z serwerem', () => {
 
   it('animacja idzie w parze z przyjmowaniem gifow', () => {
     for (const [id, spec] of Object.entries(IMAGE_SPECS)) {
-      const expected = spec.animated ? MOVING_IMAGE_TYPES : STILL_IMAGE_TYPES
+      const expected = id === 'cosmeticTexture' ? ['image/png'] : spec.animated ? MOVING_IMAGE_TYPES : STILL_IMAGE_TYPES
       expect(spec.types, id).toEqual(expected)
     }
   })

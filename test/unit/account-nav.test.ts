@@ -34,7 +34,7 @@ describe('nawigacja konta', () => {
   })
 
   it('kazdy wpis ma unikalne id i adres', () => {
-    const all = accountEntries({ signedIn: true, username: 'x', catalogVisible: true })
+    const all = accountEntries({ signedIn: true, username: 'x', catalogVisible: true, canPublishDecorations: true })
 
     expect(new Set(all.map(e => e.id)).size).toBe(ACCOUNT_ENTRIES.length)
     expect(new Set(all.map(e => e.path)).size).toBe(ACCOUNT_ENTRIES.length)

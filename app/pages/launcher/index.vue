@@ -129,12 +129,12 @@ useSchemaOrg(computed(() => [
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg-day.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
 
       <section class="container mx-auto px-4 pb-16 pt-40">
         <div class="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
           <div>
-            <div class="mb-5 flex w-fit items-center gap-2 rounded-md bg-black/20 px-2 py-1 text-sm font-semibold backdrop-blur-sm">
+            <div class="mb-5 flex w-fit items-center gap-2 rounded-md bg-black/20 px-2 py-1 text-sm font-semibold ">
               <img src="/logo-transparent.png" width="22" height="22" alt="" />
               {{ t('launcherPage.kicker') }}
             </div>
@@ -224,7 +224,7 @@ useSchemaOrg(computed(() => [
     </section>
 
     <section class="container mx-auto px-4 py-16">
-      <div v-reveal class="relative overflow-hidden rounded-4xl border border-zinc-600/50 bg-black/30 p-8 backdrop-blur-sm md:p-12">
+      <div v-reveal class="relative overflow-hidden rounded-xl border border-zinc-600/50 bg-panel p-8  md:p-12">
         <div
           class="pointer-events-none absolute -right-20 -top-20 size-[420px] rounded-full opacity-20 blur-3xl"
           style="background: radial-gradient(circle, rgba(99,102,241,0.9), transparent 65%)"
@@ -268,7 +268,7 @@ useSchemaOrg(computed(() => [
           v-for="platform in platforms"
           :key="platform.id"
           v-reveal
-          class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm"
+          class="rounded-xl border border-zinc-600/50 bg-panel p-6 "
         >
           <div class="mb-5 flex items-center gap-3">
             <UIcon :name="platform.icon" class="size-6 shrink-0 text-muted" />
@@ -296,7 +296,7 @@ useSchemaOrg(computed(() => [
       <div
         id="linux-install"
         v-reveal
-        class="mt-4 scroll-mt-28 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm"
+        class="mt-4 scroll-mt-28 rounded-xl border border-zinc-600/50 bg-panel p-6 "
       >
         <div class="mb-4 flex items-center gap-3">
           <UIcon name="i-simple-icons-linux" class="size-6 shrink-0 text-muted" />
@@ -338,7 +338,7 @@ useSchemaOrg(computed(() => [
       <UAccordion
         :items="faq"
         :ui="{
-          item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+          item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
           trigger: 'py-4 cursor-pointer',
           body: 'pb-4 text-muted text-sm/relaxed'
         }"
@@ -346,7 +346,7 @@ useSchemaOrg(computed(() => [
     </section>
 
     <section class="container mx-auto px-4 pb-24">
-      <div v-reveal class="rounded-4xl border border-zinc-600/50 bg-black/30 p-10 text-center backdrop-blur-sm">
+      <div v-reveal class="rounded-xl border border-zinc-600/50 bg-panel p-10 text-center ">
         <h2 class="mb-3 text-3xl font-semibold tracking-tight">{{ t('launcherPage.ctaTitle') }}</h2>
         <p class="mx-auto mb-7 max-w-[48ch] text-muted">{{ t('launcherPage.ctaSub') }}</p>
         <UButton

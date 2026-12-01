@@ -162,7 +162,7 @@ onMounted(search)
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -179,7 +179,7 @@ onMounted(search)
       </section>
 
       <section class="container mx-auto px-4 pb-16">
-        <div class="mb-4 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="mb-4 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <form class="flex flex-wrap items-center gap-3" @submit.prevent="search">
             <UInput
               v-model="query"
@@ -204,7 +204,7 @@ onMounted(search)
         </div>
 
         <div class="grid gap-4 lg:grid-cols-[1fr_740px] lg:items-start">
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm lg:sticky lg:top-24">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-6  lg:sticky lg:top-24">
             <div class="mb-3 text-xs uppercase tracking-[0.12em] text-dimmed">
               {{ t(`skinPoses.poses.${pose}`) }} · {{ t(`skinPoses.crops.${crop}`) }}
             </div>
@@ -230,7 +230,7 @@ onMounted(search)
           </div>
 
           <div class="flex flex-col lg:flex-row gap-4">
-            <div class="rounded-3xl w-full border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl w-full border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-3 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('skinPoses.crop') }}</div>
               <div class="mb-5 flex flex-wrap gap-1.5">
                 <UButton
@@ -298,13 +298,13 @@ onMounted(search)
               </div>
             </div>
 
-            <div class="rounded-3xl w-full border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl w-full border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-3 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('skinPoses.apiTitle') }}</div>
 
               <div class="mb-2 text-[10px] uppercase tracking-[0.12em] text-dimmed">{{ t('skinPoses.route') }}</div>
-              <pre class="mb-4 overflow-x-auto whitespace-pre-wrap break-all rounded-2xl border border-white/10 bg-black/40 p-3 font-mono text-xs text-muted">/render/:type/:player/:crop</pre>
+              <pre class="mb-4 overflow-x-auto whitespace-pre-wrap break-all rounded-2xl border border-white/10 bg-panel p-3 font-mono text-xs text-muted">/render/:type/:player/:crop</pre>
 
-              <pre class="mb-4 overflow-x-auto whitespace-pre-wrap break-all rounded-2xl border border-white/10 bg-black/40 p-3 font-mono text-xs text-muted">{{ absoluteUrl }}</pre>
+              <pre class="mb-4 overflow-x-auto whitespace-pre-wrap break-all rounded-2xl border border-white/10 bg-panel p-3 font-mono text-xs text-muted">{{ absoluteUrl }}</pre>
 
               <div class="mb-2 text-[10px] uppercase tracking-[0.12em] text-dimmed">{{ t('skinPoses.params') }}</div>
               <p class="mb-3 text-xs/relaxed text-dimmed"><code class="font-mono">size</code> — {{ t('skinPoses.paramSize') }}</p>
@@ -322,7 +322,7 @@ onMounted(search)
           </div>
         </div>
 
-        <div class="mt-4 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="mt-4 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <div class="mb-4 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('skinPoses.gallery') }}</div>
 
           <div class="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
@@ -331,7 +331,7 @@ onMounted(search)
               :key="p.id"
               type="button"
               class="cursor-pointer rounded-2xl border p-2 transition-colors"
-              :class="pose === p.id ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-black/30 hover:border-zinc-500'"
+              :class="pose === p.id ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-panel hover:border-zinc-500'"
               @click="pose = p.id"
             >
               <span class="mb-1 grid aspect-square place-items-center rounded-xl bg-[#101010]">
@@ -352,10 +352,10 @@ onMounted(search)
       <section class="container mx-auto px-4 pb-16">
         <h2 v-reveal class="mb-5 text-2xl font-semibold tracking-tight">{{ t('skinPoses.docsTitle') }}</h2>
 
-        <div v-reveal class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div v-reveal class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <p class="mb-4 text-sm/relaxed text-muted">{{ t('skinPoses.docsIntro') }}</p>
 
-          <pre class="mb-6 overflow-x-auto rounded-2xl border border-white/10 bg-black/40 p-4 font-mono text-xs text-muted">GET {{ origin }}/render/:type/:player/:crop</pre>
+          <pre class="mb-6 overflow-x-auto rounded-2xl border border-white/10 bg-panel p-4 font-mono text-xs text-muted">GET {{ origin }}/render/:type/:player/:crop</pre>
 
           <h3 class="mb-3 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('skinPoses.docsPath') }}</h3>
           <div class="mb-6 overflow-x-auto">
@@ -412,7 +412,7 @@ onMounted(search)
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

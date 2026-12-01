@@ -159,7 +159,7 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         style="background: radial-gradient(circle, rgba(99,102,241,0.9), transparent 65%)"
@@ -188,9 +188,9 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
           </p>
         </div>
 
-        <div class="rounded-3xl border border-zinc-600/50 bg-black/40 p-6 backdrop-blur-sm sm:p-8">
+        <div class="rounded-xl border border-zinc-600/50 bg-panel p-6  sm:p-8">
           <template v-if="isSignForm">
-            <div class="mb-7 grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-black/30 p-1">
+            <div class="mb-7 grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-panel p-1">
               <button
                 v-for="tab in (['signin', 'signup'] as const)"
                 :key="tab"

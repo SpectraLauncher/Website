@@ -13,7 +13,7 @@ const link = resolveComponent('NuxtLink')
 </script>
 
 <template>
-  <nav class="flex gap-1 overflow-x-auto rounded-2xl border border-panel-line bg-panel p-2.5 lg:flex-col lg:overflow-x-visible">
+  <nav class="spectra-side-nav flex gap-1 overflow-x-auto rounded-xl border border-panel-line bg-panel p-2.5 lg:sticky lg:top-30 lg:flex-col lg:overflow-x-visible" aria-label="Panel navigation">
     <!-- Whose sidebar this is. Hidden on a narrow screen, where the nav is a
          scrolling row of entries and a card would eat the whole first screen. -->
     <div v-if="$slots.header" class="hidden lg:block">
@@ -33,10 +33,10 @@ const link = resolveComponent('NuxtLink')
         :key="item.id"
         :to="item.to"
         :type="item.to ? undefined : 'button'"
-        class="flex shrink-0 cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors"
+        class="flex shrink-0 cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors"
         :class="active === item.id
-          ? 'bg-white/10 text-highlighted'
-          : 'text-muted hover:bg-white/5 hover:text-highlighted'"
+          ? 'border-[#285a68] bg-[#19333c] text-[#49d3ee]'
+          : 'border-transparent text-muted hover:bg-white/5 hover:text-highlighted'"
         :aria-current="active === item.id ? 'page' : undefined"
         @click="item.to || (active = item.id)"
       >

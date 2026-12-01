@@ -46,7 +46,7 @@ interface AdminUser {
 const me = computed(() => session.value.data?.user as any)
 
 const ROLE_LABEL: Record<string, string> = {
-  owner: 'właściciel',
+  owner: 'owner',
   admin: 'admin',
   moderator: 'moderator',
 }
@@ -101,7 +101,7 @@ async function run(key: string, fn: () => Promise<any>) {
     }
     if (denied.value) return
 
-    error.value = e?.data?.statusMessage || e?.message || 'Coś poszło nie tak.'
+    error.value = e?.data?.statusMessage || e?.message || 'Something went wrong. Please try again.'
   }
   finally {
     busy.value = ''
@@ -160,13 +160,13 @@ const saveUser = (user: AdminUser) => run(`user:${user.id}`, async () => {
     body: { name: draft.name, username: draft.username }
   })
   editing.value = null
-  notice.value = 'Zapisano.'
+  notice.value = 'Saved.'
   await loadUsers()
 })
 
 const toggleBan = (user: AdminUser) => run(`user:${user.id}`, async () => {
   await $fetch(`/api/admin/users/${user.id}`, { method: 'PATCH', body: { banned: !user.banned } })
-  notice.value = user.banned ? 'Konto odblokowane.' : 'Konto zablokowane, sesje usunięte.'
+  notice.value = user.banned ? 'Account unbanned.' : 'Account banned and sessions revoked.'
   await loadUsers()
 })
 
@@ -175,7 +175,7 @@ const confirmDelete = ref<string | null>(null)
 const deleteUser = (user: AdminUser) => run(`user:${user.id}`, async () => {
   await $fetch(`/api/admin/users/${user.id}`, { method: 'DELETE' })
   confirmDelete.value = null
-  notice.value = 'Konto usunięte.'
+  notice.value = 'Account deleted.'
   await loadUsers()
 })
 
@@ -215,7 +215,7 @@ const loadBadges = () => run('badges', async () => {
 
 const recalcBadges = () => run('badge-sync', async () => {
   const res = await $fetch<{ awarded: number }>('/api/admin/badges/sync', { method: 'POST' })
-  notice.value = res.awarded ? `Przyznano ${res.awarded} odznak.` : 'Nic nowego do przyznania.'
+  notice.value = res.awarded ? `Awarded ${res.awarded} badges.` : 'No new badges to award.'
   await loadBadges()
 })
 
@@ -243,8 +243,8 @@ const saveBadge = () => run('badge-save', async () => {
   })
 
   notice.value = res.awarded
-    ? `Zapisano. Przyznano ${res.awarded} kontom.`
-    : 'Zapisano.'
+    ? `Saved. Awarded to ${res.awarded} accounts.`
+    : 'Saved.'
 
   resetBadgeForm()
   await loadBadges()
@@ -252,7 +252,7 @@ const saveBadge = () => run('badge-save', async () => {
 
 const deleteBadge = (slug: string) => run(`badge:${slug}`, async () => {
   await $fetch(`/api/admin/badges/${slug}`, { method: 'DELETE' })
-  notice.value = 'Odznaka usunięta.'
+  notice.value = 'Badge deleted.'
   await loadBadges()
 })
 
@@ -282,7 +282,7 @@ async function uploadBadgeImage(event: Event) {
     })
 
     badgeForm.image = url
-    notice.value = 'Obrazek wgrany.'
+    notice.value = 'Image uploaded.'
   })
 }
 
@@ -293,14 +293,14 @@ const awardBadge = (revokeIt: boolean) => run('badge-award', async () => {
     method: 'POST',
     body: { slug: manual.slug, username: manual.username, revoke: revokeIt }
   })
-  notice.value = revokeIt ? 'Odznaka odebrana.' : 'Odznaka przyznana.'
+  notice.value = revokeIt ? 'Badge revoked.' : 'Badge awarded.'
   manual.username = ''
   await loadBadges()
 })
 
 const purgeTest = () => run('purge', async () => {
   const res = await $fetch<{ deleted: number, failed: string[] }>('/api/admin/test-accounts', { method: 'DELETE' })
-  notice.value = `Usunięto ${res.deleted} kont testowych.`
+  notice.value = `Deleted ${res.deleted} test accounts.`
   await loadUsers()
 })
 
@@ -336,14 +336,14 @@ const KEY_FIGURES = computed(() => {
   const o = stats.value?.overview
   const s = stats.value?.shares?.overview
   return [
-    { label: 'Instalacje', value: num(o?.totalInstalls), icon: 'i-pixelarticons-download', hint: 'wszystkie' },
-    { label: 'Aktywni dziś', value: num(o?.dau), icon: 'i-pixelarticons-trending', hint: 'DAU' },
-    { label: 'Aktywni w tygodniu', value: num(o?.wau), icon: 'i-pixelarticons-calendar-month', hint: 'WAU' },
-    { label: 'Aktywni w miesiącu', value: num(o?.mau), icon: 'i-pixelarticons-calendar-range', hint: 'MAU' },
-    { label: 'Uruchomienia', value: num(o?.launches30), icon: 'i-pixelarticons-play', hint: '30 dni' },
-    { label: 'Crashe', value: num(o?.crashes30), icon: 'i-pixelarticons-warning-box', hint: '30 dni' },
-    { label: 'Konta', value: num(usersTotal.value), icon: 'i-pixelarticons-users', hint: 'łącznie' },
-    { label: 'Paczki aktywne', value: num(s?.active), icon: 'i-pixelarticons-package', hint: 'nie wygasły' }
+    { label: 'Installations', value: num(o?.totalInstalls), icon: 'i-pixelarticons-download', hint: 'all time' },
+    { label: 'Daily active users', value: num(o?.dau), icon: 'i-pixelarticons-trending', hint: 'DAU' },
+    { label: 'Weekly active users', value: num(o?.wau), icon: 'i-pixelarticons-calendar-month', hint: 'WAU' },
+    { label: 'Monthly active users', value: num(o?.mau), icon: 'i-pixelarticons-calendar-range', hint: 'MAU' },
+    { label: 'Game launches', value: num(o?.launches30), icon: 'i-pixelarticons-play', hint: '30 days' },
+    { label: 'Crashes', value: num(o?.crashes30), icon: 'i-pixelarticons-warning-box', hint: '30 days' },
+    { label: 'Accounts', value: num(usersTotal.value), icon: 'i-pixelarticons-users', hint: 'total' },
+    { label: 'Active packs', value: num(s?.active), icon: 'i-pixelarticons-package', hint: 'not expired' }
   ]
 })
 
@@ -351,7 +351,7 @@ const peak = (series: Bucket[] | undefined) =>
   Math.max(1, ...(series ?? []).map(b => b.value))
 
 useHead({ meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
-useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
+useSeoMeta({ title: () => 'Administration', robots: 'noindex, nofollow' })
 </script>
 
 <template>
@@ -364,7 +364,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
           size="lg"
           icon="i-pixelarticons-reload"
           :loading="busy === 'stats' || busy === 'users'"
-          label="Odśwież"
+          label="Refresh"
           @click="tab === 'users' ? loadUsers() : loadStats()"
         />
         <UButton
@@ -372,7 +372,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
           color="neutral"
           size="lg"
           icon="i-pixelarticons-logout"
-          label="Wyloguj"
+          label="Sign out"
           @click="signOut"
         />
       </div>
@@ -383,7 +383,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
 
     <UiPanel class="min-w-0 p-6 lg:p-8">
         <template v-if="tab === 'overview'">
-          <h2 class="mb-6 text-lg font-semibold tracking-tight">Przegląd</h2>
+          <h2 class="mb-6 text-lg font-semibold tracking-tight">Overview</h2>
 
           <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <div
@@ -401,7 +401,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
           </div>
 
           <template v-if="stats?.activeSeries?.length">
-            <h3 class="mb-3 mt-8 text-sm font-semibold">Aktywne instalacje — 30 dni</h3>
+            <h3 class="mb-3 mt-8 text-sm font-semibold">Active installations — 30 days</h3>
             <div class="flex h-32 items-end gap-1 rounded-2xl border border-raised-line bg-raised p-4">
               <div
                 v-for="point in stats.activeSeries"
@@ -415,19 +415,19 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
         </template>
 
         <template v-else-if="tab === 'telemetry'">
-          <h2 class="mb-6 text-lg font-semibold tracking-tight">Telemetria</h2>
+          <h2 class="mb-6 text-lg font-semibold tracking-tight">Telemetry</h2>
 
-          <div v-if="!stats" class="text-sm text-muted">Brak danych.</div>
+          <div v-if="!stats" class="text-sm text-muted">No data yet.</div>
 
           <div v-else class="grid gap-4 md:grid-cols-2">
             <div
               v-for="group in [
-                { title: 'Wersje launchera', rows: stats.versions },
-                { title: 'Systemy', rows: stats.os },
-                { title: 'Języki', rows: stats.locales },
-                { title: 'Loadery', rows: stats.loaders },
-                { title: 'Wersje Minecrafta', rows: stats.mcVersions },
-                { title: 'Używane funkcje', rows: stats.features }
+                { title: 'Launcher versions', rows: stats.versions },
+                { title: 'Operating systems', rows: stats.os },
+                { title: 'Languages', rows: stats.locales },
+                { title: 'Mod loaders', rows: stats.loaders },
+                { title: 'Minecraft versions', rows: stats.mcVersions },
+                { title: 'Feature usage', rows: stats.features }
               ]"
               :key="group.title"
               class="rounded-2xl border border-raised-line bg-raised p-5"
@@ -451,18 +451,18 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
         </template>
 
         <template v-else-if="tab === 'shares'">
-          <h2 class="mb-6 text-lg font-semibold tracking-tight">Paczki</h2>
+          <h2 class="mb-6 text-lg font-semibold tracking-tight">Shared packs</h2>
 
-          <div v-if="!stats?.shares" class="text-sm text-muted">Brak danych o udostępnieniach.</div>
+          <div v-if="!stats?.shares" class="text-sm text-muted">No shared pack data yet.</div>
 
           <template v-else>
             <div class="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <div
                 v-for="figure in [
-                  { label: 'Utworzone (30 dni)', value: num(stats.shares.overview.created30) },
-                  { label: 'Aktywne', value: num(stats.shares.overview.active) },
-                  { label: 'Pobrania (30 dni)', value: num(stats.shares.overview.downloads30) },
-                  { label: 'W magazynie', value: bytes(stats.shares.overview.storedBytes) }
+                  { label: 'Created in 30 days', value: num(stats.shares.overview.created30) },
+                  { label: 'Active', value: num(stats.shares.overview.active) },
+                  { label: 'Downloads in 30 days', value: num(stats.shares.overview.downloads30) },
+                  { label: 'Stored files', value: bytes(stats.shares.overview.storedBytes) }
                 ]"
                 :key="figure.label"
                 class="rounded-2xl border border-raised-line bg-raised p-4"
@@ -472,17 +472,17 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
               </div>
             </div>
 
-            <h3 class="mb-3 text-sm font-semibold">Ostatnie</h3>
+            <h3 class="mb-3 text-sm font-semibold">Recent</h3>
             <div class="overflow-x-auto rounded-2xl border border-raised-line bg-raised">
               <table class="w-full min-w-[620px] text-left text-xs">
                 <thead class="text-dimmed">
                   <tr class="border-b border-white/10">
-                    <th class="px-4 py-3 font-medium">Nazwa</th>
-                    <th class="px-4 py-3 font-medium">Wersja</th>
+                    <th class="px-4 py-3 font-medium">Name</th>
+                    <th class="px-4 py-3 font-medium">Version</th>
                     <th class="px-4 py-3 font-medium">Loader</th>
-                    <th class="px-4 py-3 text-right font-medium">Mody</th>
-                    <th class="px-4 py-3 text-right font-medium">Rozmiar</th>
-                    <th class="px-4 py-3 text-right font-medium">Pobrania</th>
+                    <th class="px-4 py-3 text-right font-medium">Mods</th>
+                    <th class="px-4 py-3 text-right font-medium">Size</th>
+                    <th class="px-4 py-3 text-right font-medium">Downloads</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -502,7 +502,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
 
                     <template v-else-if="tab === 'badges'">
           <div class="mb-6 flex items-center justify-between gap-3">
-            <h2 class="text-lg font-semibold tracking-tight">Odznaki</h2>
+            <h2 class="text-lg font-semibold tracking-tight">Badges</h2>
             <UButton
               size="xs"
               variant="ghost"
@@ -536,29 +536,29 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
                   <p class="text-[11px] text-dimmed">{{ rules.find(r => r.id === badge.rule)?.label ?? badge.rule }}</p>
                 </div>
 
-                <UButton size="xs" variant="ghost" color="neutral" icon="i-pixelarticons-pencil" aria-label="Edytuj" @click="editBadge(badge)" />
+                <UButton size="xs" variant="ghost" color="neutral" icon="i-pixelarticons-pencil" aria-label="Edit" @click="editBadge(badge)" />
                 <UButton
                   size="xs"
                   variant="ghost"
                   color="error"
                   icon="i-pixelarticons-trash"
-                  aria-label="Usuń"
+                  aria-label="Delete"
                   :loading="busy === `badge:${badge.slug}`"
                   @click="deleteBadge(badge.slug)"
                 />
               </div>
 
-              <p v-if="!badges.length" class="text-sm text-muted">Brak odznak. Dodaj pierwszą obok.</p>
+              <p v-if="!badges.length" class="text-sm text-muted">No badges yet. Create a badge.</p>
             </div>
 
             <div class="space-y-6">
               <div class="rounded-2xl border border-raised-line bg-raised p-5">
-                <h3 class="mb-4 text-sm font-semibold">{{ badgeEditing ? 'Edytuj odznakę' : 'Nowa odznaka' }}</h3>
+                <h3 class="mb-4 text-sm font-semibold">{{ badgeEditing ? 'Edit badge' : 'New badge' }}</h3>
 
                 <div class="space-y-2">
-                  <UInput v-model="badgeForm.slug" size="sm" class="w-full font-mono" placeholder="slug, np. og" :disabled="badgeEditing" />
-                  <UInput v-model="badgeForm.name" size="sm" class="w-full" placeholder="nazwa" />
-                  <UTextarea v-model="badgeForm.description" :rows="2" size="sm" class="w-full" placeholder="opis" />
+                  <UInput v-model="badgeForm.slug" size="sm" class="w-full font-mono" placeholder="Slug, for example og" :disabled="badgeEditing" />
+                  <UInput v-model="badgeForm.name" size="sm" class="w-full" placeholder="Name" />
+                  <UTextarea v-model="badgeForm.description" :rows="2" size="sm" class="w-full" placeholder="Description" />
                   <div class="flex items-center gap-3 rounded-xl border border-raised-line bg-raised p-2">
                     <img
                       v-if="badgeForm.image"
@@ -578,7 +578,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
                         icon="i-pixelarticons-upload"
                         :loading="busy === 'badge-image'"
                         :disabled="!badgeForm.slug"
-                        :label="badgeForm.image ? 'Zmień obrazek' : 'Wgraj obrazek'"
+                        :label="badgeForm.image ? 'Change image' : 'Upload image'"
                         @click="pickBadgeImage"
                       />
                       <p class="mt-1 text-[11px] text-dimmed">
@@ -592,7 +592,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
                       variant="ghost"
                       color="neutral"
                       icon="i-pixelarticons-close"
-                      aria-label="Usuń obrazek"
+                      aria-label="Remove image"
                       @click="badgeForm.image = ''"
                     />
                   </div>
@@ -619,7 +619,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
                     size="sm"
                     class="w-full font-mono"
                     :type="ruleDef.param === 'date' ? 'date' : ruleDef.param === 'number' ? 'number' : 'text'"
-                    placeholder="wartość warunku"
+                    placeholder="rule value"
                   />
                   <p v-if="ruleDef" class="text-[11px] text-dimmed">{{ ruleDef.hint }}</p>
 
@@ -629,26 +629,26 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
                       color="neutral"
                       :loading="busy === 'badge-save'"
                       :disabled="!badgeForm.slug || !badgeForm.name"
-                      label="Zapisz"
+                      label="Save"
                       @click="saveBadge"
                     />
-                    <UButton v-if="badgeEditing" size="sm" variant="ghost" color="neutral" label="Anuluj" @click="resetBadgeForm" />
+                    <UButton v-if="badgeEditing" size="sm" variant="ghost" color="neutral" label="Cancel" @click="resetBadgeForm" />
                   </div>
                 </div>
               </div>
 
               <div class="rounded-2xl border border-raised-line bg-raised p-5">
-                <h3 class="mb-4 text-sm font-semibold">Przyznaj ręcznie</h3>
+                <h3 class="mb-4 text-sm font-semibold">Award manually</h3>
 
                 <div class="space-y-2">
                   <USelect
                     v-model="manual.slug"
                     size="sm"
                     class="w-full"
-                    placeholder="wybierz odznakę"
+                    placeholder="Choose a badge"
                     :items="badges.map(b => ({ label: b.name, value: b.slug }))"
                   />
-                  <UInput v-model="manual.username" size="sm" class="w-full" placeholder="nazwa użytkownika" />
+                  <UInput v-model="manual.username" size="sm" class="w-full" placeholder="username" />
 
                   <div class="flex gap-2 pt-1">
                     <UButton
@@ -656,7 +656,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
                       color="neutral"
                       :loading="busy === 'badge-award'"
                       :disabled="!manual.slug || !manual.username"
-                      label="Przyznaj"
+                      label="Award"
                       @click="awardBadge(false)"
                     />
                     <UButton
@@ -664,7 +664,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
                       variant="ghost"
                       color="error"
                       :disabled="!manual.slug || !manual.username"
-                      label="Odbierz"
+                      label="Revoke"
                       @click="awardBadge(true)"
                     />
                   </div>
@@ -684,7 +684,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
 
           <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h2 class="text-lg font-semibold tracking-tight">
-              Użytkownicy
+              Users
               <span class="ml-1 text-sm font-normal text-dimmed">{{ num(usersTotal) }}</span>
             </h2>
             <UButton
@@ -693,7 +693,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
               size="sm"
               icon="i-pixelarticons-trash"
               :loading="busy === 'purge'"
-              label="Usuń konta testowe"
+              label="Delete test accounts"
               @click="purgeTest"
             />
           </div>
@@ -703,19 +703,19 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
             icon="i-pixelarticons-search"
             size="lg"
             class="mb-4 w-full max-w-sm"
-            placeholder="nick, e-mail albo konto Minecraft"
+            placeholder="Username, email or Minecraft account"
           />
 
           <div class="overflow-x-auto rounded-2xl border border-raised-line bg-raised">
             <table class="w-full min-w-[760px] text-left text-sm">
               <thead class="text-xs text-dimmed">
                 <tr class="border-b border-white/10">
-                  <th class="px-4 py-3 font-medium">Konto</th>
+                  <th class="px-4 py-3 font-medium">Account</th>
                   <th class="px-4 py-3 font-medium">Minecraft</th>
-                  <th class="px-4 py-3 font-medium">Rola</th>
-                  <th class="px-4 py-3 text-right font-medium">Znajomi</th>
-                  <th class="px-4 py-3 text-right font-medium">Paczki</th>
-                  <th class="px-4 py-3 font-medium">Dołączył</th>
+                  <th class="px-4 py-3 font-medium">Role</th>
+                  <th class="px-4 py-3 text-right font-medium">Friends</th>
+                  <th class="px-4 py-3 text-right font-medium">Shared packs</th>
+                  <th class="px-4 py-3 font-medium">Joined</th>
                   <th class="px-4 py-3"></th>
                 </tr>
               </thead>
@@ -723,8 +723,8 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
                 <tr v-for="user in users" :key="user.id" class="border-b border-white/5 last:border-0 align-middle">
                   <td class="px-4 py-3">
                     <div v-if="editing === user.id" class="flex flex-wrap gap-2">
-                      <UInput v-model="draft.name" size="sm" placeholder="nazwa" class="w-36" />
-                      <UInput v-model="draft.username" size="sm" placeholder="nick" class="w-32 font-mono" />
+                      <UInput v-model="draft.name" size="sm" placeholder="Name" class="w-36" />
+                      <UInput v-model="draft.username" size="sm" placeholder="Username" class="w-32 font-mono" />
                     </div>
 
                     <div v-else class="flex items-center gap-3">
@@ -785,13 +785,13 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
                   <td class="px-4 py-3">
                     <div class="flex justify-end gap-1">
                       <template v-if="editing === user.id">
-                        <UButton size="xs" color="neutral" :loading="busy === `user:${user.id}`" label="Zapisz" @click="saveUser(user)" />
-                        <UButton size="xs" variant="ghost" color="neutral" label="Anuluj" @click="editing = null" />
+                        <UButton size="xs" color="neutral" :loading="busy === `user:${user.id}`" label="Save" @click="saveUser(user)" />
+                        <UButton size="xs" variant="ghost" color="neutral" label="Cancel" @click="editing = null" />
                       </template>
 
                       <template v-else-if="confirmDelete === user.id">
-                        <UButton size="xs" color="error" :loading="busy === `user:${user.id}`" label="Na pewno" @click="deleteUser(user)" />
-                        <UButton size="xs" variant="ghost" color="neutral" label="Nie" @click="confirmDelete = null" />
+                        <UButton size="xs" color="error" :loading="busy === `user:${user.id}`" label="Confirm deletion" @click="deleteUser(user)" />
+                        <UButton size="xs" variant="ghost" color="neutral" label="Cancel" @click="confirmDelete = null" />
                       </template>
 
                       <template v-else>
@@ -803,18 +803,18 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
                           variant="ghost"
                           color="neutral"
                           icon="i-pixelarticons-external-link"
-                          aria-label="Profil publiczny"
-                          title="Profil publiczny"
+                          aria-label="Public profile"
+                          title="Public profile"
                           target="_blank"
                           :to="localePath(`/u/${user.username}`)"
                         />
-                        <UButton size="xs" variant="ghost" color="neutral" icon="i-pixelarticons-pencil" aria-label="Edytuj" @click="startEdit(user)" />
+                        <UButton size="xs" variant="ghost" color="neutral" icon="i-pixelarticons-pencil" aria-label="Edit" @click="startEdit(user)" />
                         <UButton
                           size="xs"
                           variant="ghost"
                           :color="user.banned ? 'success' : 'warning'"
                           :icon="user.banned ? 'i-pixelarticons-contact' : 'i-pixelarticons-cancel'"
-                          :aria-label="user.banned ? 'Odblokuj' : 'Zablokuj'"
+                          :aria-label="user.banned ? 'Unban' : 'Ban'"
                           :loading="busy === `user:${user.id}`"
                           @click="toggleBan(user)"
                         />
@@ -823,7 +823,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
                           variant="ghost"
                           color="error"
                           icon="i-pixelarticons-trash"
-                          aria-label="Usuń"
+                          aria-label="Delete"
                           @click="confirmDelete = user.id"
                         />
                       </template>
@@ -833,7 +833,7 @@ useSeoMeta({ title: () => 'Panel', robots: 'noindex, nofollow' })
               </tbody>
             </table>
 
-            <p v-if="!users.length" class="px-4 py-8 text-center text-sm text-muted">Brak wyników.</p>
+            <p v-if="!users.length" class="px-4 py-8 text-center text-sm text-muted">No results found.</p>
           </div>
         </template>
     </UiPanel>

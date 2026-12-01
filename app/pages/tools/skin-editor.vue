@@ -379,7 +379,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -397,7 +397,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
     </div>
 
     <section class="container mx-auto px-4 pb-24">
-      <div class="mb-4 flex flex-wrap items-center gap-2 rounded-3xl border border-zinc-600/50 bg-black/30 p-3 backdrop-blur-sm">
+      <div class="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-zinc-600/50 bg-panel p-3 ">
         <div class="flex gap-1">
           <UTooltip v-for="item in TOOLS_LIST" :key="item.id" :text="t(`skinEditor.tools.${item.id}`)">
             <UButton
@@ -522,7 +522,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
       </div>
 
       <div class="grid gap-4 lg:grid-cols-2">
-        <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-4 backdrop-blur-sm">
+        <div class="rounded-xl border border-zinc-600/50 bg-panel p-4 ">
           <div class="mb-3 flex items-center justify-between">
             <span class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('skinEditor.texture') }}</span>
             <USwitch v-model="grid2d" size="sm" :label="t('skinEditor.grid')" />
@@ -541,7 +541,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
           </div>
         </div>
 
-        <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-4 backdrop-blur-sm">
+        <div class="rounded-xl border border-zinc-600/50 bg-panel p-4 ">
           <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('skinEditor.model') }}</span>
             <div class="flex flex-wrap items-center gap-3">
@@ -584,7 +584,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
       <UAccordion
         :items="faq"
         :ui="{
-          item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+          item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
           trigger: 'py-4 cursor-pointer',
           body: 'pb-4 text-muted text-sm/relaxed'
         }"

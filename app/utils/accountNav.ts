@@ -14,10 +14,13 @@ export interface AccountEntry {
   /** A function when the address is built from the username. */
   path: string | ((username: string) => string)
   catalog?: boolean
+  creator?: boolean
 }
 
 export const ACCOUNT_ENTRIES: AccountEntry[] = [
   { id: 'profile', icon: 'i-pixelarticons-user', label: 'nav.account.profile', path: name => `/u/${name}` },
+  { id: 'decorations', icon: 'i-pixelarticons-sparkles', label: 'nav.account.decorations', path: '/dashboard/decorations', catalog: true },
+  { id: 'creator', icon: 'i-pixelarticons-upload', label: 'nav.account.creator', path: '/dashboard/publish-decoration', catalog: true, creator: true },
   { id: 'notifications', icon: 'i-pixelarticons-bell', label: 'nav.account.notifications', path: '/dashboard/notifications' },
   { id: 'projects', icon: 'i-pixelarticons-package', label: 'nav.account.projects', path: '/dashboard/projects', catalog: true },
   { id: 'collections', icon: 'i-pixelarticons-bookmark', label: 'nav.account.collections', path: '/dashboard/collections', catalog: true },
@@ -32,6 +35,7 @@ export interface AccountViewer {
   username?: string | null
   /** Whether catalog routes answer for this viewer. See server/utils/catalog-gate.ts. */
   catalogVisible: boolean
+  canPublishDecorations?: boolean
 }
 
 /**
@@ -49,6 +53,7 @@ export function accountEntries(viewer: AccountViewer): Array<AccountEntry & { pa
   return ACCOUNT_ENTRIES
     .filter(entry => typeof entry.path === 'string' || Boolean(name))
     .filter(entry => !entry.catalog || viewer.catalogVisible)
+    .filter(entry => !entry.creator || viewer.canPublishDecorations)
     .map(entry => ({
       ...entry,
       path: typeof entry.path === 'function' ? entry.path(name!) : entry.path,

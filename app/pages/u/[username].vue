@@ -7,6 +7,7 @@ const localePath = useLocalePath()
 const { t, locale } = useI18n()
 const toast = useToast()
 const session = useAuthSession()
+const decorationsVisible = computed(() => useCatalogOpen() || isStaff(session.value.data?.user as { role?: string } | undefined))
 const { count } = useCatalogFormat()
 
 type Status = 'online' | 'offline' | 'in_game' | 'dnd'
@@ -370,6 +371,7 @@ useSchemaOrg(computed(() => (data.value
           </div>
 
           <div class="flex flex-1 basis-52 flex-col justify-end gap-3">
+            <UButton v-if="data.isOwner && decorationsVisible" :to="localePath('/dashboard/decorations')" color="neutral" variant="subtle" icon="i-pixelarticons-sparkles" label="Customize decorations" class="self-start" />
             <div class="grid grid-cols-2 gap-3">
               <UiStat
                 v-for="figure in KEY_FIGURES"

@@ -220,7 +220,7 @@ onMounted(search)
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -237,7 +237,7 @@ onMounted(search)
       </section>
 
       <section class="container mx-auto px-4 pb-16">
-        <div class="mb-4 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="mb-4 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <form class="flex flex-wrap items-center gap-3" @submit.prevent="search">
             <UInput
               v-model="query"
@@ -263,7 +263,7 @@ onMounted(search)
         </div>
 
         <div class="grid gap-4 lg:grid-cols-[1fr_360px] lg:items-start">
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
             <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('skinStealer.render') }}</div>
               <USwitch v-model="spin" size="xs" :label="t('skinStealer.spin')" :ui="{ label: 'text-xs text-muted' }" />
@@ -283,7 +283,7 @@ onMounted(search)
             <p class="mt-3 text-xs text-dimmed">{{ t('skinStealer.renderHint') }}</p>
           </div>
 
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
             <div class="mb-3 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('skinStealer.texture') }}</div>
 
             <div class="grid place-items-center rounded-2xl bg-[#101010] p-4 [background-image:repeating-conic-gradient(#181818_0_25%,transparent_0_50%)] [background-size:16px_16px]">
@@ -300,7 +300,7 @@ onMounted(search)
           </div>
         </div>
 
-        <div class="mt-4 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="mt-4 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('skinStealer.capes') }}</div>
             <UButton
@@ -323,7 +323,7 @@ onMounted(search)
               v-for="cape in allCapes"
               :key="cape.key"
               class="rounded-2xl border p-3 transition-colors"
-              :class="activeCape === cape.key ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-black/30'"
+              :class="activeCape === cape.key ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-panel'"
             >
               <button
                 type="button"
@@ -380,7 +380,7 @@ onMounted(search)
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

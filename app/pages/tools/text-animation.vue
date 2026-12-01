@@ -94,7 +94,7 @@ const faq = computed(() => (tm('anim.faq') as unknown[]).map((x, i) => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -111,7 +111,7 @@ const faq = computed(() => (tm('anim.faq') as unknown[]).map((x, i) => ({
       </section>
 
       <section class="container mx-auto px-4 pb-16">
-        <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
             <div class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('colorCodes.previewLabel') }}</div>
             <div class="flex items-center gap-4">
@@ -166,7 +166,7 @@ const faq = computed(() => (tm('anim.faq') as unknown[]).map((x, i) => ({
         </div>
 
         <div class="mt-4 grid gap-4 lg:grid-cols-2">
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
             <label class="mb-2 block text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('gradient.textLabel') }}</label>
             <UInput v-model="text" size="lg" class="w-full" :placeholder="t('gradient.textPh')" />
 
@@ -237,7 +237,7 @@ const faq = computed(() => (tm('anim.faq') as unknown[]).map((x, i) => ({
             </div>
           </div>
 
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
             <div class="mb-2 flex items-center justify-between gap-4">
               <label class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('anim.template') }}</label>
               <UButton
@@ -254,7 +254,7 @@ const faq = computed(() => (tm('anim.faq') as unknown[]).map((x, i) => ({
               v-model="template"
               rows="6"
               spellcheck="false"
-              class="w-full resize-y rounded-xl border border-white/10 bg-black/40 p-3 font-mono text-xs outline-none transition-colors focus:border-zinc-500"
+              class="w-full resize-y rounded-xl border border-white/10 bg-panel p-3 font-mono text-xs outline-none transition-colors focus:border-zinc-500"
             />
 
             <div class="mt-3 flex flex-col gap-1 text-xs text-dimmed">
@@ -265,7 +265,7 @@ const faq = computed(() => (tm('anim.faq') as unknown[]).map((x, i) => ({
           </div>
         </div>
 
-        <div class="mt-4 rounded-3xl border border-zinc-600/50 bg-black/30 p-5 backdrop-blur-sm">
+        <div class="mt-4 rounded-xl border border-zinc-600/50 bg-panel p-5 ">
           <div class="mb-3 flex flex-wrap items-center justify-between gap-4">
             <div class="text-sm font-medium">{{ t('anim.output') }}</div>
             <div class="flex items-center gap-4">
@@ -273,7 +273,7 @@ const faq = computed(() => (tm('anim.faq') as unknown[]).map((x, i) => ({
               <UButton icon="i-pixelarticons-copy" size="xs" variant="ghost" color="neutral" :label="t('colorCodes.copy')" @click="copy(output)" />
             </div>
           </div>
-          <pre class="max-h-96 overflow-auto whitespace-pre rounded-2xl bg-black/40 p-4 font-mono text-xs text-muted">{{ output }}</pre>
+          <pre class="max-h-96 overflow-auto whitespace-pre rounded-2xl bg-panel p-4 font-mono text-xs text-muted">{{ output }}</pre>
         </div>
       </section>
 
@@ -292,7 +292,7 @@ const faq = computed(() => (tm('anim.faq') as unknown[]).map((x, i) => ({
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

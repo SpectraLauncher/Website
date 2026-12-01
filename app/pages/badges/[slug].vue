@@ -66,7 +66,7 @@ useSchemaOrg(computed(() => (data.value
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
 
       <section class="container mx-auto max-w-4xl px-4 pb-24 pt-40">
         <NuxtLink :to="localePath('/badges')" class="group mb-6 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-default">
@@ -75,14 +75,14 @@ useSchemaOrg(computed(() => (data.value
         </NuxtLink>
 
         <template v-if="error || !data">
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-10 text-center backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-10 text-center ">
             <UIcon name="i-pixelarticons-trophy" class="size-8 text-muted" />
             <h1 class="mt-4 text-2xl font-semibold tracking-tight">{{ t('badges.notFound') }}</h1>
           </div>
         </template>
 
         <template v-else>
-          <div class="mb-4 flex flex-wrap items-center gap-6 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+          <div class="mb-4 flex flex-wrap items-center gap-6 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
             <img
               v-if="data.badge.image"
               :src="data.badge.image"
@@ -102,7 +102,7 @@ useSchemaOrg(computed(() => (data.value
             </div>
           </div>
 
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
             <h2 class="mb-4 text-sm font-semibold">{{ t('badges.holdersTitle') }}</h2>
 
             <div v-if="data.holders.length" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">

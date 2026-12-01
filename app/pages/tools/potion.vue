@@ -99,7 +99,7 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -117,7 +117,7 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
 
       <section class="container mx-auto px-4 pb-16">
         <div class="grid gap-4 lg:grid-cols-[340px_1fr]">
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-5 backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-5 ">
             <div class="mb-3 flex flex-wrap gap-1.5">
               <UButton
                 size="xs"
@@ -151,7 +151,7 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
                 :key="p.key"
                 type="button"
                 class="flex cursor-pointer items-center gap-3 rounded-2xl border p-2.5 text-left transition-colors"
-                :class="p.key === selectedKey ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-black/30 hover:border-zinc-500'"
+                :class="p.key === selectedKey ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-panel hover:border-zinc-500'"
                 @click="selectedKey = p.key"
               >
                 <ToolsPotionBottle :potion-key="p.key" :color="p.color" :size="34" />
@@ -170,7 +170,7 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
           </div>
 
           <div class="flex flex-col gap-4">
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-6 flex items-center gap-4">
                 <ToolsPotionBottle :potion-key="potion.key" :color="potion.color" :size="56" />
                 <div>
@@ -181,7 +181,7 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
 
               <div class="mb-2 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('potion.brewing') }}</div>
 
-              <p v-if="!potion.brew" class="mb-6 rounded-2xl border border-white/10 bg-black/40 p-4 text-sm text-muted">
+              <p v-if="!potion.brew" class="mb-6 rounded-2xl border border-white/10 bg-panel p-4 text-sm text-muted">
                 {{ t('potion.notBrewable') }}
               </p>
 
@@ -193,7 +193,7 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
                     {{ t(`potion.ingredients.${step.ingredient}`) }}
                     <UIcon name="i-pixelarticons-chevron-right" class="size-3.5 text-dimmed" />
                   </span>
-                  <span class="flex items-center gap-1.5 rounded-xl border border-white/10 bg-black/40 px-2.5 py-1.5">
+                  <span class="flex items-center gap-1.5 rounded-xl border border-white/10 bg-panel px-2.5 py-1.5">
                     <ToolsPotionBottle :potion-key="step.potion" :color="potionByKey(step.potion)?.color || '#385DC6'" :size="26" />
                     <span class="text-xs">{{ t(`potion.names.${step.potion}`) }}</span>
                   </span>
@@ -216,7 +216,7 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
                   :key="v"
                   type="button"
                   class="cursor-pointer rounded-2xl border p-3 text-left transition-colors"
-                  :class="v === variant ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-black/30 hover:border-zinc-500'"
+                  :class="v === variant ? 'border-zinc-400 bg-white/5' : 'border-white/10 bg-panel hover:border-zinc-500'"
                   @click="variant = v"
                 >
                   <span class="block text-sm font-medium">{{ t(`potion.variants.${v}`) }}</span>
@@ -239,7 +239,7 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
               </p>
             </div>
 
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('potion.give') }}</div>
                 <div class="flex flex-wrap items-center gap-3">
@@ -255,7 +255,7 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
               </div>
 
               <div class="flex flex-col gap-3">
-                <div v-for="cmd in commands" :key="cmd.item" class="rounded-2xl border border-white/10 bg-black/40 p-4">
+                <div v-for="cmd in commands" :key="cmd.item" class="rounded-2xl border border-white/10 bg-panel p-4">
                   <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                       <UIcon :name="ITEM_ICONS[cmd.item]" class="size-4 text-dimmed" />
@@ -309,7 +309,7 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

@@ -93,7 +93,7 @@ const tips = computed(() => (tm('tellraw.tips') as unknown[]).map(x => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -110,7 +110,7 @@ const tips = computed(() => (tm('tellraw.tips') as unknown[]).map(x => ({
       </section>
 
       <section class="container mx-auto px-4 pb-16">
-        <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <div class="mb-4 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('colorCodes.previewLabel') }}</div>
 
           <div class="mc-font relative overflow-hidden rounded-2xl bg-[#101010]">
@@ -196,7 +196,7 @@ const tips = computed(() => (tm('tellraw.tips') as unknown[]).map(x => ({
           </div>
         </div>
 
-        <div class="mt-4 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="mt-4 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <div class="mb-4 flex items-center justify-between gap-4">
             <div class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('tellraw.segments') }}</div>
             <UButton
@@ -213,7 +213,7 @@ const tips = computed(() => (tm('tellraw.tips') as unknown[]).map(x => ({
             <div
               v-for="(seg, i) in segments"
               :key="i"
-              class="rounded-2xl border border-white/10 bg-black/40"
+              class="rounded-2xl border border-white/10 bg-panel"
             >
               <div class="flex items-center gap-2 p-3">
                 <button
@@ -339,21 +339,21 @@ const tips = computed(() => (tm('tellraw.tips') as unknown[]).map(x => ({
         </div>
 
         <div class="mt-4 grid gap-4 lg:grid-cols-2">
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-5 backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-5 ">
             <div class="mb-3 flex items-center justify-between gap-4">
               <div class="text-sm font-medium">{{ t('tellraw.commandOut') }}</div>
               <UButton icon="i-pixelarticons-copy" size="xs" variant="ghost" color="neutral" :label="t('colorCodes.copy')" @click="copy(command)" />
             </div>
-            <pre class="overflow-x-auto whitespace-pre-wrap break-all rounded-2xl bg-black/40 p-3 font-mono text-xs text-muted">{{ command || '—' }}</pre>
+            <pre class="overflow-x-auto whitespace-pre-wrap break-all rounded-2xl bg-panel p-3 font-mono text-xs text-muted">{{ command || '—' }}</pre>
           </div>
 
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-5 backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-5 ">
             <div class="mb-3 flex items-center justify-between gap-4">
               <div class="text-sm font-medium">{{ t('tellraw.jsonOut') }}</div>
               <UButton icon="i-pixelarticons-copy" size="xs" variant="ghost" color="neutral" :label="t('colorCodes.copy')" @click="copy(jsonOnly)" />
             </div>
             <div class="mb-2 text-xs text-dimmed">{{ t('tellraw.jsonHint') }}</div>
-            <pre class="overflow-x-auto whitespace-pre-wrap break-all rounded-2xl bg-black/40 p-3 font-mono text-xs text-muted">{{ jsonOnly }}</pre>
+            <pre class="overflow-x-auto whitespace-pre-wrap break-all rounded-2xl bg-panel p-3 font-mono text-xs text-muted">{{ jsonOnly }}</pre>
           </div>
         </div>
       </section>
@@ -373,7 +373,7 @@ const tips = computed(() => (tm('tellraw.tips') as unknown[]).map(x => ({
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

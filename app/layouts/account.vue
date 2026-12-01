@@ -23,8 +23,8 @@ const avatar = computed(() => initialsAvatar(name.value))
 </script>
 
 <template>
-  <UiPageShell width="max-w-6xl">
-    <div class="grid gap-4 lg:grid-cols-[240px_1fr] lg:items-start">
+  <UiPageShell width="max-w-[1480px]" class="account-workspace">
+    <div class="grid gap-7 lg:grid-cols-[228px_1fr] lg:items-start lg:gap-9">
       <UiSideNav :model-value="current" :items="items">
         <template #header>
           <div class="flex items-center gap-3 px-1.5 py-1">

@@ -56,7 +56,8 @@ describe('nawigacja panelu', () => {
     // one page, two sections: ?kind is what tells them apart
     expect(adminNavCurrent('/admin/posts')).toBe('posts')
     expect(adminNavCurrent('/admin/posts', { kind: 'newsletter' })).toBe('newsletter')
-    expect(adminNavCurrent('/admin')).toBe('')
+    expect(adminNavCurrent('/admin')).toBe('overview')
+    expect(adminNavCurrent('/admin', { tab: 'telemetry' })).toBe('telemetry')
   })
 
   it('moderator widzi tylko to, co moze otworzyc', () => {

@@ -76,7 +76,7 @@ const faq = computed(() => (tm('coords.faq') as unknown[]).map((x, i) => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -93,7 +93,7 @@ const faq = computed(() => (tm('coords.faq') as unknown[]).map((x, i) => ({
       </section>
 
       <section class="container mx-auto px-4 pb-16">
-        <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <div class="mb-5 flex items-center justify-between gap-4">
             <div class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('coords.convertTitle') }}</div>
             <UButton
@@ -125,7 +125,7 @@ const faq = computed(() => (tm('coords.faq') as unknown[]).map((x, i) => ({
             </div>
 
             <div class="grid place-items-center">
-              <div class="rounded-full border border-white/10 bg-black/40 p-3">
+              <div class="rounded-full border border-white/10 bg-panel p-3">
                 <UIcon
                   name="i-pixelarticons-arrow-right"
                   class="size-5 text-dimmed transition-transform duration-300"
@@ -159,7 +159,7 @@ const faq = computed(() => (tm('coords.faq') as unknown[]).map((x, i) => ({
           </div>
 
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
-            <div v-for="cmd in [{ k: 'overworld', v: tpOverworld }, { k: 'nether', v: tpNether }]" :key="cmd.k" class="rounded-2xl border border-white/10 bg-black/40 p-4">
+            <div v-for="cmd in [{ k: 'overworld', v: tpOverworld }, { k: 'nether', v: tpNether }]" :key="cmd.k" class="rounded-2xl border border-white/10 bg-panel p-4">
               <div class="mb-2 flex items-center justify-between gap-3">
                 <span class="text-xs text-dimmed">{{ t(`coords.${cmd.k}`) }}</span>
                 <UButton icon="i-pixelarticons-copy" size="xs" variant="ghost" color="neutral" :label="t('colorCodes.copy')" @click="copy(cmd.v)" />
@@ -170,7 +170,7 @@ const faq = computed(() => (tm('coords.faq') as unknown[]).map((x, i) => ({
         </div>
 
         <div class="mt-4 grid gap-4 lg:grid-cols-2">
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
             <div class="mb-5 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('coords.distanceTitle') }}</div>
 
             <div class="grid gap-4 sm:grid-cols-2">
@@ -196,14 +196,14 @@ const faq = computed(() => (tm('coords.faq') as unknown[]).map((x, i) => ({
                 { label: 'ΔX', value: dist.dx },
                 { label: 'ΔY', value: dist.dy },
                 { label: 'ΔZ', value: dist.dz }
-              ]" :key="d.label" class="rounded-2xl border border-white/10 bg-black/40 p-3">
+              ]" :key="d.label" class="rounded-2xl border border-white/10 bg-panel p-3">
                 <div class="text-[10px] uppercase tracking-[0.12em] text-dimmed">{{ d.label }}</div>
                 <div class="font-mono" :class="d.accent ? 'text-lg' : 'text-sm text-muted'">{{ d.value }}</div>
               </div>
             </div>
           </div>
 
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
             <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('coords.chunkTitle') }}</div>
               <div class="flex gap-1.5">
@@ -225,7 +225,7 @@ const faq = computed(() => (tm('coords.faq') as unknown[]).map((x, i) => ({
                 { label: t('coords.inChunk'), value: `${chunk.inChunkX}, ${chunk.inChunkZ}` },
                 { label: t('coords.chunkCorner'), value: `${chunk.chunkMinX}, ${chunk.chunkMinZ}` },
                 { label: t('coords.region'), value: `${chunk.regionX}, ${chunk.regionZ}` }
-              ]" :key="row.label" class="rounded-2xl border border-white/10 bg-black/40 p-3">
+              ]" :key="row.label" class="rounded-2xl border border-white/10 bg-panel p-3">
                 <div class="text-[10px] uppercase tracking-[0.12em] text-dimmed">{{ row.label }}</div>
                 <div class="font-mono text-sm">{{ row.value }}</div>
               </div>
@@ -233,7 +233,7 @@ const faq = computed(() => (tm('coords.faq') as unknown[]).map((x, i) => ({
 
             <button
               type="button"
-              class="mt-3 w-full cursor-pointer rounded-2xl border border-white/10 bg-black/40 p-3 text-left transition-colors hover:border-zinc-500"
+              class="mt-3 w-full cursor-pointer rounded-2xl border border-white/10 bg-panel p-3 text-left transition-colors hover:border-zinc-500"
               @click="copy(chunk.regionFile)"
             >
               <div class="text-[10px] uppercase tracking-[0.12em] text-dimmed">{{ t('coords.regionFile') }}</div>
@@ -258,7 +258,7 @@ const faq = computed(() => (tm('coords.faq') as unknown[]).map((x, i) => ({
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

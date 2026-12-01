@@ -61,7 +61,7 @@ const faq = computed(() => (tm('unicode.faq') as unknown[]).map((x, i) => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -117,7 +117,7 @@ const faq = computed(() => (tm('unicode.faq') as unknown[]).map((x, i) => ({
             v-for="s in POPULAR"
             :key="s"
             type="button"
-            class="group cursor-pointer rounded-xl border border-zinc-600/50 bg-black/30 py-4 backdrop-blur-sm transition-colors hover:border-zinc-500"
+            class="group cursor-pointer rounded-xl border border-zinc-600/50 bg-panel py-4  transition-colors hover:border-zinc-500"
             :title="codePoint(s)"
             @click="copy(s)"
           >
@@ -129,7 +129,7 @@ const faq = computed(() => (tm('unicode.faq') as unknown[]).map((x, i) => ({
       <section class="container mx-auto px-4 pb-16">
         <h2 v-reveal class="mb-5 text-2xl font-semibold tracking-tight">{{ t('unicode.allTitle') }}</h2>
 
-        <div v-if="!groups.length" class="rounded-3xl border border-zinc-600/50 bg-black/30 py-20 text-center backdrop-blur-sm">
+        <div v-if="!groups.length" class="rounded-xl border border-zinc-600/50 bg-panel py-20 text-center ">
           <UIcon name="i-pixelarticons-search" class="mx-auto mb-3 size-8 text-dimmed" />
           <p class="text-muted">{{ t('toolsPage.empty') }}</p>
         </div>
@@ -148,7 +148,7 @@ const faq = computed(() => (tm('unicode.faq') as unknown[]).map((x, i) => ({
                 v-for="s in g.symbols"
                 :key="s"
                 type="button"
-                class="cursor-pointer rounded-xl border border-zinc-600/50 bg-black/30 py-3 backdrop-blur-sm transition-colors hover:border-zinc-500"
+                class="cursor-pointer rounded-xl border border-zinc-600/50 bg-panel py-3  transition-colors hover:border-zinc-500"
                 :title="codePoint(s)"
                 @click="copy(s)"
               >
@@ -175,7 +175,7 @@ const faq = computed(() => (tm('unicode.faq') as unknown[]).map((x, i) => ({
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

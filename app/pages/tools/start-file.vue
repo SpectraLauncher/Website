@@ -81,7 +81,7 @@ const faq = computed(() => (tm('startFile.faq') as unknown[]).map((x, i) => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -100,7 +100,7 @@ const faq = computed(() => (tm('startFile.faq') as unknown[]).map((x, i) => ({
       <section class="container mx-auto px-4 pb-16">
         <div class="grid gap-4 lg:grid-cols-[360px_1fr]">
           <div class="flex flex-col gap-4">
-            <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+            <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <label class="mb-2 block text-[10px] uppercase tracking-[0.12em] text-dimmed">{{ t('startFile.jar') }}</label>
               <UInput v-model="jar" class="w-full font-mono" placeholder="server.jar" />
 
@@ -135,7 +135,7 @@ const faq = computed(() => (tm('startFile.faq') as unknown[]).map((x, i) => ({
                           <USlider v-model="mods" :min="0" :max="MAX_MODS" :step="5" />
                         </div>
 
-                        <div class="mb-4 rounded-xl border border-white/10 bg-black/40 p-3">
+                        <div class="mb-4 rounded-xl border border-white/10 bg-panel p-3">
                           <div class="text-[10px] uppercase tracking-[0.12em] text-dimmed">{{ t('startFile.suggested') }}</div>
                           <div class="font-mono text-2xl">{{ estimate }} GB</div>
                         </div>
@@ -236,7 +236,7 @@ const faq = computed(() => (tm('startFile.faq') as unknown[]).map((x, i) => ({
             </div>
           </div>
 
-          <div class="rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2">
                 <UIcon name="i-pixelarticons-script" class="size-4 text-dimmed" />
@@ -255,7 +255,7 @@ const faq = computed(() => (tm('startFile.faq') as unknown[]).map((x, i) => ({
                 { label: t('startFile.heap'), value: `${opts.ramGb} GB` },
                 { label: t('startFile.flagCount'), value: flagsFor(preset, vector, java).length },
                 { label: t('startFile.file'), value: fileName }
-              ]" :key="row.label" class="rounded-2xl border border-white/10 bg-black/40 p-3">
+              ]" :key="row.label" class="rounded-2xl border border-white/10 bg-panel p-3">
                 <div class="text-[10px] uppercase tracking-[0.12em] text-dimmed">{{ row.label }}</div>
                 <div class="font-mono text-sm">{{ row.value }}</div>
               </div>
@@ -279,7 +279,7 @@ const faq = computed(() => (tm('startFile.faq') as unknown[]).map((x, i) => ({
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

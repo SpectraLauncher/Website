@@ -53,7 +53,7 @@ useSchemaOrg(computed(() => [
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
 
       <section class="container mx-auto px-4 pb-16 pt-40">
         <h1 class="mb-3 text-5xl font-semibold tracking-tight">{{ t('badges.title') }}</h1>
@@ -67,7 +67,7 @@ useSchemaOrg(computed(() => [
           v-for="badge in badges"
           :key="badge.slug"
           :to="localePath(`/badges/${badge.slug}`)"
-          class="flex gap-4 rounded-3xl border border-zinc-600/50 bg-black/30 p-5 backdrop-blur-sm transition-colors hover:border-zinc-400"
+          class="flex gap-4 rounded-xl border border-zinc-600/50 bg-panel p-5  transition-colors hover:border-zinc-400"
         >
           <img
             v-if="badge.image"

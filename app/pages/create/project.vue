@@ -62,7 +62,7 @@ onMounted(async () => {
   catch { organizations.value = [] }
 })
 
-const typeOptions = computed(() => ACTIVE_TYPES.map(value => ({ value, label: t(`catalog.admin.types.${value}`) })))
+const typeOptions = computed(() => ACTIVE_TYPES.filter(value => value !== 'cosmetic').map(value => ({ value, label: t(`catalog.admin.types.${value}`) })))
 const ownerOptions = computed(() => [
   { value: 'me', label: t('create.project.ownerSelf') },
   ...organizations.value.map(org => ({ value: org.id, label: org.name })),

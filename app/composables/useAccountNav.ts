@@ -15,15 +15,31 @@ export function useAccountNav() {
   // both — the value arrives as a string when the deployment sets it, and a
   // strict comparison quietly hides the whole catalog half of the menu.
   const catalogVisible = computed(() => {
-    const flag = useRuntimeConfig().public.catalogPublic
+    const flag: unknown = useRuntimeConfig().public.catalogPublic
     return flag === true || flag === 'true' || canModerate(user.value)
   })
+
+  const wardrobeAccess = ref<{ canPublish: boolean }>()
+  let generation = 0
+  watch(() => [user.value?.username, catalogVisible.value], async () => {
+    const current = ++generation
+    wardrobeAccess.value = undefined
+    if (import.meta.server || !user.value || !catalogVisible.value) return
+    try {
+      const response = await fetch('/api/catalog/decorations/wardrobe', { credentials: 'same-origin' })
+      if (!response.ok) return
+      const access = await response.json()
+      if (current === generation) wardrobeAccess.value = { canPublish: access.canPublish === true }
+    } catch {}
+  }, { immediate: true })
+  onScopeDispose(() => { generation++ })
 
   return computed<SideNavItem[]>(() =>
     accountEntries({
       signedIn: Boolean(user.value),
       username: user.value?.username,
       catalogVisible: catalogVisible.value,
+      canPublishDecorations: isAdmin(user.value) || wardrobeAccess.value?.canPublish === true,
     }).map(entry => ({
       id: entry.id,
       icon: entry.icon,

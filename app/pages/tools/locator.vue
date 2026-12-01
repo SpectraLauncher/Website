@@ -79,7 +79,7 @@ const faq = computed(() => (tm('locator.faq') as unknown[]).map((x, i) => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
         :style="`background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -119,7 +119,7 @@ const faq = computed(() => (tm('locator.faq') as unknown[]).map((x, i) => ({
           <div
             v-for="row in rows"
             :key="row.uuid"
-            class="flex flex-wrap items-center gap-5 rounded-3xl border border-zinc-600/50 bg-black/30 p-5 backdrop-blur-sm"
+            class="flex flex-wrap items-center gap-5 rounded-xl border border-zinc-600/50 bg-panel p-5 "
           >
             <img
               :src="`https://mc-heads.net/avatar/${row.uuid}/80`"
@@ -176,7 +176,7 @@ const faq = computed(() => (tm('locator.faq') as unknown[]).map((x, i) => ({
           </div>
         </div>
 
-        <div v-if="rows.length > 1" class="mt-5 rounded-3xl border border-zinc-600/50 bg-black/30 p-5 backdrop-blur-sm">
+        <div v-if="rows.length > 1" class="mt-5 rounded-xl border border-zinc-600/50 bg-panel p-5 ">
           <div class="mb-3 text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('locator.clashTitle') }}</div>
           <p v-if="!clashes.length" class="text-sm text-muted">{{ t('locator.clashNone') }}</p>
           <div v-for="(group, i) in clashes" v-else :key="i" class="flex items-center gap-3 text-sm">
@@ -190,7 +190,7 @@ const faq = computed(() => (tm('locator.faq') as unknown[]).map((x, i) => ({
         <h2 v-reveal class="mb-2 text-2xl font-semibold tracking-tight">{{ t('locator.pickerTitle') }}</h2>
         <p v-reveal class="mb-5 max-w-[62ch] text-muted">{{ t('locator.pickerSub') }}</p>
 
-        <div class="flex flex-wrap items-center gap-6 rounded-3xl border border-zinc-600/50 bg-black/30 p-6 backdrop-blur-sm">
+        <div class="flex flex-wrap items-center gap-6 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
           <input v-model="picked" type="color" class="size-16 cursor-pointer rounded-xl border border-white/10 bg-transparent">
 
           <div class="flex items-center gap-4">
@@ -228,7 +228,7 @@ const faq = computed(() => (tm('locator.faq') as unknown[]).map((x, i) => ({
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"

@@ -31,7 +31,7 @@ const faq = computed(() => (tm('colorCodes.faq') as unknown[]).map((f, i) => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
       <div
         class="pointer-events-none absolute -z-10 size-[420px] rounded-full opacity-25 blur-3xl"
         :style="`top: 60px; left: 50%; transform: translateX(-50%); background: hsl(${tool.glow} 90% 55% / 0.4)`"
@@ -53,7 +53,7 @@ const faq = computed(() => (tm('colorCodes.faq') as unknown[]).map((f, i) => ({
           <div
             v-for="c in MC_COLORS"
             :key="c.code"
-            class="group flex items-center gap-3 rounded-2xl border border-zinc-600/50 bg-black/30 p-3 backdrop-blur-sm transition-colors hover:border-zinc-500"
+            class="group flex items-center gap-3 rounded-2xl border border-zinc-600/50 bg-panel p-3  transition-colors hover:border-zinc-500"
           >
             <div class="size-11 shrink-0 rounded-xl border border-white/10" :style="{ background: c.hex }" />
             <div class="min-w-0 flex-1">
@@ -82,7 +82,7 @@ const faq = computed(() => (tm('colorCodes.faq') as unknown[]).map((f, i) => ({
           <div
             v-for="f in MC_FORMATS"
             :key="f.code"
-            class="flex items-center gap-3 rounded-2xl border border-zinc-600/50 bg-black/30 p-4 backdrop-blur-sm transition-colors hover:border-zinc-500"
+            class="flex items-center gap-3 rounded-2xl border border-zinc-600/50 bg-panel p-4  transition-colors hover:border-zinc-500"
           >
             <UIcon :name="f.icon" class="size-5 shrink-0 text-muted" />
             <div class="min-w-0 flex-1">
@@ -127,7 +127,7 @@ const faq = computed(() => (tm('colorCodes.faq') as unknown[]).map((f, i) => ({
         <UAccordion
           :items="faq"
           :ui="{
-            item: 'rounded-2xl border border-zinc-600/50 bg-black/30 backdrop-blur-sm mb-3 px-5 border-b-0',
+            item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
             body: 'pb-4 text-muted text-sm/relaxed'
           }"
