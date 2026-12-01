@@ -1,6 +1,24 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
-import { MIGRATIONS } from '../../server/utils/migrations'
+import { MIGRATIONS, runSchemaMigrations } from '../../server/utils/migrations'
+
+describe('gallery migration on a fresh baseline', () => {
+  it.each([false, true])('runs the old cleanup only when featured still exists: %s', async columnExists => {
+    const migration = MIGRATIONS.find(item => item.id === '002-one-featured-image-per-project')!
+    const query = vi.fn(async (sql: string) => {
+      if (sql === 'SELECT id FROM schema_migration') return { rows: MIGRATIONS.filter(item => item !== migration).map(item => ({ id: item.id })) }
+      if (sql.includes('information_schema.columns')) return { rows: [], rowCount: columnExists ? 1 : 0 }
+      return { rows: [], rowCount: 0 }
+    })
+    const client = { query, release: vi.fn() }
+    const pool = { query: vi.fn(async () => ({ rows: [] })), connect: vi.fn(async () => client) }
+    expect(await runSchemaMigrations(pool as any)).toEqual([migration.id])
+    expect(query.mock.calls.some(([sql]) => sql === migration.up)).toBe(columnExists)
+    expect(query.mock.calls.some(([sql]) => sql.startsWith('INSERT INTO schema_migration'))).toBe(true)
+    expect(query.mock.calls.some(([sql]) => sql === 'COMMIT')).toBe(true)
+    expect(client.release).toHaveBeenCalledOnce()
+  })
+})
 
 // The registry is the whole safety mechanism: an id that repeats, or one that
 // changes after it has been applied somewhere, makes the schema_migration table

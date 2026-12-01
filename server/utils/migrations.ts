@@ -333,7 +333,11 @@ export async function runSchemaMigrations(pool: pg.Pool): Promise<string[]> {
 
       await client.query('BEGIN')
       try {
-        await client.query(migration.up)
+        // The current baseline already removed featured; an empty installation
+        // must not run the old cleanup against a column that no longer exists.
+        const retiredGalleryStep = migration.id === '002-one-featured-image-per-project'
+          && !(await client.query(`SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'project_gallery' AND column_name = 'featured'`)).rowCount
+        if (!retiredGalleryStep) await client.query(migration.up)
         await client.query(
           'INSERT INTO schema_migration (id, applied) VALUES ($1, $2)',
           [migration.id, Date.now()],
