@@ -1,0 +1,128 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { createRequire } from 'node:module'
+import { createServer } from 'node:http'
+import { runtimeConfig } from '../setup/globals'
+import { cosmeticPlayers, cosmeticTokenHash, cosmeticUuid, cosmeticWear, createCosmeticSession, updateCosmeticState } from '../../server/utils/cosmetics'
+import { optionalUser } from '../../server/utils/auth'
+import { exec, one, q } from '../../server/utils/db'
+
+vi.mock('../../server/utils/auth', () => ({ optionalUser: vi.fn() }))
+vi.mock('../../server/utils/db', () => ({ exec: vi.fn(), one: vi.fn(), q: vi.fn() }))
+vi.mock('../../server/utils/rateLimit', () => ({ rateLimit: vi.fn(), clientIp: () => '127.0.0.1' }))
+
+const uuid = '3c5ae9e3-4797-4f36-a037-b32f7977cf02'
+const remote = 'c157afbf-d3ae-3ee2-a8ed-c832d4745939'
+const token = 'a'.repeat(43)
+const event = { headers: { authorization: `Bearer ${token}` } } as any
+const read = (body: unknown) => vi.fn(async () => body)
+
+beforeEach(() => {
+  vi.resetAllMocks()
+  runtimeConfig.cosmeticsPublic = false
+  vi.mocked(optionalUser).mockResolvedValue(null)
+  vi.stubGlobal('$fetch', vi.fn(async () => ({ id: uuid.replaceAll('-', '') })))
+  vi.stubGlobal('setResponseHeader', vi.fn())
+})
+
+describe('identyfikacja i katalog kosmetykow', () => {
+  it('normalizuje UUID zamiast uzywac nicku', () => {
+    expect(cosmeticUuid(uuid.replaceAll('-', '').toUpperCase())).toBe(uuid)
+    for (const invalid of ['SpectraHost', '../file', '0'.repeat(36), null]) expect(() => cosmeticUuid(invalid)).toThrow()
+  })
+  it('odrzuca nieznane modele i ogranicza partie UUID', () => {
+    expect(cosmeticWear(['wisp', 'wisp'])).toEqual(['wisp'])
+    expect(() => cosmeticWear(['https://attacker/model'])).toThrow()
+    expect(() => cosmeticPlayers(Array(129).fill(uuid))).toThrow()
+    expect(cosmeticPlayers([uuid, uuid])).toEqual([uuid])
+  })
+})
+
+describe('sesja API', () => {
+  it.each([null, { id: 'ordinary', role: 'user' }, { id: 'suspended', role: 'admin', banned: true }])('zamknieta funkcja daje 404 dla %j przed odczytem JSON', async user => {
+    vi.mocked(optionalUser).mockResolvedValue(user as any)
+    const body = read({})
+    await expect(createCosmeticSession(event, body)).rejects.toMatchObject({ statusCode: 404 })
+    expect(body).not.toHaveBeenCalled(); expect(exec).not.toHaveBeenCalled()
+  })
+  it('admin otrzymuje osobny token ograniczony do potwierdzonego UUID', async () => {
+    vi.mocked(optionalUser).mockResolvedValue({ id: 'admin', role: 'admin' } as any)
+    const result = await createCosmeticSession(event, read({ minecraftToken: 'minecraft-secret-token', uuid: remote, wear: ['crystal_crown'] }))
+    expect(result.uuid).toBe(uuid); expect(result.token).toHaveLength(43)
+    expect($fetch).toHaveBeenCalledWith('https://api.minecraftservices.com/minecraft/profile', expect.objectContaining({
+      headers: { authorization: 'Bearer minecraft-secret-token' }, retry: 0,
+    }))
+    const session = vi.mocked(exec).mock.calls.find(([sql]) => sql.startsWith('INSERT INTO cosmetic_session'))!
+    expect(session[1]).toEqual([cosmeticTokenHash(result.token), uuid, result.expires, 'admin'])
+    expect(JSON.stringify(vi.mocked(exec).mock.calls)).not.toContain('minecraft-secret-token')
+  })
+  it('otwarcie wymaga jawnego true, a Minecraft nadal musi potwierdzic konto', async () => {
+    runtimeConfig.cosmeticsPublic = 'false'
+    await expect(createCosmeticSession(event, read({}))).rejects.toMatchObject({ statusCode: 404 })
+    runtimeConfig.cosmeticsPublic = 'true'
+    vi.mocked($fetch).mockRejectedValueOnce(new Error('invalid Minecraft session'))
+    await expect(createCosmeticSession(event, read({ minecraftToken: 'minecraft-secret-token', wear: [] })))
+      .rejects.toMatchObject({ statusCode: 422 })
+    expect(exec).not.toHaveBeenCalled()
+  })
+})
+
+describe('aktualizacja i widocznosc innych graczy', () => {
+  it('bez sesji nie odczytuje ani stroju, ani UUID; anonim ma 404', async () => {
+    const body = read({})
+    await expect(updateCosmeticState({ headers: {} } as any, body)).rejects.toMatchObject({ statusCode: 404 })
+    expect(body).not.toHaveBeenCalled(); expect(exec).not.toHaveBeenCalled()
+  })
+  it('zwykla sesja nie omija zamknietej bety', async () => {
+    vi.mocked(one).mockResolvedValueOnce({ uuid, role: 'user' })
+    await expect(updateCosmeticState(event, read({ wear: [], players: [] }))).rejects.toMatchObject({ statusCode: 404 })
+    expect(exec).not.toHaveBeenCalled()
+  })
+  it('zawieszenie administratora uniewaznia dostep do zamknietej bety', async () => {
+    vi.mocked(one).mockResolvedValueOnce({ uuid, role: 'admin', banned: true })
+    await expect(updateCosmeticState(event, read({ wear: [], players: [] }))).rejects.toMatchObject({ statusCode: 404 })
+    expect(exec).not.toHaveBeenCalled()
+  })
+  it('zapisuje tylko UUID z tokenu i pobiera tylko zazadana partie z aktywna obecnoscia', async () => {
+    vi.mocked(one).mockResolvedValueOnce({ uuid, role: 'admin' })
+    vi.mocked(q).mockResolvedValueOnce([{ uuid: remote, wear: ['moth_wings'] }])
+    const result = await updateCosmeticState(event, read({ uuid: remote, wear: ['crystal_crown'], players: [remote] }))
+    expect(result.players).toEqual([{ uuid: remote, wear: ['moth_wings'], badge: true }])
+    expect(exec).toHaveBeenCalledWith(expect.stringContaining('WHERE uuid = $3'), [['crystal_crown'], expect.any(Number), uuid])
+    expect(q).toHaveBeenCalledWith(expect.stringContaining('uuid = ANY($1::uuid[]) AND last_seen > $2'), [[remote], expect.any(Number)])
+  })
+  it('token przechowywany jest jako hash, a wygasla sesja jest odrzucana', async () => {
+    vi.mocked(one).mockResolvedValueOnce(undefined)
+    await expect(updateCosmeticState(event, read({ wear: [], players: [] }))).rejects.toMatchObject({ statusCode: 404 })
+    expect(one).toHaveBeenCalledWith(expect.stringContaining('s.expires > $2'), [cosmeticTokenHash(token), expect.any(Number)])
+  })
+})
+
+describe('rzeczywiste endpointy HTTP', () => {
+  it('anonim i zwykly uzytkownik dostaja 404 na obu trasach, takze dla wadliwego JSON', async () => {
+    const require = createRequire(import.meta.url)
+    const h3 = createRequire(require.resolve('nuxt/package.json'))('h3')
+    vi.stubGlobal('defineEventHandler', h3.defineEventHandler)
+    vi.stubGlobal('readBody', h3.readBody)
+    vi.stubGlobal('getHeader', h3.getHeader)
+    vi.stubGlobal('setResponseHeader', h3.setResponseHeader)
+    const session = (await import('../../server/api/cosmetics/session.post')).default
+    const state = (await import('../../server/api/cosmetics/state.post')).default
+    const app = h3.createApp()
+    const router = h3.createRouter().post('/api/cosmetics/session', session).post('/api/cosmetics/state', state)
+    app.use(router)
+    const server = createServer(h3.toNodeListener(app))
+    await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
+    const address = server.address() as { port: number }
+    try {
+      for (const user of [null, { id: 'ordinary', role: 'user' }]) {
+        vi.mocked(optionalUser).mockResolvedValue(user as any)
+        for (const path of ['session', 'state']) {
+          const response = await fetch(`http://127.0.0.1:${address.port}/api/cosmetics/${path}`, {
+            method: 'POST', headers: { 'content-type': 'application/json' }, body: '{invalid',
+          })
+          expect(response.status, `${path} / ${JSON.stringify(user)}`).toBe(404)
+        }
+      }
+    } finally { await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve())) }
+  })
+})

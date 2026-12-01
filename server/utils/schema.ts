@@ -1,8 +1,10 @@
 
 import { usePool } from './db'
+import { COSMETICS_SCHEMA_SQL } from './cosmetics-schema'
 
 export async function ensureSchema() {
   const pool = usePool()
+  await pool.query(COSMETICS_SCHEMA_SQL)
   await pool.query(`
     -- Share codes. The pack itself lives in R2; only its key is here.
     CREATE TABLE IF NOT EXISTS shares (

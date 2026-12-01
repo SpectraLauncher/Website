@@ -81,6 +81,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     adminEmails: process.env.ADMIN_EMAILS || '',
+    cosmeticsPublic: false,
 
     public: {
 

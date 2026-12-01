@@ -1,0 +1,32 @@
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import pg from 'pg'
+import { COSMETICS_SCHEMA_SQL } from '../../server/utils/cosmetics-schema'
+
+export async function cosmeticsPostgres() {
+  const container = execFileSync('docker', ['run', '--detach', '--rm', '--publish', '127.0.0.1::5432',
+    '--label', 'spectra.cosmetics-test=true', '--env', 'POSTGRES_PASSWORD=spectra-local-test', 'postgres:17-alpine'],
+  { encoding: 'utf8', windowsHide: true }).trim()
+  let pool: pg.Pool | null = null
+  const close = async () => {
+    await pool?.end()
+    execFileSync('docker', ['rm', '--force', container], { stdio: 'ignore', windowsHide: true })
+  }
+  try {
+    const port = execFileSync('docker', ['port', container, '5432/tcp'], { encoding: 'utf8', windowsHide: true }).trim().split(':').at(-1)
+    pool = new pg.Pool({ host: '127.0.0.1', port: Number(port), user: 'postgres', password: 'spectra-local-test', database: 'postgres' })
+    for (let attempt = 0; ; attempt++) {
+      try { await pool.query('SELECT 1'); break }
+      catch (error) { if (attempt === 59) throw error; await new Promise(resolve => setTimeout(resolve, 250)) }
+    }
+    await pool.query('CREATE TABLE "user" (id TEXT PRIMARY KEY, role TEXT, banned BOOLEAN DEFAULT FALSE); INSERT INTO "user"(id, role) VALUES (\'game-test-admin\', \'admin\')')
+    await pool.query(COSMETICS_SCHEMA_SQL)
+    await pool.query(COSMETICS_SCHEMA_SQL)
+    for (const [letter, uuid] of [['h', '3c5ae9e3-4797-4f36-a037-b32f7977cf02'], ['g', 'c157afbf-d3ae-3ee2-a8ed-c832d4745939']]) {
+      await pool.query('INSERT INTO cosmetic_profile(uuid) VALUES ($1)', [uuid])
+      await pool.query('INSERT INTO cosmetic_session(token_hash, uuid, expires, owner_id) VALUES ($1, $2, $3, $4)',
+        [createHash('sha256').update(letter!.repeat(43)).digest('hex'), uuid, Date.now() + 600_000, 'game-test-admin'])
+    }
+    return { pool, close }
+  } catch (error) { await close(); throw error }
+}
