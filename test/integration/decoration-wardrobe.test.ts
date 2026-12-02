@@ -41,6 +41,16 @@ describe('wardrobe options over HTTP', () => {
     expect((await response.json()).settings).toEqual({ wisp: { side: 'right' }, moth_wings: { colors: { pattern: '#00ff00' } } })
   })
 
+  it('saves fitting height and refuses out-of-range values without writing', async () => {
+    one.mockImplementation(async (_sql?: string, params?: any[]) => params && { wear: params[1], revision: 1, settings: JSON.parse(params[4]) })
+    const saved = await put({ wear: ['moth_wings'], revision: 0, settings: { moth_wings: { height: -2.25 } } })
+    expect(saved.status).toBe(200)
+    expect((await saved.json()).settings).toEqual({ moth_wings: { height: -2.25 } })
+    one.mockClear()
+    expect((await put({ wear: ['moth_wings'], revision: 1, settings: { moth_wings: { height: 5 } } })).status).toBe(400)
+    expect(one).not.toHaveBeenCalled()
+  })
+
   it('saves Arms alongside all five existing slots and rejects two arm decorations', async () => {
     const arms = { id: 'bracelet', slot: 'arms', channels: [{ label: 'Band', default: '#ffffff' }] }
     vi.stubGlobal('listDecorations', async () => [...BUILTIN_DECORATIONS, arms, { ...arms, id: 'enchanted-arm' }])

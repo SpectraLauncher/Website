@@ -22,6 +22,20 @@ async function source(id: string, slot: string): Promise<CatalogRenderSource> {
 const digest = (data: Uint8ClampedArray) => createHash('sha256').update(data).digest('hex')
 
 describe('decoration catalog renders', () => {
+  it('moves only decoration geometry upward without changing texture coordinates', async () => {
+    const assets = await source('moth_wings', 'back'), pose = catalogPose('back')
+    const original = decorationRenderFaces(assets, pose)
+    const raised = decorationRenderFaces({ ...assets, height: 2.25 }, pose)
+    expect(raised).toHaveLength(original.length)
+    raised.forEach((face, i) => {
+      expect(face.uvs).toEqual(original[i]!.uvs)
+      face.corners.forEach((point, j) => {
+        expect(point[0]).toBe(original[i]!.corners[j]![0])
+        expect(point[1]).toBeCloseTo(original[i]!.corners[j]![1] + 2.25)
+        expect(point[2]).toBe(original[i]!.corners[j]![2])
+      })
+    })
+  })
   for (const item of BUILTIN_DECORATIONS) it(`renders ${item.id} from its original assets with studio lighting and a ground shadow`, async () => {
     const skin = await texture('public/skins/steve.png')
     const assets = await source(item.id, item.slot)

@@ -157,6 +157,18 @@ declaration and stores only values that differ from the defaults. Saves without
 `settings` keep what was stored, and outdated values fall back to defaults when
 read, so older outfits load unchanged.
 
+Model decorations also expose a website fitting height, from -4 to +4 model
+pixels in quarter-pixel steps. Positive values raise the decoration; the player
+and animation skeleton are unchanged. `height` is saved with the item's wardrobe
+settings, carried from the detail page and cleared by Reset to original. Particle
+effects do not expose it. The live renderer offsets only the attachment roots;
+the CPU renderer applies the same model-space displacement.
+
+Height currently belongs to the website fitting room. It is intentionally omitted
+from `decorationLook()` because released mods strictly reject unknown look keys;
+adding one would discard other valid colors and styles. In-game fitting heights
+need a versioned mod/protocol update before being emitted by the game API.
+
 ## Presentation
 
 Putting a decoration on, opening its page or choosing **Replay** presents it in

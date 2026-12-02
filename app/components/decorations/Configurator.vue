@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Decoration } from '~~/shared/utils/decorations'
-import { DECORATION_SIDE_LABELS, readDecorationSettings, resolveDecorationSettings, validateDecorationSettings, type DecorationSettings, type DecorationSide } from '~~/shared/utils/decoration-options'
+import { DECORATION_HEIGHT, DECORATION_SIDE_LABELS, readDecorationSettings, resolveDecorationSettings, validateDecorationSettings, type DecorationSettings, type DecorationSide } from '~~/shared/utils/decoration-options'
 
 const props = defineProps<{ item: Pick<Decoration, 'id' | 'slot' | 'title' | 'builtinId'>, modelValue?: DecorationSettings }>()
 const emit = defineEmits<{ 'update:modelValue': [value: DecorationSettings] }>()
@@ -11,15 +11,16 @@ const state = computed(() => resolveDecorationSettings(props.item, draft.value))
 const paints = computed(() => state.value.caps.colors.filter(channel => channel.layer !== 'outline'))
 const outlineColor = computed(() => state.value.caps.colors.find(channel => channel.layer === 'outline'))
 const customized = computed(() => Object.keys(readDecorationSettings(props.item, draft.value)).length > 0)
-const empty = computed(() => !paints.value.length && state.value.caps.variants.length < 2 && !state.value.caps.outline && state.value.caps.sides.length < 2)
+const empty = computed(() => !paints.value.length && state.value.caps.variants.length < 2 && !state.value.caps.outline && state.value.caps.sides.length < 2 && !state.value.caps.height)
 
-function change(patch: { color?: [string, string], variant?: string, outline?: boolean, side?: DecorationSide }) {
+function change(patch: { color?: [string, string], variant?: string, outline?: boolean, side?: DecorationSide, height?: number }) {
   const current = state.value
   const next: DecorationSettings = { colors: { ...current.colors, ...(patch.color ? { [patch.color[0]]: patch.color[1] } : {}) }, outline: patch.outline ?? current.outline }
   const variant = patch.variant ?? current.variant?.id
   const side = patch.side ?? current.side
   if (variant) next.variant = variant
   if (side) next.side = side
+  if (current.caps.height) next.height = patch.height ?? current.height
   update(validateDecorationSettings(props.item, next))
 }
 
@@ -54,6 +55,11 @@ function update(value: DecorationSettings) {
           <button v-for="side in state.caps.sides" :key="side" type="button" :aria-pressed="state.side === side" @click="change({ side })">{{ DECORATION_SIDE_LABELS[side] }}</button>
         </div>
       </fieldset>
+      <fieldset v-if="state.caps.height">
+        <legend>Height <output class="height-value">{{ state.height > 0 ? '+' : '' }}{{ state.height }} px</output></legend>
+        <USlider :model-value="state.height" :min="DECORATION_HEIGHT.min" :max="DECORATION_HEIGHT.max" :step="DECORATION_HEIGHT.step" size="sm" :aria-label="`Height of ${item.title}`" @update:model-value="change({ height: Number($event) })" />
+        <p class="height-hint">Adjust this decoration in your website preview and wardrobe.</p>
+      </fieldset>
       <button v-if="customized" type="button" class="reset" @click="update({})"><UIcon name="i-pixelarticons-reload" aria-hidden="true" />Reset to original</button>
     </template>
   </div>
@@ -64,6 +70,8 @@ function update(value: DecorationSettings) {
 fieldset { display: grid; gap: 8px; min-width: 0; }
 legend { margin-bottom: 8px; color: #aeb8c6; font-size: 12px; }
 .configurator-empty { color: #b5bdc9; font-size: 13px; line-height: 1.7; }
+.height-value { margin-left: 8px; color: #e2e8ef; font-variant-numeric: tabular-nums; }
+.height-hint { color: #aeb8c6; font-size: 12px; line-height: 1.6; margin-top: 4px; }
 .segmented { display: flex; flex-wrap: wrap; gap: 6px; }
 .segmented button { padding: 8px 11px; border: 1px solid #38424d; border-radius: 7px; background: #262d35; font-size: 12px; cursor: pointer; transition: background .16s ease, border-color .16s ease; }
 .segmented button:hover { background: #2e3741; }

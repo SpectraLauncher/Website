@@ -6,6 +6,17 @@ const item = (id: string) => BUILTIN_DECORATIONS.find(entry => entry.id === id)!
 const custom = { id: 'abc', slot: 'back' as const }
 
 describe('decoration options', () => {
+  it('validates, resolves and compares per-decoration fitting heights', () => {
+    const target = { id: 'uploaded-wings', slot: 'back' }
+    expect(validateDecorationSettings(target, { height: 0 })).toEqual({})
+    expect(validateDecorationSettings(target, { height: -2.25 })).toEqual({ height: -2.25 })
+    expect(resolveDecorationSettings(target, { height: 4 }).height).toBe(4)
+    expect(sameDecorationSettings({ height: 0 }, {})).toBe(true)
+    expect(sameDecorationSettings({ height: 1 }, {})).toBe(false)
+    for (const height of [NaN, Infinity, -4.25, 4.25, .1, '2', null]) expect(() => validateDecorationSettings(target, { height })).toThrow(/height/)
+    expect(() => validateDecorationSettings(item('stardust_aura'), { height: 1 })).toThrow(/height/)
+    expect(decorationLook(item('moth_wings'), { height: 2, variant: 'matte' })).toEqual({ glow: false })
+  })
   it('declares only options each bundled model can render', () => {
     expect(decorationCapabilities(item('wisp')).sides).toEqual(['left', 'right'])
     expect(decorationCapabilities(item('wisp')).outline).toBe(false)

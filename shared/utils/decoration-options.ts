@@ -27,6 +27,7 @@ export function parseDecorationChannels(raw: unknown): DecorationTintChannel[] {
 export interface DecorationVariant { id: string, label: string, hide?: string[], glow?: false }
 
 export interface DecorationCapabilities {
+  height?: boolean
   colors: DecorationColorChannel[]
   /** The first variant is the default. */
   variants: DecorationVariant[]
@@ -38,6 +39,7 @@ export interface DecorationCapabilities {
 }
 
 export interface DecorationSettings {
+  height?: number
   colors?: Record<string, string>
   variant?: string
   outline?: boolean
@@ -45,6 +47,7 @@ export interface DecorationSettings {
 }
 
 export const DECORATION_SIDE_LABELS: Record<DecorationSide, string> = { right: 'Right shoulder', left: 'Left shoulder' }
+export const DECORATION_HEIGHT = { min: -4, max: 4, step: .25 } as const
 
 const OUTLINE: DecorationColorChannel = { id: 'outline', label: 'Outline', layer: 'outline', default: '#080a0c' }
 const STARS: DecorationColorChannel = { id: 'stars', label: 'Stars', layer: 'particles', default: '#d24dff' }
@@ -84,10 +87,10 @@ type Identified = Pick<Decoration, 'id' | 'builtinId' | 'channels' | 'allowOutli
 
 export function decorationCapabilities(item: Identified): DecorationCapabilities {
   const builtin = BUILTIN_CAPABILITIES[item.builtinId || item.id]
-  if (builtin) return builtin
+  if (builtin) return { ...builtin, height: item.slot !== 'particles' }
   if (item.slot === 'particles') return FIXED
   const outline = item.allowOutline !== false
-  const model = { ...MODEL_CAPABILITIES, outline, colors: outline ? [OUTLINE] : [] }
+  const model = { ...MODEL_CAPABILITIES, height: true, outline, colors: outline ? [OUTLINE] : [] }
   if (!item.channels?.length) return model
   const tints = item.channels.map((channel, index): DecorationColorChannel => ({ id: `color_${index}`, label: channel.label, layer: 'tint', channel: index, default: channel.default }))
   return { ...model, colors: [...tints, ...(outline ? [OUTLINE] : [])] }
@@ -95,7 +98,7 @@ export function decorationCapabilities(item: Identified): DecorationCapabilities
 
 export function isConfigurable(item: Identified) {
   const caps = decorationCapabilities(item)
-  return caps.colors.length > 0 || caps.variants.length > 1 || caps.outline || caps.sides.length > 1
+  return caps.colors.length > 0 || caps.variants.length > 1 || caps.outline || caps.sides.length > 1 || caps.height === true
 }
 
 const HEX = /^#[0-9a-f]{6}$/
@@ -107,7 +110,12 @@ export function validateDecorationSettings(item: Identified, raw: unknown): Deco
   const caps = decorationCapabilities(item)
   const input = raw as Record<string, unknown>
   const result: DecorationSettings = {}
-  for (const key of Object.keys(input)) if (!['colors', 'variant', 'outline', 'side'].includes(key)) throw new Error(`Unknown option: ${key}`)
+  for (const key of Object.keys(input)) if (!['colors', 'variant', 'outline', 'side', 'height'].includes(key)) throw new Error(`Unknown option: ${key}`)
+  if (input.height !== undefined) {
+    const height = input.height
+    if (!caps.height || typeof height !== 'number' || !Number.isFinite(height) || height < DECORATION_HEIGHT.min || height > DECORATION_HEIGHT.max || !Number.isInteger(height / DECORATION_HEIGHT.step)) throw new Error('Choose a height from -4 to 4 pixels, in quarter-pixel steps')
+    if (height !== 0) result.height = height
+  }
   if (input.colors !== undefined) {
     if (!input.colors || typeof input.colors !== 'object' || Array.isArray(input.colors)) throw new Error('Colors must be an object')
     for (const [id, value] of Object.entries(input.colors)) {
@@ -177,6 +185,7 @@ export function resolveDecorationSettings(item: Identified, raw: unknown) {
     outline: saved.outline === true,
     side: saved.side ?? caps.sides[0],
     mirrored: Boolean(saved.side && caps.sides.length && saved.side !== caps.sides[0]),
+    height: saved.height ?? 0,
   }
 }
 
@@ -211,7 +220,7 @@ export function decorationLook(item: Identified, raw: unknown): DecorationLook {
 }
 
 export function sameDecorationSettings(a: DecorationSettings | undefined, b: DecorationSettings | undefined) {
-  const key = (value: DecorationSettings | undefined) => JSON.stringify([Object.entries(value?.colors || {}).sort(), value?.variant ?? null, value?.outline ?? false, value?.side ?? null])
+  const key = (value: DecorationSettings | undefined) => JSON.stringify([Object.entries(value?.colors || {}).sort(), value?.variant ?? null, value?.outline ?? false, value?.side ?? null, value?.height ?? 0])
   return key(a) === key(b)
 }
 

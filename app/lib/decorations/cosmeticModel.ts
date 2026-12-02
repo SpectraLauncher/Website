@@ -209,6 +209,7 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
     root.rotation.x = Math.PI
     // skinview3d turns the body around its middle, the game around the neck.
     if (bone.part === 'body') root.position.y = 12
+    root.position.y += options.height
     root.add(outer)
     roots.push(root)
     const part = bone.part && bone.part !== 'root' ? skin[bone.part] : skin

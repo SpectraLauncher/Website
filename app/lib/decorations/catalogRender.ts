@@ -14,6 +14,7 @@ export interface CatalogRenderSource {
   model?: SkinModel
   /** Channel colors in channel order; channels.json defaults fill the rest. */
   tints?: (string | undefined)[]
+  height?: number
 }
 
 export function catalogPose(slot: string, alternate = false): Pose {
@@ -67,7 +68,7 @@ export function decorationRenderFaces(source: CatalogRenderSource, pose: Pose): 
       const corners: PoseVec[] = [], uvs: Array<[number, number]> = []
       for (const index of [1, 0, 2, 3]) {
         const point = new Vector3().fromArray(bone.positions, offset + index * 3).applyMatrix4(matrix)
-        corners.push([point.x, 24 - point.y, -point.z])
+        corners.push([point.x, 24 - point.y + (source.height ?? 0), -point.z])
         const uv = offset / 3 * 2 + index * 2
         uvs.push([bone.uvs[uv]! * texture.width, bone.uvs[uv + 1]! * texture.height])
       }
