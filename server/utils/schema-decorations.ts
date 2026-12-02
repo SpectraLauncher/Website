@@ -18,6 +18,7 @@ export const DECORATIONS_SCHEMA_SQL = `
     revision INTEGER NOT NULL DEFAULT 0,
     updated BIGINT NOT NULL
   );
+  ALTER TABLE cosmetic_wardrobe ADD COLUMN IF NOT EXISTS settings JSONB NOT NULL DEFAULT '{}'::jsonb;
 `
 
 export async function ensureDecorationsSchema() {
