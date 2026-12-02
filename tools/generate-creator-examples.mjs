@@ -15,8 +15,9 @@ const palette = {
   gold: '#e6ae3b', goldLight: '#ffcf60', goldDark: '#a66f27', warmGlow: '#fff2a1', cyan: '#66dfe6', cyanGlow: '#a1ffff',
   teal: '#287f90', navy: '#314865', red: '#b52840', redLight: '#e84955', redDark: '#6e1d35', horn: '#ffccac',
   purple: '#8a66c9', violetGlow: '#c9a6ff', leather: '#684c44', copper: '#b77851', blue: '#719abc', black: '#101821',
+  brass: '#c9973f', brassDark: '#7d5a26', ember: '#e0672a', emberGlow: '#ffb347', lantern: '#c8323c', paper: '#f6e2b3',
 }
-const glowing = new Set(['warmGlow', 'cyanGlow', 'violetGlow'])
+const glowing = new Set(['warmGlow', 'cyanGlow', 'violetGlow', 'emberGlow'])
 const colorNames = Object.keys(palette)
 const glyphs = [
   ['11100','00100','11110','10000','10111'], ['00100','10101','11111','00100','01110'],
@@ -190,6 +191,83 @@ function enchant(id, intense = false) {
   return m
 }
 
+const loop = (count, sample) => Array.from({ length: count + 1 }, (_, i) => [i / count, sample(i / count)])
+function clockworkWings() {
+  const m = new Model('clockwork_wings', 'Clockwork wings', 'back', 'back', 'body')
+  const body = m.bone('body', null)
+  m.cube(body, 'back_plate', [-2.3, 17.4, 2.05], [4.6, 6.2, .7], 'brassDark')
+  for (const y of [17.9, 22.6]) m.cube(body, 'plate_bolt_' + y, [-1.9, y, 2.7], [3.8, .45, .3], 'brass')
+  // A gear made of rotated teeth around one pivot; the idle spins the whole bone.
+  const gear = m.bone('gear', body.name, [0, 20.5, 3.15])
+  m.cube(gear, 'gear_disc', [-1.25, 19.25, 2.75], [2.5, 2.5, .6], 'brass')
+  m.cube(gear, 'gear_axle', [-.45, 20.05, 3.3], [.9, .9, .35], 'cyanGlow')
+  for (let i = 0; i < 8; i++) m.cube(gear, 'gear_tooth_' + (i + 1), [-.35, 21.6, 2.8], [.7, .75, .5], 'brassDark', { pivot: [0, 20.5, 3.05], rotation: [0, 0, i * 45] })
+  m.animate(gear, 'rotation', loop(4, t => [0, 0, -360 * t]).map(([t, v]) => [t * m.length, v]))
+  for (const sign of [-1, 1]) {
+    const side = sign < 0 ? 'right' : 'left'
+    const wing = m.bone(side + '_wing', body.name, [sign * 2.2, 21.4, 3.1], [0, -sign * 14, 0])
+    m.cube(wing, side + '_shoulder_joint', [sign * 2.2 - .8, 20.6, 2.6], [1.6, 1.6, 1.2], 'brass')
+    m.cube(wing, side + '_upper_strut', [sign < 0 ? -13.6 : 2.6, 21.1, 2.85], [11, .9, .8], 'brass', { pivot: [sign * 2.6, 21.5, 3.25], rotation: [0, 0, -sign * 9] })
+    m.cube(wing, side + '_strut_rivet', [sign * 13 - .4, 22.4, 2.7], [.8, .8, .3], 'brassDark')
+    for (let i = 0; i < 4; i++) {
+      const x = sign * (3.6 + i * 2.7), length = 10.5 - i * 1.6
+      const blade = m.bone(`${side}_blade_${i + 1}`, wing.name, [x, 21.7 + i * .55, 3.3], [0, 0, -sign * (8 + i * 11)])
+      m.cube(blade, `${side}_blade_plate_${i + 1}`, [x - 1.15, 21.7 + i * .55 - length, 3.05], [2.3, length, .45], i % 2 ? 'silver' : 'steel')
+      m.cube(blade, `${side}_blade_vent_${i + 1}`, [x - .3, 21.7 + i * .55 - length + .9, 3.52], [.6, length - 2.2, .08], 'cyanGlow')
+      m.cube(blade, `${side}_blade_tip_${i + 1}`, [x - 1.15, 21.7 + i * .55 - length - .55, 3.05], [2.3, .55, .45], 'brassDark')
+      m.animate(blade, 'rotation', loop(8, t => [0, 0, -sign * 5 * Math.sin((t + i * .08) * Math.PI * 2)]).map(([t, v]) => [t * m.length, v]))
+    }
+    m.animate(wing, 'rotation', loop(8, t => [0, sign * 9 * Math.sin(t * Math.PI * 2), sign * 2.5 * Math.sin(t * Math.PI * 2)]).map(([t, v]) => [t * m.length, v]))
+  }
+  return m
+}
+function emberHalo() {
+  const m = new Model('ember_halo', 'Ember halo', 'head', 'head', 'head')
+  const head = m.bone('head', null)
+  const halo = m.bone('halo', head.name, [0, 34.6, 0])
+  const radius = 4.7, count = 16
+  for (let i = 0; i < count; i++) {
+    const a = i / count * Math.PI * 2, x = Math.cos(a) * radius, z = Math.sin(a) * radius
+    m.cube(halo, 'halo_link_' + (i + 1), [x - 1.05, 34.25, z - .4], [2.1, .7, .8], i % 2 ? 'brass' : 'goldLight', { pivot: [x, 34.6, z], rotation: [0, -a * 180 / Math.PI + 90, 0] })
+  }
+  m.animate(halo, 'rotation', loop(4, t => [0, 360 * t, 0]).map(([t, v]) => [t * m.length, v]))
+  m.animate(halo, 'position', loop(8, t => [0, .35 * Math.sin(t * Math.PI * 2), 0]).map(([t, v]) => [t * m.length, v]))
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6 + 1 / 28) * Math.PI * 2, x = Math.cos(a) * radius, z = Math.sin(a) * radius
+    const ember = m.bone('ember_' + (i + 1), halo.name, [x, 35.4, z])
+    m.cube(ember, 'ember_flame_' + (i + 1), [x - .6, 34.95, z - .6], [1.2, 1.5, 1.2], 'ember')
+    m.cube(ember, 'ember_core_' + (i + 1), [x - .38, 35.15, z - .38], [.76, 1.45, .76], 'emberGlow')
+    m.animate(ember, 'position', loop(8, t => [0, .45 * Math.sin((t + i / 6) * Math.PI * 4), 0]).map(([t, v]) => [t * m.length, v]))
+    m.animate(ember, 'scale', loop(8, t => { const s = 1 + .18 * Math.sin((t + i / 6) * Math.PI * 4); return [s, s, s] }).map(([t, v]) => [t * m.length, v]))
+  }
+  return m
+}
+function lanternFamiliar() {
+  // A free bone, like the bundled Wisp: it floats beside the player instead of following a body part.
+  const m = new Model('lantern_familiar', 'Lantern familiar', 'companion', 'companion', 'lantern')
+  const x = -12.5, z = 1.5
+  const lantern = m.bone('lantern', null, [x, 31.5, z])
+  m.cube(lantern, 'top_cap', [x - 2.5, 32.1, z - 2.5], [5, .7, 5], 'brassDark')
+  m.cube(lantern, 'bottom_cap', [x - 2.5, 26.9, z - 2.5], [5, .7, 5], 'brassDark')
+  m.cube(lantern, 'paper_body', [x - 2.1, 27.6, z - 2.1], [4.2, 4.5, 4.2], 'lantern')
+  for (const [dx, dz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) m.cube(lantern, `rib_${dx}_${dz}`, [x + dx * 2.1 - .25, 27.6, z + dz * 2.1 - .25], [.5, 4.5, .5], 'brass')
+  for (const [name, origin, size] of [
+    ['window_front', [x - 1.2, 28.5, z - 2.2], [2.4, 2.7, .12]], ['window_back', [x - 1.2, 28.5, z + 2.08], [2.4, 2.7, .12]],
+    ['window_right', [x - 2.2, 28.5, z - 1.2], [.12, 2.7, 2.4]], ['window_left', [x + 2.08, 28.5, z - 1.2], [.12, 2.7, 2.4]],
+  ]) m.cube(lantern, name, origin, size, 'emberGlow')
+  m.cube(lantern, 'handle_left', [x - 1.6, 32.8, z - .25], [.45, 1.6, .5], 'brass')
+  m.cube(lantern, 'handle_right', [x + 1.15, 32.8, z - .25], [.45, 1.6, .5], 'brass')
+  m.cube(lantern, 'handle_bar', [x - 1.6, 34.4, z - .25], [3.2, .45, .5], 'brass')
+  const tassel = m.bone('tassel', lantern.name, [x, 26.9, z])
+  m.cube(tassel, 'tassel_cord', [x - .15, 25.1, z - .15], [.3, 1.8, .3], 'brass')
+  m.cube(tassel, 'tassel_knot', [x - .4, 24.6, z - .4], [.8, .55, .8], 'paper')
+  m.cube(tassel, 'tassel_threads', [x - .55, 23.2, z - .55], [1.1, 1.4, 1.1], 'lantern')
+  m.animate(lantern, 'position', loop(8, t => [0, .8 * Math.sin(t * Math.PI * 2), 0]).map(([t, v]) => [t * m.length, v]))
+  m.animate(lantern, 'rotation', loop(8, t => [0, 12 * Math.sin(t * Math.PI * 2), 3 * Math.sin(t * Math.PI * 4)]).map(([t, v]) => [t * m.length, v]))
+  m.animate(tassel, 'rotation', loop(8, t => [10 * Math.sin((t - .12) * Math.PI * 2), 0, 7 * Math.sin((t - .12) * Math.PI * 4)]).map(([t, v]) => [t * m.length, v]))
+  return m
+}
+
 function boxUv([u, v], [w, h, d]) { return { north: { uv: [u + d, v + d], uv_size: [w, h] }, east: { uv: [u, v + d], uv_size: [d, h] }, south: { uv: [u + d + w + d, v + d], uv_size: [w, h] }, west: { uv: [u + d + w, v + d], uv_size: [d, h] }, up: { uv: [u + d, v], uv_size: [w, d] }, down: { uv: [u + d + w, v + d], uv_size: [w, -d] } } }
 function reference(width) {
   const ref = { name: 'ref_MakotoPD_DO_NOT_EXPORT', pivot: [0, 24, 0], cubes: [] }
@@ -238,7 +316,7 @@ function emitter(id, intense) {
   } } }
 }
 async function writeJson(path, data) { await writeFile(path, JSON.stringify(data, null, 2) + '\n') }
-const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true)]
+const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true), clockworkWings(), emberHalo(), lanternFamiliar()]
 const manifest = { version: 1, defaultPlayer: 'MakotoPD', textureSize: [128, 128], models: [] }
 await mkdir(output, { recursive: true })
 for (const m of models) {

@@ -16,15 +16,17 @@ async function texture(bytes: Buffer): Promise<Texture> {
 const png = (result: { data: Uint8ClampedArray, width: number, height: number }) => sharp(Buffer.from(result.data), { raw: { width: result.width, height: result.height, channels: 4 } }).png().toBuffer()
 
 describe('editable creator examples', () => {
-  it('includes two distinct examples for every requested attachment category', () => {
-    expect(manifest.models).toHaveLength(8)
-    for (const category of ['head', 'back', 'arms', 'particles']) expect(manifest.models.filter((model: any) => model.category === category)).toHaveLength(2)
+  it('includes at least two distinct examples for every attachment category and a companion', () => {
+    expect(manifest.models).toHaveLength(11)
+    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(11)
+    for (const category of ['head', 'back', 'arms', 'particles']) expect(manifest.models.filter((model: any) => model.category === category).length).toBeGreaterThanOrEqual(2)
+    expect(manifest.models.filter((model: any) => model.category === 'companion')).toHaveLength(1)
   })
   for (const item of manifest.models) it(`validates the ${item.id} project, animation, textures and Spectra exports`, async () => {
     const directory = root + '/' + item.id
     const files: Record<string, any> = { 'geometry.json': json(directory + '/export/geometry.json'), 'animations.json': json(directory + '/export/animations.json'), 'texture.png': readFileSync(directory + '/export/texture.png').toString('base64'), 'emissive.png': readFileSync(directory + '/export/emissive.png').toString('base64') }
     // Arms has no website slot yet; validate the mesh format independently of its future category.
-    await expect(validateDecorationBundle({ format: 1, slot: item.category === 'head' ? 'head' : 'back', files })).resolves.toHaveProperty('sha512')
+    await expect(validateDecorationBundle({ format: 1, slot: ['head', 'companion'].includes(item.category) ? item.category : 'back', files })).resolves.toHaveProperty('sha512')
     const bones = files['geometry.json']['minecraft:geometry'][0].bones
     expect(bones.every((bone: any) => !bone.name.startsWith('ref_'))).toBe(true)
     expect(bones[0].name).toBe(item.attachment)

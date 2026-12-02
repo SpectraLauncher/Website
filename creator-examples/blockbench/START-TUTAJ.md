@@ -1,6 +1,7 @@
 # Przykłady dekoracji Spectra do Blockbencha
 
-Osiem różnych projektów: po dwa na głowę, plecy, rękę i efekt enchantu.
+Jedenaście różnych projektów: po dwa na głowę, rękę i efekt enchantu, trzy na plecy,
+kolejny na głowę i jeden towarzysz.
 Modele są celowo niewielkie, z nazwanymi częściami, aby dało się na nich uczyć.
 Wzorzec postaci to MakotoPD, domyślnie Slim. Zobacz `PREVIEW.png`.
 
@@ -14,6 +15,9 @@ Wzorzec postaci to MakotoPD, domyślnie Slim. Zobacz `PREVIEW.png`.
 | `enchanted_arm` | Enchantowana ręka | Dwanaście animowanych płaszczyzn z runami wokół ramienia. |
 | `enchant_pull` | Białe runy przyciągane do gracza | Prosty efekt enchantu: ruch do środka, skala i zanik. |
 | `arcane_convergence` | Większy niebieski enchant | Gęstsza, szybsza odmiana z większym promieniem. |
+| `clockwork_wings` | Mechaniczne skrzydła z kołem zębatym | Zęby obracane wokół jednego pivotu, wachlarz ostrzy z fazą animacji, świecące szczeliny. |
+| `ember_halo` | Aureola z żarzącymi się iskrami | Pierścień z obróconych ogniw, obrót całej kości i niezależne pulsowanie iskier. |
+| `lantern_familiar` | Lampion-towarzysz przy prawym ramieniu | Wolna kość jak Wisp (bez części ciała), kołysanie i spóźniony ruch chwostu. |
 
 ## 1. Otwórz projekt
 

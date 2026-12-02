@@ -99,6 +99,39 @@
       "animationLength": 3,
       "variants": [],
       "note": "The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export."
+    },
+    {
+      "id": "clockwork_wings",
+      "title": "Clockwork wings",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 43,
+      "bones": 12,
+      "animationLength": 4,
+      "variants": []
+    },
+    {
+      "id": "ember_halo",
+      "title": "Ember halo",
+      "category": "head",
+      "websiteSlot": "head",
+      "attachment": "head",
+      "cubes": 28,
+      "bones": 8,
+      "animationLength": 4,
+      "variants": []
+    },
+    {
+      "id": "lantern_familiar",
+      "title": "Lantern familiar",
+      "category": "companion",
+      "websiteSlot": "companion",
+      "attachment": "lantern",
+      "cubes": 17,
+      "bones": 2,
+      "animationLength": 4,
+      "variants": []
     }
   ]
 }

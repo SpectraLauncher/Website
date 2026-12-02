@@ -286,5 +286,77 @@
       6
     ],
     "emissive": false
+  },
+  "brass": {
+    "color": "#c9973f",
+    "uv": [
+      1,
+      25
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "brassDark": {
+    "color": "#7d5a26",
+    "uv": [
+      9,
+      25
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "ember": {
+    "color": "#e0672a",
+    "uv": [
+      17,
+      25
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "emberGlow": {
+    "color": "#ffb347",
+    "uv": [
+      25,
+      25
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": true
+  },
+  "lantern": {
+    "color": "#c8323c",
+    "uv": [
+      33,
+      25
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "paper": {
+    "color": "#f6e2b3",
+    "uv": [
+      41,
+      25
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
   }
 }
