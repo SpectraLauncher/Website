@@ -19,8 +19,8 @@ Wzorzec postaci to MakotoPD, domyślnie Slim. Zobacz `PREVIEW.png`.
 | `square_halo` | Prosta kwadratowa aureola | Cztery belki w jednej kości, świecenie przez emissive i delikatne unoszenie. |
 | `lantern_familiar` | Lampion-towarzysz przy prawym ramieniu | Wolna kość jak Wisp (bez części ciała), kołysanie i spóźniony ruch chwostu. |
 | `demon_wings` | Demoniczne skrzydła nietoperza | Łańcuch kości ramię → przedramię → palce i stopniowana błona między palcami. |
-| `fairy_wings` | Skrzydła wróżki | Dwie pary owalnych skrzydeł z obwódką, świecące żyłki i szybki trzepot z przesunięciem faz. |
-| `blossom_wings` | Kwitnące skrzydła | Kwiaty rozmieszczone w sylwetce skrzydła, gałązki z obrotem sześcianu i spadające płatki. |
+| `fairy_wings` | Skrzydła wróżki | Płaskie płaszczyzny z narysowaną teksturą (górna i dolna para) oraz iskierki jako małe płaszczyzny: pojawiają się, opadają z obrotem i znikają. |
+| `blossom_wings` | Kwitnące skrzydła | Jedna płaska płaszczyzna na stronę z teksturą 2D i przezroczystym tłem; animacja to tylko kołysanie. |
 
 ## 1. Otwórz projekt
 
