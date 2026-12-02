@@ -65,19 +65,19 @@ const groups = computed(() =>
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[440px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
 
-      <section class="container mx-auto px-4 pb-14 pt-48">
+      <section class="container mx-auto max-w-[1320px] px-4 pb-8 pt-28">
         <div class="mb-3 flex items-center gap-3">
-          <h1 class="text-5xl font-semibold tracking-tight">{{ t('toolsPage.title') }}</h1>
+          <h1 class="text-[28px] font-semibold tracking-tight">{{ t('toolsPage.title') }}</h1>
         </div>
-        <p class="max-w-[62ch] text-lg text-muted">{{ t('toolsPage.sub') }}</p>
+        <p class="max-w-[62ch] text-sm text-muted">{{ t('toolsPage.sub') }}</p>
 
-        <div class="mt-9 flex flex-wrap items-center gap-3">
+        <div class="mt-6 flex flex-wrap items-center gap-3">
           <UInput
             v-model="query"
             icon="i-pixelarticons-search"
-            size="lg"
+            size="md"
             :placeholder="t('toolsPage.searchPh')"
             class="w-full sm:w-80"
           />
@@ -95,16 +95,16 @@ const groups = computed(() =>
         </div>
       </section>
 
-      <section class="container mx-auto px-4 pb-24">
-        <div v-if="groups.length" class="flex flex-col gap-14">
+      <section class="container mx-auto max-w-[1320px] px-4 pb-12">
+        <div v-if="groups.length" class="flex flex-col gap-8">
           <div v-for="g in groups" :key="g.cat">
             <div class="mb-5 flex items-center gap-4">
-              <h2 class="text-2xl font-semibold tracking-tight">{{ t(`cats.${g.cat}`) }}</h2>
+              <h2 class="text-xl font-semibold tracking-tight">{{ t(`cats.${g.cat}`) }}</h2>
               <div class="h-px flex-1 bg-zinc-600/50"></div>
               <span class="text-sm text-dimmed">{{ g.tools.length }}</span>
             </div>
 
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               <ToolsCard v-for="tool in g.tools" :key="tool.id" :tool="tool" />
             </div>
           </div>

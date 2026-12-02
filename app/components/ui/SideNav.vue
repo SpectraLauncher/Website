@@ -13,7 +13,7 @@ const link = resolveComponent('NuxtLink')
 </script>
 
 <template>
-  <nav class="spectra-side-nav flex gap-1 overflow-x-auto rounded-xl border border-panel-line bg-panel p-2.5 lg:sticky lg:top-30 lg:flex-col lg:overflow-x-visible" aria-label="Panel navigation">
+  <nav class="spectra-side-nav flex gap-1 overflow-x-auto rounded-xl border border-panel-line bg-panel p-2 lg:sticky lg:top-24 lg:flex-col lg:overflow-x-visible" aria-label="Panel navigation">
     <!-- Whose sidebar this is. Hidden on a narrow screen, where the nav is a
          scrolling row of entries and a card would eat the whole first screen. -->
     <div v-if="$slots.header" class="hidden lg:block">
@@ -33,7 +33,7 @@ const link = resolveComponent('NuxtLink')
         :key="item.id"
         :to="item.to"
         :type="item.to ? undefined : 'button'"
-        class="flex shrink-0 cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors"
+        class="flex min-h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md border px-2.5 py-2 text-[13px] font-medium transition-colors"
         :class="active === item.id
           ? 'border-[#285a68] bg-[#19333c] text-[#49d3ee]'
           : 'border-transparent text-muted hover:bg-white/5 hover:text-highlighted'"

@@ -42,3 +42,9 @@ the publishing UI and DECORATIONS.md explicitly state the website-only boundary.
 
 Keep the original cosmetic assets, studio product renders, visible categories,
 floating navigation, restrained task panels and truthful integration boundaries.
+
+## Compact interface refinement — 2026-12-02
+
+The later explicit brief requests smaller interface scale, Nuxt UI ColorPicker, the existing Minecraft landscape in the shop header, slightly transparent catalog cards and restoration of the published /launcher background. This pass retains the gallery composition at a compact scale and places the product list before Discover. New captures: review/density-after at 1440x1000, 820x1000 and 390x844. The in-app browser verified preset and HEX color changes, invalid HEX recovery, outline switching, carrying settings into the wardrobe, account settings and creator administration. A canvas intrinsic-width overflow found during desktop-to-phone resizing was fixed and rechecked: the canvas, stage and copy fit the available 348px column. CLI shots do not verify WebGL rendering; the working live preview was checked separately. No automatic acceptance of the historical comp is claimed.
+
+The two synchronization defects were fixed in local commits: account looks are allowed by the launcher API bridge, and the newest Minecraft session wins even when its owner has no saved wardrobe or is anonymous. Four real PostgreSQL/HTTP regression cases and five launcher API policy tests pass. Published custom bundles remain website-only.

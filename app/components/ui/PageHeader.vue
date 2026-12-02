@@ -6,10 +6,10 @@ defineProps<{
 </script>
 
 <template>
-  <div class="flex flex-wrap items-end gap-x-8 gap-y-5 pb-7">
+  <div class="flex flex-wrap items-end gap-x-6 gap-y-3 pb-5">
     <div class="min-w-0 flex-1 basis-72">
-      <h1 class="text-[28px] font-semibold tracking-tight text-highlighted sm:text-[30px]">{{ title }}</h1>
-      <p v-if="description" class="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-muted">{{ description }}</p>
+      <h1 class="text-2xl font-semibold tracking-tight text-highlighted">{{ title }}</h1>
+      <p v-if="description" class="mt-1.5 max-w-xl text-pretty text-sm leading-relaxed text-muted">{{ description }}</p>
     </div>
 
     <slot />

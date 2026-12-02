@@ -21,18 +21,18 @@ const localePath = useLocalePath()
 </template>
 
 <style scoped>
-.decoration-exhibit { display: grid; grid-template-columns: minmax(0, 1fr) 36%; align-items: stretch; min-width: 0; min-height: 0; overflow: hidden; background: #202328; border: 1px solid #2c3037; border-radius: 12px; }
+.decoration-exhibit { display: grid; grid-template-columns: minmax(0, 1fr) 36%; align-items: stretch; min-width: 0; min-height: 0; overflow: hidden; background: rgb(32 35 40 / 84%); border: 1px solid #2c3037; border-radius: 12px; }
 .exhibit-models { display: flex; min-width: 0; min-height: 0; height: 100%; overflow: hidden; }
 .exhibit-models > * { flex: 1; min-width: 0; }
-.exhibit-description { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 18px 22px 18px 0; }
-h2 { color: #f4f5f7; font-size: clamp(20px, 1.88vw, 28px); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; }
+.exhibit-description { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 12px 16px 12px 0; }
+h2 { color: #f4f5f7; font-size: 18px; font-weight: 600; line-height: 1.25; letter-spacing: -.025em; }
 h2 a:hover { color: #42d4f1; }
-.exhibit-price { margin: 15px 0 24px; color: #d3d8df; font-size: 19px; }
+.exhibit-price { margin: 8px 0 12px; color: #d3d8df; font-size: 13px; }
 .exhibit-description .spectra-action { width: 100%; }
 .exhibit-featured { grid-template-columns: minmax(0, 1fr) 30%; }
-.exhibit-featured h2 { font-size: clamp(28px, 2.56vw, 38px); max-width: 190px; text-wrap: balance; }
-.exhibit-featured .exhibit-price { font-size: 24px; margin: 26px 0 35px; }
+.exhibit-featured h2 { font-size: 24px; max-width: 170px; text-wrap: balance; }
+.exhibit-featured .exhibit-price { font-size: 15px; margin: 12px 0 18px; }
 .exhibit-loading { display: grid; place-items: center; color: #b6bdc7; font-size: 13px; }
 @media (max-width: 1100px) { .exhibit-second-view { display: none; } .exhibit-featured { grid-template-columns: minmax(0, 1fr) 42%; } .exhibit-description { padding-right: 16px; } }
-@media (max-width: 640px) { .decoration-exhibit, .exhibit-featured { grid-template-columns: minmax(0, 1fr) 43%; } h2, .exhibit-featured h2 { font-size: 24px; } .exhibit-price, .exhibit-featured .exhibit-price { margin: 14px 0 20px; font-size: 18px; } }
+@media (max-width: 640px) { .decoration-exhibit, .exhibit-featured { grid-template-columns: minmax(0, 1fr) 43%; } h2, .exhibit-featured h2 { font-size: 20px; } .exhibit-price, .exhibit-featured .exhibit-price { margin: 8px 0 12px; font-size: 13px; } }
 </style>

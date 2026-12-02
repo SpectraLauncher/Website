@@ -62,3 +62,7 @@ The latest user instructions supersede the original navigation and rendering tre
 - "menu mi się w ogóle nie podoba. niech będzie pływające odsunięte od krawędzi i pół przeźroczyste z backdrop blur." — the shared global header floats with viewport clearance, a translucent graphite fill and backdrop blur. Task panels remain flat.
 
 Current rendered evidence: `.impeccable/review/rendered/1487x1058.png` and `390x844.png`. These are valid captures of the local implementation after both instructions, rather than the earlier loading-state captures. The original measured comp gate is still open; do not report an automatic Impeccable ship verdict against that superseded composition.
+
+## Density and background refinement — 2026-12-02
+
+The user explicitly requested a more compact scale, a Nuxt UI color picker, the landscape background used by /tools at the top of the shop, and slightly translucent catalog cards. These refinements supersede the original oversized exhibit sizes: 300px desktop / 210px phone exhibits, six desktop / two phone product columns, smaller task headings and 204px panel navigation. Preserve the floating navigation, original rendered cosmetics and gallery identity. New rendered evidence is in .impeccable/review/density-after at 1440x1000, 820x1000 and 390x844. Functional fitting-room and color-picker verification uses the running in-app browser; CLI captures do not establish WebGL rendering correctness.

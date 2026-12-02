@@ -22,7 +22,7 @@ const blocks = computed(() => {
 </script>
 
 <template>
-  <UiGlassCard :id="tool.id" :to="tool.page ? localePath(`/tools/${tool.id}`) : undefined" class="flex min-h-56 flex-col scroll-mt-32">
+  <UiGlassCard :id="tool.id" :to="tool.page ? localePath(`/tools/${tool.id}`) : undefined" class="flex min-h-44 flex-col scroll-mt-32">
     <div
       class="pointer-events-none absolute -bottom-20 -right-14 size-64 rounded-full opacity-30 blur-3xl transition-opacity duration-500 group-hover:opacity-55"
       :style="`background: hsl(${tool.glow ?? 210} 90% 55% / 0.4)`"
@@ -58,7 +58,7 @@ const blocks = computed(() => {
       />
     </svg>
 
-    <div class="relative flex flex-1 flex-col p-6">
+    <div class="relative flex flex-1 flex-col p-4">
       <div class="flex items-start justify-between gap-3">
         <UIcon :name="tool.icon" class="size-5 text-muted transition-colors group-hover:text-default" />
         <UBadge v-if="!tool.live" variant="subtle" size="sm" :label="t('toolsPage.soon')" />

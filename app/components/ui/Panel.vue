@@ -11,7 +11,7 @@ const tag = computed(() => (props.to ? resolveComponent('NuxtLink') : 'div'))
   <component
     :is="tag"
     :to="to"
-    class="block rounded-2xl border transition-colors"
+    class="block rounded-xl border transition-colors"
     :class="[
       inset ? 'border-raised-line bg-raised' : 'border-panel-line bg-panel',
       to && 'hover:border-zinc-600',

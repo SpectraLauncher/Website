@@ -361,7 +361,7 @@ useSeoMeta({ title: () => 'Administration', robots: 'noindex, nofollow' })
         <UButton
           variant="subtle"
           color="neutral"
-          size="lg"
+          size="md"
           icon="i-pixelarticons-reload"
           :loading="busy === 'stats' || busy === 'users'"
           label="Refresh"
@@ -370,7 +370,7 @@ useSeoMeta({ title: () => 'Administration', robots: 'noindex, nofollow' })
         <UButton
           variant="ghost"
           color="neutral"
-          size="lg"
+          size="md"
           icon="i-pixelarticons-logout"
           label="Sign out"
           @click="signOut"
@@ -381,7 +381,7 @@ useSeoMeta({ title: () => 'Administration', robots: 'noindex, nofollow' })
     <UAlert v-if="error" color="error" variant="subtle" class="mb-4" icon="i-pixelarticons-alert" :description="error" />
     <UAlert v-if="notice" color="success" variant="subtle" class="mb-4" icon="i-pixelarticons-check" :description="notice" />
 
-    <UiPanel class="min-w-0 p-6 lg:p-8">
+    <UiPanel class="min-w-0 p-5 lg:p-6">
         <template v-if="tab === 'overview'">
           <h2 class="mb-6 text-lg font-semibold tracking-tight">Overview</h2>
 
@@ -701,7 +701,7 @@ useSeoMeta({ title: () => 'Administration', robots: 'noindex, nofollow' })
           <UInput
             v-model="search"
             icon="i-pixelarticons-search"
-            size="lg"
+            size="md"
             class="mb-4 w-full max-w-sm"
             placeholder="Username, email or Minecraft account"
           />

@@ -660,14 +660,14 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           :to="localePath(`/u/${profile.username}`)"
           variant="subtle"
           color="neutral"
-          size="lg"
+          size="md"
           icon="i-pixelarticons-external-link"
           :label="t('account.viewProfile')"
         />
         <UButton
           variant="subtle"
           color="neutral"
-          size="lg"
+          size="md"
           icon="i-pixelarticons-logout"
           :label="t('account.signOut')"
           @click="signOut"
@@ -722,17 +722,17 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
         />
       </div>
 
-      <div class="flex flex-wrap items-center gap-5 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center gap-4 p-4 sm:p-5">
         <button type="button" aria-label="Change profile picture" class="group relative shrink-0 cursor-pointer" @click="pickAvatar">
           <img
             v-if="profile.image"
             :src="profile.image"
             alt=""
-            class="size-20 rounded-2xl object-cover"
+            class="size-16 rounded-2xl object-cover"
           >
           <span
             v-else
-            class="flex size-20 items-center justify-center rounded-2xl text-2xl font-bold"
+            class="flex size-16 items-center justify-center rounded-2xl text-2xl font-bold"
             :style="`background:hsl(${avatar.hue} 60% 30%)`"
           >{{ avatar.letter }}</span>
 
@@ -824,18 +824,18 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
       </button>
     </nav>
 
-    <UiPanel class="min-w-0 p-6 lg:p-8">
+    <UiPanel class="min-w-0 p-5 lg:p-6">
       <template v-if="tab === 'profile'">
         <h2 class="mb-1 text-lg font-semibold tracking-tight">{{ t('account.profile') }}</h2>
         <p class="mb-6 text-sm text-muted">{{ t('account.uploadHint') }}</p>
 
         <div class="max-w-md space-y-4">
           <UFormField :label="t('account.displayName')">
-            <UInput v-model="profile.name" size="lg" class="w-full" />
+            <UInput v-model="profile.name" size="md" class="w-full" />
           </UFormField>
 
           <UFormField :label="t('auth.username')" :error="usernameBlocked ? usernameMessage : undefined">
-            <UInput v-model="profile.username" size="lg" class="w-full" icon="i-pixelarticons-at-sign">
+            <UInput v-model="profile.username" size="md" class="w-full" icon="i-pixelarticons-at-sign">
               <template #trailing>
                 <UIcon v-if="usernameState === 'checking'" name="i-pixelarticons-loader" class="size-4 animate-spin text-muted" />
                 <UIcon v-else-if="usernameState === 'available'" name="i-pixelarticons-check" class="size-4 text-primary" />
@@ -873,7 +873,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           <div class="flex flex-wrap gap-2 pt-1">
             <UButton
               color="neutral"
-              size="lg"
+              size="md"
               class="rounded-xl"
               :loading="busy === 'profile'"
               :disabled="usernameBlocked"
@@ -883,7 +883,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
             <UButton
               variant="ghost"
               color="neutral"
-              size="lg"
+              size="md"
               class="rounded-xl"
               icon="i-pixelarticons-upload"
               :loading="busy === 'avatar'"
@@ -897,14 +897,14 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
       <template v-else-if="tab === 'security'">
         <h2 class="mb-6 text-lg font-semibold tracking-tight">{{ t('account.security') }}</h2>
 
-        <div class="max-w-md space-y-8">
+        <div class="max-w-md space-y-6">
           <div>
             <h3 class="mb-3 text-sm font-semibold">{{ t('account.changeEmail') }}</h3>
             <div class="flex flex-wrap gap-2">
-              <UInput v-model="newEmail" type="email" size="lg" class="min-w-0 flex-1" :placeholder="t('account.newEmail')" />
+              <UInput v-model="newEmail" type="email" size="md" class="min-w-0 flex-1" :placeholder="t('account.newEmail')" />
               <UButton
                 color="neutral"
-                size="lg"
+                size="md"
                 class="rounded-xl"
                 :loading="busy === 'email'"
                 :disabled="!newEmail"
@@ -944,13 +944,13 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
             <div class="flex flex-wrap gap-2">
               <UInput
                 v-model="passkeyName"
-                size="lg"
+                size="md"
                 class="min-w-0 flex-1"
                 :placeholder="t('account.passkeyName')"
               />
               <UButton
                 color="neutral"
-                size="lg"
+                size="md"
                 class="rounded-xl"
                 icon="i-pixelarticons-plus"
                 :loading="busy === 'passkey'"
@@ -963,11 +963,11 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           <div>
             <h3 class="mb-3 text-sm font-semibold">{{ t('account.changePassword') }}</h3>
             <div class="space-y-2">
-              <UInput v-model="pw.current" type="password" autocomplete="current-password" size="lg" class="w-full" :placeholder="t('account.currentPassword')" />
-              <UInput v-model="pw.next" type="password" autocomplete="new-password" size="lg" class="w-full" :placeholder="t('account.newPassword')" />
+              <UInput v-model="pw.current" type="password" autocomplete="current-password" size="md" class="w-full" :placeholder="t('account.currentPassword')" />
+              <UInput v-model="pw.next" type="password" autocomplete="new-password" size="md" class="w-full" :placeholder="t('account.newPassword')" />
               <UButton
                 color="neutral"
-                size="lg"
+                size="md"
                 class="rounded-xl"
                 :loading="busy === 'password'"
                 :disabled="!pw.current || pw.next.length < 8"
@@ -1001,18 +1001,18 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
               </div>
 
               <div class="flex flex-wrap gap-2">
-                <UInput v-model="twoFa.code" inputmode="numeric" size="lg" placeholder="000000" class="w-32 font-mono" />
-                <UButton color="neutral" size="lg" class="rounded-xl" :loading="busy === '2fa'" :label="t('auth.verify')" @click="confirm2fa" />
+                <UInput v-model="twoFa.code" inputmode="numeric" size="md" placeholder="000000" class="w-32 font-mono" />
+                <UButton color="neutral" size="md" class="rounded-xl" :loading="busy === '2fa'" :label="t('auth.verify')" @click="confirm2fa" />
               </div>
             </template>
 
             <div v-else class="flex flex-wrap gap-2">
-              <UInput v-model="twoFa.password" type="password" size="lg" class="min-w-0 flex-1" :placeholder="t('account.currentPassword')" />
+              <UInput v-model="twoFa.password" type="password" size="md" class="min-w-0 flex-1" :placeholder="t('account.currentPassword')" />
               <UButton
                 v-if="user?.twoFactorEnabled"
                 color="error"
                 variant="subtle"
-                size="lg"
+                size="md"
                 class="rounded-xl"
                 :loading="busy === '2fa'"
                 :disabled="!twoFa.password"
@@ -1022,7 +1022,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
               <UButton
                 v-else
                 color="neutral"
-                size="lg"
+                size="md"
                 class="rounded-xl"
                 :loading="busy === '2fa'"
                 :disabled="!twoFa.password"
@@ -1097,14 +1097,14 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
 
               <UInput
                 v-model="closeConfirm"
-                size="lg"
+                size="md"
                 class="w-full"
                 :placeholder="t('account.closeConfirm', { username: user?.username })"
               />
 
               <UButton
                 color="error"
-                size="lg"
+                size="md"
                 class="rounded-xl"
                 icon="i-pixelarticons-trash"
                 :disabled="closeConfirm.trim().toLowerCase() !== (user?.username ?? '').toLowerCase()"
@@ -1150,7 +1150,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
 
           <UButton
             color="neutral"
-            size="lg"
+            size="md"
             class="rounded-xl"
             :loading="busy === 'prefs'"
             :label="t('account.save')"
@@ -1168,7 +1168,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
             v-model="chosenLocale"
             :items="localeChoices"
             value-key="value"
-            size="lg"
+            size="md"
           >
             <template #label="{ item }">
               <span class="flex items-center gap-2.5">
@@ -1179,7 +1179,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           </URadioGroup>
           <UButton
             color="neutral"
-            size="lg"
+            size="md"
             class="rounded-xl"
             :loading="busy === 'locale'"
             :label="t('account.save')"
@@ -1196,7 +1196,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           <div class="flex flex-wrap gap-2">
             <UInput
               v-model="blockName"
-              size="lg"
+              size="md"
               class="min-w-0 flex-1"
               icon="i-pixelarticons-at-sign"
               :placeholder="t('auth.username')"
@@ -1204,7 +1204,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
             />
             <UButton
               color="neutral"
-              size="lg"
+              size="md"
               class="rounded-xl"
               :disabled="!blockName.trim()"
               :loading="busy === 'block'"
@@ -1572,11 +1572,11 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
 
         <div class="max-w-md space-y-6">
           <form class="flex flex-wrap gap-2" @submit.prevent="addFriend">
-            <UInput v-model="friendQuery" size="lg" class="min-w-0 flex-1" :placeholder="t('friends.addPlaceholder')" />
+            <UInput v-model="friendQuery" size="md" class="min-w-0 flex-1" :placeholder="t('friends.addPlaceholder')" />
             <UButton
               type="submit"
               color="neutral"
-              size="lg"
+              size="md"
               class="rounded-xl"
               :loading="busy === 'friend'"
               :disabled="!friendQuery"

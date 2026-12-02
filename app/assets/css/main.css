@@ -48,12 +48,13 @@
 .spectra-workspace .ui-glass-card { border-radius: 12px; background: var(--color-panel); border-color: var(--color-panel-line); backdrop-filter: none; }
 .spectra-workspace :is(.account-workspace, .admin-workspace) :is(input:not([type=checkbox]):not([type=radio]), textarea, [role=combobox]) { background-color: var(--color-raised); backdrop-filter: none; }
 .admin-workspace table th { color: #aeb8c6; font-weight: 500; background: #22272d; }
-.admin-workspace table td { padding-top: 15px; padding-bottom: 15px; }
+.admin-workspace table td { padding-top: 10px; padding-bottom: 10px; }
 .admin-workspace table tbody tr:hover { background: #242a32; }
-.spectra-action { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 46px; padding: 12px 18px; border: 1px solid #3c4651; border-radius: 8px; background: #2a323b; color: #f0f3f6; font-size: 15px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background .16s ease, border-color .16s ease; }
+.spectra-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 8px 12px; border: 1px solid #3c4651; border-radius: 7px; background: #2a323b; color: #f0f3f6; font-size: 13px; font-weight: 600; line-height: 1.3; cursor: pointer; transition: background .16s ease, border-color .16s ease; }
 .spectra-action:hover { border-color: #587386; background: #334351; }
 .spectra-action:active { background: #25313b; }
 .spectra-action:disabled { opacity: .5; cursor: not-allowed; }
+@media (pointer: coarse) { .spectra-action, .spectra-side-nav a, .spectra-side-nav button { min-height: 44px; } }
 
 /* Pairs with app/plugins/gsap.ts: reveal targets start hidden only when JS is
    available, so there is no flash of un-animated content — and no permanently

@@ -119,8 +119,8 @@ defineExpose({ items })
 
             <div class="relative w-full flex justify-between items-center">
                 <NuxtLink :to="localePath('/')" class="flex items-center">
-                    <img src="/logo-transparent.png" alt="" class="size-9" />
-                    <p class="ml-2 text-2xl font-semibold tracking-tight">Spectra</p>
+                    <img src="/logo-transparent.png" alt="" class="size-8" />
+                    <p class="ml-2 text-xl font-semibold tracking-tight">Spectra</p>
                 </NuxtLink>
 
                 <div id="nav" class="hidden lg:block">
@@ -132,7 +132,7 @@ defineExpose({ items })
                             content: 'min-w-72',
                             childLink: 'gap-3 p-3',
                             childLinkDescription: 'text-wrap'
-                            ,link: 'px-5 py-2.5 rounded-lg text-base font-medium data-[active]:text-[#25c8ec] data-[active]:bg-[#17333b] data-[active]:ring-1 data-[active]:ring-[#236173]'
+                            ,link: 'px-3 py-2 rounded-lg text-sm font-medium data-[active]:text-[#25c8ec] data-[active]:bg-[#17333b] data-[active]:ring-1 data-[active]:ring-[#236173]'
                         }"
                     />
                 </div>

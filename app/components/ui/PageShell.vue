@@ -6,7 +6,7 @@ withDefaults(defineProps<{ width?: string }>(), { width: 'max-w-7xl' })
   <div class="min-h-screen bg-page">
     <SiteNavbar />
 
-    <section class="container mx-auto px-5 pb-20 pt-28 lg:px-7 lg:pt-34" :class="width">
+    <section class="container mx-auto px-4 pb-12 pt-24 lg:px-6 lg:pt-28" :class="width">
       <slot />
     </section>
 

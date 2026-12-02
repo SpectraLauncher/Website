@@ -20,18 +20,18 @@ colors:
 typography:
   headline:
     fontFamily: "Inter, sans-serif"
-    fontSize: "34px"
+    fontSize: "28px"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.03em"
   page-title:
     fontFamily: "Inter, sans-serif"
-    fontSize: "30px"
+    fontSize: "24px"
     fontWeight: 600
     lineHeight: 1.3
   section-title:
     fontFamily: "Inter, sans-serif"
-    fontSize: "22px"
+    fontSize: "18px"
     fontWeight: 600
     letterSpacing: "-0.025em"
   body:
@@ -41,7 +41,7 @@ typography:
     lineHeight: 1.7
   action:
     fontFamily: "Inter, sans-serif"
-    fontSize: "15px"
+    fontSize: "13px"
     fontWeight: 600
     lineHeight: 1.2
 rounded:
@@ -53,27 +53,27 @@ spacing:
   compact: "8px"
   related: "12px"
   control: "16px"
-  panel: "24px"
-  section: "48px"
+  panel: "20px"
+  section: "28px"
 components:
   action-secondary:
     backgroundColor: "{colors.action-bg}"
     textColor: "{colors.text-highlighted}"
     typography: "{typography.action}"
     rounded: "{rounded.control}"
-    padding: "12px 18px"
+    padding: "8px 12px"
   action-secondary-hover:
     backgroundColor: "{colors.action-hover}"
   navigation-active:
     backgroundColor: "{colors.active-bg}"
     textColor: "{colors.primary-text}"
     rounded: "{rounded.filter}"
-    padding: "10px 12px"
+    padding: "8px 10px"
   panel:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.text}"
     rounded: "{rounded.panel}"
-    padding: "24px"
+    padding: "20px"
 ---
 
 # Design System: Spectra Workspace
@@ -102,17 +102,17 @@ Discover collections use localized teal, violet and warm brown fields. These are
 
 ## Typography
 
-Inter is served from the existing local regular and semibold font files. Page headings are compact and semibold, with a larger scale for gallery and product titles. Body text stays smaller than task headings and uses generous leading for descriptions.
+Inter is served from the existing local regular and semibold font files. Page headings are compact and semibold, with a 24px task title, a 26–28px catalog or product title, and 18px section headings. Body text stays smaller than task headings and uses generous leading for descriptions.
 
 Monocraft remains reserved for Minecraft text previews and tools that reproduce game typography. It is not the workspace interface font. Technical identifiers and hashes may use the existing monospace utilities.
 
 ## Layout
 
-The global header floats 16px below the viewport edge with at least 20px of side clearance, up to 1560px wide. On phones it sits 10px from the edges. Workspace headings and sticky category navigation clear the header. Account and administration screens place a narrow navigation column beside a flexible content column. The account frame grows to 1480px; administration and galleries may grow to 1680px.
+The global header floats 16px below the viewport edge with at least 20px of side clearance, up to 1560px wide. On phones it sits 10px from the edges. Workspace headings and sticky category navigation clear the header. Account and administration screens place a narrow navigation column beside a flexible content column. The account frame and gallery grow to 1320px; administration may grow to 1480px. Sidebars use 204px; common panels use 20–24px padding. Desktop actions are 36px high; touch controls retain 44px targets.
 
 On smaller screens, panel navigation becomes a horizontal scrolling row. Settings sections use a second navigation column only when sufficient width is available. Category navigation remains horizontally scrollable and sticky below the global header.
 
-Gallery exhibits adapt from asymmetric columns to a vertical sequence. Product grids reduce their column count with available width. The wardrobe inspector moves below the stage on narrow screens. Keep related controls together, with more separation between independent sections.
+Gallery exhibits use a compact 300px asymmetric composition. Small screens keep the main 210px exhibit and expose the other items in the product grid below. The grid has six columns on wide screens, four or three at intermediate widths, and two on phones. Product lists precede Discover collections so browsing stays within reach. The wardrobe inspector moves below the stage on narrow screens. Keep related controls together, with more separation between independent sections.
 
 ## Elevation & Depth
 
@@ -130,7 +130,7 @@ Controls use compact rounded corners; panels use slightly softer corners. Select
 
 Buttons name actions and expose disabled, loading, hover and keyboard-focus states. Shared secondary actions use a graphite fill and a fine border. Saving a wardrobe or validating a publication uses the primary action treatment.
 
-Inputs use raised graphite, visible muted placeholders and a cyan focus outline. Upload fields describe the supported files and expose English controls. Detailed image requirements may be disclosed without consuming the whole page header.
+Inputs use raised graphite, visible muted placeholders and a cyan focus outline. Decoration colors use the shared UiColorField: a compact swatch opens Nuxt UI ColorPicker in a collision-aware popover, with presets, a validated HEX field and a reset action. The outline control uses Nuxt UI Switch. Upload fields describe the supported files and expose English controls. Detailed image requirements may be disclosed without consuming the whole page header.
 
 Side navigation shares one registry per panel. The current item uses the full active treatment. Account links, creator capabilities and staff roles determine which destinations are offered; their server guards remain authoritative.
 
@@ -138,7 +138,7 @@ Catalog exhibits and product thumbnails use the website's existing CPU skin rend
 
 Detail pages and the private fitting room retain live WebGL scenes. Model rotation and walking are stage controls; colors, styles, outline and position come from each decoration's declared options, in a configurator beside the stage, and every control changes the model. Putting a decoration on presents it once: the camera, the player's reaction and the decoration's own clip move independently, and a drag hands the camera back to the user. Prefer automatic framing over clipped cosmetics. Replacing or removing a decoration releases its old meshes and particles. Offscreen previews pause; reduced-motion preferences stop automatic animation. Keep a readable error state when a 3D preview cannot load.
 
-Product cards expose the name, category, price and a route to detail or try-on. A free item says “Free.” Animation placeholders state that the feature is coming, rather than presenting unavailable products as purchasable.
+The catalog header reuses the existing Minecraft landscape at /bg.webp, fading into the page without adding a tall hero. Exhibits and product cards use slightly translucent graphite fills (84–86% opacity), as requested; task panels stay opaque. Product cards expose the name, category, price and a route to detail or try-on. A free item says “Free.” Animation placeholders state that the feature is coming, rather than presenting unavailable products as purchasable.
 
 Page transitions use a short opacity change. Respect reduced motion. Do not scatter ornamental entrance animations through task screens.
 

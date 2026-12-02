@@ -53,7 +53,7 @@
     "breakpoints": [
       {
         "name": "gallery-phone",
-        "value": "640px"
+        "value": "540px"
       },
       {
         "name": "wardrobe-stack",
@@ -80,7 +80,7 @@
       "refersTo": "action-secondary",
       "description": "A clear graphite action with a cyan keyboard-focus state.",
       "html": "<button class=\"action\">Explore decorations</button>",
-      "css": ".action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;border:1px solid #3c4651;border-radius:8px;background:#2a323b;color:#f0f3f6;font:600 15px/1.2 Inter,sans-serif;cursor:pointer;transition:background .16s ease,border-color .16s ease}.action:hover{background:#334351;border-color:#587386}.action:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}.action:disabled{opacity:.5;cursor:not-allowed}"
+      "css": ".action{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 12px;border:1px solid #3c4651;border-radius:8px;background:#2a323b;color:#f0f3f6;font:600 13px/1.3 Inter,sans-serif;cursor:pointer;transition:background .16s ease,border-color .16s ease}.action:hover{background:#334351;border-color:#587386}.action:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}.action:disabled{opacity:.5;cursor:not-allowed}"
     },
     {
       "name": "Selected navigation item",
@@ -88,7 +88,7 @@
       "refersTo": "navigation-active",
       "description": "The same selected treatment for account and administrative navigation.",
       "html": "<a class=\"nav-item\" aria-current=\"page\" href=\"#\">My wardrobe</a>",
-      "css": ".nav-item{display:flex;align-items:center;padding:10px 12px;border:1px solid #285a68;border-radius:7px;background:#19333c;color:#49d3ee;text-decoration:none;font:500 14px/1.4 Inter,sans-serif}.nav-item:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}"
+      "css": ".nav-item{display:flex;align-items:center;padding:8px 10px;border:1px solid #285a68;border-radius:7px;background:#19333c;color:#49d3ee;text-decoration:none;font:500 13px/1.4 Inter,sans-serif}.nav-item:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}"
     }
   ],
   "narrative": {
@@ -99,7 +99,9 @@
       "Floating translucent navigation",
       "Cyan selection and focus",
       "Studio product renders and live fitting room",
-      "English interface"
+      "English interface",
+      "Compact browsing and task controls",
+      "Minecraft landscape with translucent catalog cards"
     ],
     "rules": [
       {
@@ -116,6 +118,11 @@
         "section": "elevation",
         "name": "Navigation",
         "body": "The global header is the user-requested exception: 24px backdrop blur, 78% graphite opacity, 16px top and 20px side clearance; phones use 10px."
+      },
+      {
+        "name": "Density",
+        "body": "24px task titles, 26–28px catalog titles, six desktop and two phone product columns. Catalog cards use 84–86% graphite opacity over the existing Minecraft landscape. Touch controls retain 44px targets.",
+        "section": "layout"
       }
     ],
     "dos": [

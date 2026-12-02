@@ -146,15 +146,15 @@ async function reload() { await refresh(); discard(); failure.value = false }
 </template>
 
 <style scoped>
-.wardrobe-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; border: 1px solid #30363f; border-radius: 12px; background: #1d2025; }
-.wardrobe-stage { position: sticky; top: 96px; height: min(600px, calc(100vh - 120px)); min-height: 440px; }
+.wardrobe-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: start; border: 1px solid #30363f; border-radius: 12px; background: #1d2025; }
+.wardrobe-stage { position: sticky; top: 88px; min-width: 0; overflow: hidden; height: min(480px, calc(100vh - 112px)); min-height: 360px; }
 .wardrobe-stage > :first-child { position: absolute; inset: 0; }
 .wardrobe-controls { display: flex; justify-content: center; gap: 8px; position: absolute; bottom: 20px; inset-inline: 16px; }
 .wardrobe-controls button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; background: #282f37; border: 1px solid #3c4651; border-radius: 7px; cursor: pointer; font-size: 12px; }
 .wardrobe-controls button[aria-pressed=true] { background: #17333b; border-color: #258096; color: #54d6ee; }
-.wardrobe-inspector { align-self: stretch; padding: 28px 24px; background: #22262c; border-left: 1px solid #30363f; border-radius: 0 11px 11px 0; }
-.wardrobe-inspector h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
-.inspector-intro { color: #b5bdc9; line-height: 1.7; font-size: 13px; margin: 12px 0 22px; }
+.wardrobe-inspector { align-self: stretch; padding: 20px; background: #22262c; border-left: 1px solid #30363f; border-radius: 0 11px 11px 0; }
+.wardrobe-inspector h2 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.inspector-intro { color: #b5bdc9; line-height: 1.7; font-size: 13px; margin: 8px 0 16px; }
 .outfit-slots { display: grid; gap: 4px; margin-bottom: 18px; }
 .outfit-slots > li { padding: 8px 0 10px; border-bottom: 1px solid #2c3139; }
 .slot-label { display: block; color: #aeb8c6; font-size: 12px; }
@@ -176,14 +176,14 @@ async function reload() { await refresh(); discard(); failure.value = false }
 .wardrobe-filters button { white-space: nowrap; padding: 9px 13px; border: 1px solid #343c46; border-radius: 7px; font-size: 13px; color: #b5bdc9; cursor: pointer; }
 .wardrobe-filters button[aria-pressed=true] { background: #17333b; border-color: #276173; color: #4cd2ec; }
 .shelf-empty { padding: 28px; border: 1px solid #343c46; border-radius: 10px; background: #1d2025; color: #b5bdc9; font-size: 13px; text-align: center; }
-.wardrobe-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.wardrobe-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: 12px; }
 .wardrobe-shelf > button { display: flex; flex-direction: column; min-width: 0; padding: 0 12px 14px; background: #1d2025; border: 1px solid #30363f; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; transition: border-color .16s ease, background .16s ease; }
 .wardrobe-shelf > button:hover { border-color: #3f4955; }
 .wardrobe-shelf > button[aria-pressed=true] { border-color: #26badb; background: #1a2e36; }
-.shelf-preview { display: block; width: 100%; height: 180px; pointer-events: none; }
+.shelf-preview { display: block; width: 100%; height: 140px; pointer-events: none; }
 .shelf-status { margin-top: 7px; font-size: 11px; font-weight: 400; color: #b5bdc9; }
 button:focus-visible { outline: 2px solid #25c8ec; outline-offset: 3px; }
-@media (max-width: 1100px) { .wardrobe-workspace { grid-template-columns: minmax(0, 1fr) 290px; } }
-@media (max-width: 800px) { .wardrobe-workspace { grid-template-columns: 1fr; }.wardrobe-inspector { border-left: 0; border-top: 1px solid #30363f; border-radius: 0 0 11px 11px; }.wardrobe-stage { position: relative; top: 0; height: 440px; min-height: 0; }.wardrobe-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 420px) { .wardrobe-stage { height: 380px; }.wardrobe-inspector { padding: 22px 16px; }.shelf-preview { height: 150px; } }
+@media (max-width: 1100px) { .wardrobe-workspace { grid-template-columns: minmax(0, 1fr) 280px; } }
+@media (max-width: 800px) { .wardrobe-workspace { grid-template-columns: minmax(0, 1fr); }.wardrobe-inspector { border-left: 0; border-top: 1px solid #30363f; border-radius: 0 0 11px 11px; }.wardrobe-stage { position: relative; top: 0; height: 340px; min-height: 0; }.wardrobe-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .wardrobe-stage { height: 300px; }.wardrobe-inspector { padding: 18px 16px; }.shelf-preview { height: 150px; } }
 </style>

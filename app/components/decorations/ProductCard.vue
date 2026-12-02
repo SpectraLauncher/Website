@@ -21,14 +21,15 @@ const category = computed(() => DECORATION_CATEGORIES.find(category => category.
 </template>
 
 <style scoped>
-.decoration-product { min-width: 0; overflow: hidden; background: #202328; border: 1px solid #2e343c; border-radius: 12px; transition: border-color .16s ease; }
+.decoration-product { min-width: 0; overflow: hidden; background: rgb(32 35 40 / 86%); border: 1px solid #2e343c; border-radius: 12px; transition: border-color .16s ease; }
 .decoration-product:hover { border-color: #52717d; }
-.product-image { display: block; position: relative; height: 260px; }
+.product-image { display: block; position: relative; height: 190px; }
 .product-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: #b5bdc9; font-size: 13px; }
-.product-info { padding: 18px; border-top: 1px solid #2e343c; }
-.product-category { color: #b5bdc9; font-size: 12px; margin-bottom: 7px; }
-.product-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-h3 { font-size: 16px; font-weight: 600; color: #f4f5f7; }.product-title > span { flex-shrink: 0; font-size: 14px; color: #bce7d7; }
-.product-try { display: inline-flex; align-items: center; gap: 10px; margin-top: 17px; color: #45d0ed; font-size: 13px; font-weight: 600; }
-@media (max-width: 640px) { .product-image { height: 230px; } .product-info { padding: 14px; } }
+.product-info { padding: 12px; border-top: 1px solid #2e343c; }
+.product-category { color: #b5bdc9; font-size: 11px; margin-bottom: 5px; }
+.product-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+h3 { font-size: 13px; font-weight: 600; line-height: 1.5; color: #f4f5f7; }.product-title > span { flex-shrink: 0; font-size: 12px; color: #bce7d7; }
+.product-try { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: #45d0ed; font-size: 12px; font-weight: 600; }
+@media (max-width: 540px) { .product-image { height: 172px; }.product-info { padding: 10px; } }
+@media (pointer: coarse) { .product-try { min-height: 44px; margin-top: 2px; } }
 </style>
