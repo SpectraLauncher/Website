@@ -203,3 +203,60 @@ The existing catalog flag controls visibility. It stays closed by default; local
 preview settings do not change production configuration. All new APIs and pages
 remain behind the catalog gate, with additional creator or administrator guards
 for publishing and creator management.
+
+## Catalog follow-up: Laby review, 2026-12-02
+
+Reviewed the live [shop](https://laby.net/shop), [all-products browser](https://laby.net/shop/search),
+[wings category](https://laby.net/shop/wings), [Archangel Wings](https://laby.net/shop/item/1559/archangel-wings)
+and [Butterfly Wings V2](https://laby.net/shop/item/983/butterfly-wings-v2).
+Product controls were inspected in the browser because the server-readable product
+pages initially contain loading placeholders. These are observations and proposed
+follow-up work, not additional implemented features.
+
+The shop separates recent releases, themed discoveries and featured products.
+Its product browser can group categories, filter availability and price, and sort.
+Spectra already has search, category counts, collection scenes and PNG catalog
+renders. Useful additions are a recent-publication section and an optional grouped
+view, while keeping the compact layout. New badges should use publication dates;
+popularity sorting needs actual usage data. Price filters become useful when paid
+items exist.
+
+Archangel's preview combines four colors with variants that remove its authored
+outline, wings or halo. Selecting the variant without outline and halo removed
+those elements in the live preview. The product also offers screenshot examples,
+complete outfits, a creator link and related items. Butterfly's preview has several
+patterns, animated color variants and a position-offset control. Those are separate
+capabilities: named static tint channels alone do not implement animated colors.
+
+Recommended implementation order for Spectra:
+
+| Priority | Addition | Existing basis and remaining work |
+| --- | --- | --- |
+| 1 | Finish uploaded-bundle distribution | The website already validates immutable files. The launcher/mod must download and cache them and synchronize selected IDs and settings before new creator items can be worn together in game. |
+| 2 | Creator-declared variants | Extend validated bundle metadata with named variants and bone visibility lists. Reuse the existing built-in variant rendering and wardrobe settings. Allow Angel's halo and painted outline to be hidden independently; keep automatic outline disabled on its flat planes. |
+| 3 | Limited fitting offsets | Declare bounded per-item Y offsets, validate them on the server and apply the same transform in all renderers. Keep the author's correct back anchor as the default. Do not shift every model or the player's skeleton globally. |
+| 4 | Complete outfits | Store curated lists of compatible decoration IDs and colors. Offer an unsaved fitting-room preview before the existing wardrobe save. Each preset must respect one decoration per slot. |
+| 5 | Creator and collection discovery | Link the current project owner and related published items. Add real screenshots and related collection items without duplicating live WebGL canvases across every catalog card. |
+| 6 | Paid ownership | Add entitlements, Paddle checkout and verified payment webhooks before selling items. The current free catalog does not establish paid ownership. |
+
+The [Laby marketplace](https://laby.net/shop/marketplace) transfers existing items
+between players. This is different from Spectra's approved-creator publication
+workflow; resale, coins and subscription benefits would need separate ownership
+and transfer rules.
+
+Original cosmetic ideas that fit the current model format:
+
+| Idea | Attachment | Authoring approach |
+| --- | --- | --- |
+| Small frog or End-inspired plush | Head | Compact cubes under `head`, a small idle movement and two tint channels. |
+| Glasses, ears or a flower circlet | Head | Thin cubes or painted planes; keep flat outlines authored in the texture. |
+| Adventurer backpack or quiver | Back | Cubes under `body` with a separate gently moving strap or charm. |
+| Floating owl or tiny dragon | Companion | Separate animated bones following the existing companion placement; grounded walking behavior needs additional runtime work. |
+| Crystal charms around an arm | Arms | Small independent children of the arm with staggered rotation and emissive details. |
+| Hearts, embers or enchant glyphs | Particles | New sprites and parameters using the supported emitter components; a world-space trail needs the trail coordinate behavior. |
+
+The five new wing examples are separate catalog projects for learning. A later
+variant system could share butterfly geometry between patterns without changing
+the four-square construction. These examples use original geometry and textures;
+the supplied reference pack was inspected for layer structure and was not copied
+into the catalog.
