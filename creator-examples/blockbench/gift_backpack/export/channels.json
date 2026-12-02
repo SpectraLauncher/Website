@@ -1,0 +1,14 @@
+[
+  {
+    "label": "Wrapping",
+    "default": "#c83c52"
+  },
+  {
+    "label": "Ribbon",
+    "default": "#edcc6d"
+  },
+  {
+    "label": "Small present",
+    "default": "#338c6c"
+  }
+]

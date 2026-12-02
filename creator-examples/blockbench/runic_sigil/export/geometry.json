@@ -1,0 +1,122 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.spectra.runic_sigil",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "outer_rune_ring",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            4.5
+          ],
+          "cubes": []
+        },
+        {
+          "name": "inner_sigil",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            4.55
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_outer_rune_ring",
+          "parent": "outer_rune_ring",
+          "pivot": [
+            0,
+            17,
+            4.5
+          ],
+          "cubes": [
+            {
+              "name": "outer_runes",
+              "origin": [
+                -17,
+                0,
+                4.5
+              ],
+              "size": [
+                34,
+                34,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    20
+                  ],
+                  "uv_size": [
+                    60,
+                    60
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_1_inner_sigil",
+          "parent": "inner_sigil",
+          "pivot": [
+            0,
+            17,
+            4.55
+          ],
+          "cubes": [
+            {
+              "name": "inner_sigil_plane",
+              "origin": [
+                -17,
+                0,
+                4.55
+              ],
+              "size": [
+                34,
+                34,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    82
+                  ],
+                  "uv_size": [
+                    60,
+                    42
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

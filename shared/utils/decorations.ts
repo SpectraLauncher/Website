@@ -1,6 +1,6 @@
 import type { DecorationPlayer } from './decoration-player'
 
-export const DECORATION_SLOTS = ['head', 'back', 'arms', 'tail', 'companion', 'particles'] as const
+export const DECORATION_SLOTS = ['head', 'back', 'arms', 'tail', 'companion', 'particles', 'aura'] as const
 export type DecorationSlot = typeof DECORATION_SLOTS[number]
 
 export interface Decoration {
@@ -33,9 +33,12 @@ export const DECORATION_CATEGORIES = [
   { id: 'tail', label: 'Tails', icon: 'i-pixelarticons-zap' },
   { id: 'companion', label: 'Companions', icon: 'i-pixelarticons-heart' },
   { id: 'particles', label: 'Particles', icon: 'i-pixelarticons-sparkles' },
+  { id: 'aura', label: 'Auras', icon: 'i-pixelarticons-sparkles' },
 ] as const
 
 export const DECORATION_COLLECTIONS = [
+  { id: 'christmas', title: 'Christmas', summary: 'Candlelight, little reindeer and a little holiday magic.', ids: [], icon: 'i-pixelarticons-gift' },
+  { id: 'arcana', title: 'Arcana', summary: 'An ancient book, a celestial dragon and glowing runes.', ids: [], icon: 'i-pixelarticons-sparkles' },
   { id: 'crystal-and-glow', title: 'Crystal & glow', summary: 'Crystals, violet wings and a luminous companion.', ids: ['crystal_crown', 'moth_wings', 'wisp'], icon: 'i-pixelarticons-sparkles' },
   { id: 'stardust', title: 'Stardust', summary: 'Keep the stars close, or leave them in your wake.', ids: ['stardust_aura', 'stardust_trail'], icon: 'i-pixelarticons-sparkles' },
   { id: 'wild-side', title: 'A little wild', summary: 'Add a fox tail and bring a friend along.', ids: ['fox_tail', 'wisp'], icon: 'i-pixelarticons-heart' },
@@ -46,7 +49,7 @@ export function filterDecorations(items: Decoration[], filters: { q?: string, ca
   const collection = DECORATION_COLLECTIONS.find(item => item.id === filters.collection)
   const result = items.filter(item => (!search || `${item.title} ${item.summary}`.toLowerCase().includes(search))
     && (!filters.category || filters.category === 'all' || item.slot === filters.category)
-    && (!filters.collection || (collection ? (collection.ids as readonly string[]).includes(item.builtinId || item.id) : item.collections?.includes(filters.collection))))
+    && (!filters.collection || item.collections?.includes(filters.collection) || (collection?.ids as readonly string[] | undefined)?.includes(item.builtinId || item.id)))
   return filters.sort === 'name' ? [...result].sort((a, b) => a.title.localeCompare(b.title, 'en')) : result
 }
 

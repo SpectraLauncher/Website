@@ -5,6 +5,7 @@ import { validateDecorationBundle } from '../../server/utils/decoration-bundle'
 import { parseAnimation, parseGeometry, poseBone, channelMap, bakeTints } from '../../app/lib/decorations/bedrock'
 import { catalogPose, decorationRenderFaces, renderCatalogDecoration, trimCatalogRender } from '../../app/lib/decorations/catalogRender'
 import type { Texture } from '../../app/utils/mc/skinRender'
+import { filterDecorations, type Decoration } from '../../shared/utils/decorations'
 
 const root = 'creator-examples/blockbench'
 const manifest = JSON.parse(readFileSync(root + '/manifest.json', 'utf8'))
@@ -16,6 +17,55 @@ async function texture(bytes: Buffer): Promise<Texture> {
 const png = (result: { data: Uint8ClampedArray, width: number, height: number }) => sharp(Buffer.from(result.data), { raw: { width: result.width, height: result.height, channels: 4 } }).png().toBuffer()
 
 describe('editable creator examples', () => {
+  it('retains painted highlights and shadows when recoloring the new solid models', async () => {
+    for (const item of manifest.models.filter((model: any) => model.collections?.length && model.id !== 'runic_sigil')) {
+      const directory = root + '/' + item.id + '/export/'
+      const image = await texture(readFileSync(directory + 'texture.png'))
+      const ownership = channelMap(parseGeometry(json(directory + 'geometry.json')), image.width, image.height)
+      const levels = new Set<number>()
+      for (let pixel = 0; pixel < ownership.map.length; pixel++) if (ownership.map[pixel] === 0 && image.data[pixel * 4 + 3]) levels.add(image.data[pixel * 4]!)
+      expect(levels.size, item.id).toBeGreaterThanOrEqual(6)
+      expect(Math.max(...levels) - Math.min(...levels), item.id).toBeGreaterThan(60)
+      const tinted = new Uint8ClampedArray(image.data)
+      bakeTints(tinted, ownership.map, ['#80c0ff'])
+      const tintedLevels = new Set<number>()
+      for (let pixel = 0; pixel < ownership.map.length; pixel++) if (ownership.map[pixel] === 0 && tinted[pixel * 4 + 3]) tintedLevels.add(tinted[pixel * 4 + 2]!)
+      expect(tintedLevels.size, item.id).toBe(levels.size)
+    }
+  })
+  it('keeps candle flames on six separately floating holders in one orbit', () => {
+    const bones = json(root + '/candle_aura/export/geometry.json')['minecraft:geometry'][0].bones
+    const candles = bones.filter((bone: any) => /^candle_\d$/.test(bone.name))
+    expect(candles).toHaveLength(6)
+    for (const [i, candle] of candles.entries()) {
+      expect(candle.parent).toBe('candle_orbit')
+      expect(Math.hypot(candle.pivot[0], candle.pivot[2])).toBeCloseTo(11.5)
+      expect(bones.find((bone: any) => bone.name === 'flame_' + i).parent).toBe(candle.name)
+    }
+    const animation = parseAnimation(json(root + '/candle_aura/export/animations.json'), 'idle')!
+    expect(poseBone(animation, 'candle_orbit', 5)!.rotation[1]).toBeCloseTo(Math.PI)
+    expect(poseBone(animation, 'candle_0', 1)!.position).not.toEqual(poseBone(animation, 'candle_1', 1)!.position)
+  })
+  it('animates six turning pages and a connected chain of nine dragon segments', () => {
+    const book = json(root + '/arcane_grimoire/export/geometry.json')['minecraft:geometry'][0].bones
+    const pages = book.filter((bone: any) => /^(left|right)_cover_turning_page_\d$/.test(bone.name))
+    expect(pages).toHaveLength(6)
+    expect(pages.every((bone: any) => bone.parent === 'book' && bone.pivot[0] === 0)).toBe(true)
+    const rootBone = book.find((bone: any) => bone.name === 'grimoire')
+    expect(rootBone.pivot).toEqual([0, 16, -7.5])
+    expect(rootBone.rotation).toEqual([0, 180, 0])
+    expect(book.find((bone: any) => bone.name === 'book').rotation).toEqual([-62, 0, 0])
+    const animation = parseAnimation(json(root + '/arcane_grimoire/export/animations.json'), 'idle')!
+    expect(poseBone(animation, pages[0].name, 1)!.rotation).not.toEqual(poseBone(animation, pages[1].name, 1)!.rotation)
+    const dragon = json(root + '/celestial_dragon/export/geometry.json')['minecraft:geometry'][0].bones
+    for (let i = 0; i < 9; i++) expect(dragon.find((bone: any) => bone.name === 'body_segment_' + i).parent).toBe(i ? 'body_segment_' + (i - 1) : 'dragon')
+  })
+  it('finds published creator items in Christmas and Arcana collections without builtin ids', () => {
+    const items = manifest.models.map((model: any, i: number) => ({ id: 'project-' + i, slug: model.id, title: model.title, summary: '', slot: model.websiteSlot, priceMinor: 0, currency: 'USD', collections: model.collections ?? [] })) as Decoration[]
+    expect(filterDecorations(items, { collection: 'christmas' })).toHaveLength(7)
+    expect(filterDecorations(items, { collection: 'arcana' })).toHaveLength(3)
+    expect(filterDecorations(items, { category: 'aura', collection: 'christmas' }).map(item => item.slug)).toEqual(['candle_aura'])
+  })
   it('builds dragon wings with a volumetric skeleton and three articulated sections on each side', () => {
     const bones = json(root + '/ender_dragon_wings/export/geometry.json')['minecraft:geometry'][0].bones
     const cubes = bones.flatMap((bone: any) => bone.cubes || [])
@@ -113,10 +163,10 @@ describe('editable creator examples', () => {
     expect(arm.reduce((n: number, bone: any) => n + (bone.cubes?.length || 0), 0)).toBe(12)
   })
   it('includes at least two distinct examples for every attachment category and a companion', () => {
-    expect(manifest.models).toHaveLength(19)
-    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(19)
+    expect(manifest.models).toHaveLength(29)
+    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(29)
     for (const category of ['head', 'back', 'arms', 'particles']) expect(manifest.models.filter((model: any) => model.category === category).length).toBeGreaterThanOrEqual(2)
-    expect(manifest.models.filter((model: any) => model.category === 'companion')).toHaveLength(1)
+    expect(manifest.models.filter((model: any) => model.category === 'companion').length).toBeGreaterThanOrEqual(6)
   })
   for (const item of manifest.models) it(`validates the ${item.id} project, animation, textures and Spectra exports`, async () => {
     const directory = root + '/' + item.id
@@ -191,7 +241,7 @@ describe('editable creator examples', () => {
     }
     if (process.env.SPECTRA_EXAMPLE_PREVIEWS) {
       writeFileSync(directory + '/preview.png', await png(preview))
-      if (item.category === 'arms' || item.category === 'particles' || item.category === 'back' && item.allowOutline === false) {
+      if (item.category === 'arms' || item.category === 'particles' || item.collections?.length || item.category === 'back' && item.allowOutline === false) {
         const frames: Buffer[] = []
         for (let frame = 0; frame < 24; frame++) {
           const time = frame / 24 * item.animationLength

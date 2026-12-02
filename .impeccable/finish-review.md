@@ -72,3 +72,23 @@ Five new native Blockbench projects extend the local catalog to 25 items. The th
 ## Reference dragon, fitting heights and plain angel style — 2026-12-02
 
 The user's later screenshot exposed detached dragon membranes in the independently rebuilt model. That version was replaced with an adaptation of the supplied smok geometry, texture and five-second animation; its segment hierarchy and local pivots are retained. The final live dragon preview was checked in motion, with no console errors. The angel halo is removed, with only feather and painted-outline channels retained. A validated variants.json declaration adds With outline and Without outline styles. In-app checks confirmed contour removal, keyboard adjustment to +3.75 model pixels and reset to zero/default style. Height is saved per decoration for website fitting only; released game clients are kept compatible. 1419 portable tests and the Java core's validation of 19 models pass. No automatic acceptance of the historical comp is claimed.
+
+## Christmas, Arcana and material detail — 2026-12-02
+
+Ten original projects extend the examples to 29 and the isolated local catalog to
+35. Seven Christmas models and three Arcana models have collection membership,
+editable native Blockbench files and named neutral tint channels. Nine solid
+models now have material-specific painted highlights and shadows; the celestial
+dragon also has layered scales, belly plates, a detailed muzzle, branched horns
+and three claws per paw. The runic effect intentionally remains emissive.
+
+Live previews confirmed the dragon's new detail, the shoulder reindeer, nose
+variants and orbiting candles. The book floats in front of the torso, with its
+pages facing the player and tilted upwards; this final orientation was inspected
+at desktop and 390px. The stage reserves space below the figure for Auto rotate
+and Replay. The phone catalog's seven Christmas items fit its two-column grid.
+A raised catalog-pose hand was found obscuring the reindeer, so companion
+thumbnails now use lowered arms. No errors appeared in the fresh book console.
+1434 portable tests, current-bundle HTTP checks for all ten additions and actual
+Java-core validation of 29 models pass. Uploaded items remain website-only;
+historical comp acceptance and production feature gates are unchanged.

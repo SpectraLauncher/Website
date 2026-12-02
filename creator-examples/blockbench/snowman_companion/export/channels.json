@@ -1,0 +1,14 @@
+[
+  {
+    "label": "Snow",
+    "default": "#effaff"
+  },
+  {
+    "label": "Scarf",
+    "default": "#d7374b"
+  },
+  {
+    "label": "Carrot",
+    "default": "#f79832"
+  }
+]

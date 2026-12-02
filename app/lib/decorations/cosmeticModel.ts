@@ -18,7 +18,7 @@ export const COSMETICS = [
 export type CosmeticId = typeof COSMETICS[number]['id']
 export type CosmeticSelection = CosmeticId | { id: string, slot: string, builtinId?: string, assetUrl?: string, assetFiles?: string[], channels?: { label: string, default: string }[], allowOutline?: boolean, variants?: { id: string, label: string, hide?: string[] }[], settings?: DecorationSettings }
 export type CosmeticSlot = DecorationSlot
-export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'back', 'arms', 'tail', 'companion']
+export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'back', 'arms', 'tail', 'companion', 'aura']
 
 /** The skin of a skinview3d player: a part per limb, y up. */
 export type SkinParts = Object3D & Record<'head' | 'body' | 'rightArm' | 'leftArm' | 'rightLeg' | 'leftLeg', Object3D>

@@ -1,0 +1,875 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.spectra.santa_hat",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_body",
+          "parent": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "front_fur",
+              "origin": [
+                -4.7,
+                31.7,
+                -4.7
+              ],
+              "size": [
+                9.4,
+                1.8,
+                1.1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    8,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "back_fur",
+              "origin": [
+                -4.7,
+                31.7,
+                3.6
+              ],
+              "size": [
+                9.4,
+                1.8,
+                1.1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    8,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "left_fur",
+              "origin": [
+                -4.7,
+                31.7,
+                -3.6
+              ],
+              "size": [
+                1.1,
+                1.8,
+                7.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    8,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "right_fur",
+              "origin": [
+                3.6,
+                31.7,
+                -3.6
+              ],
+              "size": [
+                1.1,
+                1.8,
+                7.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    8,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "hat_fabric",
+          "parent": "body",
+          "pivot": [
+            0,
+            33,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_hat_fabric",
+          "parent": "hat_fabric",
+          "pivot": [
+            0,
+            33,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fabric_base",
+              "origin": [
+                -4.1,
+                33,
+                -4.1
+              ],
+              "size": [
+                8.2,
+                2.8,
+                8.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "fabric_taper",
+              "origin": [
+                -3.35,
+                35.6,
+                -3.35
+              ],
+              "size": [
+                6.7,
+                2.4,
+                6.7
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "folded_tip",
+          "parent": "hat_fabric",
+          "pivot": [
+            1.2,
+            37,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -42
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_folded_tip",
+          "parent": "folded_tip",
+          "pivot": [
+            1.2,
+            37,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tip_upper",
+              "origin": [
+                -0.8,
+                36.8,
+                -2.6
+              ],
+              "size": [
+                4,
+                4.7,
+                5.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "hanging_tip",
+          "parent": "folded_tip",
+          "pivot": [
+            1.2,
+            40.7,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -68
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_hanging_tip",
+          "parent": "hanging_tip",
+          "pivot": [
+            1.2,
+            40.7,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tip_lower",
+              "origin": [
+                0.05,
+                40.5,
+                -1.6
+              ],
+              "size": [
+                2.3,
+                3.2,
+                3.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_1_hanging_tip",
+          "parent": "hanging_tip",
+          "pivot": [
+            1.2,
+            40.7,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "pom_center",
+              "origin": [
+                -0.3,
+                43.1,
+                -1.5
+              ],
+              "size": [
+                3,
+                2.5,
+                3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    8,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "pom_soft_edge",
+              "origin": [
+                -0.55,
+                43.6,
+                -1.15
+              ],
+              "size": [
+                3.5,
+                1.5,
+                2.3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    8,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

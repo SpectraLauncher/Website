@@ -1,0 +1,14 @@
+[
+  {
+    "label": "Cookie",
+    "default": "#bd824d"
+  },
+  {
+    "label": "Icing",
+    "default": "#fff2d6"
+  },
+  {
+    "label": "Buttons",
+    "default": "#d82e49"
+  }
+]

@@ -1,18 +1,18 @@
 # Sprawdzenie paczki — 2026-12-02
 
-- 19 projektów .bbmodel i dwa dodatkowe warianty rąk Classic.
+- 29 projektów .bbmodel i dwa dodatkowe warianty rąk Classic.
 - Wszystkie kanały mają nazwy color_0–color_3, neutralne widoczne piksele
   tekstury i emissive, rozłączne UV oraz nazwy i kolory w channels.json.
   Testy sprawdzają każdy używany piksel, czerwony i niebieski tint, zachowanie
   kolorowej skórki MakotoPD oraz brak wspólnego UV z bazą.
 - Zachowano poprawione rogi (8 brył) i enchantowaną rękę bez bransoletki
   (12 run). Oryginalne kości animacji i klatki pozostają bez zmian.
-- 19 modeli, warianty Classic i 2 emitery przechodzą rzeczywisty rdzeń Java
+- 29 modeli, warianty Classic i 2 emitery przechodzą rzeczywisty rdzeń Java
   Spectra Cosmetics z Gson 2.2.4: 100 klatek każdego modelu i 120 ticków emitera,
-  łącznie 453832 skończonych, poprawnych wierzchołków.
-- W lokalnej bazie strony opublikowano 19 pozycji obok sześciu dotychczasowych.
+  łącznie 1376232 skończonych, poprawnych wierzchołków.
+- W lokalnej bazie strony opublikowano 29 pozycji obok sześciu dotychczasowych.
   Rzeczywiste endpointy potwierdziły wszystkie pliki, metadane kanałów, domyślną
-  postać MakotoPD i 19 poprawnych renderów PNG. Ponowny import nie utworzył
+  postać MakotoPD i poprawne rendery PNG. Ponowny import nie utworzył
   duplikatów. Zmiana paczki przy kolejnym imporcie dodaje wersję projektu.
 - W przeglądarce potwierdzono niebieskie rogi, różowe runy i przeniesienie
   koloru do garderoby. Bransoletka zastępuje enchant w Arms. Miniatury to PNG,
@@ -32,10 +32,24 @@
 - Smoczy model zachowuje geometrię, hierarchię i ruch z referencji `smok`,
   z przestrzennymi kośćmi oraz dopasowanymi błonami. Poprzedni autorski model
   z odłączonymi prostokątnymi błonami został zastąpiony.
-- 1419 testów repozytorium przechodzi; 142 pominięte warunkowo i 1 TODO.
+- Kolekcje Christmas (7) i Arcana (3) zawierają nowe modele. Dwie aury modelowe
+  mają osobne miejsce Auras; test HTTP garderoby potwierdza siedem jednoczesnych
+  miejsc i odrzucenie dwóch aur w jednym stroju.
+- Wszystkie dziewięć nowych modeli bryłowych ma malowany światłocień. Test
+  sprawdza liczbę odcieni, kontrast i zachowanie świateł po barwieniu. Runic sigil
+  pozostaje w całości świecącym efektem płaskim.
+- W podglądzie sprawdzono smoka, sześć krążących świec, nos Rudolfa i otwartą
+  księgę przed tułowiem, z kartkami do postaci i ku górze. Księgę i katalog
+  Christmas sprawdzono również przy szerokości 390 px. Stopki renderu nie
+  zasłaniają przyciski Auto rotate / Replay. W świeżym podglądzie księgi brak
+  błędów konsoli. Miniatury towarzyszy mają opuszczone ręce, aby nie zasłaniały modelu.
+- Ostateczny odczyt HTTP porównał geometrię i teksturę wszystkich dziesięciu
+  nowości z plikami źródłowymi oraz potwierdził 10 renderów PNG. Powtórny import
+  zwrócił 29 pozycji unchanged; katalog zawiera 35 unikalnych dekoracji.
+- 1434 testy repozytorium przechodzą; 142 pominięte warunkowo i 1 TODO.
   Sześć istniejących testów instalatora linuksowego wyłączono na Windows
   (--exclude test/install-script.test.ts).
 
 Nie wdrażano zmian na produkcję ani nie zmieniano zapisanej garderoby.
 Nowe pozycje są obecnie dostępne na stronie lokalnej; nie dodano ich do
- dystrybucji launchera i nie testowano we wszystkich klientach Minecrafta.
+dystrybucji launchera i nie testowano we wszystkich klientach Minecrafta.

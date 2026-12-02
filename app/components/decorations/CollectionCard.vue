@@ -6,12 +6,14 @@ type Collection = typeof DECORATION_COLLECTIONS[number]
 const props = defineProps<{ collection: Collection, items: Decoration[] }>()
 const localePath = useLocalePath()
 const members = computed(() => filterDecorations(props.items, { collection: props.collection.id }))
-const subjects = {
+const subjects: Record<string, readonly string[]> = {
+  christmas: ['santa-hat'],
+  arcana: ['runic-sigil'],
   'crystal-and-glow': ['crystal_crown', 'moth_wings'],
   stardust: ['stardust_trail'],
   'wild-side': ['fox_tail', 'wisp'],
 } as const
-const art = computed(() => subjects[props.collection.id].map(id => members.value.find(item => (item.builtinId || item.id) === id)).filter((item): item is Decoration => Boolean(item)))
+const art = computed(() => (subjects[props.collection.id] ?? []).map(id => members.value.find(item => (item.builtinId || item.id) === id || item.slug === id)).filter((item): item is Decoration => Boolean(item)))
 </script>
 
 <template>
@@ -40,6 +42,9 @@ p { margin: 8px 0 18px; font-size: 13px; line-height: 1.6; color: var(--collecti
 .collection-art .collection-character { position: absolute; width: 174px; height: 194px; right: -9px; bottom: 1px; }
 .collection-art .character-secondary { z-index: -1; width: 136px; height: 162px; right: 68px; bottom: 0; }
 .collection-stardust { --collection-ground: #272036; --collection-text: #d7cbe9; --collection-accent: #d4b8ff; border-color: #514266; }
+.collection-christmas { --collection-ground: #183229; --collection-text: #d6e5d6; --collection-accent: #f0d7a1; border-color: #3d5c4d; }
+.collection-christmas::before { background: url('/bg-day.webp') center 50% / cover; opacity: .25; }
+.collection-arcana { --collection-ground: #30243d; --collection-text: #e2d5ed; --collection-accent: #edcc87; border-color: #594368; }
 .collection-stardust::before { background: url('/bg.webp') center 40% / cover; opacity: .8; }
 .collection-stardust .character-primary { width: 236px; height: 194px; right: -26px; bottom: -2px; }
 .collection-wild-side { --collection-ground: #282b20; --collection-text: #e0d9c7; --collection-accent: #f0d7a1; border-color: #51513b; }

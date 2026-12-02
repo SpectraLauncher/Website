@@ -1,7 +1,7 @@
 # Przykłady dekoracji Spectra do Blockbencha
 
-Dziewiętnaście różnych projektów: jedenaście na plecy, trzy na głowę, po dwa na rękę
-i efekt enchantu oraz jeden towarzysz.
+Dwadzieścia dziewięć różnych projektów: trzynaście na plecy, cztery na głowę,
+po dwa na rękę i efekt enchantu, sześciu towarzyszy oraz dwie aury modelowe.
 Modele są celowo niewielkie, z nazwanymi częściami, aby dało się na nich uczyć.
 Wzorzec postaci to MakotoPD, domyślnie Slim. Zobacz `PREVIEW.png`.
 Kolory do wyboru na stronie (białe warstwy barwione kolorem gracza) opisuje
@@ -28,6 +28,21 @@ Kolory do wyboru na stronie (białe warstwy barwione kolorem gracza) opisuje
 | `monarch_butterfly_wings` | Pomarańczowy motyl | Trzeci wzór z ciemnymi rozgałęzionymi żyłkami i niezależnym kolorem dolnej pary. |
 | `ender_dragon_wings` | Skrzydła smoka z Endu | Przestrzenne kości i pazury, trzy zawiasy na stronę oraz cienkie błony między segmentami. |
 | `angel_wings` | Duże anielskie skrzydła | Osobne płaskie warstwy piór i obrysu; wariant Without outline ukrywa kontur. Bez aureoli. |
+| `arcane_grimoire` | Latająca księga przed graczem | Sześć przewracanych kartek; środek księgi zwrócony do postaci i ku górze. |
+| `runic_sigil` | Krąg runiczny | Dwie płaskie, przeciwbieżne warstwy ze świecącymi znakami za graczem. |
+| `celestial_dragon` | Smok-towarzysz | Dziewięć połączonych segmentów, płytki brzucha, łuski i ruch z przesunięciem fazy. |
+| `santa_hat` | Czapka Mikołaja | Futrzany brzeg, dwa zawiasy zgiętej końcówki i pompon. |
+| `snowman_companion` | Bałwan | Stopniowane bryły śniegu, szalik i wariant ukrywający cylinder. |
+| `reindeer_companion` | Renifer na ramieniu | Poruszające się głowa i ogon, poroże oraz opcjonalny świecący nos. |
+| `candle_aura` | Aura świec | Sześć niezależnie unoszących się świec, wspólny obrót i migotanie płomieni. |
+| `gift_backpack` | Prezenty na plecach | Dwa pakunki, wstążki, szelki i animowana kokarda. |
+| `candy_cane_staff` | Cukrowa laska | Ukośne mocowanie, paseczki cukierka i ruch kokardy. |
+| `gingerbread_companion` | Piernikowy towarzysz | Osobno animowane ręce, lukier i guziki. |
+
+`CHRISTMAS.png` oraz `ARCANA.png` pokazują nowe kolekcje. Szczegóły ich budowy,
+wariantów i malowania światłocienia są w `SWIETA-I-ARCANA.md`. **Auras** to
+modele z kośćmi, które można nosić razem ze skrzydłami i efektem **Particles**.
+Nie są to emitery Snowstorm; te nadal znajdziesz w folderach `particle`.
 
 `NEW-WINGS.png` pokazuje pięć nowych modeli. Każdy folder zawiera również
 `animation.gif`. W motylach kwadraty mają fizyczny rozmiar 16×16 i 12×12;

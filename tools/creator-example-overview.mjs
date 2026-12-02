@@ -31,3 +31,5 @@ async function wingOverview(ids, name) {
 }
 await wingOverview(['demon_wings', 'fairy_wings', 'blossom_wings'], 'REFERENCE-WINGS.png')
 await wingOverview(['blue_butterfly_wings', 'ember_butterfly_wings', 'monarch_butterfly_wings', 'ender_dragon_wings', 'angel_wings'], 'NEW-WINGS.png')
+await wingOverview(['arcane_grimoire', 'runic_sigil', 'celestial_dragon'], 'ARCANA.png')
+await wingOverview(['santa_hat', 'snowman_companion', 'reindeer_companion', 'candle_aura', 'gift_backpack', 'candy_cane_staff', 'gingerbread_companion'], 'CHRISTMAS.png')

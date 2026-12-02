@@ -190,7 +190,7 @@ kanał koloru są częścią tekstury, niezależną od automatycznego obrysu.
 
 ## Przygotowane projekty — 2026-12-02
 
-Wszystkie 19 projektów mają teraz neutralne kanały. Zachowano poprawione rogi
+Wszystkie 29 projektów mają teraz neutralne kanały. Zachowano poprawione rogi
 oraz enchantowaną rękę bez bransoletki. Barwione części są dziećmi istniejących
 kości animacji; ich nazwy i klatki pozostają bez zmian. `channels.json` nazywa
 każdy kanał i nadaje mu domyślną barwę. Wzorzec MakotoPD pozostaje kolorowy.
@@ -213,6 +213,22 @@ każdy kanał i nadaje mu domyślną barwę. Wzorzec MakotoPD pozostaje kolorowy
 | Blue / Ember / Monarch butterfly wings | Upper wings, Lower wings |
 | Ender dragon wings | Bones, Membranes, Claws |
 | Angel wings | Feathers, Wing outline |
+| Arcane grimoire | Cover, Fittings, Runes |
+| Runic sigil | Outer runes, Inner sigil |
+| Celestial dragon | Scales, Belly & horns, Spirit light |
+| Santa hat | Fabric, Fur |
+| Snowman companion | Snow, Scarf, Carrot |
+| Shoulder reindeer | Coat, Antlers & muzzle, Scarf, Nose |
+| Candlelight aura | Wax, Holders, Flames |
+| Present backpack | Wrapping, Ribbon, Small present |
+| Candy cane staff | Candy stripes, Sugar, Bow |
+| Gingerbread friend | Cookie, Icing, Buttons |
+
+Nowe modele bryłowe mają malowany światłocień: drobne łuski, fałdy tkaniny,
+kępki futra, przełamania śniegu i zacieki wosku. Zagłębienia są ciemnoszare,
+a rozświetlone krawędzie jasne. To część tekstury, więc detal pozostaje po
+wybraniu innego koloru i nie wymaga osobnego oświetlenia w Blockbenchu.
+Emissive obejmuje jedynie runy, ogon smoka, nos Rudolfa i płomienie.
 
 ### Obrys jako tekstura: `angel_wings`
 

@@ -1,0 +1,14 @@
+[
+  {
+    "label": "Candy stripes",
+    "default": "#d62d45"
+  },
+  {
+    "label": "Sugar",
+    "default": "#fff4df"
+  },
+  {
+    "label": "Bow",
+    "default": "#338f69"
+  }
+]

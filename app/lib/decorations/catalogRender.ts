@@ -19,10 +19,10 @@ export interface CatalogRenderSource {
 }
 
 export function catalogPose(slot: string, alternate = false): Pose {
-  const pose = poseById(slot === 'particles' ? 'walking' : slot === 'companion' ? 'waving' : 'default')!
+  const pose = poseById(slot === 'particles' ? 'walking' : 'default')!
   return {
     ...pose,
-    parts: { ...pose.parts, ...(slot === 'head' ? { rightArm: [-8, 0, 8], leftArm: [6, 0, -8], rightLeg: [8, 0, 0], leftLeg: [-8, 0, 0] } : {}) },
+    parts: { ...pose.parts, ...(slot === 'companion' ? { head: [-5, -8, -4], rightArm: [-12, 0, -12], leftArm: [8, 0, 10] } : slot === 'head' ? { rightArm: [-8, 0, 8], leftArm: [6, 0, -8], rightLeg: [8, 0, 0], leftLeg: [-8, 0, 0] } : {}) },
     camera: { ...pose.camera, yaw: slot === 'back' || slot === 'tail' ? (alternate ? 148 : 210) : (alternate ? -28 : 28), pitch: 10, zoom: 1 },
   }
 }

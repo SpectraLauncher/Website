@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Outer runes",
+    "default": "#efad48"
+  },
+  {
+    "label": "Inner sigil",
+    "default": "#fff2b0"
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "festive",
+    "label": "With top hat"
+  },
+  {
+    "id": "simple",
+    "label": "Without top hat",
+    "hide": [
+      "top_hat"
+    ]
+  }
+]

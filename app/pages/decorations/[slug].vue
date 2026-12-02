@@ -55,7 +55,7 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
 
 <style scoped>
 .decoration-detail { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 28px; align-items: start; }
-.detail-stage { position: sticky; top: 88px; min-width: 0; overflow: hidden; height: min(480px, calc(100vh - 120px)); min-height: 380px; border: 1px solid #30363f; background: #1d2025; border-radius: 12px; }
+.detail-stage { position: sticky; top: 88px; min-width: 0; overflow: hidden; height: min(480px, calc(100vh - 120px)); min-height: 380px; padding-bottom: 60px; border: 1px solid #30363f; background: #1d2025; border-radius: 12px; }
 .detail-copy { min-width: 0; padding-top: 12px; }
 .detail-player { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--color-panel-line); }
 .detail-copy h1 { font-size: 28px; font-weight: 600; letter-spacing: -.035em; line-height: 1.15; }

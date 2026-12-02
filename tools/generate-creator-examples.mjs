@@ -5,6 +5,8 @@ import { resolve, dirname } from 'node:path'
 import sharp from 'sharp'
 import { designDemon, designFairy, designBlossom } from './lib/reference-wings.mjs'
 import { designButterflies, designDragon, designAngel } from './lib/collection-wings.mjs'
+import { flyingBook, runicCircle, serpentDragon } from './lib/fantasy-models.mjs'
+import { christmasModels } from './lib/christmas-models.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const output = resolve(root, 'creator-examples/blockbench')
@@ -357,7 +359,7 @@ function emitter(id, intense) {
 }
 async function writeJson(path, data) { await writeFile(path, JSON.stringify(data, null, 2) + '\n') }
 const wingApi = { Model, paintedTexture, paintPair, plane, flat, outward, wave }
-const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true), clockworkWings(), squareHalo(), lanternFamiliar(), demonWings(), fairyWings(), blossomWings(), ...designButterflies(wingApi), designDragon(wingApi), designAngel(wingApi)]
+const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true), clockworkWings(), squareHalo(), lanternFamiliar(), demonWings(), fairyWings(), blossomWings(), ...designButterflies(wingApi), designDragon(wingApi), designAngel(wingApi), flyingBook(wingApi), runicCircle(wingApi), serpentDragon(wingApi), ...christmasModels(wingApi)]
 async function applySavedGeometry(model, classic = false) {
   try {
     const saved = JSON.parse(await readFile(resolve(root, 'creator-examples/source-overrides', model.id, classic ? 'classic.geometry.json' : 'geometry.json'), 'utf8'))
@@ -404,7 +406,7 @@ for (const m of models) {
     for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (glyph[y][x] === '1') for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) data.set([255, 255, 255, 255], ((y * 2 + 3 + dy) * 16 + x * 2 + 3 + dx) * 4)
     await writeFile(resolve(native, 'particle.png'), await sharp(data, { raw: { width: 16, height: 16, channels: 4 } }).png().toBuffer())
   }
-  const entry = { ...(m.allowOutline === undefined ? {} : { allowOutline: m.allowOutline }), id: m.id, title: m.title, category: m.category, websiteSlot: m.slot, attachment: m.attachment, cubes: m.bones.reduce((n, b) => n + b.cubes.length, 0), bones: m.bones.length, animationLength: m.length, variants, ...(m.category === 'particles' ? { note: 'The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export.' } : {}) }
+  const entry = { ...(m.allowOutline === undefined ? {} : { allowOutline: m.allowOutline }), id: m.id, title: m.title, ...(m.collections?.length ? { collections: m.collections } : {}), category: m.category, websiteSlot: m.slot, attachment: m.attachment, cubes: m.bones.reduce((n, b) => n + b.cubes.length, 0), bones: m.bones.length, animationLength: m.length, variants, ...(m.category === 'particles' ? { note: 'The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export.' } : {}) }
   manifest.models.push(entry)
 }
 await writeJson(resolve(output, 'manifest.json'), manifest)

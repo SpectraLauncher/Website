@@ -1,0 +1,13 @@
+[
+  {
+    "id": "rudolph",
+    "label": "Glowing nose"
+  },
+  {
+    "id": "natural",
+    "label": "Natural nose",
+    "hide": [
+      "glowing_nose"
+    ]
+  }
+]

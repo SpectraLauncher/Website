@@ -217,6 +217,20 @@ closed, only administrators get a session or looks.
 
 ## Current integration boundary
 
+The website also supports an `aura` slot for animated model effects. A player can
+wear one aura alongside wings/back, particles, headwear, arms, tail and a companion
+(seven slots). Runic sigil and Candlelight aura use geometry and bone animation;
+they do not occupy the Snowstorm particle slot. The existing bundle validator,
+wardrobe validation and catalog gate apply to these models too.
+
+Creator examples now include 29 projects. Project metadata can assign them to
+the Christmas and Arcana collections; filtering uses that membership as well as
+the existing builtin collection IDs. The local importer preserves project IDs
+and immutable bundle versions, and avoids a new version for membership-only edits.
+Seven Christmas and three Arcana examples use the pinned MakotoPD skin snapshot.
+Their configurable grayscale material textures retain painted highlights and
+shadows after tinting. These are original assets, not copies of Laby shop files.
+
 New uploads belong to the website in this release. Distributing newly uploaded
 bundles to the Minecraft mod, and synchronizing which items are worn between the
 website and the launcher, still need a separate integration. Paid decorations and

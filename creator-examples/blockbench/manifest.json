@@ -430,6 +430,284 @@
           "default": "#c90824"
         }
       ]
+    },
+    {
+      "id": "arcane_grimoire",
+      "title": "Arcane grimoire",
+      "collections": [
+        "arcana"
+      ],
+      "category": "companion",
+      "websiteSlot": "companion",
+      "attachment": "grimoire",
+      "cubes": 86,
+      "bones": 17,
+      "animationLength": 6,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Cover",
+          "default": "#673e9b"
+        },
+        {
+          "label": "Fittings",
+          "default": "#e7b858"
+        },
+        {
+          "label": "Runes",
+          "default": "#68eee1"
+        }
+      ]
+    },
+    {
+      "allowOutline": false,
+      "id": "runic_sigil",
+      "title": "Runic sigil",
+      "collections": [
+        "arcana"
+      ],
+      "category": "aura",
+      "websiteSlot": "aura",
+      "attachment": "body",
+      "cubes": 2,
+      "bones": 5,
+      "animationLength": 8,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Outer runes",
+          "default": "#efad48"
+        },
+        {
+          "label": "Inner sigil",
+          "default": "#fff2b0"
+        }
+      ]
+    },
+    {
+      "id": "celestial_dragon",
+      "title": "Celestial dragon",
+      "collections": [
+        "arcana"
+      ],
+      "category": "companion",
+      "websiteSlot": "companion",
+      "attachment": "dragon",
+      "cubes": 151,
+      "bones": 34,
+      "animationLength": 6,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Scales",
+          "default": "#b52f45"
+        },
+        {
+          "label": "Belly & horns",
+          "default": "#edcc87"
+        },
+        {
+          "label": "Spirit light",
+          "default": "#7fe5e0"
+        }
+      ]
+    },
+    {
+      "id": "santa_hat",
+      "title": "Santa hat",
+      "collections": [
+        "christmas"
+      ],
+      "category": "head",
+      "websiteSlot": "head",
+      "attachment": "body",
+      "cubes": 10,
+      "bones": 9,
+      "animationLength": 4,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fabric",
+          "default": "#cf3146"
+        },
+        {
+          "label": "Fur",
+          "default": "#fff6e6"
+        }
+      ]
+    },
+    {
+      "id": "snowman_companion",
+      "title": "Snowman companion",
+      "collections": [
+        "christmas"
+      ],
+      "category": "companion",
+      "websiteSlot": "companion",
+      "attachment": "snowman",
+      "cubes": 23,
+      "bones": 12,
+      "animationLength": 4,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Snow",
+          "default": "#effaff"
+        },
+        {
+          "label": "Scarf",
+          "default": "#d7374b"
+        },
+        {
+          "label": "Carrot",
+          "default": "#f79832"
+        }
+      ]
+    },
+    {
+      "id": "reindeer_companion",
+      "title": "Shoulder reindeer",
+      "collections": [
+        "christmas"
+      ],
+      "category": "companion",
+      "websiteSlot": "companion",
+      "attachment": "body",
+      "cubes": 25,
+      "bones": 15,
+      "animationLength": 4,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Coat",
+          "default": "#a16b46"
+        },
+        {
+          "label": "Antlers & muzzle",
+          "default": "#e7ca94"
+        },
+        {
+          "label": "Scarf",
+          "default": "#319d76"
+        },
+        {
+          "label": "Nose",
+          "default": "#fb424b"
+        }
+      ]
+    },
+    {
+      "allowOutline": false,
+      "id": "candle_aura",
+      "title": "Candlelight aura",
+      "collections": [
+        "christmas"
+      ],
+      "category": "aura",
+      "websiteSlot": "aura",
+      "attachment": "body",
+      "cubes": 42,
+      "bones": 32,
+      "animationLength": 10,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Wax",
+          "default": "#f5e8c1"
+        },
+        {
+          "label": "Holders",
+          "default": "#d6a64c"
+        },
+        {
+          "label": "Flames",
+          "default": "#ffbc68"
+        }
+      ]
+    },
+    {
+      "id": "gift_backpack",
+      "title": "Present backpack",
+      "collections": [
+        "christmas"
+      ],
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 11,
+      "bones": 7,
+      "animationLength": 4,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Wrapping",
+          "default": "#c83c52"
+        },
+        {
+          "label": "Ribbon",
+          "default": "#edcc6d"
+        },
+        {
+          "label": "Small present",
+          "default": "#338c6c"
+        }
+      ]
+    },
+    {
+      "id": "candy_cane_staff",
+      "title": "Candy cane staff",
+      "collections": [
+        "christmas"
+      ],
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 21,
+      "bones": 6,
+      "animationLength": 4,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Candy stripes",
+          "default": "#d62d45"
+        },
+        {
+          "label": "Sugar",
+          "default": "#fff4df"
+        },
+        {
+          "label": "Bow",
+          "default": "#338f69"
+        }
+      ]
+    },
+    {
+      "id": "gingerbread_companion",
+      "title": "Gingerbread friend",
+      "collections": [
+        "christmas"
+      ],
+      "category": "companion",
+      "websiteSlot": "companion",
+      "attachment": "gingerbread",
+      "cubes": 15,
+      "bones": 10,
+      "animationLength": 4,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Cookie",
+          "default": "#bd824d"
+        },
+        {
+          "label": "Icing",
+          "default": "#fff2d6"
+        },
+        {
+          "label": "Buttons",
+          "default": "#d82e49"
+        }
+      ]
     }
   ]
 }

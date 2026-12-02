@@ -63,6 +63,19 @@ describe('wardrobe options over HTTP', () => {
     expect(one).toHaveBeenCalledTimes(1)
   })
 
+  it('wears a model aura with wings and particles, keeping one aura per outfit', async () => {
+    const aura = { id: 'candles', slot: 'aura', channels: [{ label: 'Wax', default: '#ffffff' }] }
+    const arm = { id: 'bracelet', slot: 'arms' }
+    vi.stubGlobal('listDecorations', async () => [...BUILTIN_DECORATIONS, aura, { ...aura, id: 'runes' }, arm])
+    one.mockImplementation(async (_sql?: string, params?: any[]) => params && { wear: params[1], revision: 1, settings: JSON.parse(params[4]) })
+    const wear = ['crystal_crown', 'moth_wings', 'bracelet', 'fox_tail', 'wisp', 'stardust_aura', 'candles']
+    const result = await put({ wear, revision: 0, settings: { candles: { height: 1 } } })
+    expect(result.status).toBe(200)
+    expect((await result.json()).wear).toEqual(wear)
+    expect((await put({ wear: ['candles', 'runes'], revision: 1, settings: {} })).status).toBe(400)
+    expect(one).toHaveBeenCalledTimes(1)
+  })
+
   it.each([
     [{ wisp: { side: 'up' } }, /side/],
     [{ fox_tail: { outline: true } }, /wear/],

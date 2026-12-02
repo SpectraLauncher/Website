@@ -9,6 +9,7 @@ describe('decoration presentation', () => {
     expect(presentationFor('companion', 1)!.azimuth).toBe(-presentationFor('companion', -1)!.azimuth)
     expect(presentationFor('companion', -1)!.reaction!.pose.head![1]).toBeLessThan(0)
     expect(presentationFor('animations')).toBeNull()
+    expect(presentationFor('aura')!.zoom).toBeGreaterThan(1)
   })
 
   it('waits briefly, then eases the camera there in a second', () => {

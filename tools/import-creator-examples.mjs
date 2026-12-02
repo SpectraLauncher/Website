@@ -39,6 +39,16 @@ const summaries = {
   monarch_butterfly_wings: 'Orange monarch-inspired butterfly wings with dark branching veins.',
   ender_dragon_wings: 'Three articulated wing sections with a solid dark skeleton, purple membranes and pale claws.',
   angel_wings: 'Wide feathered wings with a separately colored outline that you can turn off.',
+  arcane_grimoire: 'A floating spellbook with turning pages, gilded covers and a luminous seal.',
+  runic_sigil: 'Two glowing rune rings rotate independently behind your character.',
+  celestial_dragon: 'A little celestial dragon with a waving segmented body, horns and a luminous tail.',
+  santa_hat: 'A soft Santa hat with a folded tip, fluffy trim and a gently swinging pompom.',
+  snowman_companion: 'A cheerful snowman with a scarf, carrot nose and optional top hat.',
+  reindeer_companion: 'A tiny reindeer on your shoulder, with antlers, a scarf and an optional glowing nose.',
+  candle_aura: 'Six floating candles circle your character with soft movement and flickering flames.',
+  gift_backpack: 'A stack of wrapped presents on your back, finished with a little bow.',
+  candy_cane_staff: 'A striped candy cane worn on your back with a festive green bow.',
+  gingerbread_companion: 'A waving gingerbread companion with icing, little buttons and a cheerful smile.',
 }
 const saved = []
 try {
@@ -58,13 +68,16 @@ try {
     if (previous && (previous.owner_id !== owner.id || previous.meta.creatorExample !== item.id)) throw new Error('The slug belongs to another project: ' + slug)
     if (!previous) {
       const created = await publishDecoration(owner.id, { title: item.title, slug, summary: summaries[item.id], authorship: true, publish: true, previewPlayerName: 'MakotoPD', bundle: raw }, true)
-      await usePool().query("UPDATE project SET meta = meta || jsonb_build_object('creatorExample', $2::text) WHERE id = $1", [created.id, item.id])
+      await usePool().query("UPDATE project SET meta = meta || jsonb_build_object('creatorExample', $2::text, 'collections', $3::jsonb) WHERE id = $1", [created.id, item.id, JSON.stringify(item.collections ?? [])])
       saved.push({ id: created.id, slug, result: 'created' })
       continue
     }
     const parsed = await validateDecorationBundle({ ...raw, previewPlayer: await decorationPlayerSnapshot('MakotoPD') })
     const latest = await one('SELECT f.sha512 FROM version v JOIN version_file f ON f.version_id = v.id WHERE v.project_id = $1 AND f.is_primary ORDER BY v.created DESC LIMIT 1', [previous.id])
-    if (latest?.sha512 === parsed.sha512) { saved.push({ id: previous.id, slug, result: 'unchanged' }); continue }
+    if (latest?.sha512 === parsed.sha512) {
+      if (JSON.stringify(previous.meta.collections ?? []) !== JSON.stringify(item.collections ?? [])) await usePool().query("UPDATE project SET meta = meta || jsonb_build_object('collections', $2::jsonb) WHERE id = $1", [previous.id, JSON.stringify(item.collections ?? [])])
+      saved.push({ id: previous.id, slug, result: 'unchanged' }); continue
+    }
     const client = await usePool().connect()
     try {
       await client.query('BEGIN')
@@ -74,7 +87,7 @@ try {
       await client.query("INSERT INTO version (id, project_id, number, name, channel, meta, created) VALUES ($1,$2,$3,$3,'release',$4,$5)", [version, previous.id, number, JSON.stringify({ format: 'spectra-cosmetic', slot }), now])
       await client.query('INSERT INTO cosmetic_blob (sha512, content, created) VALUES ($1,$2,$3) ON CONFLICT (sha512) DO NOTHING', [parsed.sha512, parsed.content, now])
       await client.query('INSERT INTO version_file (id, version_id, filename, size, sha1, sha512, is_primary, object_key, created) VALUES ($1,$2,$3,$4,$5,$6,TRUE,$7,$8)', [newId(), version, `${slug}-${number}.spectra-cosmetic`, parsed.content.length, parsed.sha1, parsed.sha512, 'cosmetics:' + parsed.sha512, now])
-      const meta = { ...previous.meta, variants: files['variants.json'] ?? [], allowOutline: parsed.bundle.allowOutline ?? true, slot, assetFiles: names, ...(files['channels.json'] ? { channels: files['channels.json'] } : {}) }
+      const meta = { ...previous.meta, collections: item.collections ?? [], variants: files['variants.json'] ?? [], allowOutline: parsed.bundle.allowOutline ?? true, slot, assetFiles: names, ...(files['channels.json'] ? { channels: files['channels.json'] } : {}) }
       await client.query("UPDATE project SET title = $2, summary = $3, meta = $4, categories = $5, status = 'published', updated = $6 WHERE id = $1", [previous.id, item.title, summaries[item.id], JSON.stringify(meta), [slot], now])
       await client.query('COMMIT')
       saved.push({ id: previous.id, slug, result: 'updated' })
