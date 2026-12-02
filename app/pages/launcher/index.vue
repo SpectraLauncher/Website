@@ -129,7 +129,7 @@ useSchemaOrg(computed(() => [
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg-day.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%" aria-hidden="true"></div>
 
       <section class="container mx-auto px-4 pb-16 pt-40">
         <div class="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
