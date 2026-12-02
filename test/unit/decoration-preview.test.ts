@@ -49,3 +49,89 @@ describe('live decoration preview', () => {
     expect(scene.children).toHaveLength(1)
   })
 })
+
+describe('decoration options in the live preview', () => {
+  const meshes = (root: THREE.Object3D) => {
+    const found: THREE.Mesh[] = []
+    root.traverse(node => { if (node instanceof THREE.Mesh) found.push(node) })
+    return found
+  }
+
+  it('outline adds one inked hull per mesh, in the chosen color', async () => {
+    assets()
+    const plain = skin()
+    const before = meshes(plain.root).length
+    ;(await wearCosmetic({ id: 'fox_tail', slot: 'tail' }, plain.root)).update(0)
+    const solid = meshes(plain.root).length - before
+    const inked = skin()
+    ;(await wearCosmetic({ id: 'fox_tail', slot: 'tail', settings: { outline: true, colors: { outline: '#ffffff' } } }, inked.root)).update(0)
+    const hulls = meshes(inked.root).filter(mesh => (mesh.material as THREE.MeshBasicMaterial).side === THREE.BackSide)
+    expect(hulls).toHaveLength(solid)
+    expect((hulls[0]!.material as THREE.MeshBasicMaterial).color.getHexString()).toBe('ffffff')
+  })
+
+  it('ignores an outline a decoration does not offer', async () => {
+    assets()
+    const { root } = skin()
+    await wearCosmetic({ id: 'wisp', slot: 'companion', settings: { outline: true } }, root)
+    expect(meshes(root).some(mesh => (mesh.material as THREE.MeshBasicMaterial).side === THREE.BackSide)).toBe(false)
+  })
+
+  it('a style hides its bones and a matte style drops the glow', async () => {
+    assets()
+    const crowned = skin()
+    await wearCosmetic({ id: 'crystal_crown', slot: 'head' }, crowned.root)
+    const band = skin()
+    const worn = await wearCosmetic({ id: 'crystal_crown', slot: 'head', settings: { variant: 'band' } }, band.root)
+    worn.update(1)
+    const visible = (root: THREE.Object3D) => meshes(root).filter((mesh) => {
+      let node: THREE.Object3D | null = mesh
+      while (node) { if (!node.visible) return false; node = node.parent }
+      return true
+    }).length
+    expect(visible(band.root)).toBeLessThan(visible(crowned.root))
+
+    const glowing = skin()
+    await wearCosmetic({ id: 'moth_wings', slot: 'back' }, glowing.root)
+    const matte = skin()
+    await wearCosmetic({ id: 'moth_wings', slot: 'back', settings: { variant: 'matte' } }, matte.root)
+    const additive = (root: THREE.Object3D) => meshes(root).filter(mesh => (mesh.material as THREE.Material).blending === THREE.AdditiveBlending).length
+    expect(additive(glowing.root)).toBeGreaterThan(0)
+    expect(additive(matte.root)).toBe(0)
+  })
+
+  it('moves a companion to the other shoulder', async () => {
+    assets()
+    const where = async (side?: 'left' | 'right') => {
+      const { root } = skin()
+      const worn = await wearCosmetic({ id: 'wisp', slot: 'companion', settings: side ? { side } : {} }, root)
+      worn.update(0)
+      root.updateWorldMatrix(true, true)
+      return new THREE.Box3().setFromObject(root).getCenter(new THREE.Vector3()).x
+    }
+    const left = await where()
+    const right = await where('right')
+    expect(left).toBeGreaterThan(4)
+    expect(right).toBeCloseTo(-left, 1)
+  })
+
+  it('plays its own entrance clip once, then returns to idle', async () => {
+    assets()
+    const { root } = skin()
+    const worn = await wearCosmetic('moth_wings', root)
+    expect(worn.play('missing', 0)).toBe(false)
+    const pose = () => {
+      const angles: string[] = []
+      root.traverse(node => angles.push(`${node.position.toArray().map(v => v.toFixed(3))}:${node.rotation.toArray().slice(0, 3).map(v => Number(v).toFixed(3))}`))
+      return angles.join('|')
+    }
+    worn.update(10.2)
+    const idle = pose()
+    expect(worn.play('hop', 10)).toBe(true)
+    worn.update(10.2)
+    expect(pose()).not.toBe(idle)
+    worn.update(30)
+    worn.update(10.2)
+    expect(pose()).toBe(idle)
+  })
+})

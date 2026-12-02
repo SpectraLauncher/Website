@@ -1,4 +1,5 @@
 import type { Group, Object3D, Texture } from 'three'
+import { colorShift, resolveDecorationSettings, type DecorationSettings } from '../../../shared/utils/decoration-options'
 import { loadParticlePreview, wearParticlePreview } from './particlePreview'
 import { parseGeometry, parseAnimation, poseBone, PART_PIVOT, type BedrockBone, type BedrockAnimation } from './bedrock'
 
@@ -14,7 +15,7 @@ export const COSMETICS = [
 ] as const
 
 export type CosmeticId = typeof COSMETICS[number]['id']
-export type CosmeticSelection = CosmeticId | { id: string, slot: string, assetUrl?: string, assetFiles?: string[] }
+export type CosmeticSelection = CosmeticId | { id: string, slot: string, builtinId?: string, assetUrl?: string, assetFiles?: string[], settings?: DecorationSettings }
 export type CosmeticSlot = typeof COSMETICS[number]['slot']
 export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'back', 'tail', 'companion']
 
@@ -22,12 +23,14 @@ export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'back', 'tai
 export type SkinParts = Object3D & Record<'head' | 'body' | 'rightArm' | 'leftArm' | 'rightLeg' | 'leftLeg', Object3D>
 
 export interface WornCosmetic {
-  /** Moves it to where it is `seconds` into its idle animation. */
+  /** Moves it to where it is `seconds` into its idle animation, or into a clip it was told to play. */
   update: (seconds: number) => void
+  /** Plays one of its own clips once from `seconds`, then returns to idle. False when it has no such clip. */
+  play: (clip: string, seconds: number) => boolean
   remove: () => void
 }
 
-interface Files { bones: BedrockBone[], idle: BedrockAnimation | null, texture: Texture | null, emissive: Texture | null, particles: Awaited<ReturnType<typeof loadParticlePreview>> | null }
+interface Files { bones: BedrockBone[], idle: BedrockAnimation | null, clips: Map<string, BedrockAnimation>, texture: Texture | null, emissive: Texture | null, particles: Awaited<ReturnType<typeof loadParticlePreview>> | null }
 const files = new Map<string, Promise<Files>>()
 
 function load(selection: CosmeticSelection): Promise<Files> {
@@ -62,9 +65,15 @@ function load(selection: CosmeticSelection): Promise<Files> {
       particleOnly || !has('animations.json') ? null : json('animations.json'),
       particleOnly ? loadParticlePreview(id, urlFor('particle.json'), custom) : null,
     ])
+    const clips = new Map<string, BedrockAnimation>()
+    for (const name of Object.keys(animations?.animations ?? {}).map(key => key.split('.').at(-1)!)) {
+      const clip = name === 'idle' ? null : parseAnimation(animations, name)
+      if (clip) clips.set(name, clip)
+    }
     return {
       bones: geometry ? parseGeometry(geometry) : [],
       idle: animations ? parseAnimation(animations, 'idle') : null,
+      clips,
       texture: geometry ? await picture('texture.png') : null,
       emissive: geometry && has('emissive.png') ? await picture('emissive.png') : null,
       particles,
@@ -76,16 +85,74 @@ function load(selection: CosmeticSelection): Promise<Files> {
   return loading
 }
 
+type Rgb = [number, number, number]
+type Shift = ((rgb: Rgb) => Rgb) | null
+
+function pixels(image: unknown) {
+  const source = image as (CanvasImageSource & { width: number, height: number }) | undefined
+  if (!source?.width || typeof document === 'undefined') return null
+  const canvas = document.createElement('canvas')
+  canvas.width = source.width
+  canvas.height = source.height
+  const context = canvas.getContext('2d', { willReadFrequently: true })
+  if (!context) return null
+  context.drawImage(source, 0, 0)
+  return { canvas, context, data: context.getImageData(0, 0, canvas.width, canvas.height) }
+}
+
+/** Copies of the textures with each color channel moved, split by the emissive mask. */
+async function recolor(texture: Texture | null, emissive: Texture | null, base: Shift, glow: Shift) {
+  if (!texture || (!base && !glow)) return null
+  const color = pixels(texture.image)
+  if (!color) return null
+  const three = await import('three')
+  const light = emissive ? pixels(emissive.image) : null
+  const mask = light && light.canvas.width === color.canvas.width && light.canvas.height === color.canvas.height ? light.data.data : null
+  const apply = (data: Uint8ClampedArray, pick: (index: number) => Shift) => {
+    for (let i = 0; i < data.length; i += 4) {
+      const move = pick(i)
+      if (!move || data[i + 3] === 0) continue
+      const [r, g, b] = move([data[i]! / 255, data[i + 1]! / 255, data[i + 2]! / 255])
+      data[i] = Math.round(r * 255)
+      data[i + 1] = Math.round(g * 255)
+      data[i + 2] = Math.round(b * 255)
+    }
+  }
+  apply(color.data.data, i => mask && mask[i + 3]! >= 128 ? glow : base)
+  color.context.putImageData(color.data, 0, 0)
+  if (light && glow) {
+    apply(light.data.data, () => glow)
+    light.context.putImageData(light.data, 0, 0)
+  }
+  const wrap = (canvas: HTMLCanvasElement) => {
+    const result = new three.CanvasTexture(canvas)
+    result.magFilter = result.minFilter = three.NearestFilter
+    result.generateMipmaps = false
+    result.flipY = false
+    result.colorSpace = three.SRGBColorSpace
+    return result
+  }
+  return { texture: wrap(color.canvas), emissive: light && glow ? wrap(light.canvas) : null }
+}
+
 /** Puts a cosmetic on a skinview3d player, hung on the parts the game hangs it on. */
 export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts, outline = false): Promise<WornCosmetic> {
   const three = await import('three')
-  const { bones, idle, texture, emissive, particles } = await load(selection)
-  const effect = particles ? await wearParticlePreview(particles, skin) : null
+  const { bones, idle, clips, texture, emissive, particles } = await load(selection)
+  const item = typeof selection === 'string' ? COSMETICS.find(entry => entry.id === selection)! : selection
+  const options = resolveDecorationSettings(item, typeof selection === 'string' ? undefined : selection.settings)
+  const shift = (layer: string) => {
+    const channel = options.caps.colors.find(entry => entry.layer === layer)
+    return channel ? colorShift(channel.default, options.colors[channel.id]!) : null
+  }
+  const effect = particles ? await wearParticlePreview(particles, skin, shift('particles')) : null
+  const painted = await recolor(texture, emissive, shift('base'), shift('glow'))
+  const hidden = new Set(options.variant?.hide ?? [])
 
-  const solid = new three.MeshBasicMaterial({ map: texture, side: three.DoubleSide, alphaTest: 0.1 })
-  const ink = new three.MeshBasicMaterial({ color: 0x080a0c, side: three.BackSide })
-  const glow = emissive && new three.MeshBasicMaterial({
-    map: emissive, side: three.DoubleSide, transparent: true, depthWrite: false, blending: three.AdditiveBlending,
+  const solid = new three.MeshBasicMaterial({ map: painted?.texture ?? texture, side: three.DoubleSide, alphaTest: 0.1 })
+  const ink = new three.MeshBasicMaterial({ color: options.colors.outline ?? 0x080a0c, side: three.BackSide })
+  const glow = emissive && options.variant?.glow !== false && new three.MeshBasicMaterial({
+    map: painted?.emissive ?? emissive, side: three.DoubleSide, transparent: true, depthWrite: false, blending: three.AdditiveBlending,
   })
   const geometries: { dispose: () => void }[] = []
   const roots: Group[] = []
@@ -106,7 +173,7 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
       const faces = bone.positions.length / 12
       geometry.setIndex(Array.from({ length: faces }, (_, i) => [0, 1, 2, 0, 2, 3].map(k => i * 4 + k)).flat())
       geometries.push(geometry)
-      if (outline) {
+      if (options.outline || (outline && options.caps.outline)) {
         const hull = geometry.clone()
         const position = hull.getAttribute('position')
         const normal = hull.getAttribute('normal')
@@ -138,16 +205,20 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
     part.add(root)
   }
 
+  let playing: { clip: BedrockAnimation, start: number } | null = null
   function update(seconds: number) {
     effect?.update(seconds)
+    if (playing && (seconds < playing.start || seconds - playing.start >= playing.clip.length)) playing = null
     for (const { outer, bone } of groups.values()) {
       const at = bone.part ? [0, 0, 0] : bone.pivot
       const rest = bone.part ? [0, 0, 0] : bone.rotation
-      const p = idle && poseBone(idle, bone.name, seconds)
-      outer.position.set(at[0]! + (p?.position[0] ?? 0), at[1]! - (p?.position[1] ?? 0), at[2]! + (p?.position[2] ?? 0))
-      outer.rotation.set(rest[0]! + (p?.rotation[0] ?? 0), rest[1]! + (p?.rotation[1] ?? 0), rest[2]! + (p?.rotation[2] ?? 0))
+      const p = (playing && poseBone(playing.clip, bone.name, seconds - playing.start)) || (idle && poseBone(idle, bone.name, seconds))
+      // ponytail: switching sides mirrors where free-hanging bones sit, not their meshes; fine for symmetric companions.
+      const flip = options.mirrored && !bone.parent && !bone.part ? -1 : 1
+      outer.position.set(flip * (at[0]! + (p?.position[0] ?? 0)), at[1]! - (p?.position[1] ?? 0), at[2]! + (p?.position[2] ?? 0))
+      outer.rotation.set(rest[0]! + (p?.rotation[0] ?? 0), flip * (rest[1]! + (p?.rotation[1] ?? 0)), flip * (rest[2]! + (p?.rotation[2] ?? 0)))
       const scale = p?.scale ?? [1, 1, 1]
-      outer.visible = scale.some(s => s !== 0)
+      outer.visible = !hidden.has(bone.name) && scale.some(s => s !== 0)
       outer.scale.set(scale[0]!, scale[1]!, scale[2]!)
     }
   }
@@ -155,13 +226,21 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
 
   return {
     update,
+    play(name, seconds) {
+      const clip = clips.get(name)
+      if (!clip) return false
+      playing = { clip, start: seconds }
+      return true
+    },
     remove() {
       effect?.remove()
       for (const root of roots) root.removeFromParent()
       for (const geometry of geometries) geometry.dispose()
       solid.dispose()
       ink.dispose()
-      glow?.dispose()
+      if (glow) glow.dispose()
+      painted?.texture.dispose()
+      painted?.emissive?.dispose()
       if (typeof selection !== 'string' && selection.assetUrl) { texture?.dispose(); emissive?.dispose() }
     },
   }

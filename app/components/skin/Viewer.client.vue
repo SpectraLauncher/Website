@@ -6,7 +6,9 @@ import {
   type SkinModel, type UvRect
 } from '~/utils/mc/skin'
 import { PIVOTS } from '~/utils/mc/skinPose'
-import { wearCosmetic, type CosmeticSelection, type SkinParts, type WornCosmetic } from '~/lib/decorations/cosmeticModel'
+import { COSMETICS, wearCosmetic, type CosmeticSelection, type SkinParts, type WornCosmetic } from '~/lib/decorations/cosmeticModel'
+import { cameraProgress, presentationFor, reactionWeight, shortestTurn, type Reaction } from '~/lib/decorations/presentation'
+import { resolveDecorationSettings } from '~~/shared/utils/decoration-options'
 
 const props = withDefaults(defineProps<{
   skin: HTMLCanvasElement | null
@@ -22,19 +24,41 @@ const props = withDefaults(defineProps<{
   interactive?: boolean
   distance?: number
   travel?: boolean
-}>(), { cape: null, spin: true, parts: null, animation: 'none', yaw: 0, cosmetics: () => [], outline: false, transparent: false, interactive: true, distance: 52, travel: false })
+  /** Frames the whole character and its decorations, even when it wears none. */
+  fit?: boolean
+  /** Shows off the worn decoration with this id each time `key` changes. */
+  presentation?: { id: string, key: number } | null
+}>(), { cape: null, spin: true, parts: null, animation: 'none', yaw: 0, cosmetics: () => [], outline: false, transparent: false, interactive: true, distance: 52, travel: false, fit: false, presentation: null })
 
 const emit = defineEmits<{ previewError: [message: string] }>()
-let worn: WornCosmetic[] = []
+const selectionId = (selection: CosmeticSelection) => typeof selection === 'string' ? selection : selection.id
+let worn: { id: string, effect: WornCosmetic }[] = []
+let building = false
+let framedIds: string | null = null
+let fitted: { target: THREE.Vector3, radius: number } | null = null
+let pendingPresentation: string | null = null
+let clock = 0
+let showing: {
+  start: number
+  camera: { from: THREE.Spherical, fromTarget: THREE.Vector3, to: THREE.Spherical, toTarget: THREE.Vector3 } | null
+  reaction: Reaction | null
+  cut: number | null
+} | null = null
 let cosmeticGeneration = 0
 let cosmeticAnchor: THREE.Group | undefined
 let inView = true
 let visibility: IntersectionObserver | undefined
 let reducedMotion = false
+let motionQuery: MediaQueryList | undefined
+
+function onMotionPreference(event: MediaQueryListEvent) {
+  reducedMotion = event.matches
+  if (reducedMotion) showing = null
+}
 
 function clearCosmetics() {
   cosmeticGeneration++
-  for (const effect of worn) effect.remove()
+  for (const { effect } of worn) effect.remove()
   worn = []
   cosmeticAnchor?.removeFromParent()
   cosmeticAnchor = undefined
@@ -43,35 +67,121 @@ function clearCosmetics() {
 async function buildCosmetics() {
   clearCosmetics()
   if (!player) return
+  building = true
   const generation = cosmeticGeneration
   const anchor = new THREE.Group() as SkinParts
   anchor.position.y = 24
   cosmeticAnchor = anchor
   player.add(anchor)
   for (const [part, group] of Object.entries(joints)) anchor[part as keyof Pick<SkinParts, 'head' | 'body' | 'rightArm' | 'leftArm' | 'rightLeg' | 'leftLeg'>] = group
-  const effects = await Promise.allSettled(props.cosmetics.map(id => wearCosmetic(id, anchor, props.outline)))
-  for (const result of effects) {
+  const selections = [...props.cosmetics]
+  const effects = await Promise.allSettled(selections.map(id => wearCosmetic(id, anchor, props.outline)))
+  effects.forEach((result, index) => {
     if (result.status === 'fulfilled') {
       if (generation !== cosmeticGeneration) result.value.remove()
-      else worn.push(result.value)
+      else worn.push({ id: selectionId(selections[index]!), effect: result.value })
     } else if (generation === cosmeticGeneration) emit('previewError', 'The 3D decoration could not load. Please try again.')
+  })
+  if (generation !== cosmeticGeneration) {
+    anchor.removeFromParent()
+    return
   }
-  if (generation !== cosmeticGeneration) anchor.removeFromParent()
-  else if (props.cosmetics.length && player && camera && controls) {
-    for (const effect of worn) effect.update(0)
-    player.updateWorldMatrix(true, true)
-    const bounds = new THREE.Box3().setFromObject(player)
-    const size = bounds.getSize(new THREE.Vector3())
-    const center = bounds.getCenter(new THREE.Vector3())
-    const halfFov = Math.tan(camera.fov * Math.PI / 360)
-    const distance = Math.max(props.distance, size.y / (2 * halfFov), size.x / (2 * halfFov * camera.aspect)) * 1.12
-    controls.target.copy(center)
-    controls.maxDistance = Math.max(120, distance * 2)
-    camera.position.set(center.x, center.y + 3, distance)
-    camera.far = Math.max(500, distance * 3)
-    camera.updateProjectionMatrix()
+  building = false
+  for (const { effect } of worn) effect.update(clock)
+  const ids = selections.map(selectionId).join(',')
+  if ((selections.length || props.fit) && ids !== framedIds) {
+    framedIds = ids
+    fitCamera()
+  }
+  startPresentation()
+}
+
+/** Where the camera has to be to show the whole character; moved there at once unless a presentation will take it. */
+function fitCamera() {
+  if (!player || !camera || !controls) return
+  player.updateWorldMatrix(true, true)
+  const bounds = new THREE.Box3().setFromObject(player)
+  const size = bounds.getSize(new THREE.Vector3())
+  const target = bounds.getCenter(new THREE.Vector3())
+  // Sits the character a little above the controls laid over the bottom of the stage.
+  target.y -= size.y * 0.04
+  const halfFov = Math.tan(camera.fov * Math.PI / 360)
+  const radius = Math.max(props.distance, size.y / (2 * halfFov), size.x / (2 * halfFov * camera.aspect)) * 1.18
+  fitted = { target, radius }
+  controls.maxDistance = Math.max(120, radius * 2)
+  camera.far = Math.max(500, radius * 3)
+  camera.updateProjectionMatrix()
+  if (pendingPresentation && !reducedMotion) return
+  const direction = camera.position.clone().sub(controls.target).normalize()
+  controls.target.copy(target)
+  camera.position.copy(target).addScaledVector(direction, radius)
+  controls.update()
+}
+
+function startPresentation() {
+  const id = pendingPresentation
+  if (!id || building || !player || !camera || !controls) return
+  const entry = worn.find(item => item.id === id)
+  const selection = props.cosmetics.find(item => selectionId(item) === id)
+  pendingPresentation = null
+  if (!entry || !selection) return
+  const item = typeof selection === 'string' ? COSMETICS.find(cosmetic => cosmetic.id === selection)! : selection
+  const options = resolveDecorationSettings(item, typeof selection === 'string' ? undefined : selection.settings)
+  const side = options.side === 'right' ? -1 : 1
+  const plan = presentationFor(item.slot, side)
+  if (!plan) return
+  const target = fitted?.target.clone() ?? controls.target.clone()
+  const to = new THREE.Spherical(
+    (fitted?.radius ?? camera.position.distanceTo(controls.target)) * plan.zoom,
+    (90 - plan.elevation) * Math.PI / 180,
+    player.rotation.y + plan.azimuth * Math.PI / 180,
+  )
+  if (reducedMotion) {
+    showing = null
+    controls.target.copy(target)
+    camera.position.copy(target).add(new THREE.Vector3().setFromSpherical(to))
     controls.update()
+    return
   }
+  const from = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target))
+  to.theta = from.theta + shortestTurn(from.theta, to.theta)
+  showing = { start: clock, camera: { from, fromTarget: controls.target.clone(), to, toTarget: target }, reaction: plan.reaction, cut: null }
+  if (options.caps.entrance) entry.effect.play(options.caps.entrance, clock)
+}
+
+function stepPresentation() {
+  if (!showing || !camera || !controls) return
+  const elapsed = clock - showing.start
+  if (showing.camera) {
+    const { from, fromTarget, to, toTarget } = showing.camera
+    const t = cameraProgress(elapsed)
+    const at = new THREE.Spherical(from.radius + (to.radius - from.radius) * t, from.phi + (to.phi - from.phi) * t, from.theta + (to.theta - from.theta) * t)
+    controls.target.lerpVectors(fromTarget, toTarget, t)
+    camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(at))
+    if (t >= 1) showing.camera = null
+  }
+  const reaction = showing.reaction
+  const weight = reaction ? reactionWeight(reaction, elapsed, showing.cut) : 0
+  if (reaction && weight > 0) {
+    const turn = (group: THREE.Object3D | undefined, angles: [number, number, number] | undefined) => {
+      if (!group || !angles) return
+      group.rotation.x += angles[0] * RAD * weight
+      group.rotation.y += angles[1] * RAD * weight
+      group.rotation.z += angles[2] * RAD * weight
+    }
+    turn(joints.head, reaction.pose.head)
+    turn(torso, reaction.pose.torso)
+    turn(joints.rightArm, reaction.pose.rightArm)
+    turn(joints.leftArm, reaction.pose.leftArm)
+  }
+  if (!showing.camera && (!reaction || elapsed >= reaction.duration || (showing.cut !== null && weight === 0))) showing = null
+}
+
+/** The user took the camera: stop moving it and let the character settle. */
+function interruptPresentation() {
+  if (!showing) return
+  showing.camera = null
+  showing.cut ??= clock - showing.start
 }
 
 const host = ref<HTMLElement>()
@@ -313,8 +423,12 @@ function init(el: HTMLElement) {
   controls.enableZoom = false
   controls.minDistance = 24
   controls.maxDistance = 120
+  controls.addEventListener('start', interruptPresentation)
   frameCamera()
 
+  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+  reducedMotion = motionQuery.matches
+  motionQuery.addEventListener('change', onMotionPreference)
   buildPlayer()
 
   const loop = (now: number) => {
@@ -322,9 +436,11 @@ function init(el: HTMLElement) {
     if (!started) started = now
     if (!inView || document.hidden) return
     const seconds = reducedMotion ? 0 : (now - started) / 1000
+    clock = seconds
     if (props.spin && player && !reducedMotion) player.rotation.y += 0.006
     animate(seconds)
-    for (const effect of worn) effect.update(seconds)
+    for (const { effect } of worn) effect.update(seconds)
+    stepPresentation()
     applyPunch()
     controls?.update()
     if (renderer && scene && camera) renderer.render(scene, camera)
@@ -362,7 +478,6 @@ function init(el: HTMLElement) {
     renderer.render(scene, camera)
   })
   observer.observe(el)
-  reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   visibility = new IntersectionObserver(([entry]) => { inView = Boolean(entry?.isIntersecting) })
   visibility.observe(el)
 }
@@ -375,9 +490,14 @@ watch(host, (el) => {
 watch(() => [props.skin, props.model, props.parts, props.yaw], buildPlayer)
 watch(() => props.cape, buildCape)
 watch(() => [props.cosmetics, props.outline], buildCosmetics, { deep: true })
+watch(() => props.presentation?.key, () => {
+  pendingPresentation = props.presentation?.id ?? null
+  startPresentation()
+}, { immediate: true })
 watch(() => props.distance, frameCamera)
 
 onBeforeUnmount(() => {
+  motionQuery?.removeEventListener('change', onMotionPreference)
   observer?.disconnect()
   visibility?.disconnect()
   clearCosmetics()

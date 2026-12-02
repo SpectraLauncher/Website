@@ -12,7 +12,9 @@ export async function loadParticlePreview(id: string, definitionUrl = `/api/cata
 type Preview = NonNullable<Awaited<ReturnType<typeof loadParticlePreview>>>
 const textures = new Map<string, Promise<Texture>>()
 
-export async function wearParticlePreview({ id, textureUrl, custom, file }: Preview, skin: Object3D): Promise<WornCosmetic> {
+type Rgb = [number, number, number]
+
+export async function wearParticlePreview({ id, textureUrl, custom, file }: Preview, skin: Object3D, tint: ((rgb: Rgb) => Rgb) | null = null): Promise<Omit<WornCosmetic, 'play'>> {
   const three = await import('three')
   let loading = custom ? undefined : textures.get(id)
   if (!loading) {
@@ -97,7 +99,8 @@ export async function wearParticlePreview({ id, textureUrl, custom, file }: Prev
         sprite.position.addScaledVector(a, age * age * 8)
         sprite.scale.set(Math.max(0, size[0](context)) * 32, Math.max(0, size[1](context)) * 32, 1)
         if (!local) sprite.scale.multiplyScalar(worldScale)
-        sprite.material.color.setRGB(color[0](context), color[1](context), color[2](context))
+        const rgb: Rgb = [color[0](context), color[1](context), color[2](context)]
+        sprite.material.color.setRGB(...(tint ? tint(rgb.map(value => Math.min(1, Math.max(0, value))) as Rgb) : rgb))
         sprite.material.opacity = Math.max(0, Math.min(1, color[3](context)))
         sprite.material.rotation = (rotation(context) + rotationRate(context) * age) * Math.PI / 180
       }

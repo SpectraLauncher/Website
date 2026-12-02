@@ -3,7 +3,7 @@ import type { CosmeticSelection } from '~/lib/decorations/cosmeticModel'
 import type { SkinAnimation, SkinModel } from '~/utils/mc/skin'
 import { loadSkinCanvas } from '~/utils/mc/skinCanvas'
 
-const props = withDefaults(defineProps<{ cosmetics: CosmeticSelection[], yaw?: number, spin?: boolean, outline?: boolean, skinUrl?: string, model?: SkinModel, animation?: SkinAnimation, distance?: number }>(), { yaw: -25, spin: false, outline: false, skinUrl: '/skins/steve.png', model: 'classic', animation: 'none', distance: 47 })
+const props = withDefaults(defineProps<{ cosmetics: CosmeticSelection[], yaw?: number, spin?: boolean, outline?: boolean, skinUrl?: string, model?: SkinModel, animation?: SkinAnimation, distance?: number, fit?: boolean, presentation?: { id: string, key: number } | null }>(), { yaw: -25, spin: false, outline: false, skinUrl: '/skins/steve.png', model: 'classic', animation: 'none', distance: 47, fit: false, presentation: null })
 const skin = shallowRef<HTMLCanvasElement | null>(null)
 const error = ref('')
 const near = ref(false)
@@ -42,7 +42,7 @@ onBeforeUnmount(() => { generation++; visibility?.disconnect() })
 
 <template>
   <div ref="host" class="decoration-preview" role="img" :aria-label="`Animated 3D preview${cosmetics.length ? ': ' + cosmetics.map(item => typeof item === 'string' ? item : item.id).join(', ').replaceAll('_', ' ') : ''}. Drag to rotate.`">
-    <SkinViewer v-if="skin && near" :key="attempt" :skin="skin" :model="model" :cosmetics="cosmetics" :yaw="yaw" :spin="spin" :outline="outline" :animation="animation" :travel="animation === 'walk'" :distance="distance" transparent class="size-full!" @preview-error="error = $event" />
+    <SkinViewer v-if="skin && near" :key="attempt" :skin="skin" :model="model" :cosmetics="cosmetics" :yaw="yaw" :spin="spin" :outline="outline" :animation="animation" :travel="animation === 'walk'" :distance="distance" :fit="fit" :presentation="presentation" transparent class="size-full!" @preview-error="error = $event" />
     <div v-if="error" class="preview-message" role="status">{{ error }} <button type="button" class="underline" @click="loadSkin">Try again</button></div>
     <div v-else-if="!skin" class="preview-message" role="status">Loading 3D preview…</div>
   </div>
