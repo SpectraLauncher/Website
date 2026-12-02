@@ -16,8 +16,9 @@ const palette = {
   teal: '#287f90', navy: '#314865', red: '#b52840', redLight: '#e84955', redDark: '#6e1d35', horn: '#ffccac',
   purple: '#8a66c9', violetGlow: '#c9a6ff', leather: '#684c44', copper: '#b77851', blue: '#719abc', black: '#101821',
   brass: '#c9973f', brassDark: '#7d5a26', ember: '#e0672a', emberGlow: '#ffb347', lantern: '#c8323c', paper: '#f6e2b3',
+  boneDark: '#2b1c24', mint: '#a9f0dc', lilac: '#b39ddb', fairyGlow: '#f3f0ff', blossom: '#f7a8c4', blossomLight: '#ffd6e6', blossomCore: '#ffe08a', bark: '#5a3a2e',
 }
-const glowing = new Set(['warmGlow', 'cyanGlow', 'violetGlow', 'emberGlow'])
+const glowing = new Set(['warmGlow', 'cyanGlow', 'violetGlow', 'emberGlow', 'fairyGlow'])
 const colorNames = Object.keys(palette)
 const glyphs = [
   ['11100','00100','11110','10000','10111'], ['00100','10101','11111','00100','01110'],
@@ -260,6 +261,102 @@ function lanternFamiliar() {
   return m
 }
 
+/** x origin of a cube that runs `length` outward from `from` on the given side (left +x, right -x). */
+const outward = (sign, from, length) => sign > 0 ? from : -from - length
+const wave = (count, value) => loop(count, value).map(([t, v]) => [t * 4, v])
+function demonWings() {
+  const m = new Model('demon_wings', 'Demon wings', 'back', 'back', 'body')
+  const body = m.bone('body', null)
+  m.cube(body, 'spine_mount', [-1.6, 18, 2.05], [3.2, 5.5, .8], 'boneDark')
+  // Stepped membrane under a bone; local -y points toward the next finger, so each step fills the gap.
+  const membrane = (bone, name, from, length, depth, z, color, sign, grow = true) => {
+    for (let j = 0; j < 4; j++) {
+      const d = depth * (grow ? j + 1 : 4 - j) / 4
+      m.cube(bone, name + '_' + (j + 1), [outward(sign, from + j * length / 4, length / 4), 22.3 - d, z], [length / 4, d, .22], color)
+    }
+  }
+  for (const sign of [-1, 1]) {
+    const side = sign < 0 ? 'right' : 'left'
+    const wing = m.bone(side + '_wing', body.name, [sign * 1.6, 22.4, 3.2], [0, -sign * 22, 0])
+    m.cube(wing, side + '_shoulder', [sign * 1.6 - .7, 21.7, 2.8], [1.4, 1.4, 1], 'boneDark')
+    const arm = m.bone(side + '_arm', wing.name, [sign * 1.6, 22.4, 3.2], [0, 0, -sign * 34])
+    m.cube(arm, side + '_upper_bone', [outward(sign, 1.6, 6.6), 22, 2.95], [6.6, .85, .7], 'boneDark')
+    membrane(arm, side + '_arm_membrane', 1.6, 6.6, 3.4, 3.3, 'redDark', sign, false)
+    const fore = m.bone(side + '_forearm', arm.name, [sign * 8.2, 22.4, 3.2], [0, 0, sign * 30])
+    m.cube(fore, side + '_fore_bone', [outward(sign, 8.2, 7.6), 22.05, 2.98], [7.6, .75, .65], 'boneDark')
+    m.cube(fore, side + '_wrist_claw', [sign * 15.8 - .3, 22.6, 2.95], [.6, 1.5, .6], 'horn')
+    membrane(fore, side + '_fore_membrane', 8.2, 7.6, 3, 3.31, 'redDark', sign, false)
+    const lengths = [9.5, 8.4, 6.8]
+    for (let i = 0; i < 3; i++) {
+      const length = lengths[i], id = side + '_finger_' + (i + 1)
+      const finger = m.bone(id, fore.name, [sign * 15.8, 22.4, 3.2], [0, 0, sign * (12 + i * 28)])
+      m.cube(finger, id + '_bone', [outward(sign, 15.8, length), 22.1, 3], [length, .5, .55], 'boneDark')
+      m.cube(finger, id + '_claw', [outward(sign, 15.8 + length, .9), 22.05, 2.98], [.9, .6, .6], 'horn')
+      membrane(finger, id + '_membrane', 15.8, length, length * (i === 2 ? .85 : .55), 3.28 + i * .03, i % 2 ? 'redLight' : 'red', sign)
+      m.animate(finger, 'rotation', wave(8, t => [0, 0, sign * 5 * Math.sin((t - .1) * Math.PI * 2)]))
+    }
+    m.animate(wing, 'rotation', wave(8, t => [0, sign * 12 * Math.sin(t * Math.PI * 2), sign * 3 * Math.sin(t * Math.PI * 2)]))
+    m.animate(fore, 'rotation', wave(8, t => [0, 0, sign * 6 * Math.sin((t - .05) * Math.PI * 2)]))
+  }
+  return m
+}
+function fairyWings() {
+  const m = new Model('fairy_wings', 'Fairy wings', 'back', 'back', 'body')
+  const body = m.bone('body', null)
+  m.cube(body, 'wing_root', [-1, 19.4, 2.05], [2, 3.2, .7], 'lilac')
+  for (const sign of [-1, 1]) {
+    const side = sign < 0 ? 'right' : 'left'
+    for (const [pair, tilt, length, height, y, color, phase] of [['upper', -34, 13, 7.5, 22.6, 'mint', 0], ['lower', 32, 9.5, 5.2, 20.2, 'blossomLight', .2]]) {
+      const id = side + '_' + pair
+      const wing = m.bone(id + '_wing', body.name, [sign * .8, y, 2.9], [0, -sign * 14, sign * tilt])
+      const segments = 7
+      for (let k = 0; k < segments; k++) {
+        const f = (k + .5) / segments, h = Math.max(.8, height * Math.sqrt(1 - (2 * f - 1) ** 2))
+        m.cube(wing, id + '_rim_' + (k + 1), [outward(sign, .8 + k * length / segments, length / segments), y - h / 2 - .3, 2.86], [length / segments, h + .6, .1], 'lilac')
+        m.cube(wing, id + '_pane_' + (k + 1), [outward(sign, .8 + k * length / segments, length / segments), y - h / 2, 2.96], [length / segments, h, .16], color)
+      }
+      m.cube(wing, id + '_vein', [outward(sign, .8, length * .88), y - .12, 3.13], [length * .88, .24, .06], 'fairyGlow')
+      for (const k of [-1, 1]) m.cube(wing, id + '_branch_' + k, [outward(sign, .8 + length * .45, length * .38), y - .1, 3.13], [length * .38, .2, .06], 'fairyGlow', { pivot: [sign * (.8 + length * .45), y, 3.16], rotation: [0, 0, sign * k * 24] })
+      m.animate(wing, 'rotation', wave(32, t => [0, sign * 20 * Math.sin((t * 8 + phase) * Math.PI * 2), 0]))
+    }
+  }
+  return m
+}
+function blossomWings() {
+  const m = new Model('blossom_wings', 'Blossom wings', 'back', 'back', 'body')
+  const body = m.bone('body', null)
+  m.cube(body, 'branch_knot', [-1.3, 19.6, 2.05], [2.6, 2.6, .8], 'bark')
+  // Deterministic jitter so regenerating gives the same flowers.
+  const jitter = n => Math.abs(Math.sin(n * 12.9898) * 43758.5453) % 1
+  for (const sign of [-1, 1]) {
+    const side = sign < 0 ? 'right' : 'left'
+    const wing = m.bone(side + '_wing', body.name, [sign * 1.2, 21, 3], [0, -sign * 18, 0])
+    m.cube(wing, side + '_main_branch', [outward(sign, 1.2, 15), 22.6, 2.95], [15, .7, .6], 'bark', { pivot: [sign * 1.2, 21, 3], rotation: [0, 0, -sign * 18] })
+    m.cube(wing, side + '_lower_branch', [outward(sign, 1.2, 9), 20.6, 2.95], [9, .55, .5], 'bark', { pivot: [sign * 1.2, 21, 3], rotation: [0, 0, sign * 14] })
+    let index = 0
+    for (let gx = 0; gx < 7; gx++) for (let gy = 0; gy < 8; gy++) {
+      const x = 3 + gx * 2.1 + jitter(gx * 7 + gy) * .6, y = 14.5 + gy * 2.2 + jitter(gy * 5 + gx) * .6
+      // A wing silhouette: tall near the shoulder, sweeping up to a point at the tip.
+      const top = 24 + x * .5 - (x > 13 ? (x - 13) * 1.8 : 0), bottom = 16 + x * .55
+      if (y < bottom || y > top) continue
+      const n = ++index, z = 3.15 + jitter(n) * .25, cx = sign * x, size = .9 + jitter(n * 3) * .25
+      const petal = n % 3 ? 'blossom' : 'blossomLight', id = side + '_flower_' + n
+      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) m.cube(wing, id + '_' + dx + '_' + dy, [cx + dx * size * .8 - size / 2, y + dy * size * .8 - size / 2, z], [size, size, .2], petal)
+      m.cube(wing, id + '_core', [cx - .3, y - .3, z + .12], [.6, .6, .15], 'blossomCore')
+    }
+    m.animate(wing, 'rotation', wave(8, t => [0, sign * 7 * Math.sin(t * Math.PI * 2), sign * 2 * Math.sin(t * Math.PI * 2)]))
+    for (let i = 0; i < 3; i++) {
+      const x = sign * (5 + i * 3), y = 18 + i * 2.5, id = side + '_falling_petal_' + (i + 1)
+      const fall = m.bone(id, body.name, [x, y, 3.6])
+      m.cube(fall, id + '_leaf', [x - .45, y - .45, 3.5], [.9, .9, .18], 'blossom')
+      m.animate(fall, 'position', wave(16, t => { const p = (t + i / 3) % 1; return [sign * p * 2.5, -p * 9, p * 2] }))
+      m.animate(fall, 'rotation', wave(16, t => [0, 0, ((t + i / 3) % 1) * 360 * sign]))
+      m.animate(fall, 'scale', wave(16, t => { const p = (t + i / 3) % 1, k = p < .85 ? 1 : 0; return [k, k, k] }))
+    }
+  }
+  return m
+}
+
 function boxUv([u, v], [w, h, d]) { return { north: { uv: [u + d, v + d], uv_size: [w, h] }, east: { uv: [u, v + d], uv_size: [d, h] }, south: { uv: [u + d + w + d, v + d], uv_size: [w, h] }, west: { uv: [u + d + w, v + d], uv_size: [d, h] }, up: { uv: [u + d, v], uv_size: [w, d] }, down: { uv: [u + d + w, v + d], uv_size: [w, -d] } } }
 function reference(width) {
   const ref = { name: 'ref_MakotoPD_DO_NOT_EXPORT', pivot: [0, 24, 0], cubes: [] }
@@ -308,7 +405,7 @@ function emitter(id, intense) {
   } } }
 }
 async function writeJson(path, data) { await writeFile(path, JSON.stringify(data, null, 2) + '\n') }
-const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true), clockworkWings(), squareHalo(), lanternFamiliar()]
+const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true), clockworkWings(), squareHalo(), lanternFamiliar(), demonWings(), fairyWings(), blossomWings()]
 const manifest = { version: 1, defaultPlayer: 'MakotoPD', textureSize: [128, 128], models: [] }
 await mkdir(output, { recursive: true })
 for (const m of models) {

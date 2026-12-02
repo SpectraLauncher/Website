@@ -2,7 +2,7 @@
 
 Start with [the Polish Blockbench guide](blockbench/START-TUTAJ.md).
 
-The pack contains eleven editable projects, two alternate Classic-arm projects,
+The pack contains fourteen editable projects, two alternate Classic-arm projects,
 Bedrock exports, PNG textures, optional emissive textures, animation GIFs and two
 Snowstorm particle emitters. `blockbench/PREVIEW.png` shows the examples on
 MakotoPD. These are authoring examples, not newly distributed launcher items.

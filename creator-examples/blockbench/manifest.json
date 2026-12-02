@@ -132,6 +132,39 @@
       "bones": 2,
       "animationLength": 4,
       "variants": []
+    },
+    {
+      "id": "demon_wings",
+      "title": "Demon wings",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 61,
+      "bones": 13,
+      "animationLength": 4,
+      "variants": []
+    },
+    {
+      "id": "fairy_wings",
+      "title": "Fairy wings",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 69,
+      "bones": 5,
+      "animationLength": 4,
+      "variants": []
+    },
+    {
+      "id": "blossom_wings",
+      "title": "Blossom wings",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 221,
+      "bones": 9,
+      "animationLength": 4,
+      "variants": []
     }
   ]
 }

@@ -358,5 +358,101 @@
       6
     ],
     "emissive": false
+  },
+  "boneDark": {
+    "color": "#2b1c24",
+    "uv": [
+      49,
+      25
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "mint": {
+    "color": "#a9f0dc",
+    "uv": [
+      57,
+      25
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "lilac": {
+    "color": "#b39ddb",
+    "uv": [
+      1,
+      33
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "fairyGlow": {
+    "color": "#f3f0ff",
+    "uv": [
+      9,
+      33
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": true
+  },
+  "blossom": {
+    "color": "#f7a8c4",
+    "uv": [
+      17,
+      33
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "blossomLight": {
+    "color": "#ffd6e6",
+    "uv": [
+      25,
+      33
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "blossomCore": {
+    "color": "#ffe08a",
+    "uv": [
+      33,
+      33
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "bark": {
+    "color": "#5a3a2e",
+    "uv": [
+      41,
+      33
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
   }
 }

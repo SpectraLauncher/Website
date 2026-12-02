@@ -17,8 +17,8 @@ const png = (result: { data: Uint8ClampedArray, width: number, height: number })
 
 describe('editable creator examples', () => {
   it('includes at least two distinct examples for every attachment category and a companion', () => {
-    expect(manifest.models).toHaveLength(11)
-    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(11)
+    expect(manifest.models).toHaveLength(14)
+    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(14)
     for (const category of ['head', 'back', 'arms', 'particles']) expect(manifest.models.filter((model: any) => model.category === category).length).toBeGreaterThanOrEqual(2)
     expect(manifest.models.filter((model: any) => model.category === 'companion')).toHaveLength(1)
   })

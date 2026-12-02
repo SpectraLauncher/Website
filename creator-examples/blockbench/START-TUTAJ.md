@@ -1,7 +1,7 @@
 # Przykłady dekoracji Spectra do Blockbencha
 
-Jedenaście różnych projektów: po dwa na głowę, rękę i efekt enchantu, trzy na plecy,
-kolejny na głowę i jeden towarzysz.
+Czternaście różnych projektów: sześć na plecy, trzy na głowę, po dwa na rękę
+i efekt enchantu oraz jeden towarzysz.
 Modele są celowo niewielkie, z nazwanymi częściami, aby dało się na nich uczyć.
 Wzorzec postaci to MakotoPD, domyślnie Slim. Zobacz `PREVIEW.png`.
 
@@ -18,6 +18,9 @@ Wzorzec postaci to MakotoPD, domyślnie Slim. Zobacz `PREVIEW.png`.
 | `clockwork_wings` | Mechaniczne skrzydła z kołem zębatym | Zęby obracane wokół jednego pivotu, wachlarz ostrzy z fazą animacji, świecące szczeliny. |
 | `square_halo` | Prosta kwadratowa aureola | Cztery belki w jednej kości, świecenie przez emissive i delikatne unoszenie. |
 | `lantern_familiar` | Lampion-towarzysz przy prawym ramieniu | Wolna kość jak Wisp (bez części ciała), kołysanie i spóźniony ruch chwostu. |
+| `demon_wings` | Demoniczne skrzydła nietoperza | Łańcuch kości ramię → przedramię → palce i stopniowana błona między palcami. |
+| `fairy_wings` | Skrzydła wróżki | Dwie pary owalnych skrzydeł z obwódką, świecące żyłki i szybki trzepot z przesunięciem faz. |
+| `blossom_wings` | Kwitnące skrzydła | Kwiaty rozmieszczone w sylwetce skrzydła, gałązki z obrotem sześcianu i spadające płatki. |
 
 ## 1. Otwórz projekt
 
