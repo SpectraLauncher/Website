@@ -65,9 +65,9 @@ export async function accountCosmeticLooks(event: H3Event) {
   const user = await optionalUser(event)
   if (!user || (user as { banned?: boolean }).banned || (!cosmeticsArePublic() && !isAdmin(user))) throw missing()
   rateLimit(event, { key: `cosmetics-looks:${user.id}`, limit: 60, windowMs: 60_000 })
-  const wardrobe = await one<{ wear: string[], settings: unknown }>('SELECT wear, settings FROM cosmetic_wardrobe WHERE user_id = $1', [user.id])
+  const wardrobe = await one<{ settings: unknown }>('SELECT settings FROM cosmetic_wardrobe WHERE user_id = $1', [user.id])
   setResponseHeader(event, 'cache-control', 'no-store')
-  return { protocol: 1, looks: cosmeticLooks(wardrobe?.wear ?? [], wardrobe?.settings) }
+  return { protocol: 1, looks: cosmeticLooks([...COSMETIC_IDS], wardrobe?.settings) }
 }
 
 export async function createCosmeticSession(event: H3Event, read: () => Promise<unknown>) {

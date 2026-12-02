@@ -147,8 +147,8 @@ describe('opcje dekoracji z garderoby WWW', () => {
 describe('podglad wygladu w launcherze', () => {
   it('oddaje wyglad z garderoby zalogowanego konta, a zamknieta funkcja ukrywa go przed innymi', async () => {
     vi.mocked(optionalUser).mockResolvedValue({ id: 'admin', role: 'admin' } as any)
-    vi.mocked(one).mockResolvedValueOnce({ wear: ['wisp', 'fox_tail'], settings: { wisp: { side: 'right' }, moth_wings: { variant: 'matte' } } })
-    expect(await accountCosmeticLooks(event)).toEqual({ protocol: 1, looks: { wisp: { mirror: true } } })
+    vi.mocked(one).mockResolvedValueOnce({ settings: { wisp: { side: 'right' }, moth_wings: { variant: 'matte' }, fox_tail: { variant: 'gold' } } })
+    expect(await accountCosmeticLooks(event)).toEqual({ protocol: 1, looks: { wisp: { mirror: true }, moth_wings: { glow: false } } })
     expect(one).toHaveBeenCalledWith(expect.stringContaining('FROM cosmetic_wardrobe WHERE user_id = $1'), ['admin'])
     for (const user of [null, { id: 'ordinary', role: 'user' }, { id: 'suspended', role: 'admin', banned: true }]) {
       vi.mocked(optionalUser).mockResolvedValue(user as any)

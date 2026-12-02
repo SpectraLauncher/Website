@@ -88,8 +88,9 @@ generate controls only for that. The bundled options live in
 - Uploaded models offer an outline and its color; uploaded particles offer nothing
   yet. Creator-declared options are a later addition to the bundle format.
 
-The wardrobe saves the chosen values per worn decoration in
-`cosmetic_wardrobe.settings`. The server validates them against the same
+The wardrobe saves the chosen values per decoration in
+`cosmetic_wardrobe.settings`; saving replaces the options of worn decorations and
+keeps those of decorations taken off. The server validates them against the same
 declaration and stores only values that differ from the defaults. Saves without
 `settings` keep what was stored, and outdated values fall back to defaults when
 read, so older outfits load unchanged.
@@ -124,9 +125,9 @@ Options chosen for the six bundled cosmetics reach the launcher and the game:
 4. `GET /api/cosmetics/looks` gives the launcher the account's looks for its
    preview.
 
-Which items are worn in game still comes from the launcher's own selection, and
-options apply to an item only while it is also worn in the website wardrobe,
-because that is where they are saved. Both endpoints keep the cosmetics flag:
+Which items are worn in game still comes from the launcher's own selection.
+Options belong to the account and the decoration: they stay when the decoration
+is taken off on the website and return when it is put back on. Both endpoints keep the cosmetics flag:
 closed, only administrators get a session or looks.
 
 ## Current integration boundary

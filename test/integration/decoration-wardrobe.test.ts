@@ -58,8 +58,15 @@ describe('wardrobe options over HTTP', () => {
     const response = await put({ wear: ['wisp'], revision: 3 })
     expect(response.status).toBe(200)
     expect(one.mock.calls[0]![1][4]).toBeNull()
-    expect(one.mock.calls[0]![0]).toContain('COALESCE($5::jsonb, cosmetic_wardrobe.settings)')
+    expect(one.mock.calls[0]![0]).toContain('WHEN $5::jsonb IS NULL THEN cosmetic_wardrobe.settings')
     expect((await response.json()).settings).toEqual({ wisp: { side: 'right' } })
+  })
+
+  it('keeps the options of decorations taken off and replaces those of decorations worn', async () => {
+    one.mockResolvedValue({ wear: ['fox_tail'], revision: 5, settings: { fox_tail: { outline: true }, wisp: { side: 'right' } } })
+    const response = await put({ wear: ['fox_tail'], revision: 4, settings: { fox_tail: { outline: true } } })
+    expect(one.mock.calls[0]![0]).toContain('(cosmetic_wardrobe.settings - $2::text[]) || $5::jsonb')
+    expect((await response.json()).settings).toEqual({ fox_tail: { outline: true }, wisp: { side: 'right' } })
   })
 
   it('still refuses a stale revision', async () => {
@@ -71,7 +78,7 @@ describe('wardrobe options over HTTP', () => {
     one.mockResolvedValueOnce({ wear: ['fox_tail'], revision: 2, updated: 1, settings: {} }).mockResolvedValueOnce({ mcUsername: null })
     expect(await (await fetch(base + '/wardrobe')).json()).toMatchObject({ wear: ['fox_tail'], settings: {}, revision: 2 })
     one.mockResolvedValueOnce({ wear: ['wisp'], revision: 3, updated: 1, settings: { wisp: { side: 'behind' }, fox_tail: { outline: true } } }).mockResolvedValueOnce({ mcUsername: null })
-    expect((await (await fetch(base + '/wardrobe')).json()).settings).toEqual({})
+    expect((await (await fetch(base + '/wardrobe')).json()).settings).toEqual({ fox_tail: { outline: true } })
     one.mockResolvedValueOnce(undefined).mockResolvedValueOnce({ mcUsername: null })
     expect(await (await fetch(base + '/wardrobe')).json()).toMatchObject({ wear: [], settings: {}, revision: 0 })
   })

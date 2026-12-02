@@ -9,7 +9,8 @@ export default defineEventHandler(async (event) => {
   const selected = body.wear.map(id => known.find(item => item.id === id))
   if (selected.some(item => !item) || new Set(selected.map(item => item!.slot)).size !== selected.length) throw createError({ statusCode: 400, statusMessage: 'Choose one published decoration per slot' })
   let settings: Record<string, unknown> | null = null
-  // Saves from before decoration options keep the options already stored.
+  // Saves from before decoration options keep the options already stored. Options of
+  // decorations taken off stay with the account, so putting one back on restores its look.
   if (body.settings !== undefined) {
     try { settings = validateWardrobeSettings(known, body.wear, body.settings) }
     catch (error) { throw createError({ statusCode: 400, statusMessage: (error as Error).message }) }
@@ -17,8 +18,9 @@ export default defineEventHandler(async (event) => {
   rateLimit(event, { key: `decoration-wardrobe:${user.id}`, limit: 30, windowMs: 60_000 })
   const row = await one<{ wear: string[], revision: number, settings: unknown }>(`INSERT INTO cosmetic_wardrobe (user_id, wear, revision, updated, settings)
     SELECT $1,$2,1,$4,COALESCE($5::jsonb, '{}'::jsonb) WHERE $3 = 0 OR EXISTS (SELECT 1 FROM cosmetic_wardrobe WHERE user_id = $1)
-    ON CONFLICT (user_id) DO UPDATE SET wear = EXCLUDED.wear, revision = cosmetic_wardrobe.revision + 1, updated = EXCLUDED.updated, settings = COALESCE($5::jsonb, cosmetic_wardrobe.settings)
+    ON CONFLICT (user_id) DO UPDATE SET wear = EXCLUDED.wear, revision = cosmetic_wardrobe.revision + 1, updated = EXCLUDED.updated,
+      settings = CASE WHEN $5::jsonb IS NULL THEN cosmetic_wardrobe.settings ELSE (cosmetic_wardrobe.settings - $2::text[]) || $5::jsonb END
     WHERE cosmetic_wardrobe.revision = $3 RETURNING wear, revision, settings`, [user.id, body.wear, body.revision, Date.now(), settings && JSON.stringify(settings)])
   if (!row) throw createError({ statusCode: 409, statusMessage: 'Your outfit changed in another window. Reload it before saving again.' })
-  return { wear: row.wear, revision: row.revision, settings: readWardrobeSettings(known, row.wear, row.settings) }
+  return { wear: row.wear, revision: row.revision, settings: readWardrobeSettings(known, known.map(item => item.id), row.settings) }
 })
