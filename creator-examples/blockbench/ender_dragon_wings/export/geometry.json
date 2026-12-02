@@ -1,0 +1,522 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.spectra.ender_dragon_wings",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "right_wing",
+          "parent": "body",
+          "pivot": [
+            -1,
+            18,
+            3
+          ],
+          "rotation": [
+            0,
+            8,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "right_forewing",
+          "parent": "right_wing",
+          "pivot": [
+            -12,
+            24,
+            3
+          ],
+          "rotation": [
+            0,
+            18,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_right_wing",
+          "parent": "right_wing",
+          "pivot": [
+            -1,
+            18,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "color_0_right_wing",
+              "origin": [
+                -12,
+                6,
+                3.01
+              ],
+              "size": [
+                11,
+                26,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    11,
+                    26
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_1_right_wing",
+          "parent": "right_wing",
+          "pivot": [
+            -1,
+            18,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "color_1_right_wing",
+              "origin": [
+                -12,
+                6,
+                3
+              ],
+              "size": [
+                11,
+                26,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    28
+                  ],
+                  "uv_size": [
+                    11,
+                    26
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_2_right_wing",
+          "parent": "right_wing",
+          "pivot": [
+            -1,
+            18,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "color_2_right_wing",
+              "origin": [
+                -12,
+                6,
+                3.03
+              ],
+              "size": [
+                11,
+                26,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    56
+                  ],
+                  "uv_size": [
+                    11,
+                    26
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_0_right_forewing",
+          "parent": "right_forewing",
+          "pivot": [
+            -12,
+            24,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "color_0_right_forewing",
+              "origin": [
+                -26,
+                6,
+                3.01
+              ],
+              "size": [
+                14,
+                26,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    11,
+                    0
+                  ],
+                  "uv_size": [
+                    14,
+                    26
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_1_right_forewing",
+          "parent": "right_forewing",
+          "pivot": [
+            -12,
+            24,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "color_1_right_forewing",
+              "origin": [
+                -26,
+                6,
+                3
+              ],
+              "size": [
+                14,
+                26,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    11,
+                    28
+                  ],
+                  "uv_size": [
+                    14,
+                    26
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_2_right_forewing",
+          "parent": "right_forewing",
+          "pivot": [
+            -12,
+            24,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "color_2_right_forewing",
+              "origin": [
+                -26,
+                6,
+                3.03
+              ],
+              "size": [
+                14,
+                26,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    11,
+                    56
+                  ],
+                  "uv_size": [
+                    14,
+                    26
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "left_wing",
+          "parent": "body",
+          "pivot": [
+            1,
+            18,
+            3
+          ],
+          "rotation": [
+            0,
+            -8,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "left_forewing",
+          "parent": "left_wing",
+          "pivot": [
+            12,
+            24,
+            3
+          ],
+          "rotation": [
+            0,
+            -18,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_left_wing",
+          "parent": "left_wing",
+          "pivot": [
+            1,
+            18,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "color_0_left_wing",
+              "origin": [
+                1,
+                6,
+                3.01
+              ],
+              "size": [
+                11,
+                26,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    42,
+                    0
+                  ],
+                  "uv_size": [
+                    11,
+                    26
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_1_left_wing",
+          "parent": "left_wing",
+          "pivot": [
+            1,
+            18,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "color_1_left_wing",
+              "origin": [
+                1,
+                6,
+                3
+              ],
+              "size": [
+                11,
+                26,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    42,
+                    28
+                  ],
+                  "uv_size": [
+                    11,
+                    26
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_2_left_wing",
+          "parent": "left_wing",
+          "pivot": [
+            1,
+            18,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "color_2_left_wing",
+              "origin": [
+                1,
+                6,
+                3.03
+              ],
+              "size": [
+                11,
+                26,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    42,
+                    56
+                  ],
+                  "uv_size": [
+                    11,
+                    26
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_0_left_forewing",
+          "parent": "left_forewing",
+          "pivot": [
+            12,
+            24,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "color_0_left_forewing",
+              "origin": [
+                12,
+                6,
+                3.01
+              ],
+              "size": [
+                14,
+                26,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    28,
+                    0
+                  ],
+                  "uv_size": [
+                    14,
+                    26
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_1_left_forewing",
+          "parent": "left_forewing",
+          "pivot": [
+            12,
+            24,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "color_1_left_forewing",
+              "origin": [
+                12,
+                6,
+                3
+              ],
+              "size": [
+                14,
+                26,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    28,
+                    28
+                  ],
+                  "uv_size": [
+                    14,
+                    26
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_2_left_forewing",
+          "parent": "left_forewing",
+          "pivot": [
+            12,
+            24,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "color_2_left_forewing",
+              "origin": [
+                12,
+                6,
+                3.03
+              ],
+              "size": [
+                14,
+                26,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    28,
+                    56
+                  ],
+                  "uv_size": [
+                    14,
+                    26
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -190,7 +190,7 @@ kanał koloru są częścią tekstury, niezależną od automatycznego obrysu.
 
 ## Przygotowane projekty — 2026-12-02
 
-Wszystkie 14 projektów mają teraz neutralne kanały. Zachowano poprawione rogi
+Wszystkie 19 projektów mają teraz neutralne kanały. Zachowano poprawione rogi
 oraz enchantowaną rękę bez bransoletki. Barwione części są dziećmi istniejących
 kości animacji; ich nazwy i klatki pozostają bez zmian. `channels.json` nazywa
 każdy kanał i nadaje mu domyślną barwę. Wzorzec MakotoPD pozostaje kolorowy.
@@ -210,6 +210,30 @@ każdy kanał i nadaje mu domyślną barwę. Wzorzec MakotoPD pozostaje kolorowy
 | Demon wings | Frame, Membranes, Claws |
 | Fairy wings | Upper wings, Lower wings, Fairy dust |
 | Blossom wings | Petals, Flower centers, Leaves |
+| Blue / Ember / Monarch butterfly wings | Upper wings, Lower wings |
+| Ender dragon wings | Bones, Membranes, Claws |
+| Angel wings & halo | Feathers, Wing outline, Halo, Halo outline |
+
+### Obrys jako tekstura: `angel_wings`
+
+To inna technika niż automatyczne rozszerzanie odwróconych brył. Model jest
+płaski, więc **Allow outline pozostaje wyłączone**. Jego własny obrys jest
+narysowany w atlasie i eksportowany jako osobne płaszczyzny:
+
+1. `color_0_left_wing` i pozostałe części kanału 0 zawierają białe pióra.
+2. `color_1_left_wing` i odpowiedniki zawierają tylko zewnętrzny kontur.
+   W atlasie jest biały; domyślną czerwień nadaje kanał **Wing outline**.
+3. Kość `halo` jest dzieckiem `head`, więc aureola podąża za głową. Jej obrót
+   i delikatne unoszenie są niezależne od machania skrzydeł.
+4. `color_2_halo` zawiera jasny pierścień, a `color_3_halo_outline` jego kontur.
+
+Nie duplikuj całych piór w warstwie obrysu. Zostaw tam tylko pas pikseli wokół
+sylwetki i przezroczysty środek. Każdy kanał ma osobny region UV; płaszczyzny
+są odsunięte od siebie o 0,02, żeby uniknąć migotania. Zmiana barwy obrysu
+na stronie nie przebarwia piór ani aureoli.
+
+Trzy motyle mają tylko cztery płaszczyzny, bez dodatkowych warstw konturu.
+Ich ciemne żyłki i brzeg są częścią neutralnej tekstury danej pary skrzydeł.
 
 Prawdziwe emitery z folderów `particle` nadal używają białej tekstury i barwy
 z `particle.json`; nie mają kości `color_N` ani `channels.json`.

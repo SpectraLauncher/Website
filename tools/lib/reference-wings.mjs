@@ -18,6 +18,7 @@ const rasterPath = (points, thickness = 1) => {
   return pixels
 }
 const gray = value => '#' + Math.round(Math.max(0, Math.min(1, value)) * 255).toString(16).padStart(2, '0').repeat(3)
+export { inPolygon, rasterPath, gray }
 
 export function designDemon({ Model, paintedTexture, paintPair, plane, flat, outward, wave }) {
   const m = new Model('demon_wings', 'Demon wings', 'back', 'back', 'body')

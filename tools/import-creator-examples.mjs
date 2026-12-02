@@ -34,6 +34,11 @@ const summaries = {
   clockwork_wings: 'Mechanical wings with moving gears and glowing vents.', square_halo: 'A luminous square halo that turns above your head.',
   lantern_familiar: 'A floating lantern with a swaying tassel.', demon_wings: 'Articulated demon wings with claws and layered membranes.',
   fairy_wings: 'Fluttering fairy wings with drifting sparkles.', blossom_wings: 'Flower-covered wings with independently colored petals.',
+  blue_butterfly_wings: 'Four simple blue butterfly wings with soft, independent movement.',
+  ember_butterfly_wings: 'Dark butterfly wings edged with a warm ember pattern.',
+  monarch_butterfly_wings: 'Orange monarch-inspired butterfly wings with dark branching veins.',
+  ender_dragon_wings: 'Purple dragon membranes, dark bones and pale claws with articulated wing tips.',
+  angel_wings: 'Wide feathered wings and a floating halo, each with a separately colored painted outline.',
 }
 const saved = []
 try {

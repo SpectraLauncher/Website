@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { resolve, dirname } from 'node:path'
 import sharp from 'sharp'
 import { designDemon, designFairy, designBlossom } from './lib/reference-wings.mjs'
+import { designButterflies, designDragon, designAngel } from './lib/collection-wings.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const output = resolve(root, 'creator-examples/blockbench')
@@ -355,7 +356,8 @@ function emitter(id, intense) {
   } } }
 }
 async function writeJson(path, data) { await writeFile(path, JSON.stringify(data, null, 2) + '\n') }
-const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true), clockworkWings(), squareHalo(), lanternFamiliar(), demonWings(), fairyWings(), blossomWings()]
+const wingApi = { Model, paintedTexture, paintPair, plane, flat, outward, wave }
+const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true), clockworkWings(), squareHalo(), lanternFamiliar(), demonWings(), fairyWings(), blossomWings(), ...designButterflies(wingApi), designDragon(wingApi), designAngel(wingApi)]
 async function applySavedGeometry(model, classic = false) {
   try {
     const saved = JSON.parse(await readFile(resolve(root, 'creator-examples/source-overrides', model.id, classic ? 'classic.geometry.json' : 'geometry.json'), 'utf8'))

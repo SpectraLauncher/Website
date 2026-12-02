@@ -1,6 +1,6 @@
 # Przykłady dekoracji Spectra do Blockbencha
 
-Czternaście różnych projektów: sześć na plecy, trzy na głowę, po dwa na rękę
+Dziewiętnaście różnych projektów: jedenaście na plecy, trzy na głowę, po dwa na rękę
 i efekt enchantu oraz jeden towarzysz.
 Modele są celowo niewielkie, z nazwanymi częściami, aby dało się na nich uczyć.
 Wzorzec postaci to MakotoPD, domyślnie Slim. Zobacz `PREVIEW.png`.
@@ -23,6 +23,16 @@ Kolory do wyboru na stronie (białe warstwy barwione kolorem gracza) opisuje
 | `demon_wings` | Demoniczne skrzydła nietoperza | Dwa zawiasy na stronę, zgięta zewnętrzna część i opóźniona animacja płaskich błon. |
 | `fairy_wings` | Skrzydła wróżki | Płaskie płaszczyzny z narysowaną teksturą (górna i dolna para) oraz iskierki jako małe płaszczyzny: pojawiają się, opadają z obrotem i znikają. |
 | `blossom_wings` | Kwitnące skrzydła | Otwarte gałązki z osobnymi warstwami płatków, środków i liści oraz delikatnym kołysaniem. |
+| `blue_butterfly_wings` | Niebieski motyl | Dokładnie cztery kwadratowe płaszczyzny; kształt i żyłki są narysowane na teksturze. |
+| `ember_butterfly_wings` | Ciemny motyl z żarzącą obwódką | Ta sama prosta geometria, ale ciemny środek i jasny ciepły brzeg. |
+| `monarch_butterfly_wings` | Pomarańczowy motyl | Trzeci wzór z ciemnymi rozgałęzionymi żyłkami i niezależnym kolorem dolnej pary. |
+| `ender_dragon_wings` | Skrzydła smoka z Endu | Fioletowe błony, ciemne kości, jasne pazury i opóźniona animacja zewnętrznych części. |
+| `angel_wings` | Duże anielskie skrzydła z aureolą | Osobne płaskie warstwy piór i obrysu; aureola przy głowie z własnym obrysem. |
+
+`NEW-WINGS.png` pokazuje pięć nowych modeli. Każdy folder zawiera również
+`animation.gif`. W motylach kwadraty mają fizyczny rozmiar 16×16 i 12×12;
+ich fragmenty atlasu mają 32×32 i 24×24 piksele, więc rysunek jest dokładniejszy
+od samej geometrii. Nie dodawaj grubości, aby uzyskać sylwetkę — maluj alfę.
 
 ## 1. Otwórz projekt
 
@@ -204,7 +214,7 @@ To paczka projektowa, a nie aktualizacja launchera. Nie dodaje tych ID do
 katalogu launchera i nie rozsyła nowych plików innym graczom. Takie pozycje
 trzeba osobno zintegrować z dystrybucją i synchronizacją kosmetyków.
 Projekty zweryfikowano parserem i rendererem Spectry; nie jest to potwierdzenie
-prób tych czternastu modeli we wszystkich wersjach gry.
+prób tych dziewiętnastu modeli we wszystkich wersjach gry.
 
 ## Referencje i odtwarzanie
 

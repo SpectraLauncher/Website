@@ -1,0 +1,234 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.spectra.blue_butterfly_wings",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "right_upper_wing",
+          "parent": "body",
+          "pivot": [
+            -1,
+            17.5,
+            3
+          ],
+          "rotation": [
+            0,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_right_upper_wing",
+          "parent": "right_upper_wing",
+          "pivot": [
+            -1,
+            17.5,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "right_upper_wing",
+              "origin": [
+                -17,
+                16,
+                3
+              ],
+              "size": [
+                16,
+                16,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "right_lower_wing",
+          "parent": "body",
+          "pivot": [
+            -1,
+            17.5,
+            3
+          ],
+          "rotation": [
+            0,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_right_lower_wing",
+          "parent": "right_lower_wing",
+          "pivot": [
+            -1,
+            17.5,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "right_lower_wing",
+              "origin": [
+                -13,
+                5,
+                3
+              ],
+              "size": [
+                12,
+                12,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    34
+                  ],
+                  "uv_size": [
+                    24,
+                    24
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "left_upper_wing",
+          "parent": "body",
+          "pivot": [
+            1,
+            17.5,
+            3
+          ],
+          "rotation": [
+            0,
+            -10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_left_upper_wing",
+          "parent": "left_upper_wing",
+          "pivot": [
+            1,
+            17.5,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "left_upper_wing",
+              "origin": [
+                1,
+                16,
+                3
+              ],
+              "size": [
+                16,
+                16,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "left_lower_wing",
+          "parent": "body",
+          "pivot": [
+            1,
+            17.5,
+            3
+          ],
+          "rotation": [
+            0,
+            -10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_left_lower_wing",
+          "parent": "left_lower_wing",
+          "pivot": [
+            1,
+            17.5,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "left_lower_wing",
+              "origin": [
+                1,
+                5,
+                3
+              ],
+              "size": [
+                12,
+                12,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    26,
+                    34
+                  ],
+                  "uv_size": [
+                    24,
+                    24
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -16,6 +16,44 @@ async function texture(bytes: Buffer): Promise<Texture> {
 const png = (result: { data: Uint8ClampedArray, width: number, height: number }) => sharp(Buffer.from(result.data), { raw: { width: result.width, height: result.height, channels: 4 } }).png().toBuffer()
 
 describe('editable creator examples', () => {
+  it('builds each butterfly from exactly four square planes with different painted patterns', () => {
+    const patterns = new Set<string>()
+    for (const id of ['blue_butterfly_wings', 'ember_butterfly_wings', 'monarch_butterfly_wings']) {
+      const bones = json(root + '/' + id + '/export/geometry.json')['minecraft:geometry'][0].bones
+      const cubes = bones.flatMap((bone: any) => bone.cubes || [])
+      expect(cubes).toHaveLength(4)
+      for (const cube of cubes) {
+        expect(cube.size[0]).toBe(cube.size[1])
+        expect(cube.size[2]).toBe(0)
+        expect(Object.keys(cube.uv)).toEqual(['south'])
+      }
+      const hinges = bones.filter((bone: any) => bone.parent === 'body')
+      expect(hinges).toHaveLength(4)
+      expect(hinges.every((bone: any) => bone.pivot[1] === 17.5)).toBe(true)
+      expect(manifest.models.find((model: any) => model.id === id).allowOutline).toBe(false)
+      patterns.add(readFileSync(root + '/' + id + '/export/texture.png').toString('base64'))
+    }
+    expect(patterns.size).toBe(3)
+  })
+  it('gives the angel separate feather, wing-outline, halo and halo-outline layers', async () => {
+    const folder = root + '/angel_wings/export/'
+    const geometry = json(folder + 'geometry.json'), bones = geometry['minecraft:geometry'][0].bones
+    expect(bones.find((bone: any) => bone.name === 'halo').parent).toBe('head')
+    const channels = json(folder + 'channels.json')
+    expect(channels.map((channel: any) => channel.label)).toEqual(['Feathers', 'Wing outline', 'Halo', 'Halo outline'])
+    const tex = await texture(readFileSync(folder + 'texture.png'))
+    const ownership = channelMap(parseGeometry(geometry), tex.width, tex.height)
+    const original = new Uint8ClampedArray(tex.data), changed = new Uint8ClampedArray(original)
+    bakeTints(changed, ownership.map, ['#ffffff', '#00ff00', '#ffffff', '#ffffff'])
+    let outlinePixels = 0
+    for (let pixel = 0; pixel < ownership.map.length; pixel++) {
+      if (!original[pixel * 4 + 3]) continue
+      if (ownership.map[pixel] === 1) { expect(changed[pixel * 4]).toBe(0); outlinePixels++ }
+      else expect(changed.slice(pixel * 4, pixel * 4 + 4)).toEqual(original.slice(pixel * 4, pixel * 4 + 4))
+    }
+    expect(outlinePixels).toBeGreaterThan(50)
+    expect(bones.filter((bone: any) => bone.name.startsWith('color_3_'))).toHaveLength(1)
+  })
   it('attaches the redesigned wings below the head, with mirrored roots and articulated demon tips', () => {
     for (const id of ['fairy_wings', 'blossom_wings', 'demon_wings']) {
       const file = json(root + '/' + id + '/export/geometry.json')
@@ -60,8 +98,8 @@ describe('editable creator examples', () => {
     expect(arm.reduce((n: number, bone: any) => n + (bone.cubes?.length || 0), 0)).toBe(12)
   })
   it('includes at least two distinct examples for every attachment category and a companion', () => {
-    expect(manifest.models).toHaveLength(14)
-    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(14)
+    expect(manifest.models).toHaveLength(19)
+    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(19)
     for (const category of ['head', 'back', 'arms', 'particles']) expect(manifest.models.filter((model: any) => model.category === category).length).toBeGreaterThanOrEqual(2)
     expect(manifest.models.filter((model: any) => model.category === 'companion')).toHaveLength(1)
   })
@@ -136,7 +174,7 @@ describe('editable creator examples', () => {
     }
     if (process.env.SPECTRA_EXAMPLE_PREVIEWS) {
       writeFileSync(directory + '/preview.png', await png(preview))
-      if (item.category === 'arms' || item.category === 'particles' || ['fairy_wings', 'blossom_wings', 'demon_wings'].includes(item.id)) {
+      if (item.category === 'arms' || item.category === 'particles' || item.category === 'back' && item.allowOutline === false) {
         const frames: Buffer[] = []
         for (let frame = 0; frame < 24; frame++) {
           const time = frame / 24 * item.animationLength

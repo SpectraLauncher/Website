@@ -316,6 +316,128 @@
           "default": "#567851"
         }
       ]
+    },
+    {
+      "allowOutline": false,
+      "id": "blue_butterfly_wings",
+      "title": "Blue butterfly wings",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 4,
+      "bones": 9,
+      "animationLength": 4,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Upper wings",
+          "default": "#6deaff"
+        },
+        {
+          "label": "Lower wings",
+          "default": "#4fbaff"
+        }
+      ]
+    },
+    {
+      "allowOutline": false,
+      "id": "ember_butterfly_wings",
+      "title": "Ember butterfly wings",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 4,
+      "bones": 9,
+      "animationLength": 4,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Upper wings",
+          "default": "#ff811c"
+        },
+        {
+          "label": "Lower wings",
+          "default": "#ec5718"
+        }
+      ]
+    },
+    {
+      "allowOutline": false,
+      "id": "monarch_butterfly_wings",
+      "title": "Monarch butterfly wings",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 4,
+      "bones": 9,
+      "animationLength": 4,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Upper wings",
+          "default": "#ffa934"
+        },
+        {
+          "label": "Lower wings",
+          "default": "#f68421"
+        }
+      ]
+    },
+    {
+      "allowOutline": false,
+      "id": "ender_dragon_wings",
+      "title": "Ender dragon wings",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 12,
+      "bones": 17,
+      "animationLength": 4,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Bones",
+          "default": "#282234"
+        },
+        {
+          "label": "Membranes",
+          "default": "#9b48e5"
+        },
+        {
+          "label": "Claws",
+          "default": "#eee1ff"
+        }
+      ]
+    },
+    {
+      "allowOutline": false,
+      "id": "angel_wings",
+      "title": "Angel wings & halo",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 10,
+      "bones": 17,
+      "animationLength": 8,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Feathers",
+          "default": "#ffffff"
+        },
+        {
+          "label": "Wing outline",
+          "default": "#c90824"
+        },
+        {
+          "label": "Halo",
+          "default": "#fff2d6"
+        },
+        {
+          "label": "Halo outline",
+          "default": "#c90824"
+        }
+      ]
     }
   ]
 }
