@@ -60,6 +60,16 @@ const OWNER_SETTINGS = `LEFT JOIN LATERAL (
     WHERE s.uuid = p.uuid AND s.expires > $2 ORDER BY s.expires DESC LIMIT 1
   ) owner ON TRUE`
 
+/** The signed-in account's looks, so the launcher can preview what the game will draw. */
+export async function accountCosmeticLooks(event: H3Event) {
+  const user = await optionalUser(event)
+  if (!user || (user as { banned?: boolean }).banned || (!cosmeticsArePublic() && !isAdmin(user))) throw missing()
+  rateLimit(event, { key: `cosmetics-looks:${user.id}`, limit: 60, windowMs: 60_000 })
+  const wardrobe = await one<{ wear: string[], settings: unknown }>('SELECT wear, settings FROM cosmetic_wardrobe WHERE user_id = $1', [user.id])
+  setResponseHeader(event, 'cache-control', 'no-store')
+  return { protocol: 1, looks: cosmeticLooks(wardrobe?.wear ?? [], wardrobe?.settings) }
+}
+
 export async function createCosmeticSession(event: H3Event, read: () => Promise<unknown>) {
   const publicAccess = cosmeticsArePublic()
   // A signed-in launcher links the profile to its account, so the website wardrobe's options reach the game.

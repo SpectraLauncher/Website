@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRequire } from 'node:module'
 import { createServer } from 'node:http'
 import { runtimeConfig } from '../setup/globals'
-import { cosmeticPlayers, cosmeticTokenHash, cosmeticUuid, cosmeticWear, createCosmeticSession, updateCosmeticState } from '../../server/utils/cosmetics'
+import { accountCosmeticLooks, cosmeticPlayers, cosmeticTokenHash, cosmeticUuid, cosmeticWear, createCosmeticSession, updateCosmeticState } from '../../server/utils/cosmetics'
 import { optionalUser } from '../../server/utils/auth'
 import { exec, one, q } from '../../server/utils/db'
 
@@ -144,6 +144,23 @@ describe('opcje dekoracji z garderoby WWW', () => {
   })
 })
 
+describe('podglad wygladu w launcherze', () => {
+  it('oddaje wyglad z garderoby zalogowanego konta, a zamknieta funkcja ukrywa go przed innymi', async () => {
+    vi.mocked(optionalUser).mockResolvedValue({ id: 'admin', role: 'admin' } as any)
+    vi.mocked(one).mockResolvedValueOnce({ wear: ['wisp', 'fox_tail'], settings: { wisp: { side: 'right' }, moth_wings: { variant: 'matte' } } })
+    expect(await accountCosmeticLooks(event)).toEqual({ protocol: 1, looks: { wisp: { mirror: true } } })
+    expect(one).toHaveBeenCalledWith(expect.stringContaining('FROM cosmetic_wardrobe WHERE user_id = $1'), ['admin'])
+    for (const user of [null, { id: 'ordinary', role: 'user' }, { id: 'suspended', role: 'admin', banned: true }]) {
+      vi.mocked(optionalUser).mockResolvedValue(user as any)
+      await expect(accountCosmeticLooks(event)).rejects.toMatchObject({ statusCode: 404 })
+    }
+    runtimeConfig.cosmeticsPublic = 'true'
+    vi.mocked(optionalUser).mockResolvedValue({ id: 'ordinary', role: 'user' } as any)
+    vi.mocked(one).mockResolvedValueOnce(undefined)
+    expect(await accountCosmeticLooks(event)).toEqual({ protocol: 1, looks: {} })
+  })
+})
+
 describe('rzeczywiste endpointy HTTP', () => {
   it('anonim i zwykly uzytkownik dostaja 404 na obu trasach, takze dla wadliwego JSON', async () => {
     const require = createRequire(import.meta.url)
@@ -154,8 +171,9 @@ describe('rzeczywiste endpointy HTTP', () => {
     vi.stubGlobal('setResponseHeader', h3.setResponseHeader)
     const session = (await import('../../server/api/cosmetics/session.post')).default
     const state = (await import('../../server/api/cosmetics/state.post')).default
+    const looks = (await import('../../server/api/cosmetics/looks.get')).default
     const app = h3.createApp()
-    const router = h3.createRouter().post('/api/cosmetics/session', session).post('/api/cosmetics/state', state)
+    const router = h3.createRouter().post('/api/cosmetics/session', session).post('/api/cosmetics/state', state).get('/api/cosmetics/looks', looks)
     app.use(router)
     const server = createServer(h3.toNodeListener(app))
     await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
@@ -169,6 +187,7 @@ describe('rzeczywiste endpointy HTTP', () => {
           })
           expect(response.status, `${path} / ${JSON.stringify(user)}`).toBe(404)
         }
+        expect((await fetch(`http://127.0.0.1:${address.port}/api/cosmetics/looks`)).status, JSON.stringify(user)).toBe(404)
       }
     } finally { await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve())) }
   })
