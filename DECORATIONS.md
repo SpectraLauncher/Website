@@ -62,12 +62,54 @@ upload. A player can select one effect in the particle slot at a time.
 Catalog thumbnails are generated from the same assets by the website's existing
 skin renderer. They use posed characters, studio lighting and a soft ground
 shadow. Details and the wardrobe retain animated WebGL previews. The outline
-control uses an expanded mesh with inward-facing surfaces; it is not a 180°
+option uses an expanded mesh with inward-facing surfaces; it is not a 180°
 rotation of the original model.
+
+## Options
+
+Each decoration declares what can be changed, and the item page and wardrobe
+generate controls only for that. The bundled options live in
+`shared/utils/decoration-options.ts`, keyed by `builtinId`:
+
+| Decoration | Colors | Style | Outline | Position |
+| --- | --- | --- | --- | --- |
+| Crystal crown | Metal, Crystals | With crystals / Band only | yes | — |
+| Moth wings | Wings, Pattern | Glowing pattern / Matte | yes | — |
+| Fox tail | Fur | — | yes | — |
+| Wisp | Glow | — | — | Left / right shoulder |
+| Stardust aura, trail | Stars | — | — | — |
+
+- A `base` color recolors texture pixels outside the emissive mask; a `glow` color
+  recolors the emissive mask and the texture pixels under it. Hue is offset and
+  saturation and brightness scaled from the authored average, so shading survives
+  and the default color leaves the texture untouched.
+- A style can hide named bones or drop the emissive layer.
+- A side switch mirrors where the companion hangs.
+- Uploaded models offer an outline and its color; uploaded particles offer nothing
+  yet. Creator-declared options are a later addition to the bundle format.
+
+The wardrobe saves the chosen values per worn decoration in
+`cosmetic_wardrobe.settings`. The server validates them against the same
+declaration and stores only values that differ from the defaults. Saves without
+`settings` keep what was stored, and outdated values fall back to defaults when
+read, so older outfits load unchanged.
+
+## Presentation
+
+Putting a decoration on, opening its page or choosing **Replay** presents it in
+three independent parts: the camera eases to an angle chosen by slot (behind for
+wings and tails, raised for headwear, toward the companion's shoulder), the
+player reacts with a short pose (looking back, straightening the crown, looking
+up at the companion, opening the arms to particles), and the decoration plays its
+own clip once (`flare`, `hop`, `startle`, `spin`). Dragging the character stops
+the camera and lets the pose settle. A new item starts from the current view.
+With reduced motion the camera moves straight to the angle without animation.
 
 ## Current integration boundary
 
-New uploads and wardrobe saves belong to the website in this release. Distribution
+New uploads, wardrobe saves and decoration options belong to the website in this
+release. Colors, styles, outlines and positions are shown on the website only;
+the launcher, the mod and other players do not receive them yet. Distribution
 of newly uploaded bundles to the Minecraft mod, and synchronization of website
 outfits with the launcher's local selection, still need a separate integration.
 The six bundled cosmetics already supported by the launcher are preserved; this

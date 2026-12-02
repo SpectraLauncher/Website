@@ -97,10 +97,13 @@ capabilities. A model without an outline or side-switching rig should not receiv
 controls that do nothing.
 
 Persist selected values with each equipped cosmetic and validate them against its
-definition. The current website wardrobe stores IDs only; adding preview controls
-alone would not save colors or synchronize them to other players. Launcher/mod
-distribution must carry the same validated settings. These features were
-investigated here; they have not been added by this skin-layer correction.
+definition. Launcher/mod distribution must carry the same validated settings.
+
+Status: the website now declares options per decoration, validates and saves them
+with the outfit, and presents decorations with separate camera, reaction and
+cosmetic clips (see DECORATIONS.md). The reactions and timings are Spectra's own,
+not copies of Laby's clips. Synchronizing options to the launcher, the mod and
+other players remains open.
 
 ## Evidence and limits
 

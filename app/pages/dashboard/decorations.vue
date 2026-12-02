@@ -6,7 +6,7 @@ definePageMeta({ middleware: 'decorations', layout: 'account' })
 useSeoMeta({ title: 'My wardrobe · Spectra' })
 const route = useRoute()
 const localePath = useLocalePath()
-const { data: catalog } = await useFetch('/api/catalog/decorations')
+const { data: catalog, error: catalogError, refresh: refreshCatalog, status: catalogStatus } = await useFetch('/api/catalog/decorations')
 const { data: wardrobe, error: loadError, refresh } = await useFetch('/api/catalog/decorations/wardrobe')
 if (loadError.value?.statusCode === 401) await navigateTo({ path: localePath('/auth/login'), query: { next: route.fullPath } })
 const wear = ref<string[]>([...(wardrobe.value?.wear || [])])
@@ -137,7 +137,8 @@ async function reload() { await refresh(); discard(); failure.value = false }
       </div>
       <section class="wardrobe-selection" aria-label="Choose decorations">
         <div class="wardrobe-filters"><button type="button" :aria-pressed="activeSlot === 'all'" @click="activeSlot = 'all'">All</button><button v-for="entry in DECORATION_CATEGORIES.filter(entry => entry.id !== 'all')" :key="entry.id" type="button" :aria-pressed="activeSlot === entry.id" @click="activeSlot = entry.id">{{ entry.label }}</button></div>
-        <p v-if="!visible.length" class="shelf-empty">No decorations here yet. <NuxtLink :to="localePath('/decorations')" class="text-primary underline">Explore the catalog</NuxtLink></p>
+        <div v-if="catalogError" class="shelf-empty" role="alert">Decorations could not load. <button type="button" class="text-primary underline" :disabled="catalogStatus === 'pending'" @click="refreshCatalog()">Try again</button></div>
+        <p v-else-if="!visible.length" class="shelf-empty">No decorations here yet. <NuxtLink :to="localePath('/decorations')" class="text-primary underline">Explore the catalog</NuxtLink></p>
         <div v-else class="wardrobe-shelf"><button v-for="item in visible" :key="item.id" type="button" :aria-pressed="wear.includes(item.id)" @click="equip(item)"><span class="shelf-preview"><ClientOnly><DecorationsPreview :cosmetics="[item]" :skin-url="skinUrl" :model="skinModel" :yaw="item.slot === 'back' || item.slot === 'tail' ? 155 : -25" /></ClientOnly></span><span>{{ item.title }}</span><span class="shelf-status">{{ wear.includes(item.id) ? 'Equipped' : 'Try on' }}</span></button></div>
       </section>
     </template>
