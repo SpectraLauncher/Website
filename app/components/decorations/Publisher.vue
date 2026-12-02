@@ -3,16 +3,29 @@ import { DECORATION_SLOTS, type Decoration } from '~~/shared/utils/decorations'
 import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
 const localePath = useLocalePath()
 const { data, refresh } = await useFetch('/api/catalog/decorations/creator')
-const form = reactive({ title: '', slug: '', summary: '', slot: 'head', authorship: false })
+const form = reactive({ title: '', slug: '', summary: '', slot: 'head', authorship: false, allowOutline: true })
+const flatModel = ref(false)
 const previewPlayer = ref({ ...DEFAULT_DECORATION_PLAYER })
 const playerPending = ref(false)
 const files = shallowRef<File[]>([])
 const busy = ref(false)
 const problem = ref('')
-const result = ref<{ id: string, slug: string, status: string, sha512: string, previewPlayer: Decoration['previewPlayer'] } | null>(null)
+const result = ref<{ id: string, slug: string, status: string, sha512: string, previewPlayer: Decoration['previewPlayer'], allowOutline?: boolean } | null>(null)
 const channels = shallowRef<Decoration['channels']>()
-const preview = computed<Decoration | null>(() => result.value ? { id: result.value.id, slug: result.value.slug, title: form.title, summary: form.summary, slot: form.slot as Decoration['slot'], priceMinor: 0, currency: 'USD', assetUrl: `/api/catalog/decorations/files/${result.value.sha512}/bundle.spectra-cosmetic`, assetFiles: files.value.map(file => file.name), channels: channels.value } : null)
-function selectFiles(event: Event) { files.value = [...((event.target as HTMLInputElement).files || [])]; result.value = null; problem.value = '' }
+const preview = computed<Decoration | null>(() => result.value ? { id: result.value.id, slug: result.value.slug, title: form.title, summary: form.summary, slot: form.slot as Decoration['slot'], priceMinor: 0, currency: 'USD', assetUrl: `/api/catalog/decorations/files/${result.value.sha512}/bundle.spectra-cosmetic`, assetFiles: files.value.map(file => file.name), channels: channels.value, allowOutline: result.value.allowOutline ?? (form.allowOutline && !flatModel.value && form.slot !== 'particles') } : null)
+let selection = 0
+async function selectFiles(event: Event) {
+  files.value = [...((event.target as HTMLInputElement).files || [])]; result.value = null; problem.value = ''; flatModel.value = false
+  const current = ++selection, geometry = files.value.find(file => file.name === 'geometry.json')
+  if (!geometry) return
+  try {
+    const file = JSON.parse(await geometry.text())
+    const cubes = (file['minecraft:geometry']?.[0]?.bones || []).filter((bone: any) => !bone.name?.startsWith('ref_')).flatMap((bone: any) => bone.cubes || [])
+    if (current !== selection) return
+    flatModel.value = cubes.length > 0 && cubes.every((cube: any) => Array.isArray(cube.size) && cube.size.some((size: number) => size === 0))
+    if (flatModel.value) form.allowOutline = false
+  } catch {}
+}
 function followTitle() { if (!result.value) form.slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64) }
 async function saveDraft() {
   if (playerPending.value) return
@@ -26,7 +39,7 @@ async function saveDraft() {
       else throw new Error('Upload the exported JSON and PNG files.')
     }
     channels.value = Array.isArray(assets['channels.json']) ? assets['channels.json'] as Decoration['channels'] : undefined
-    result.value = await $fetch('/api/catalog/decorations/publish', { method: 'POST', body: { ...form, previewPlayerName: previewPlayer.value.name, publish: false, bundle: { format: 1, slot: form.slot, files: assets } } })
+    result.value = await $fetch('/api/catalog/decorations/publish', { method: 'POST', body: { ...form, previewPlayerName: previewPlayer.value.name, publish: false, bundle: { format: 1, slot: form.slot, files: assets, allowOutline: form.slot !== 'particles' && !flatModel.value && form.allowOutline } } })
     if (result.value?.previewPlayer) previewPlayer.value = result.value.previewPlayer
     await refresh()
   } catch (error: any) { problem.value = error.data?.statusMessage || error.message || 'The decoration could not be saved.' }
@@ -48,6 +61,7 @@ async function changeStatus(id: string, publish: boolean) {
       <UFormField label="URL slug" required hint="Lowercase letters, numbers and hyphens"><UInput v-model="form.slug" class="w-full" maxlength="64" :disabled="!!result" /></UFormField>
       <UFormField label="Summary" required><UTextarea v-model="form.summary" class="w-full" maxlength="400" :disabled="!!result" /></UFormField>
       <UFormField label="Category"><USelect v-model="form.slot" :items="DECORATION_SLOTS.map(value => ({ value, label: value.charAt(0).toUpperCase() + value.slice(1) }))" class="w-full" :disabled="!!result" /></UFormField>
+      <USwitch v-if="form.slot !== 'particles'" v-model="form.allowOutline" label="Allow outline" :description="flatModel ? 'Flat models cannot use outlines.' : 'Let players add an outline to this decoration.'" :disabled="busy || !!result || flatModel" />
       <DecorationsPlayerPicker v-model="previewPlayer" v-model:pending="playerPending" :disabled="busy || !!result" label="Catalog player" description="This player's skin will appear in the default catalog renders. A copy is saved with the decoration." />
       <UFormField label="Exported files" required><label class="publisher-files"><input type="file" multiple accept=".json,.png" :disabled="!!result" class="sr-only" aria-label="Choose exported decoration files" @change="selectFiles" /><span>Choose files</span><span>{{ files.length ? `${files.length} files selected` : 'No files selected' }}</span></label><p class="file-hint">Models: geometry.json, texture.png, optional animations.json, emissive.png and channels.json for color_&lt;n&gt; channels. Particles: particle.json and particle.png.</p><ul v-if="files.length" class="file-list"><li v-for="file in files" :key="file.name">{{ file.name }} <span>{{ Math.ceil(file.size / 1024) }} KB</span></li></ul></UFormField>
       <UiUploadHint id="cosmeticTexture" />
@@ -55,7 +69,7 @@ async function changeStatus(id: string, publish: boolean) {
       <p class="file-hint">All decorations are free. Models use Bedrock exports from Blockbench; particle definitions use the supported sphere emitter format. Custom decorations are available on the website. In-game support for newly uploaded items is coming.</p>
       <p v-if="problem" role="alert" class="text-sm leading-relaxed text-red-300">{{ problem }}</p>
       <UButton v-if="!result" type="submit" :loading="busy" :disabled="playerPending || !form.title || !form.slug || !form.summary || !files.length || !form.authorship" label="Validate & save draft" icon="i-pixelarticons-check" />
-      <div v-else class="flex flex-wrap gap-3"><UButton :loading="busy" :label="result.status === 'published' ? 'Unpublish' : 'Publish decoration'" @click="changeStatus(result.id, result.status !== 'published')" /><UButton color="neutral" variant="subtle" label="Create another" @click="result = null; files = []; form.title = ''; form.slug = ''; form.summary = ''; form.authorship = false; previewPlayer = { ...DEFAULT_DECORATION_PLAYER }" /></div>
+      <div v-else class="flex flex-wrap gap-3"><UButton :loading="busy" :label="result.status === 'published' ? 'Unpublish' : 'Publish decoration'" @click="changeStatus(result.id, result.status !== 'published')" /><UButton color="neutral" variant="subtle" label="Create another" @click="result = null; files = []; form.title = ''; form.slug = ''; form.summary = ''; form.authorship = false; form.allowOutline = true; flatModel = false; previewPlayer = { ...DEFAULT_DECORATION_PLAYER }" /></div>
     </form>
     <div><div class="publisher-preview"><ClientOnly><DecorationsPreview :cosmetics="preview ? [preview] : []" :skin-url="previewPlayer.skin" :model="previewPlayer.model" :yaw="form.slot === 'back' || form.slot === 'tail' ? 155 : -25" fit /></ClientOnly></div><p class="mt-3 text-xs text-muted">Catalog player: {{ previewPlayer.name }}. {{ result ? (result.status === 'published' ? 'Published in the catalog.' : 'Draft saved. Review the model before publishing.') : 'Your decoration appears after validation.' }}</p>
       <section class="publisher-projects"><h2>Your decorations</h2><div v-if="!data?.items.length" class="mt-4 text-sm text-muted">Your saved drafts and published decorations will appear here.</div><div v-for="item in data?.items" :key="item.id" class="publisher-project"><div><NuxtLink v-if="item.status === 'published'" :to="localePath(`/decorations/${item.slug}`)" class="font-semibold hover:text-primary">{{ item.title }}</NuxtLink><span v-else class="font-semibold">{{ item.title }}</span><p>{{ item.status === 'published' ? 'Published' : 'Draft' }} · {{ item.version }}</p></div><UButton color="neutral" variant="subtle" size="sm" :disabled="busy" :label="item.status === 'published' ? 'Unpublish' : 'Publish'" @click="changeStatus(item.projectId || item.id, item.status !== 'published')" /></div></section>

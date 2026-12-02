@@ -10,6 +10,22 @@ const geometry = (bones: object[]) => ({ format_version: '1.12.0', 'minecraft:ge
 const png = async () => (await sharp({ create: { width: 16, height: 16, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 1 } } }).png().toBuffer()).toString('base64')
 
 describe('color channels', () => {
+  it('removes outline controls and rejects outfit options when the creator disables them', () => {
+    const item = { id: 'flat-wings', slot: 'back', allowOutline: false, channels: [{ label: 'Petals', default: '#ffffff' }] }
+    expect(decorationCapabilities(item).outline).toBe(false)
+    expect(decorationCapabilities(item).colors.map(channel => channel.id)).toEqual(['color_0'])
+    expect(() => validateDecorationSettings(item, { outline: true })).toThrow(/outline/)
+    expect(() => validateDecorationSettings(item, { colors: { outline: '#ffffff' } })).toThrow(/outline/)
+    expect(validateDecorationSettings(item, { colors: { color_0: '#ff00ff' } })).toEqual({ colors: { color_0: '#ff00ff' } })
+  })
+
+  it('always locks outlines off for flat models, including an explicit request to enable them', async () => {
+    const file = { format: 1, slot: 'back', files: { 'geometry.json': geometry([plane('body', undefined, 0)]), 'texture.png': await png() } }
+    const parsed = await validateDecorationBundle({ ...file, allowOutline: true })
+    expect(parsed.bundle.allowOutline).toBe(false)
+    expect((await validateDecorationBundle(JSON.parse(parsed.content.toString()))).sha512).toBe(parsed.sha512)
+    await expect(validateDecorationBundle({ ...file, allowOutline: 'yes' })).rejects.toMatchObject({ statusCode: 400 })
+  })
   it('names channels by the nearest color_<n> bone', () => {
     expect([channelOf('color_0'), channelOf('color_2_left_wing'), channelOf('color_10'), channelOf('colour_0'), channelOf('wing')]).toEqual([0, 2, null, null, null])
     const bones = parseGeometry(geometry([plane('body', undefined, 0), plane('color_1_wing', 'body', 4), plane('feather', 'color_1_wing', 8), plane('color_0_tip', 'feather', 12)]))

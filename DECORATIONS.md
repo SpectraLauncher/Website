@@ -143,8 +143,12 @@ generate controls only for that. The bundled options live in
   and the default color leaves the texture untouched.
 - A style can hide named bones or drop the emissive layer.
 - A side switch mirrors where the companion hangs.
-- Uploaded models offer an outline and its color; uploaded particles offer nothing
-  yet. Creator-declared options are a later addition to the bundle format.
+- Uploaded models expose named tint channels from `channels.json`. The creator's
+  **Allow outline** switch controls the optional outline and its color. The
+  `allowOutline` boolean is stored in the immutable bundle and project metadata;
+  older volumetric bundles retain their previous default. Server validation forces
+  it off for geometry made entirely of flat planes and for particles. Those items
+  expose no outline controls and reject forged outline settings in wardrobe saves.
 
 The wardrobe saves the chosen values per decoration in
 `cosmetic_wardrobe.settings`; saving replaces the options of worn decorations and

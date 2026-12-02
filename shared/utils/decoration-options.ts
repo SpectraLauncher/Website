@@ -80,15 +80,17 @@ const BUILTIN_CAPABILITIES: Record<string, DecorationCapabilities> = {
 const MODEL_CAPABILITIES: DecorationCapabilities = { colors: [OUTLINE], variants: [], outline: true, sides: [] }
 const FIXED: DecorationCapabilities = { colors: [], variants: [], outline: false, sides: [] }
 
-type Identified = Pick<Decoration, 'id' | 'builtinId' | 'channels'> & { slot: string }
+type Identified = Pick<Decoration, 'id' | 'builtinId' | 'channels' | 'allowOutline'> & { slot: string }
 
 export function decorationCapabilities(item: Identified): DecorationCapabilities {
   const builtin = BUILTIN_CAPABILITIES[item.builtinId || item.id]
   if (builtin) return builtin
   if (item.slot === 'particles') return FIXED
-  if (!item.channels?.length) return MODEL_CAPABILITIES
+  const outline = item.allowOutline !== false
+  const model = { ...MODEL_CAPABILITIES, outline, colors: outline ? [OUTLINE] : [] }
+  if (!item.channels?.length) return model
   const tints = item.channels.map((channel, index): DecorationColorChannel => ({ id: `color_${index}`, label: channel.label, layer: 'tint', channel: index, default: channel.default }))
-  return { ...MODEL_CAPABILITIES, colors: [...tints, OUTLINE] }
+  return { ...model, colors: [...tints, ...(outline ? [OUTLINE] : [])] }
 }
 
 export function isConfigurable(item: Identified) {

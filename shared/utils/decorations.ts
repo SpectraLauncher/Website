@@ -18,6 +18,7 @@ export interface Decoration {
   assetFiles?: string[]
   /** Color channels of an uploaded model, from its channels.json. */
   channels?: { label: string, default: string }[]
+  allowOutline?: boolean
   version?: string
   status?: string
   previewPlayer?: DecorationPlayer

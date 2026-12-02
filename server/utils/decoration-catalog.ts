@@ -44,6 +44,7 @@ export async function listDecorations(ownerId?: string): Promise<Decoration[]> {
     collections: Array.isArray(row.meta.collections) ? row.meta.collections : [],
     assetFiles: Array.isArray(row.meta.assetFiles) ? row.meta.assetFiles : [],
     ...(Array.isArray(row.meta.channels) ? { channels: row.meta.channels } : {}),
+    ...(typeof row.meta.allowOutline === 'boolean' ? { allowOutline: row.meta.allowOutline } : {}),
     previewPlayer: row.meta.previewPlayer && row.sha512 ? { ...row.meta.previewPlayer, skin: `/api/catalog/decorations/files/${row.sha512}/preview-skin.png` } : { ...DEFAULT_DECORATION_PLAYER },
   } satisfies Decoration))
   return custom
@@ -60,6 +61,7 @@ export async function publishDecoration(userId: string, input: Record<string, un
   if (!builtinId) parsed = await validateDecorationBundle({ ...parsed.bundle, previewPlayer: await decorationPlayerSnapshot(input.previewPlayerName) })
   const previewPlayer = parsed.bundle.previewPlayer
   const playerMeta = previewPlayer ? { name: previewPlayer.name, uuid: previewPlayer.uuid, model: previewPlayer.model } : undefined
+  const outlineMeta = parsed.bundle.allowOutline === undefined ? {} : { allowOutline: parsed.bundle.allowOutline }
   const id = newId(), version = newId(), fileId = newId(), now = Date.now()
   const status = input.publish === true ? 'published' : 'draft'
   const client = await usePool().connect()
@@ -69,7 +71,7 @@ export async function publishDecoration(userId: string, input: Record<string, un
     await client.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, requested_status, license,
       categories, meta, authorship_by, authorship_at, authorship_terms, created, updated, published)
       VALUES ($1,$2,'cosmetic',$3,$4,$5,$6,$7,'published','LicenseRef-All-Rights-Reserved',$8,$9,$3,$10,$11,$10,$10,$12)`,
-    [id, slug, userId, title, summary, typeof input.description === 'string' ? input.description.slice(0, 20_000) : summary, status, [parsed.bundle.slot], JSON.stringify({ slot: parsed.bundle.slot, priceMinor: 0, currency: 'USD', format: 1, assetFiles: Object.keys(parsed.bundle.files), ...(parsed.bundle.files['channels.json'] ? { channels: parseDecorationChannels(parsed.bundle.files['channels.json']) } : {}), ...(playerMeta ? { previewPlayer: playerMeta } : {}), ...(builtinId ? { builtinId, builtinOrder: BUILTIN_DECORATIONS.findIndex(item => item.id === builtinId) } : {}) }), now, AUTHORSHIP_TERMS, status === 'published' ? now : null])
+    [id, slug, userId, title, summary, typeof input.description === 'string' ? input.description.slice(0, 20_000) : summary, status, [parsed.bundle.slot], JSON.stringify({ ...outlineMeta, slot: parsed.bundle.slot, priceMinor: 0, currency: 'USD', format: 1, assetFiles: Object.keys(parsed.bundle.files), ...(parsed.bundle.files['channels.json'] ? { channels: parseDecorationChannels(parsed.bundle.files['channels.json']) } : {}), ...(playerMeta ? { previewPlayer: playerMeta } : {}), ...(builtinId ? { builtinId, builtinOrder: BUILTIN_DECORATIONS.findIndex(item => item.id === builtinId) } : {}) }), now, AUTHORSHIP_TERMS, status === 'published' ? now : null])
     await client.query(`INSERT INTO version (id, project_id, number, name, channel, meta, created) VALUES ($1,$2,'1.0.0','1.0.0','release',$3,$4)`, [version, id, JSON.stringify({ format: 'spectra-cosmetic', slot: parsed.bundle.slot }), now])
     await client.query('INSERT INTO cosmetic_blob (sha512, content, created) VALUES ($1,$2,$3) ON CONFLICT (sha512) DO NOTHING', [parsed.sha512, parsed.content, now])
     await client.query(`INSERT INTO version_file (id, version_id, filename, size, sha1, sha512, is_primary, object_key, created) VALUES ($1,$2,$3,$4,$5,$6,TRUE,$7,$8)`, [fileId, version, `${slug}-1.0.0.spectra-cosmetic`, parsed.content.length, parsed.sha1, parsed.sha512, `cosmetics:${parsed.sha512}`, now])
@@ -79,7 +81,7 @@ export async function publishDecoration(userId: string, input: Record<string, un
     if ((error as { code?: string }).code === '23505') throw createError({ statusCode: 409, statusMessage: 'This slug is already in use' })
     throw error
   } finally { client.release() }
-  return { id, slug, status, sha1: parsed.sha1, sha512: parsed.sha512, previewPlayer: playerMeta ? { ...playerMeta, skin: `/api/catalog/decorations/files/${parsed.sha512}/preview-skin.png` } : { ...DEFAULT_DECORATION_PLAYER } }
+  return { id, slug, status, sha1: parsed.sha1, sha512: parsed.sha512, ...outlineMeta, previewPlayer: playerMeta ? { ...playerMeta, skin: `/api/catalog/decorations/files/${parsed.sha512}/preview-skin.png` } : { ...DEFAULT_DECORATION_PLAYER } }
 }
 
 let seeding: Promise<void> | undefined

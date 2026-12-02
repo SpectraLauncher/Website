@@ -8,7 +8,7 @@ import { channelMap, parseGeometry } from '../../app/lib/decorations/bedrock'
 export const DECORATION_FILES = ['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'channels.json', 'particle.json', 'particle.png'] as const
 export const TEXTURE_SIZE = 512
 export const TEXTURE_MAX_BYTES = 512 * 1024
-export interface DecorationBundle { format: 1, slot: DecorationSlot, files: Record<string, unknown>, previewPlayer?: DecorationPlayer }
+export interface DecorationBundle { format: 1, slot: DecorationSlot, files: Record<string, unknown>, previewPlayer?: DecorationPlayer, allowOutline?: boolean }
 function invalid(message: string): never { throw createError({ statusCode: 400, statusMessage: message }) }
 const object = (value: unknown): value is Record<string, any> => Boolean(value && typeof value === 'object' && !Array.isArray(value))
 const vector = (value: unknown, length = 3) => Array.isArray(value) && value.length === length && value.every(n => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= 512)
@@ -79,6 +79,7 @@ export async function validateDecorationBundle(input: unknown) {
   const files = input.files
   if (Object.keys(files).some(name => !(DECORATION_FILES as readonly string[]).includes(name))) invalid('The bundle contains an unsupported file')
   const particle = input.slot === 'particles'
+  if (input.allowOutline !== undefined && typeof input.allowOutline !== 'boolean') invalid('Allow outline must be true or false')
   if (particle && (files['geometry.json'] || files['texture.png'] || files['emissive.png'])) invalid('Particle effects must not include model files')
   if (!particle && (files['particle.json'] || files['particle.png'])) invalid('Model decorations must not include particle files')
   const dimensions = particle ? (validateParticles(files['particle.json']), null) : validateGeometry(files['geometry.json'])
@@ -121,7 +122,10 @@ export async function validateDecorationBundle(input: unknown) {
     } catch { invalid('The catalog player skin could not be decoded') }
     previewPlayer = { name: player.name, uuid: player.uuid, model: player.model, skin: player.skin }
   }
-  const bundle: DecorationBundle = { format: 1, slot: input.slot, files: Object.fromEntries(Object.keys(files).sort().map(key => [key, files[key]])), ...(previewPlayer ? { previewPlayer } : {}) }
+  const cubes = particle ? [] : files['geometry.json']['minecraft:geometry'][0].bones.filter((bone: any) => !bone.name.startsWith('ref_')).flatMap((bone: any) => bone.cubes || [])
+  const flat = !particle && cubes.length > 0 && cubes.every((cube: any) => cube.size.some((size: number) => size === 0))
+  const outline = particle || flat ? false : input.allowOutline
+  const bundle: DecorationBundle = { format: 1, slot: input.slot, files: Object.fromEntries(Object.keys(files).sort().map(key => [key, files[key]])), ...(previewPlayer ? { previewPlayer } : {}), ...(outline === undefined ? {} : { allowOutline: outline }) }
   const content = Buffer.from(JSON.stringify(bundle))
   if (content.length > 2_000_000) invalid('The decoration bundle exceeds 2 MB')
   return { bundle, content, sha1: createHash('sha1').update(content).digest('hex'), sha512: createHash('sha512').update(content).digest('hex') }
