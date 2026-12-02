@@ -41,7 +41,7 @@ describe('identyfikacja i katalog kosmetykow', () => {
     vi.mocked(q).mockResolvedValueOnce([{ uuid: remote, wear: ['stardust_trail'], settings: null }])
     const result = await updateCosmeticState(event, read({ wear: ['stardust_aura'], players: [remote] }))
     expect(exec).toHaveBeenCalledWith(expect.stringContaining('WHERE uuid = $3'), [['stardust_aura'], expect.any(Number), uuid])
-    expect(result.players).toEqual([{ uuid: remote, wear: ['stardust_trail'], badge: true, settings: {} }])
+    expect(result.players).toEqual([{ uuid: remote, wear: ['stardust_trail'], badge: true, looks: {} }])
   })
 })
 
@@ -94,7 +94,7 @@ describe('aktualizacja i widocznosc innych graczy', () => {
     vi.mocked(one).mockResolvedValueOnce({ uuid, role: 'admin' })
     vi.mocked(q).mockResolvedValueOnce([{ uuid: remote, wear: ['moth_wings'], settings: null }])
     const result = await updateCosmeticState(event, read({ uuid: remote, wear: ['crystal_crown'], players: [remote] }))
-    expect(result.players).toEqual([{ uuid: remote, wear: ['moth_wings'], badge: true, settings: {} }])
+    expect(result.players).toEqual([{ uuid: remote, wear: ['moth_wings'], badge: true, looks: {} }])
     expect(exec).toHaveBeenCalledWith(expect.stringContaining('WHERE uuid = $3'), [['crystal_crown'], expect.any(Number), uuid])
     expect(q).toHaveBeenCalledWith(expect.stringContaining('p.uuid = ANY($1::uuid[]) AND p.last_seen > $3'), [[uuid, remote], expect.any(Number), expect.any(Number)])
   })
@@ -113,8 +113,8 @@ describe('opcje dekoracji z garderoby WWW', () => {
       { uuid: remote, wear: ['moth_wings', 'crystal_crown'], settings: { moth_wings: { colors: { wings: '#2f9e5a' }, variant: 'matte' }, crystal_crown: { variant: 'rainbow' } } },
     ])
     const result = await updateCosmeticState(event, read({ wear: ['wisp'], players: [remote] }))
-    expect(result.settings).toEqual({ wisp: { side: 'right' } })
-    expect(result.players).toEqual([{ uuid: remote, wear: ['moth_wings', 'crystal_crown'], badge: true, settings: { moth_wings: { colors: { wings: '#2f9e5a' }, variant: 'matte' } } }])
+    expect(result.looks).toEqual({ wisp: { mirror: true } })
+    expect(result.players).toEqual([{ uuid: remote, wear: ['moth_wings', 'crystal_crown'], badge: true, looks: { moth_wings: { colors: [{ layer: 'base', from: '#8868a1', to: '#2f9e5a' }], glow: false } } }])
     expect(vi.mocked(q).mock.calls[0]![0]).toContain('JOIN cosmetic_wardrobe w ON w.user_id = s.owner_id')
   })
   it('nie zwraca wlasnego profilu jako innego gracza, gdy nie zostal zazadany', async () => {
@@ -122,14 +122,14 @@ describe('opcje dekoracji z garderoby WWW', () => {
     vi.mocked(q).mockResolvedValueOnce([{ uuid, wear: [], settings: null }])
     const result = await updateCosmeticState(event, read({ wear: [], players: [] }))
     expect(result.players).toEqual([])
-    expect(result.settings).toEqual({})
+    expect(result.looks).toEqual({})
   })
   it('sesja zalogowanego launchera laczy profil z kontem i oddaje jego opcje, takze po otwarciu funkcji', async () => {
     runtimeConfig.cosmeticsPublic = 'true'
     vi.mocked(optionalUser).mockResolvedValue({ id: 'player', role: 'user' } as any)
-    vi.mocked(one).mockResolvedValueOnce({ settings: { fox_tail: { colors: { fur: '#3366ff' } } } })
-    const result = await createCosmeticSession(event, read({ minecraftToken: 'minecraft-secret-token', wear: ['fox_tail'] }))
-    expect(result.settings).toEqual({ fox_tail: { colors: { fur: '#3366ff' } } })
+    vi.mocked(one).mockResolvedValueOnce({ settings: { fox_tail: { colors: { fur: '#3366ff' }, outline: true }, crystal_crown: { variant: 'band' } } })
+    const result = await createCosmeticSession(event, read({ minecraftToken: 'minecraft-secret-token', wear: ['fox_tail', 'crystal_crown'] }))
+    expect(result.looks).toEqual({ fox_tail: { colors: [{ layer: 'base', from: '#d27430', to: '#3366ff' }], outline: '#080a0c' }, crystal_crown: { hide: ['gem', 'ring'] } })
     expect(vi.mocked(exec).mock.calls.find(([sql]) => sql.startsWith('INSERT INTO cosmetic_session'))![1]![3]).toBe('player')
   })
   it('zawieszone konto nie laczy profilu, a anonim w otwartej funkcji dostaje domyslny wyglad', async () => {
@@ -138,7 +138,7 @@ describe('opcje dekoracji z garderoby WWW', () => {
       vi.mocked(exec).mockClear()
       vi.mocked(optionalUser).mockResolvedValue(user as any)
       const result = await createCosmeticSession(event, read({ minecraftToken: 'minecraft-secret-token', wear: ['wisp'] }))
-      expect(result.settings).toEqual({})
+      expect(result.looks).toEqual({})
       expect(vi.mocked(exec).mock.calls.find(([sql]) => sql.startsWith('INSERT INTO cosmetic_session'))![1]![3]).toBeNull()
     }
   })

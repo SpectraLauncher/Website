@@ -2,7 +2,7 @@ import { createHash, randomBytes } from 'node:crypto'
 import type { H3Event } from 'h3'
 import { isAdmin } from '../../shared/utils/staff-roles'
 import { BUILTIN_DECORATIONS } from '../../shared/utils/decorations'
-import { readWardrobeSettings, type DecorationSettings } from '../../shared/utils/decoration-options'
+import { decorationLook, readWardrobeSettings, type DecorationLook } from '../../shared/utils/decoration-options'
 import { one, q, exec } from './db'
 import { optionalUser } from './auth'
 import { rateLimit, clientIp } from './rateLimit'
@@ -46,11 +46,13 @@ export function cosmeticTokenHash(token: string): string {
 }
 
 /**
- * The look a player chose in their website wardrobe, for what they wear in game.
- * A Minecraft profile takes it from the Spectra account of its newest live session.
+ * How to draw the options a player chose in their website wardrobe, for what they
+ * wear in game. A Minecraft profile takes them from the Spectra account of its
+ * newest live session. Decorations left as authored are omitted.
  */
-export function cosmeticSettings(wear: string[], saved: unknown): Record<string, DecorationSettings> {
-  return readWardrobeSettings(BUILTIN_DECORATIONS, wear, saved)
+export function cosmeticLooks(wear: string[], saved: unknown): Record<string, DecorationLook> {
+  const settings = readWardrobeSettings(BUILTIN_DECORATIONS, wear, saved)
+  return Object.fromEntries(Object.entries(settings).map(([id, value]) => [id, decorationLook(BUILTIN_DECORATIONS.find(item => item.id === id)!, value)]))
 }
 
 const OWNER_SETTINGS = `LEFT JOIN LATERAL (
@@ -91,7 +93,7 @@ export async function createCosmeticSession(event: H3Event, read: () => Promise<
     [cosmeticTokenHash(token), uuid, expires, user?.id ?? null])
   const wardrobe = user ? await one<{ settings: unknown }>('SELECT settings FROM cosmetic_wardrobe WHERE user_id = $1', [user.id]) : undefined
   setResponseHeader(event, 'cache-control', 'no-store')
-  return { protocol: 1, uuid, token, expires, settings: cosmeticSettings(selected, wardrobe?.settings) }
+  return { protocol: 1, uuid, token, expires, looks: cosmeticLooks(selected, wardrobe?.settings) }
 }
 
 export async function updateCosmeticState(event: H3Event, read: () => Promise<unknown>) {
@@ -118,7 +120,7 @@ export async function updateCosmeticState(event: H3Event, read: () => Promise<un
   setResponseHeader(event, 'cache-control', 'no-store')
   return {
     protocol: 1, ttl: 30_000,
-    settings: cosmeticSettings(selected, own?.settings),
-    players: rows.filter(row => requested.includes(row.uuid)).map(row => ({ uuid: row.uuid, wear: row.wear, badge: true, settings: cosmeticSettings(row.wear, row.settings) })),
+    looks: cosmeticLooks(selected, own?.settings),
+    players: rows.filter(row => requested.includes(row.uuid)).map(row => ({ uuid: row.uuid, wear: row.wear, badge: true, looks: cosmeticLooks(row.wear, row.settings) })),
   }
 }

@@ -158,6 +158,32 @@ export function resolveDecorationSettings(item: Identified, raw: unknown) {
   }
 }
 
+/**
+ * How a renderer draws the chosen options, without knowing the decoration's
+ * declaration: colors move `from` the authored average `to` the chosen one.
+ */
+export interface DecorationLook {
+  colors?: { layer: Exclude<DecorationColorLayer, 'outline'>, from: string, to: string }[]
+  hide?: string[]
+  glow?: false
+  outline?: string
+  mirror?: true
+}
+
+export function decorationLook(item: Identified, raw: unknown): DecorationLook {
+  const resolved = resolveDecorationSettings(item, raw)
+  const look: DecorationLook = {}
+  const colors = resolved.caps.colors
+    .filter(channel => channel.layer !== 'outline' && resolved.colors[channel.id] !== channel.default)
+    .map(channel => ({ layer: channel.layer as Exclude<DecorationColorLayer, 'outline'>, from: channel.default, to: resolved.colors[channel.id]! }))
+  if (colors.length) look.colors = colors
+  if (resolved.variant?.hide?.length) look.hide = [...resolved.variant.hide]
+  if (resolved.variant?.glow === false) look.glow = false
+  if (resolved.outline) look.outline = resolved.colors.outline ?? '#080a0c'
+  if (resolved.mirrored) look.mirror = true
+  return look
+}
+
 export function sameDecorationSettings(a: DecorationSettings | undefined, b: DecorationSettings | undefined) {
   const key = (value: DecorationSettings | undefined) => JSON.stringify([Object.entries(value?.colors || {}).sort(), value?.variant ?? null, value?.outline ?? false, value?.side ?? null])
   return key(a) === key(b)

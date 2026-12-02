@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { BUILTIN_DECORATIONS } from '../../shared/utils/decorations'
-import { colorShift, decorationCapabilities, isConfigurable, readWardrobeSettings, resolveDecorationSettings, sameDecorationSettings, validateDecorationSettings, validateWardrobeSettings } from '../../shared/utils/decoration-options'
+import { colorShift, decorationCapabilities, decorationLook, isConfigurable, readWardrobeSettings, resolveDecorationSettings, sameDecorationSettings, validateDecorationSettings, validateWardrobeSettings } from '../../shared/utils/decoration-options'
 
 const item = (id: string) => BUILTIN_DECORATIONS.find(entry => entry.id === id)!
 const custom = { id: 'abc', slot: 'back' as const }
@@ -54,6 +54,15 @@ describe('decoration options', () => {
     expect(sameDecorationSettings({ colors: { a: '#000000', b: '#ffffff' } }, { colors: { b: '#ffffff', a: '#000000' } })).toBe(true)
     expect(sameDecorationSettings(undefined, {})).toBe(true)
     expect(sameDecorationSettings({ outline: true }, {})).toBe(false)
+  })
+
+  it('turns options into render instructions that need no declaration', () => {
+    expect(decorationLook(item('crystal_crown'), {})).toEqual({})
+    expect(decorationLook(item('crystal_crown'), { colors: { crystals: '#ff3355', outline: '#ffffff' }, variant: 'band', outline: true })).toEqual({ colors: [{ layer: 'glow', from: '#5fe1f3', to: '#ff3355' }], hide: ['gem', 'ring'], outline: '#ffffff' })
+    expect(decorationLook(item('moth_wings'), { variant: 'matte', colors: { outline: '#ffffff' } })).toEqual({ glow: false })
+    expect(decorationLook(item('wisp'), { side: 'right' })).toEqual({ mirror: true })
+    expect(decorationLook(item('stardust_aura'), { colors: { stars: '#33ff66' } })).toEqual({ colors: [{ layer: 'particles', from: '#d24dff', to: '#33ff66' }] })
+    expect(decorationLook(item('wisp'), { side: 'up' })).toEqual({})
   })
 
   it('moves a channel from its default to the chosen color and leaves the default unchanged', () => {
