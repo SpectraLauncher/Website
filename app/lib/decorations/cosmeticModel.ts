@@ -1,4 +1,5 @@
 import type { Group, Object3D, Texture } from 'three'
+import type { DecorationSlot } from '../../../shared/utils/decorations'
 import { colorShift, resolveDecorationSettings, type DecorationSettings } from '../../../shared/utils/decoration-options'
 import { loadParticlePreview, wearParticlePreview } from './particlePreview'
 import { bakeTints, channelMap, parseGeometry, parseAnimation, poseBone, PART_PIVOT, type BedrockBone, type BedrockAnimation } from './bedrock'
@@ -16,8 +17,8 @@ export const COSMETICS = [
 
 export type CosmeticId = typeof COSMETICS[number]['id']
 export type CosmeticSelection = CosmeticId | { id: string, slot: string, builtinId?: string, assetUrl?: string, assetFiles?: string[], channels?: { label: string, default: string }[], settings?: DecorationSettings }
-export type CosmeticSlot = typeof COSMETICS[number]['slot']
-export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'back', 'tail', 'companion']
+export type CosmeticSlot = DecorationSlot
+export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'back', 'arms', 'tail', 'companion']
 
 /** The skin of a skinview3d player: a part per limb, y up. */
 export type SkinParts = Object3D & Record<'head' | 'body' | 'rightArm' | 'leftArm' | 'rightLeg' | 'leftLeg', Object3D>

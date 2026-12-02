@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Band",
+    "default": "#e6ae3b"
+  },
+  {
+    "label": "Crystal",
+    "default": "#a1ffff"
+  }
+]

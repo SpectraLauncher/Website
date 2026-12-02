@@ -140,6 +140,8 @@ Detail pages and the private fitting room retain live WebGL scenes. Model rotati
 
 MakotoPD is the default catalog character, with the original Slim model. New publications may select another Minecraft username as their catalog player; save that skin with the immutable decoration bundle. Detail pages expose a compact username field, **Load skin**, the currently shown name and **Reset** beside the live scene. Keep the previous preview visible until the requested skin has loaded, and make lookup errors readable. Visitor changes apply only to that preview. The private wardrobe uses the signed-in player's linked skin.
 
+The wardrobe shelf reuses catalog PNG renders, leaving a single live WebGL scene for the fitting room as the catalog grows. Arms is a separate slot: replacing an arm decoration removes the previous one. Custom items name the website-only availability boundary in detail and wardrobe copy.
+
 The catalog header reuses the existing Minecraft landscape at /bg.webp, fading into the page without adding a tall hero. Exhibits and product cards use slightly translucent graphite fills (84–86% opacity), as requested; task panels stay opaque. Product cards expose the name, category, price and a route to detail or try-on. A free item says “Free.” Animation placeholders state that the feature is coming, rather than presenting unavailable products as purchasable.
 
 Page transitions use a short opacity change. Respect reduced motion. Do not scatter ornamental entrance animations through task screens.

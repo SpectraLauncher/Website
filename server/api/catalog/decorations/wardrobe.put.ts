@@ -1,10 +1,11 @@
 import { readWardrobeSettings, validateWardrobeSettings } from '../../../../shared/utils/decoration-options'
+import { DECORATION_SLOTS } from '../../../../shared/utils/decorations'
 
 export default defineEventHandler(async (event) => {
   await requireDecorationsRead(event)
   const user = await requireUser(event)
   const body = await readBody<{ wear?: unknown, revision?: unknown, settings?: unknown }>(event)
-  if (!Array.isArray(body?.wear) || body.wear.length > 5 || body.wear.some(id => typeof id !== 'string') || !Number.isInteger(body.revision) || Number(body.revision) < 0) throw createError({ statusCode: 400, statusMessage: 'Invalid outfit' })
+  if (!Array.isArray(body?.wear) || body.wear.length > DECORATION_SLOTS.length || body.wear.some(id => typeof id !== 'string') || !Number.isInteger(body.revision) || Number(body.revision) < 0) throw createError({ statusCode: 400, statusMessage: 'Invalid outfit' })
   const known = await listDecorations()
   const selected = body.wear.map(id => known.find(item => item.id === id))
   if (selected.some(item => !item) || new Set(selected.map(item => item!.slot)).size !== selected.length) throw createError({ statusCode: 400, statusMessage: 'Choose one published decoration per slot' })

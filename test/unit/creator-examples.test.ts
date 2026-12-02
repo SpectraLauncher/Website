@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 import { validateDecorationBundle } from '../../server/utils/decoration-bundle'
-import { parseAnimation, parseGeometry, poseBone } from '../../app/lib/decorations/bedrock'
+import { parseAnimation, parseGeometry, poseBone, channelMap, bakeTints } from '../../app/lib/decorations/bedrock'
 import { catalogPose, decorationRenderFaces, renderCatalogDecoration, trimCatalogRender } from '../../app/lib/decorations/catalogRender'
 import type { Texture } from '../../app/utils/mc/skinRender'
 
@@ -16,6 +16,13 @@ async function texture(bytes: Buffer): Promise<Texture> {
 const png = (result: { data: Uint8ClampedArray, width: number, height: number }) => sharp(Buffer.from(result.data), { raw: { width: result.width, height: result.height, channels: 4 } }).png().toBuffer()
 
 describe('editable creator examples', () => {
+  it('keeps the edited horns and removes the cuff from the enchanted arm', () => {
+    const horns = json(root + '/devil_horns/export/geometry.json')['minecraft:geometry'][0].bones
+    expect(horns.reduce((n: number, bone: any) => n + (bone.cubes?.length || 0), 0)).toBe(8)
+    const arm = json(root + '/enchanted_arm/export/geometry.json')['minecraft:geometry'][0].bones
+    expect(arm.some((bone: any) => /cuff/.test(bone.name))).toBe(false)
+    expect(arm.reduce((n: number, bone: any) => n + (bone.cubes?.length || 0), 0)).toBe(12)
+  })
   it('includes at least two distinct examples for every attachment category and a companion', () => {
     expect(manifest.models).toHaveLength(14)
     expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(14)
@@ -26,8 +33,7 @@ describe('editable creator examples', () => {
     const directory = root + '/' + item.id
     const files: Record<string, any> = { 'geometry.json': json(directory + '/export/geometry.json'), 'animations.json': json(directory + '/export/animations.json'), 'texture.png': readFileSync(directory + '/export/texture.png').toString('base64'), 'emissive.png': readFileSync(directory + '/export/emissive.png').toString('base64') }
     if (existsSync(directory + '/export/channels.json')) files['channels.json'] = json(directory + '/export/channels.json')
-    // Arms has no website slot yet; validate the mesh format independently of its future category.
-    await expect(validateDecorationBundle({ format: 1, slot: ['head', 'companion'].includes(item.category) ? item.category : 'back', files })).resolves.toHaveProperty('sha512')
+    await expect(validateDecorationBundle({ format: 1, slot: item.category === 'particles' ? 'back' : item.category, files })).resolves.toHaveProperty('sha512')
     const bones = files['geometry.json']['minecraft:geometry'][0].bones
     expect(bones.every((bone: any) => !bone.name.startsWith('ref_'))).toBe(true)
     expect(bones[0].name).toBe(item.attachment)
@@ -56,9 +62,28 @@ describe('editable creator examples', () => {
     if (item.category === 'arms') {
       const classic = json(directory + '/classic/geometry.json')
       expect(classic).not.toEqual(files['geometry.json'])
-      await expect(validateDecorationBundle({ format: 1, slot: 'back', files: { ...files, 'geometry.json': classic } })).resolves.toHaveProperty('sha512')
+      await expect(validateDecorationBundle({ format: 1, slot: 'arms', files: { ...files, 'geometry.json': classic } })).resolves.toHaveProperty('sha512')
     }
     const textures = { 'texture.png': await texture(Buffer.from(files['texture.png'], 'base64')), 'emissive.png': await texture(Buffer.from(files['emissive.png'], 'base64')) }
+    expect(files['channels.json']?.length).toBeGreaterThan(0)
+    const ownership = channelMap(parsed, 128, 128)
+    expect(ownership.shared).toBe(0)
+    const seen = new Set<number>()
+    for (const name of ['texture.png', 'emissive.png'] as const) for (let pixel = 0; pixel < ownership.map.length; pixel++) {
+      const channel = ownership.map[pixel]!, at = pixel * 4, data = textures[name].data
+      if (channel < 0 || !data[at + 3]) continue
+      seen.add(channel)
+      expect(data[at]).toBe(data[at + 1]); expect(data[at]).toBe(data[at + 2])
+    }
+    expect(seen.size).toBe(files['channels.json'].length)
+    const red = new Uint8ClampedArray(textures['texture.png'].data), blue = new Uint8ClampedArray(red)
+    bakeTints(red, ownership.map, files['channels.json'].map(() => '#ff0000'))
+    bakeTints(blue, ownership.map, files['channels.json'].map(() => '#0000ff'))
+    expect(red).not.toEqual(blue)
+    for (let y = 0; y < 64; y++) {
+      const start = (y * 128 + 64) * 4
+      expect(red.slice(start, start + 64 * 4)).toEqual(textures['texture.png'].data.slice(start, start + 64 * 4))
+    }
     const skin = await texture(readFileSync('public/skins/makotopd-c99628852983.png'))
     const source = { slot: item.category, files, textures, model: 'slim' as const }
     const geometryRender = trimCatalogRender(renderCatalogDecoration(skin, { ...source, slot: item.category === 'particles' ? 'effect-model' : item.category }, 512))

@@ -22,8 +22,9 @@ Use Blockbench's **Bedrock Model** format. Export these files together:
 
 Eight editable examples, Slim/Classic arm variants, preview images and a Polish
 authoring guide are available in [creator-examples/blockbench](creator-examples/blockbench/START-TUTAJ.md).
-The arm examples demonstrate the existing `right_arm` attachment; a dedicated
-Arms category and distribution of these new items are not part of this pack.
+The arm examples use the `right_arm` attachment and the **Arms** category in the
+website catalog, publisher and wardrobe. Distribution of new items to the
+launcher remains a separate integration.
 
 Bones named `head`, `body`, `rightArm`, `leftArm`, `rightLeg` and `leftLeg` follow
 the corresponding player part. Reference bones starting with `ref_` are excluded

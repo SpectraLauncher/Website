@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Helmet",
+    "default": "#ffcf60"
+  },
+  {
+    "label": "Lamp",
+    "default": "#fff2a1"
+  }
+]

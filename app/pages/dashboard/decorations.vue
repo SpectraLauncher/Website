@@ -132,7 +132,8 @@ async function reload() { await refresh(); discard(); failure.value = false }
           <button v-if="changed" type="button" class="reset-outfit" @click="discard">Discard changes</button>
           <p v-if="message" role="status" :class="failure ? 'text-red-300' : 'text-emerald-300'" class="mt-4 text-sm leading-relaxed">{{ message }}</p>
           <button v-if="failure" type="button" class="mt-3 text-sm text-primary underline" @click="reload">Reload saved outfit</button>
-          <p v-if="customized" class="sync-note">Colors, styles and positions are saved to your Spectra account. When you wear the same decoration in Spectra Launcher, signed in to this account, the game draws it this way for you and for other players with Spectra Cosmetics 0.6.</p>
+          <p v-if="selected.some(item => !item.builtinId)" class="sync-note">These custom decorations can be saved and previewed on the website. They are not available in the launcher yet.</p>
+          <p v-else-if="customized" class="sync-note">Colors, styles and positions are saved to your Spectra account. When you wear the same decoration in Spectra Launcher, signed in to this account, the game draws it this way for you and for other players with Spectra Cosmetics 0.6.1.</p>
           <NuxtLink v-if="wardrobe?.canPublish" :to="localePath('/dashboard/publish-decoration')" class="creator-link"><UIcon name="i-pixelarticons-upload" />Publish a decoration</NuxtLink>
         </aside>
       </div>
@@ -140,7 +141,7 @@ async function reload() { await refresh(); discard(); failure.value = false }
         <div class="wardrobe-filters"><button type="button" :aria-pressed="activeSlot === 'all'" @click="activeSlot = 'all'">All</button><button v-for="entry in DECORATION_CATEGORIES.filter(entry => entry.id !== 'all')" :key="entry.id" type="button" :aria-pressed="activeSlot === entry.id" @click="activeSlot = entry.id">{{ entry.label }}</button></div>
         <div v-if="catalogError" class="shelf-empty" role="alert">Decorations could not load. <button type="button" class="text-primary underline" :disabled="catalogStatus === 'pending'" @click="refreshCatalog()">Try again</button></div>
         <p v-else-if="!visible.length" class="shelf-empty">No decorations here yet. <NuxtLink :to="localePath('/decorations')" class="text-primary underline">Explore the catalog</NuxtLink></p>
-        <div v-else class="wardrobe-shelf"><button v-for="item in visible" :key="item.id" type="button" :aria-pressed="wear.includes(item.id)" @click="equip(item)"><span class="shelf-preview"><ClientOnly><DecorationsPreview :cosmetics="[item]" :skin-url="skinUrl" :model="skinModel" :yaw="item.slot === 'back' || item.slot === 'tail' ? 155 : -25" /></ClientOnly></span><span>{{ item.title }}</span><span class="shelf-status">{{ wear.includes(item.id) ? 'Equipped' : 'Try on' }}</span></button></div>
+        <div v-else class="wardrobe-shelf"><button v-for="item in visible" :key="item.id" type="button" :aria-pressed="wear.includes(item.id)" @click="equip(item)"><span class="shelf-preview"><DecorationsRender :item="item" :size="256" /></span><span>{{ item.title }}</span><span class="shelf-status">{{ wear.includes(item.id) ? 'Equipped' : 'Try on' }}</span></button></div>
       </section>
     </template>
   </div>

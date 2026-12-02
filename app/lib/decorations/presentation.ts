@@ -34,6 +34,7 @@ export const REACTION_RELEASE = 0.35
  *   slot: side => ({ azimuth, elevation, zoom, reaction: { duration, rise, fall, pose: { head: [x, y, z] } } }),
  */
 const PRESENTATIONS: Record<string, (side: 1 | -1) => Presentation> = {
+  arms: () => ({ azimuth: -30, elevation: 8, zoom: 1, reaction: { duration: 2.4, rise: .6, fall: .8, pose: { head: [18, -22, 0], rightArm: [-36, 0, -18] } } }),
   // Looks back over the left shoulder while the camera comes round behind.
   back: () => ({ azimuth: 150, elevation: 8, zoom: 1, reaction: { duration: 3.2, rise: 0.8, fall: 1, pose: { head: [6, 68, 0], torso: [0, 14, 0] } } }),
   // Glances down at the tail from a lower rear angle.

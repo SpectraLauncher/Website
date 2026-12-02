@@ -1,6 +1,6 @@
 import type { DecorationPlayer } from './decoration-player'
 
-export const DECORATION_SLOTS = ['head', 'back', 'tail', 'companion', 'particles'] as const
+export const DECORATION_SLOTS = ['head', 'back', 'arms', 'tail', 'companion', 'particles'] as const
 export type DecorationSlot = typeof DECORATION_SLOTS[number]
 
 export interface Decoration {
@@ -27,6 +27,7 @@ export const DECORATION_CATEGORIES = [
   { id: 'all', label: 'All decorations', icon: 'i-pixelarticons-layout' },
   { id: 'head', label: 'Headwear', icon: 'i-pixelarticons-crown' },
   { id: 'back', label: 'Wings & back', icon: 'i-pixelarticons-cloud' },
+  { id: 'arms', label: 'Arms', icon: 'i-pixelarticons-zap' },
   { id: 'tail', label: 'Tails', icon: 'i-pixelarticons-zap' },
   { id: 'companion', label: 'Companions', icon: 'i-pixelarticons-heart' },
   { id: 'particles', label: 'Particles', icon: 'i-pixelarticons-sparkles' },

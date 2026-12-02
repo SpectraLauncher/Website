@@ -179,3 +179,38 @@ skrzydła, dolne skrzydła i iskierki.
 4. `channels.json`: `[{ "label": "Petals", "default": "#f7a8c4" }]`.
 5. Gracz wybierający niebieski dostanie niebieskie płatki, a gałązka i obrys
    zostaną bez zmian.
+
+## Przygotowane projekty — 2026-12-02
+
+Wszystkie 14 projektów mają teraz neutralne kanały. Zachowano poprawione rogi
+oraz enchantowaną rękę bez bransoletki. Barwione części są dziećmi istniejących
+kości animacji; ich nazwy i klatki pozostają bez zmian. `channels.json` nazywa
+każdy kanał i nadaje mu domyślną barwę. Wzorzec MakotoPD pozostaje kolorowy.
+
+| Model | Kanały |
+| --- | --- |
+| Miner helmet | Helmet, Lamp |
+| Devil horns | Horns, Tips |
+| Back katana | Sheath, Wrap & accents, Fittings |
+| Skyfeather wings | Feathers, Tips |
+| Crystal bracelet | Band, Crystal |
+| Enchanted arm | Runes |
+| Modelowe Enchant pull i Arcane convergence | Runes |
+| Clockwork wings | Frame, Blades, Light |
+| Square halo | Halo |
+| Lantern familiar | Paper, Light, Frame |
+| Demon wings | Membranes, Frame, Claws |
+| Fairy wings | Upper wings, Lower wings, Sparkles |
+| Blossom wings | Petals |
+
+Prawdziwe emitery z folderów `particle` nadal używają białej tekstury i barwy
+z `particle.json`; nie mają kości `color_N` ani `channels.json`.
+
+Dla dewelopera: `tools/prepare-cosmetic-channels.mjs` przygotowuje neutralne
+wycinki i przebudowuje `.bbmodel` z aktualnego eksportu. Generator uruchamia go
+automatycznie. Ręczne poprawki zapisane w `creator-examples/source-overrides`
+mają pierwszeństwo przed generatorami bazowych kształtów. Przygotowane modele
+można zaimportować do lokalnej bazy przez `tools/import-creator-examples.mjs`;
+ustaw `SPECTRA_CREATOR_DATABASE_URL` i podaj nazwę lokalnego administratora jako
+argument. Import ponowny zachowuje projekt i dodaje wersję tylko przy zmianie
+paczki. Narzędzie odmawia połączenia z bazą na innym hoście niż localhost.

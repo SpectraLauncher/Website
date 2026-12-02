@@ -1,0 +1,14 @@
+[
+  {
+    "label": "Paper",
+    "default": "#c8323c"
+  },
+  {
+    "label": "Light",
+    "default": "#ffb347"
+  },
+  {
+    "label": "Frame",
+    "default": "#c9973f"
+  }
+]

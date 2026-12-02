@@ -1,0 +1,79 @@
+import { createRequire } from 'node:module'
+import { readFile } from 'node:fs/promises'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const connection = process.env.SPECTRA_CREATOR_DATABASE_URL
+const ownerName = process.argv[2]
+if (!connection || !ownerName) throw new Error('Set SPECTRA_CREATOR_DATABASE_URL and pass the local catalog owner username')
+const location = new URL(connection)
+if (!['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) throw new Error('This importer only writes to a local preview database')
+process.env.DATABASE_URL = connection
+process.env.DATABASE_READ_URL = ''
+const require = createRequire(import.meta.url)
+const { createJiti } = createRequire(require.resolve('nuxt/package.json'))('jiti')
+const jiti = createJiti(import.meta.url, { fsCache: false, tryNative: false })
+globalThis.createError = input => Object.assign(new Error(input.statusMessage), input)
+globalThis.defineCachedFunction = handler => handler
+globalThis.useStorage = base => ({ getItemRaw: async name => {
+  if (base !== 'assets:skins' || !/^[a-z0-9._-]+$/i.test(name)) throw new Error('Invalid local skin asset')
+  return readFile(resolve(root, 'public/skins', name))
+} })
+const { usePool, one } = await jiti.import(resolve(root, 'server/utils/db.ts'))
+const { publishDecoration } = await jiti.import(resolve(root, 'server/utils/decoration-catalog.ts'))
+const { validateDecorationBundle } = await jiti.import(resolve(root, 'server/utils/decoration-bundle.ts'))
+const { decorationPlayerSnapshot } = await jiti.import(resolve(root, 'server/utils/decoration-player.ts'))
+const { newId } = await jiti.import(resolve(root, 'server/utils/ids.ts'))
+const manifest = JSON.parse(await readFile(resolve(root, 'creator-examples/blockbench/manifest.json'), 'utf8'))
+const summaries = {
+  miner_helmet: 'A miner’s helmet with a glowing headlamp.', devil_horns: 'Curved devil horns with colorable tips.',
+  back_katana: 'A sheathed katana worn diagonally across your back.', skyfeather_wings: 'Feathered wings with luminous cyan tips.',
+  crystal_bracelet: 'A gold wristband with a glowing crystal.', enchanted_arm: 'Animated enchant glyphs spiralling around your arm.',
+  enchant_pull: 'White enchant glyphs drawn toward your character.', arcane_convergence: 'A brighter field of blue runes converging around you.',
+  clockwork_wings: 'Mechanical wings with moving gears and glowing vents.', square_halo: 'A luminous square halo that turns above your head.',
+  lantern_familiar: 'A floating lantern with a swaying tassel.', demon_wings: 'Articulated demon wings with claws and layered membranes.',
+  fairy_wings: 'Fluttering fairy wings with drifting sparkles.', blossom_wings: 'Flower-covered wings with independently colored petals.',
+}
+const saved = []
+try {
+  const owner = await one('SELECT id, role, banned FROM "user" WHERE username = $1', [ownerName])
+  if (!owner || !['owner', 'admin'].includes(owner.role) || owner.banned) throw new Error('Choose an active administrator in the local preview database')
+  for (const item of manifest.models) {
+    const slug = item.id.replaceAll('_', '-'), directory = resolve(root, 'creator-examples/blockbench', item.id, item.category === 'particles' ? 'particle' : 'export')
+    const files = {}
+    const names = item.category === 'particles' ? ['particle.json', 'particle.png'] : ['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'channels.json']
+    for (const name of names) { const bytes = await readFile(resolve(directory, name)); files[name] = name.endsWith('.png') ? bytes.toString('base64') : JSON.parse(bytes.toString()) }
+    const slot = item.websiteSlot
+    if (!slot) throw new Error('Missing website slot: ' + item.id)
+    const raw = { format: 1, slot, files }
+    await validateDecorationBundle(raw)
+    const previous = await one('SELECT id, owner_id, meta FROM project WHERE slug = $1', [slug])
+    if (previous && (previous.owner_id !== owner.id || previous.meta.creatorExample !== item.id)) throw new Error('The slug belongs to another project: ' + slug)
+    if (!previous) {
+      const created = await publishDecoration(owner.id, { title: item.title, slug, summary: summaries[item.id], authorship: true, publish: true, previewPlayerName: 'MakotoPD', bundle: raw }, true)
+      await usePool().query("UPDATE project SET meta = meta || jsonb_build_object('creatorExample', $2::text) WHERE id = $1", [created.id, item.id])
+      saved.push({ id: created.id, slug, result: 'created' })
+      continue
+    }
+    const parsed = await validateDecorationBundle({ ...raw, previewPlayer: await decorationPlayerSnapshot('MakotoPD') })
+    const latest = await one('SELECT f.sha512 FROM version v JOIN version_file f ON f.version_id = v.id WHERE v.project_id = $1 AND f.is_primary ORDER BY v.created DESC LIMIT 1', [previous.id])
+    if (latest?.sha512 === parsed.sha512) { saved.push({ id: previous.id, slug, result: 'unchanged' }); continue }
+    const client = await usePool().connect()
+    try {
+      await client.query('BEGIN')
+      await client.query('SELECT id FROM project WHERE id = $1 FOR UPDATE', [previous.id])
+      const count = await client.query('SELECT COUNT(*)::int AS n FROM version WHERE project_id = $1', [previous.id])
+      const number = '1.0.' + count.rows[0].n, version = newId(), now = Date.now()
+      await client.query("INSERT INTO version (id, project_id, number, name, channel, meta, created) VALUES ($1,$2,$3,$3,'release',$4,$5)", [version, previous.id, number, JSON.stringify({ format: 'spectra-cosmetic', slot }), now])
+      await client.query('INSERT INTO cosmetic_blob (sha512, content, created) VALUES ($1,$2,$3) ON CONFLICT (sha512) DO NOTHING', [parsed.sha512, parsed.content, now])
+      await client.query('INSERT INTO version_file (id, version_id, filename, size, sha1, sha512, is_primary, object_key, created) VALUES ($1,$2,$3,$4,$5,$6,TRUE,$7,$8)', [newId(), version, `${slug}-${number}.spectra-cosmetic`, parsed.content.length, parsed.sha1, parsed.sha512, 'cosmetics:' + parsed.sha512, now])
+      const meta = { ...previous.meta, slot, assetFiles: names, ...(files['channels.json'] ? { channels: files['channels.json'] } : {}) }
+      await client.query("UPDATE project SET title = $2, summary = $3, meta = $4, categories = $5, status = 'published', updated = $6 WHERE id = $1", [previous.id, item.title, summaries[item.id], JSON.stringify(meta), [slot], now])
+      await client.query('COMMIT')
+      saved.push({ id: previous.id, slug, result: 'updated' })
+    } catch (error) { await client.query('ROLLBACK'); throw error }
+    finally { client.release() }
+  }
+  console.log(JSON.stringify({ imported: saved.length, items: saved }, null, 2))
+} finally { await usePool().end() }

@@ -62,8 +62,9 @@ Zmieniaj projekt w edytorze i korzystaj z jego eksportu — nie odwracaj ręczni
 
 ## 3. Co konkretnie edytować
 
-- **Kask:** `helmet_shell` to skorupa. `headlamp` to lampa; `emissive_lens`
-  pobiera jasny żółty obszar atlasu. Zmieniaj proporcje bez wchodzenia w twarz.
+- **Kask:** `helmet_shell` to skorupa. `headlamp` to lampa; ich barwione części
+  są w potomkach `color_0_...` i `color_1_...`. Kolor żółty nadaje konfigurator
+  z `channels.json`; w teksturze te obszary są neutralne.
 - **Rogi:** `left_horn/right_horn → *_curve → *_tip`. Obrót rodzica obraca
   wszystkie dalsze segmenty. Przenieś pivot, zanim ustawisz kąt.
 - **Katana:** `back_harness` to mocowanie, `katana` to miecz wraz z pochwą.
@@ -93,11 +94,17 @@ Obecna dystrybucja moda nie wybiera automatycznie tych dwóch wariantów plików
 
 ## 5. Tekstura i świecenie
 
-`export/texture.png` to atlas 128×128:
+`export/texture.png` to atlas 128×128. Modele z prostą paletą mają teraz:
 
 - lewy górny obszar: małe próbki kolorów używane przez części modeli;
 - obszar od Y=64: szesnaście własnych glifów na przezroczystym tle;
 - prawy górny obszar: skórka MakotoPD wyłącznie dla wzorca w edytorze.
+- prawy dolny obszar: osobne białe/szare wycinki UV kanałów koloru.
+
+Kolorowa paleta po lewej nadal służy częściom bazowym i nie musi być usuwana.
+O tym, co się barwi, decydują użyte UV oraz nazwa kości, nie kolor całego pliku.
+Malowane skrzydła wróżki i kwiatowe mają własny układ warstw po lewej stronie
+atlasu; ich kanały też są neutralne i nie współdzielą UV z bazą.
 
 W zakładce Paint możesz malować teksturę albo przenieść UV elementu na inny
 obszar. `palette.json` podaje kolory i współrzędne próbek. W tych prostych
@@ -106,9 +113,10 @@ przemalowanie zmieni wszystkie te elementy. Dla unikalnego wzoru przydziel
 elementowi osobny fragment UV w pustej części atlasu.
 
 `emissive.png` ma identyczny rozmiar i układ UV. Jest przezroczysta poza lampą,
-świecącymi kryształami i runami. W miejscach świecenia zawiera docelowy kolor,
-nie jednolitą czarną lub białą maskę. Czarny, nieprzezroczysty prostokąt może
-zasłonić teksturę. Eksportując po edycji, zapisz obie tekstury osobno i zachowaj
+świecącymi kryształami i runami. W kanałach `color_N` jej widoczne piksele też
+są białe/szare; zostaną pomnożone przez kolor gracza. Świecenie części bazowej
+może zachować stały kolor. Czarny, nieprzezroczysty prostokąt może zasłonić
+teksturę. Eksportując po edycji, zapisz obie tekstury osobno i zachowaj
 wspólne UV. Plik `.bbmodel` osadza tylko główną teksturę; emissive jest osobnym
 plikiem pomocniczym w `export`.
 
@@ -158,6 +166,7 @@ geometry.json
 animations.json
 texture.png
 emissive.png
+channels.json
 ```
 
 Po edycji w Blockbenchu:
@@ -172,9 +181,9 @@ Po edycji w Blockbenchu:
    głowy i pleców. Dla prawdziwego emitera wybierz Particles i wgraj **tylko**
    `particle.json` oraz `particle.png`, bez modelu i animacji kości.
 
-W aktualnej stronie nie ma jeszcze osobnej kategorii **Arms**. Przykłady rąk
-mają poprawne mocowanie `right_arm` dla silnika, ale nie są nowymi pozycjami
-garderoby. Modelowych wersji enchantu również nie wgrywaj jako particle.json.
+Na stronie jest osobna kategoria **Arms**. Wybierz ją dla bransoletki i
+enchantowanej ręki; można założyć jedną z nich obok dekoracji innych części
+ciała. Modelowych wersji enchantu nie wgrywaj jako particle.json.
 Kategoria Particles przyjmuje emiter z folderu `particle`.
 
 ## 8. Próba lokalnie w grze
@@ -191,7 +200,7 @@ To paczka projektowa, a nie aktualizacja launchera. Nie dodaje tych ID do
 katalogu launchera i nie rozsyła nowych plików innym graczom. Takie pozycje
 trzeba osobno zintegrować z dystrybucją i synchronizacją kosmetyków.
 Projekty zweryfikowano parserem i rendererem Spectry; nie jest to potwierdzenie
-prób tych ośmiu nowych modeli we wszystkich wersjach gry.
+prób tych czternastu modeli we wszystkich wersjach gry.
 
 ## Referencje i odtwarzanie
 

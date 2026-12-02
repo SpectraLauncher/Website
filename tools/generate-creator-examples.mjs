@@ -472,10 +472,22 @@ function emitter(id, intense) {
 }
 async function writeJson(path, data) { await writeFile(path, JSON.stringify(data, null, 2) + '\n') }
 const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true), clockworkWings(), squareHalo(), lanternFamiliar(), demonWings(), fairyWings(), blossomWings()]
+async function applySavedGeometry(model, classic = false) {
+  try {
+    const saved = JSON.parse(await readFile(resolve(root, 'creator-examples/source-overrides', model.id, classic ? 'classic.geometry.json' : 'geometry.json'), 'utf8'))
+    model.bones = saved['minecraft:geometry'][0].bones.map(bone => ({ ...bone, cubes: bone.cubes || [] }))
+  } catch (error) { if (error.code !== 'ENOENT') throw error }
+  if (!classic) try {
+    const saved = JSON.parse(await readFile(resolve(root, 'creator-examples/source-overrides', model.id, 'animations.json'), 'utf8'))
+    const clip = Object.values(saved.animations)[0]
+    model.tracks = clip.bones; model.length = clip.animation_length
+  } catch (error) { if (error.code !== 'ENOENT') throw error }
+}
 for (const m of models) if (m.texture) m.texture = await m.texture
 const manifest = { version: 1, defaultPlayer: 'MakotoPD', textureSize: [128, 128], models: [] }
 await mkdir(output, { recursive: true })
 for (const m of models) {
+  await applySavedGeometry(m)
   const directory = resolve(output, m.id), exportDirectory = resolve(directory, 'export')
   await mkdir(exportDirectory, { recursive: true })
   await writeJson(resolve(directory, m.id + '.bbmodel'), project(m))
@@ -487,6 +499,7 @@ for (const m of models) {
   const variants = []
   if (m.category === 'arms') {
     const classic = m.id === 'crystal_bracelet' ? bracelet(4) : enchantedArm(4)
+    await applySavedGeometry(classic, true)
     const variant = resolve(directory, 'classic'); await mkdir(variant, { recursive: true })
     await writeJson(resolve(variant, m.id + '-classic.bbmodel'), project(classic, 4))
     await writeJson(resolve(variant, 'geometry.json'), classic.geometry())
@@ -505,3 +518,4 @@ for (const m of models) {
 await writeJson(resolve(output, 'manifest.json'), manifest)
 await writeFile(resolve(output, 'palette.json'), JSON.stringify(Object.fromEntries(colorNames.map(name => [name, { color: palette[name], ...colorUv(name), emissive: glowing.has(name) }])), null, 2) + '\n')
 console.log(`Created ${models.length} editable projects plus two Classic-arm variants in ${output}`)
+await import('./prepare-cosmetic-channels.mjs')

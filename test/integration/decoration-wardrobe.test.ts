@@ -29,7 +29,7 @@ describe('wardrobe options over HTTP', () => {
     await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
     base = `http://127.0.0.1:${(server.address() as any).port}`
   })
-  beforeEach(() => one.mockReset())
+  beforeEach(() => { one.mockReset(); vi.stubGlobal('listDecorations', async () => BUILTIN_DECORATIONS) })
   afterAll(async () => { await new Promise<void>(resolve => server.close(() => resolve())); vi.unstubAllGlobals() })
   const put = (body: unknown) => fetch(base + '/wardrobe', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 
@@ -39,6 +39,18 @@ describe('wardrobe options over HTTP', () => {
     expect(response.status).toBe(200)
     expect(JSON.parse(one.mock.calls[0]![1][4])).toEqual({ wisp: { side: 'right' }, moth_wings: { colors: { pattern: '#00ff00' } } })
     expect((await response.json()).settings).toEqual({ wisp: { side: 'right' }, moth_wings: { colors: { pattern: '#00ff00' } } })
+  })
+
+  it('saves Arms alongside all five existing slots and rejects two arm decorations', async () => {
+    const arms = { id: 'bracelet', slot: 'arms', channels: [{ label: 'Band', default: '#ffffff' }] }
+    vi.stubGlobal('listDecorations', async () => [...BUILTIN_DECORATIONS, arms, { ...arms, id: 'enchanted-arm' }])
+    one.mockImplementation(async (_sql?: string, params?: any[]) => params && { wear: params[1], revision: 1, settings: JSON.parse(params[4]) })
+    const wear = ['crystal_crown', 'moth_wings', 'bracelet', 'fox_tail', 'wisp', 'stardust_aura']
+    const response = await put({ wear, revision: 0, settings: { bracelet: { colors: { color_0: '#ff0000' } } } })
+    expect(response.status).toBe(200)
+    expect((await response.json()).wear).toEqual(wear)
+    expect((await put({ wear: ['bracelet', 'enchanted-arm'], revision: 1 })).status).toBe(400)
+    expect(one).toHaveBeenCalledTimes(1)
   })
 
   it.each([

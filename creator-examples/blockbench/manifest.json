@@ -13,9 +13,19 @@
       "websiteSlot": "head",
       "attachment": "head",
       "cubes": 14,
-      "bones": 3,
+      "bones": 5,
       "animationLength": 4,
-      "variants": []
+      "variants": [],
+      "channels": [
+        {
+          "label": "Helmet",
+          "default": "#ffcf60"
+        },
+        {
+          "label": "Lamp",
+          "default": "#fff2a1"
+        }
+      ]
     },
     {
       "id": "devil_horns",
@@ -23,10 +33,20 @@
       "category": "head",
       "websiteSlot": "head",
       "attachment": "head",
-      "cubes": 11,
-      "bones": 7,
+      "cubes": 8,
+      "bones": 15,
       "animationLength": 4,
-      "variants": []
+      "variants": [],
+      "channels": [
+        {
+          "label": "Horns",
+          "default": "#e84955"
+        },
+        {
+          "label": "Tips",
+          "default": "#ffccac"
+        }
+      ]
     },
     {
       "id": "back_katana",
@@ -35,9 +55,23 @@
       "websiteSlot": "back",
       "attachment": "body",
       "cubes": 17,
-      "bones": 3,
+      "bones": 7,
       "animationLength": 4,
-      "variants": []
+      "variants": [],
+      "channels": [
+        {
+          "label": "Sheath",
+          "default": "#314865"
+        },
+        {
+          "label": "Wrap & accents",
+          "default": "#287f90"
+        },
+        {
+          "label": "Fittings",
+          "default": "#ffcf60"
+        }
+      ]
     },
     {
       "id": "skyfeather_wings",
@@ -46,34 +80,60 @@
       "websiteSlot": "back",
       "attachment": "body",
       "cubes": 34,
-      "bones": 19,
+      "bones": 48,
       "animationLength": 4,
-      "variants": []
+      "variants": [],
+      "channels": [
+        {
+          "label": "Feathers",
+          "default": "#eaf2ee"
+        },
+        {
+          "label": "Tips",
+          "default": "#a1ffff"
+        }
+      ]
     },
     {
       "id": "crystal_bracelet",
       "title": "Crystal bracelet",
       "category": "arms",
-      "websiteSlot": null,
+      "websiteSlot": "arms",
       "attachment": "right_arm",
       "cubes": 6,
-      "bones": 2,
+      "bones": 4,
       "animationLength": 4,
       "variants": [
         "classic"
+      ],
+      "channels": [
+        {
+          "label": "Band",
+          "default": "#e6ae3b"
+        },
+        {
+          "label": "Crystal",
+          "default": "#a1ffff"
+        }
       ]
     },
     {
       "id": "enchanted_arm",
       "title": "Enchanted arm",
       "category": "arms",
-      "websiteSlot": null,
+      "websiteSlot": "arms",
       "attachment": "right_arm",
-      "cubes": 18,
-      "bones": 14,
+      "cubes": 12,
+      "bones": 25,
       "animationLength": 4,
       "variants": [
         "classic"
+      ],
+      "channels": [
+        {
+          "label": "Runes",
+          "default": "#daf6ff"
+        }
       ]
     },
     {
@@ -83,10 +143,16 @@
       "websiteSlot": "particles",
       "attachment": "body",
       "cubes": 16,
-      "bones": 17,
+      "bones": 33,
       "animationLength": 4,
       "variants": [],
-      "note": "The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export."
+      "note": "The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export.",
+      "channels": [
+        {
+          "label": "Runes",
+          "default": "#ffffeb"
+        }
+      ]
     },
     {
       "id": "arcane_convergence",
@@ -95,10 +161,16 @@
       "websiteSlot": "particles",
       "attachment": "body",
       "cubes": 24,
-      "bones": 25,
+      "bones": 49,
       "animationLength": 3,
       "variants": [],
-      "note": "The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export."
+      "note": "The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export.",
+      "channels": [
+        {
+          "label": "Runes",
+          "default": "#99d1ff"
+        }
+      ]
     },
     {
       "id": "clockwork_wings",
@@ -107,9 +179,23 @@
       "websiteSlot": "back",
       "attachment": "body",
       "cubes": 43,
-      "bones": 12,
+      "bones": 41,
       "animationLength": 4,
-      "variants": []
+      "variants": [],
+      "channels": [
+        {
+          "label": "Frame",
+          "default": "#c9973f"
+        },
+        {
+          "label": "Blades",
+          "default": "#c4d6db"
+        },
+        {
+          "label": "Light",
+          "default": "#a1ffff"
+        }
+      ]
     },
     {
       "id": "square_halo",
@@ -118,9 +204,15 @@
       "websiteSlot": "head",
       "attachment": "head",
       "cubes": 4,
-      "bones": 2,
+      "bones": 3,
       "animationLength": 4,
-      "variants": []
+      "variants": [],
+      "channels": [
+        {
+          "label": "Halo",
+          "default": "#fff2a1"
+        }
+      ]
     },
     {
       "id": "lantern_familiar",
@@ -129,9 +221,23 @@
       "websiteSlot": "companion",
       "attachment": "lantern",
       "cubes": 17,
-      "bones": 2,
+      "bones": 7,
       "animationLength": 4,
-      "variants": []
+      "variants": [],
+      "channels": [
+        {
+          "label": "Paper",
+          "default": "#c8323c"
+        },
+        {
+          "label": "Light",
+          "default": "#ffb347"
+        },
+        {
+          "label": "Frame",
+          "default": "#c9973f"
+        }
+      ]
     },
     {
       "id": "demon_wings",
@@ -140,9 +246,23 @@
       "websiteSlot": "back",
       "attachment": "body",
       "cubes": 61,
-      "bones": 13,
+      "bones": 44,
       "animationLength": 4,
-      "variants": []
+      "variants": [],
+      "channels": [
+        {
+          "label": "Membranes",
+          "default": "#e84955"
+        },
+        {
+          "label": "Frame",
+          "default": "#2b1c24"
+        },
+        {
+          "label": "Claws",
+          "default": "#ffccac"
+        }
+      ]
     },
     {
       "id": "fairy_wings",
@@ -153,7 +273,21 @@
       "cubes": 15,
       "bones": 15,
       "animationLength": 4,
-      "variants": []
+      "variants": [],
+      "channels": [
+        {
+          "label": "Upper wings",
+          "default": "#a9f0dc"
+        },
+        {
+          "label": "Lower wings",
+          "default": "#ffd6e6"
+        },
+        {
+          "label": "Sparkles",
+          "default": "#fff6a8"
+        }
+      ]
     },
     {
       "id": "blossom_wings",
@@ -164,7 +298,13 @@
       "cubes": 4,
       "bones": 5,
       "animationLength": 4,
-      "variants": []
+      "variants": [],
+      "channels": [
+        {
+          "label": "Petals",
+          "default": "#f7a8c4"
+        }
+      ]
     }
   ]
 }

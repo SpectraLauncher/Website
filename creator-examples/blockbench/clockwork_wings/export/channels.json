@@ -1,0 +1,14 @@
+[
+  {
+    "label": "Frame",
+    "default": "#c9973f"
+  },
+  {
+    "label": "Blades",
+    "default": "#c4d6db"
+  },
+  {
+    "label": "Light",
+    "default": "#a1ffff"
+  }
+]
