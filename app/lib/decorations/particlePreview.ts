@@ -14,17 +14,18 @@ const textures = new Map<string, Promise<Texture>>()
 
 type Rgb = [number, number, number]
 
-export async function wearParticlePreview({ id, textureUrl, custom, file }: Preview, skin: Object3D, tint: ((rgb: Rgb) => Rgb) | null = null): Promise<Omit<WornCosmetic, 'play'>> {
+export async function wearParticlePreview({ textureUrl, file }: Preview, skin: Object3D, tint: ((rgb: Rgb) => Rgb) | null = null): Promise<Omit<WornCosmetic, 'play'>> {
   const three = await import('three')
-  let loading = custom ? undefined : textures.get(id)
+  // Built-in and uploaded textures both sit at URLs whose content never changes.
+  let loading = textures.get(textureUrl)
   if (!loading) {
     loading = new three.TextureLoader().loadAsync(textureUrl).then(texture => {
       texture.magFilter = texture.minFilter = three.NearestFilter
       texture.generateMipmaps = false
       return texture
     })
-    if (!custom) textures.set(id, loading)
-    loading.catch(() => textures.delete(id))
+    textures.set(textureUrl, loading)
+    loading.catch(() => textures.delete(textureUrl))
   }
   const texture = await loading
   const c = file.particle_effect.components
@@ -113,8 +114,6 @@ export async function wearParticlePreview({ id, textureUrl, custom, file }: Prev
     remove() {
       root.removeFromParent()
       for (const { sprite } of alive.values()) sprite.material.dispose()
-      alive.clear()
-      if (custom) texture.dispose()
-    },
+      alive.clear()    },
   }
 }

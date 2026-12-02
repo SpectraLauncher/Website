@@ -14,7 +14,7 @@ function skin() {
 function assets() {
   vi.spyOn(THREE.TextureLoader.prototype, 'loadAsync').mockImplementation(async () => new THREE.Texture())
   return vi.stubGlobal('fetch', vi.fn(async (url: string) => {
-    const path = url.replace('/api/catalog/decorations/assets/', 'server/assets/cosmetics/')
+    const path = url.replace('/api/catalog/decorations/assets/', 'server/assets/cosmetics/').replace(/\/api\/catalog\/decorations\/files\/[a-f0-9]{128}\//, 'server/assets/cosmetics/fox_tail/')
     return { ok: true, json: async () => JSON.parse(readFileSync(path, 'utf8')) }
   }))
 }
@@ -51,6 +51,20 @@ describe('live decoration preview', () => {
 })
 
 describe('decoration options in the live preview', () => {
+  it('changing options of an uploaded decoration reuses its downloaded files', async () => {
+    assets()
+    const upload = { id: 'upload', slot: 'tail', assetUrl: `/api/catalog/decorations/files/${'c'.repeat(128)}/bundle.spectra-cosmetic`, assetFiles: ['geometry.json', 'animations.json', 'texture.png'] }
+    for (const color of ['#112233', '#445566', '#778899']) {
+      const { root } = skin()
+      const worn = await wearCosmetic({ ...upload, settings: { outline: true, colors: { outline: color } } }, root)
+      worn.update(1)
+      worn.remove()
+    }
+    const downloads = vi.mocked(fetch).mock.calls.map(([url]) => String(url))
+    expect(downloads.filter(url => url.endsWith('/geometry.json'))).toHaveLength(1)
+    expect(vi.mocked(THREE.TextureLoader.prototype.loadAsync)).toHaveBeenCalledTimes(1)
+  })
+
   const meshes = (root: THREE.Object3D) => {
     const found: THREE.Mesh[] = []
     root.traverse(node => { if (node instanceof THREE.Mesh) found.push(node) })

@@ -79,7 +79,8 @@ function load(selection: CosmeticSelection): Promise<Files> {
       particles,
     }
   })()
-  if (!custom) files.set(sourceUrl, loading)
+  // Uploaded bundles live at a hash URL, so their files never change and every rebuild (each color change) reuses them.
+  files.set(sourceUrl, loading)
   // Tried again the next time it is put on.
   loading.catch(() => files.delete(sourceUrl))
   return loading
@@ -241,7 +242,6 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
       if (glow) glow.dispose()
       painted?.texture.dispose()
       painted?.emissive?.dispose()
-      if (typeof selection !== 'string' && selection.assetUrl) { texture?.dispose(); emissive?.dispose() }
     },
   }
 }

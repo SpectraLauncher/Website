@@ -87,6 +87,8 @@ async function buildCosmetics() {
     return
   }
   building = false
+  // A rebuild that loaded everything clears an earlier failure.
+  if (effects.every(result => result.status === 'fulfilled')) emit('previewError', '')
   for (const { effect } of worn) effect.update(clock)
   const ids = selections.map(selectionId).join(',')
   if ((selections.length || props.fit) && ids !== framedIds) {
