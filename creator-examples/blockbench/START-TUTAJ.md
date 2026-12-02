@@ -27,12 +27,17 @@ Kolory do wyboru na stronie (białe warstwy barwione kolorem gracza) opisuje
 | `ember_butterfly_wings` | Ciemny motyl z żarzącą obwódką | Ta sama prosta geometria, ale ciemny środek i jasny ciepły brzeg. |
 | `monarch_butterfly_wings` | Pomarańczowy motyl | Trzeci wzór z ciemnymi rozgałęzionymi żyłkami i niezależnym kolorem dolnej pary. |
 | `ender_dragon_wings` | Skrzydła smoka z Endu | Przestrzenne kości i pazury, trzy zawiasy na stronę oraz cienkie błony między segmentami. |
-| `angel_wings` | Duże anielskie skrzydła z aureolą | Osobne płaskie warstwy piór i obrysu; aureola przy głowie z własnym obrysem. |
+| `angel_wings` | Duże anielskie skrzydła | Osobne płaskie warstwy piór i obrysu; wariant Without outline ukrywa kontur. Bez aureoli. |
 
 `NEW-WINGS.png` pokazuje pięć nowych modeli. Każdy folder zawiera również
 `animation.gif`. W motylach kwadraty mają fizyczny rozmiar 16×16 i 12×12;
 ich fragmenty atlasu mają 32×32 i 24×24 piksele, więc rysunek jest dokładniejszy
 od samej geometrii. Nie dodawaj grubości, aby uzyskać sylwetkę — maluj alfę.
+
+Smocze skrzydła po poprawce korzystają z geometrii i pięciosekundowej animacji
+projektu przekazanego w folderze `smok`, z zachowaniem połączeń trzech segmentów.
+Na stronie modele mają też regulację **Height**: −4 do +4 px, co 0,25 px.
+Ta regulacja zapisuje się w garderobie strony; nie jest jeszcze wysyłana do moda.
 
 ## 1. Otwórz projekt
 
@@ -177,6 +182,7 @@ animations.json
 texture.png
 emissive.png
 channels.json
+variants.json (opcjonalnie)
 ```
 
 Po edycji w Blockbenchu:

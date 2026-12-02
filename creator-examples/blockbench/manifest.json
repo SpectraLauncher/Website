@@ -390,9 +390,9 @@
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
-      "cubes": 26,
-      "bones": 33,
-      "animationLength": 4,
+      "cubes": 32,
+      "bones": 32,
+      "animationLength": 5,
       "variants": [],
       "channels": [
         {
@@ -412,12 +412,12 @@
     {
       "allowOutline": false,
       "id": "angel_wings",
-      "title": "Angel wings & halo",
+      "title": "Angel wings",
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
-      "cubes": 10,
-      "bones": 17,
+      "cubes": 8,
+      "bones": 13,
       "animationLength": 8,
       "variants": [],
       "channels": [
@@ -427,14 +427,6 @@
         },
         {
           "label": "Wing outline",
-          "default": "#c90824"
-        },
-        {
-          "label": "Halo",
-          "default": "#fff2d6"
-        },
-        {
-          "label": "Halo outline",
           "default": "#c90824"
         }
       ]

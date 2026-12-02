@@ -9,7 +9,7 @@
   (12 run). Oryginalne kości animacji i klatki pozostają bez zmian.
 - 19 modeli, warianty Classic i 2 emitery przechodzą rzeczywisty rdzeń Java
   Spectra Cosmetics z Gson 2.2.4: 100 klatek każdego modelu i 120 ticków emitera,
-  łącznie 414632 skończonych, poprawnych wierzchołków.
+  łącznie 453832 skończonych, poprawnych wierzchołków.
 - W lokalnej bazie strony opublikowano 19 pozycji obok sześciu dotychczasowych.
   Rzeczywiste endpointy potwierdziły wszystkie pliki, metadane kanałów, domyślną
   postać MakotoPD i 19 poprawnych renderów PNG. Ponowny import nie utworzył
@@ -26,10 +26,13 @@
   bryły przełącznik działa. Testy serwera sprawdzają zapis flagi i odrzucanie
   niedozwolonych ustawień garderoby.
 - Każdy motyl zawiera dokładnie cztery kwadraty, tylko ze ścianą South.
-  Trzy wzory tekstury są różne. Anielskie skrzydła mają cztery niezależne
-  kanały; test zmiany obrysu sprawdza, że pozostałe piksele się nie zmieniają.
-  Zmianę koloru samego obrysu potwierdzono też w działającym podglądzie strony.
-- 1414 testów repozytorium przechodzi; 142 pominięte warunkowo i 1 TODO.
+  Trzy wzory tekstury są różne. Anielskie skrzydła mają dwa niezależne kanały
+  i wariant ukrywający obrys. Aureola jest usunięta. Testy i przeglądarka
+  potwierdzają wyłączenie obrysu oraz zmianę wysokości i reset do ustawień bazowych.
+- Smoczy model zachowuje geometrię, hierarchię i ruch z referencji `smok`,
+  z przestrzennymi kośćmi oraz dopasowanymi błonami. Poprzedni autorski model
+  z odłączonymi prostokątnymi błonami został zastąpiony.
+- 1419 testów repozytorium przechodzi; 142 pominięte warunkowo i 1 TODO.
   Sześć istniejących testów instalatora linuksowego wyłączono na Windows
   (--exclude test/install-script.test.ts).
 

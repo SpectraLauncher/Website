@@ -19,11 +19,11 @@ describe('editable creator examples', () => {
   it('builds dragon wings with a volumetric skeleton and three articulated sections on each side', () => {
     const bones = json(root + '/ender_dragon_wings/export/geometry.json')['minecraft:geometry'][0].bones
     const cubes = bones.flatMap((bone: any) => bone.cubes || [])
-    expect(cubes.filter((cube: any) => cube.size.every((value: number) => value >= .9))).toHaveLength(20)
-    expect(cubes.filter((cube: any) => cube.name.includes('membrane'))).toHaveLength(6)
-    for (const side of ['left', 'right']) {
-      expect(bones.find((bone: any) => bone.name === side + '_middle_wing').parent).toBe(side + '_wing')
-      expect(bones.find((bone: any) => bone.name === side + '_forewing').parent).toBe(side + '_middle_wing')
+    expect(cubes.filter((cube: any) => cube.size.every((value: number) => value >= .9))).toHaveLength(12)
+    expect(bones).toEqual(json('creator-examples/source-overrides/ender_dragon_wings/geometry.json')['minecraft:geometry'][0].bones.map((bone: any) => ({ ...bone, cubes: bone.cubes || [] })))
+    for (const suffix of ['', '2']) {
+      expect(bones.find((bone: any) => bone.name === 'middlewing' + suffix).parent).toBe('innerwingrotate' + suffix)
+      expect(bones.find((bone: any) => bone.name === 'outerwing' + suffix).parent).toBe('middlewingrotate' + suffix)
     }
   })
   it('builds each butterfly from exactly four square planes with different painted patterns', () => {
@@ -45,12 +45,13 @@ describe('editable creator examples', () => {
     }
     expect(patterns.size).toBe(3)
   })
-  it('gives the angel separate feather, wing-outline, halo and halo-outline layers', async () => {
+  it('gives the angel separate feathers and an optional outline without a halo', async () => {
     const folder = root + '/angel_wings/export/'
     const geometry = json(folder + 'geometry.json'), bones = geometry['minecraft:geometry'][0].bones
-    expect(bones.find((bone: any) => bone.name === 'halo').parent).toBe('head')
+    expect(bones.some((bone: any) => /halo|^head$/.test(bone.name))).toBe(false)
     const channels = json(folder + 'channels.json')
-    expect(channels.map((channel: any) => channel.label)).toEqual(['Feathers', 'Wing outline', 'Halo', 'Halo outline'])
+    expect(channels.map((channel: any) => channel.label)).toEqual(['Feathers', 'Wing outline'])
+    expect(json(folder + 'variants.json')[1].hide.sort()).toEqual(bones.filter((bone: any) => bone.name.startsWith('color_1_')).map((bone: any) => bone.name).sort())
     const tex = await texture(readFileSync(folder + 'texture.png'))
     const ownership = channelMap(parseGeometry(geometry), tex.width, tex.height)
     const original = new Uint8ClampedArray(tex.data), changed = new Uint8ClampedArray(original)
@@ -62,7 +63,11 @@ describe('editable creator examples', () => {
       else expect(changed.slice(pixel * 4, pixel * 4 + 4)).toEqual(original.slice(pixel * 4, pixel * 4 + 4))
     }
     expect(outlinePixels).toBeGreaterThan(50)
-    expect(bones.filter((bone: any) => bone.name.startsWith('color_3_'))).toHaveLength(1)
+    expect(bones.filter((bone: any) => bone.name.startsWith('color_3_'))).toHaveLength(0)
+    const source = { slot: 'back', files: { 'geometry.json': geometry, 'variants.json': json(folder + 'variants.json') }, textures: { 'texture.png': tex } }
+    const outlined = decorationRenderFaces(source, catalogPose('back'))
+    const plain = decorationRenderFaces({ ...source, variant: 'plain' }, catalogPose('back'))
+    expect(outlined.length - plain.length).toBe(4)
   })
   it('attaches the redesigned wings below the head, with mirrored roots and articulated demon tips', () => {
     for (const id of ['fairy_wings', 'blossom_wings', 'demon_wings']) {
@@ -116,6 +121,7 @@ describe('editable creator examples', () => {
   for (const item of manifest.models) it(`validates the ${item.id} project, animation, textures and Spectra exports`, async () => {
     const directory = root + '/' + item.id
     const files: Record<string, any> = { 'geometry.json': json(directory + '/export/geometry.json'), 'animations.json': json(directory + '/export/animations.json'), 'texture.png': readFileSync(directory + '/export/texture.png').toString('base64'), 'emissive.png': readFileSync(directory + '/export/emissive.png').toString('base64') }
+    if (existsSync(directory + '/export/variants.json')) files['variants.json'] = json(directory + '/export/variants.json')
     if (existsSync(directory + '/export/channels.json')) files['channels.json'] = json(directory + '/export/channels.json')
     await expect(validateDecorationBundle({ format: 1, slot: item.category === 'particles' ? 'back' : item.category, files })).resolves.toHaveProperty('sha512')
     const bones = files['geometry.json']['minecraft:geometry'][0].bones
@@ -143,6 +149,7 @@ describe('editable creator examples', () => {
     expect(project.elements.filter((element: any) => element.export === false)).toHaveLength(6)
     expect(groups.find(group => group.name.startsWith('ref_')).export).toBe(false)
     for (const a of project.animations) for (const id of Object.keys(a.animators)) expect(groups.some(group => group.uuid === id)).toBe(true)
+    for (const clip of project.animations) for (const animator of Object.values(clip.animators) as any[]) for (const frame of animator.keyframes) for (const point of frame.data_points) expect([point.x, point.y, point.z].every(value => Number.isFinite(Number(value)))).toBe(true)
     if (item.category === 'arms') {
       const classic = json(directory + '/classic/geometry.json')
       expect(classic).not.toEqual(files['geometry.json'])

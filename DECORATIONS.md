@@ -169,6 +169,17 @@ from `decorationLook()` because released mods strictly reject unknown look keys;
 adding one would discard other valid colors and styles. In-game fitting heights
 need a versioned mod/protocol update before being emitted by the game API.
 
+Uploaded models may also include `variants.json`, a list of 1–8 styles with
+unique lowercase `id`, an English `label` and optional `hide` bone names. The
+first style is the default. Publication verifies that every hidden bone exists;
+the immutable bundle and project metadata retain the declaration. Both the live
+and CPU renderers hide the selected bones and their children. The wardrobe saves
+the selected style using the existing `variant` setting.
+
+Angel wings now contain feathers and a separately colored painted outline only.
+Their `plain` style hides the four outline layers. There is no halo in this model;
+the separate Square halo example is unaffected. Automatic outline stays disabled.
+
 ## Presentation
 
 Putting a decoration on, opening its page or choosing **Replay** presents it in
@@ -245,7 +256,7 @@ Recommended implementation order for Spectra:
 | Priority | Addition | Existing basis and remaining work |
 | --- | --- | --- |
 | 1 | Finish uploaded-bundle distribution | The website already validates immutable files. The launcher/mod must download and cache them and synchronize selected IDs and settings before new creator items can be worn together in game. |
-| 2 | Creator-declared variants | Extend validated bundle metadata with named variants and bone visibility lists. Reuse the existing built-in variant rendering and wardrobe settings. Allow Angel's halo and painted outline to be hidden independently; keep automatic outline disabled on its flat planes. |
+| 2 | Creator-declared variants | Implemented through validated variants.json and existing wardrobe settings. Angel's painted outline can be hidden; its halo was removed by the later user revision. |
 | 3 | Limited fitting offsets | Declare bounded per-item Y offsets, validate them on the server and apply the same transform in all renderers. Keep the author's correct back anchor as the default. Do not shift every model or the player's skeleton globally. |
 | 4 | Complete outfits | Store curated lists of compatible decoration IDs and colors. Offer an unsaved fitting-room preview before the existing wardrobe save. Each preset must respect one decoration per slot. |
 | 5 | Creator and collection discovery | Link the current project owner and related published items. Add real screenshots and related collection items without duplicating live WebGL canvases across every catalog card. |
@@ -269,6 +280,8 @@ Original cosmetic ideas that fit the current model format:
 
 The five new wing examples are separate catalog projects for learning. A later
 variant system could share butterfly geometry between patterns without changing
-the four-square construction. These examples use original geometry and textures;
-the supplied reference pack was inspected for layer structure and was not copied
-into the catalog.
+the four-square construction. The angel reference was inspected for layer structure.
+The later dragon correction adapts the user's supplied `Desktop/smok` geometry,
+texture and animation, retaining the segment connections rather than substituting
+an independently drawn membrane. Its prepared source is committed under
+`creator-examples/source-overrides/ender_dragon_wings`.

@@ -2,7 +2,7 @@
 import type { Decoration } from '~~/shared/utils/decorations'
 import { DECORATION_HEIGHT, DECORATION_SIDE_LABELS, readDecorationSettings, resolveDecorationSettings, validateDecorationSettings, type DecorationSettings, type DecorationSide } from '~~/shared/utils/decoration-options'
 
-const props = defineProps<{ item: Pick<Decoration, 'id' | 'slot' | 'title' | 'builtinId'>, modelValue?: DecorationSettings }>()
+const props = defineProps<{ item: Pick<Decoration, 'id' | 'slot' | 'title' | 'builtinId' | 'channels' | 'variants' | 'allowOutline'>, modelValue?: DecorationSettings }>()
 const emit = defineEmits<{ 'update:modelValue': [value: DecorationSettings] }>()
 // Several changes can land before the parent passes the value back.
 const draft = shallowRef<DecorationSettings>(props.modelValue ?? {})

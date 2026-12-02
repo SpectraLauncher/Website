@@ -26,6 +26,20 @@ export function parseDecorationChannels(raw: unknown): DecorationTintChannel[] {
 }
 export interface DecorationVariant { id: string, label: string, hide?: string[], glow?: false }
 
+export function parseDecorationVariants(raw: unknown, bones?: Set<string>): DecorationVariant[] {
+  if (!Array.isArray(raw) || !raw.length || raw.length > 8) throw new Error('variants.json must list 1–8 styles')
+  const ids = new Set<string>()
+  return raw.map(entry => {
+    if (!entry || typeof entry !== 'object' || Object.keys(entry).some(key => !['id', 'label', 'hide'].includes(key))) throw new Error('Invalid decoration style')
+    const { id, label, hide = [] } = entry
+    if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,31}$/.test(id) || ids.has(id)) throw new Error('Style IDs must be unique lowercase names')
+    if (typeof label !== 'string' || !label.trim() || label.trim().length > 32) throw new Error('A style needs a label of up to 32 characters')
+    if (!Array.isArray(hide) || hide.length > 64 || new Set(hide).size !== hide.length || hide.some(name => typeof name !== 'string' || !name || name.length > 128 || (bones && !bones.has(name)))) throw new Error('A style refers to an invalid or missing bone')
+    ids.add(id)
+    return { id, label: label.trim(), ...(hide.length ? { hide: [...hide] } : {}) }
+  })
+}
+
 export interface DecorationCapabilities {
   height?: boolean
   colors: DecorationColorChannel[]
@@ -83,14 +97,14 @@ const BUILTIN_CAPABILITIES: Record<string, DecorationCapabilities> = {
 const MODEL_CAPABILITIES: DecorationCapabilities = { colors: [OUTLINE], variants: [], outline: true, sides: [] }
 const FIXED: DecorationCapabilities = { colors: [], variants: [], outline: false, sides: [] }
 
-type Identified = Pick<Decoration, 'id' | 'builtinId' | 'channels' | 'allowOutline'> & { slot: string }
+type Identified = Pick<Decoration, 'id' | 'builtinId' | 'channels' | 'allowOutline' | 'variants'> & { slot: string }
 
 export function decorationCapabilities(item: Identified): DecorationCapabilities {
   const builtin = BUILTIN_CAPABILITIES[item.builtinId || item.id]
   if (builtin) return { ...builtin, height: item.slot !== 'particles' }
   if (item.slot === 'particles') return FIXED
   const outline = item.allowOutline !== false
-  const model = { ...MODEL_CAPABILITIES, height: true, outline, colors: outline ? [OUTLINE] : [] }
+  const model = { ...MODEL_CAPABILITIES, variants: item.variants ?? [], height: true, outline, colors: outline ? [OUTLINE] : [] }
   if (!item.channels?.length) return model
   const tints = item.channels.map((channel, index): DecorationColorChannel => ({ id: `color_${index}`, label: channel.label, layer: 'tint', channel: index, default: channel.default }))
   return { ...model, colors: [...tints, ...(outline ? [OUTLINE] : [])] }

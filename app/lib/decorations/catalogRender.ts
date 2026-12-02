@@ -2,7 +2,7 @@ import { Euler, Matrix4, Quaternion, Vector3 } from 'three'
 import { renderSkin, type RenderFace, type SkinRenderResult, type Texture } from '../../utils/mc/skinRender'
 import { cameraFor, poseById, posedParts, type Pose, type PoseVec } from '../../utils/mc/skinPose'
 import { bakeTints, channelMap, parseAnimation, parseGeometry, PART_PIVOT, poseBone, type BedrockBone } from './bedrock'
-import { parseDecorationChannels } from '../../../shared/utils/decoration-options'
+import { parseDecorationChannels, parseDecorationVariants } from '../../../shared/utils/decoration-options'
 import { compileMolang, type MolangContext } from './molang'
 import type { SkinModel } from '../../utils/mc/skin'
 import { sphereParticleSpawn } from './particleSpawn'
@@ -15,6 +15,7 @@ export interface CatalogRenderSource {
   /** Channel colors in channel order; channels.json defaults fill the rest. */
   tints?: (string | undefined)[]
   height?: number
+  variant?: string
 }
 
 export function catalogPose(slot: string, alternate = false): Pose {
@@ -29,6 +30,10 @@ export function catalogPose(slot: string, alternate = false): Pose {
 export function decorationRenderFaces(source: CatalogRenderSource, pose: Pose): RenderFace[] {
   if (source.slot === 'particles') return particleFaces(source, pose)
   const bones = parseGeometry(source.files['geometry.json'])
+  const styles = source.files['variants.json'] ? parseDecorationVariants(source.files['variants.json']) : []
+  const hidden = new Set((styles.find(style => style.id === source.variant) ?? styles[0])?.hide ?? [])
+  const byName = new Map(bones.map(bone => [bone.name, bone]))
+  const isHidden = (bone: BedrockBone): boolean => hidden.has(bone.name) || Boolean(bone.parent && byName.has(bone.parent) && isHidden(byName.get(bone.parent)!))
   const idle = source.files['animations.json'] ? parseAnimation(source.files['animations.json'], 'idle') : null
   const groups = new Map<string, { matrix: Matrix4, bone: BedrockBone }>()
   const channels = source.files['channels.json'] ? parseDecorationChannels(source.files['channels.json']) : null
@@ -62,6 +67,7 @@ export function decorationRenderFaces(source: CatalogRenderSource, pose: Pose): 
   const faces: RenderFace[] = []
   for (const bone of bones) {
     const matrix = transform(bone)
+    if (isHidden(bone)) continue
     const part = attachment(bone)
     const joints = part && part !== 'root' ? parts.find(item => item.id === part)?.joints : undefined
     for (let offset = 0; offset < bone.positions.length; offset += 12) {

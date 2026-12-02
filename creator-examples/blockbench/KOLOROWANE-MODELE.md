@@ -212,7 +212,7 @@ każdy kanał i nadaje mu domyślną barwę. Wzorzec MakotoPD pozostaje kolorowy
 | Blossom wings | Petals, Flower centers, Leaves |
 | Blue / Ember / Monarch butterfly wings | Upper wings, Lower wings |
 | Ender dragon wings | Bones, Membranes, Claws |
-| Angel wings & halo | Feathers, Wing outline, Halo, Halo outline |
+| Angel wings | Feathers, Wing outline |
 
 ### Obrys jako tekstura: `angel_wings`
 
@@ -223,14 +223,15 @@ narysowany w atlasie i eksportowany jako osobne płaszczyzny:
 1. `color_0_left_wing` i pozostałe części kanału 0 zawierają białe pióra.
 2. `color_1_left_wing` i odpowiedniki zawierają tylko zewnętrzny kontur.
    W atlasie jest biały; domyślną czerwień nadaje kanał **Wing outline**.
-3. Kość `halo` jest dzieckiem `head`, więc aureola podąża za głową. Jej obrót
-   i delikatne unoszenie są niezależne od machania skrzydeł.
-4. `color_2_halo` zawiera jasny pierścień, a `color_3_halo_outline` jego kontur.
+3. Wariant **Without outline** z `export/variants.json` ukrywa cztery kości
+   `color_1_…`. Przy publikacji wgraj ten plik razem z modelem i teksturami.
+4. Aureola została usunięta z projektu. Pozostają tylko dwa kanały koloru.
 
 Nie duplikuj całych piór w warstwie obrysu. Zostaw tam tylko pas pikseli wokół
 sylwetki i przezroczysty środek. Każdy kanał ma osobny region UV; płaszczyzny
 są odsunięte od siebie o 0,02, żeby uniknąć migotania. Zmiana barwy obrysu
-na stronie nie przebarwia piór ani aureoli.
+na stronie nie przebarwia piór. W Blockbenchu możesz ukryć kości `color_1_…`
+ikoną oka; wybór wariantu na stronie nie usuwa ich z edytowalnego projektu.
 
 Trzy motyle mają tylko cztery płaszczyzny, bez dodatkowych warstw konturu.
 Ich ciemne żyłki i brzeg są częścią neutralnej tekstury danej pary skrzydeł.

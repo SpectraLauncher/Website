@@ -53,7 +53,20 @@ describe('publishing a decoration with a catalog player over HTTP', () => {
     vi.mocked(decorationPlayerSnapshot).mockReset().mockImplementation(async name => ({ ...DEFAULT_DECORATION_PLAYER, ...(name === 'OtherPlayer' ? { name: 'OtherPlayer', uuid: 'b'.repeat(32), model: 'classic' as const } : {}), skin: skin.toString('base64') }))
   })
   afterAll(async () => { await new Promise<void>(resolve => server.close(() => resolve())); vi.unstubAllGlobals() })
-  const create = (previewPlayerName?: unknown, allowOutline?: boolean) => fetch(base + '/publish', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title: 'Player tail', slug: 'player-tail', summary: 'A tail with a selected catalog player.', authorship: true, previewPlayerName, bundle: { format: 1, slot: 'tail', files, allowOutline } }) })
+  const create = (previewPlayerName?: unknown, allowOutline?: boolean, variants?: unknown) => fetch(base + '/publish', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title: 'Player tail', slug: 'player-tail', summary: 'A tail with a selected catalog player.', authorship: true, previewPlayerName, bundle: { format: 1, slot: 'tail', files: { ...files, ...(variants ? { 'variants.json': variants } : {}) }, allowOutline } }) })
+
+  it('keeps validated model styles in the bundle, metadata and catalog response', async () => {
+    const bone = (files['geometry.json'] as any)['minecraft:geometry'][0].bones[0].name
+    const variants = [{ id: 'default', label: 'Original' }, { id: 'plain', label: 'Plain', hide: [bone] }]
+    const response = await create(undefined, false, variants)
+    expect(response.status).toBe(201)
+    const created = await response.json()
+    expect(created.variants).toEqual(variants)
+    expect(project.meta.variants).toEqual(variants)
+    expect((await listDecorations())[0]!.variants).toEqual(variants)
+    const invalid = await create(undefined, false, [{ id: 'bad', label: 'Bad', hide: ['missing-bone'] }])
+    expect(invalid.status).toBe(400)
+  })
 
   it.each([true, false])('keeps the author outline choice %s in the immutable bundle and catalog response', async allowOutline => {
     const response = await create(undefined, allowOutline)

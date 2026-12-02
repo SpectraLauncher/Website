@@ -12,7 +12,8 @@ const busy = ref(false)
 const problem = ref('')
 const result = ref<{ id: string, slug: string, status: string, sha512: string, previewPlayer: Decoration['previewPlayer'], allowOutline?: boolean } | null>(null)
 const channels = shallowRef<Decoration['channels']>()
-const preview = computed<Decoration | null>(() => result.value ? { id: result.value.id, slug: result.value.slug, title: form.title, summary: form.summary, slot: form.slot as Decoration['slot'], priceMinor: 0, currency: 'USD', assetUrl: `/api/catalog/decorations/files/${result.value.sha512}/bundle.spectra-cosmetic`, assetFiles: files.value.map(file => file.name), channels: channels.value, allowOutline: result.value.allowOutline ?? (form.allowOutline && !flatModel.value && form.slot !== 'particles') } : null)
+const variants = shallowRef<Decoration['variants']>()
+const preview = computed<Decoration | null>(() => result.value ? { id: result.value.id, slug: result.value.slug, title: form.title, summary: form.summary, slot: form.slot as Decoration['slot'], priceMinor: 0, currency: 'USD', assetUrl: `/api/catalog/decorations/files/${result.value.sha512}/bundle.spectra-cosmetic`, assetFiles: files.value.map(file => file.name), channels: channels.value, variants: variants.value, allowOutline: result.value.allowOutline ?? (form.allowOutline && !flatModel.value && form.slot !== 'particles') } : null)
 let selection = 0
 async function selectFiles(event: Event) {
   files.value = [...((event.target as HTMLInputElement).files || [])]; result.value = null; problem.value = ''; flatModel.value = false
@@ -39,6 +40,7 @@ async function saveDraft() {
       else throw new Error('Upload the exported JSON and PNG files.')
     }
     channels.value = Array.isArray(assets['channels.json']) ? assets['channels.json'] as Decoration['channels'] : undefined
+    variants.value = Array.isArray(assets['variants.json']) ? assets['variants.json'] as Decoration['variants'] : undefined
     result.value = await $fetch('/api/catalog/decorations/publish', { method: 'POST', body: { ...form, previewPlayerName: previewPlayer.value.name, publish: false, bundle: { format: 1, slot: form.slot, files: assets, allowOutline: form.slot !== 'particles' && !flatModel.value && form.allowOutline } } })
     if (result.value?.previewPlayer) previewPlayer.value = result.value.previewPlayer
     await refresh()
@@ -63,7 +65,7 @@ async function changeStatus(id: string, publish: boolean) {
       <UFormField label="Category"><USelect v-model="form.slot" :items="DECORATION_SLOTS.map(value => ({ value, label: value.charAt(0).toUpperCase() + value.slice(1) }))" class="w-full" :disabled="!!result" /></UFormField>
       <USwitch v-if="form.slot !== 'particles'" v-model="form.allowOutline" label="Allow outline" :description="flatModel ? 'Flat models cannot use outlines.' : 'Let players add an outline to this decoration.'" :disabled="busy || !!result || flatModel" />
       <DecorationsPlayerPicker v-model="previewPlayer" v-model:pending="playerPending" :disabled="busy || !!result" label="Catalog player" description="This player's skin will appear in the default catalog renders. A copy is saved with the decoration." />
-      <UFormField label="Exported files" required><label class="publisher-files"><input type="file" multiple accept=".json,.png" :disabled="!!result" class="sr-only" aria-label="Choose exported decoration files" @change="selectFiles" /><span>Choose files</span><span>{{ files.length ? `${files.length} files selected` : 'No files selected' }}</span></label><p class="file-hint">Models: geometry.json, texture.png, optional animations.json, emissive.png and channels.json for color_&lt;n&gt; channels. Particles: particle.json and particle.png.</p><ul v-if="files.length" class="file-list"><li v-for="file in files" :key="file.name">{{ file.name }} <span>{{ Math.ceil(file.size / 1024) }} KB</span></li></ul></UFormField>
+      <UFormField label="Exported files" required><label class="publisher-files"><input type="file" multiple accept=".json,.png" :disabled="!!result" class="sr-only" aria-label="Choose exported decoration files" @change="selectFiles" /><span>Choose files</span><span>{{ files.length ? `${files.length} files selected` : 'No files selected' }}</span></label><p class="file-hint">Models: geometry.json, texture.png, optional animations.json, emissive.png, channels.json for colors and variants.json for styles. Particles: particle.json and particle.png.</p><ul v-if="files.length" class="file-list"><li v-for="file in files" :key="file.name">{{ file.name }} <span>{{ Math.ceil(file.size / 1024) }} KB</span></li></ul></UFormField>
       <UiUploadHint id="cosmeticTexture" />
       <UCheckbox v-model="form.authorship" :disabled="!!result" label="I created these files or have permission to publish them on Spectra." />
       <p class="file-hint">All decorations are free. Models use Bedrock exports from Blockbench; particle definitions use the supported sphere emitter format. Custom decorations are available on the website. In-game support for newly uploaded items is coming.</p>

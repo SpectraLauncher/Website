@@ -368,6 +368,11 @@ async function applySavedGeometry(model, classic = false) {
     const clip = Object.values(saved.animations)[0]
     model.tracks = clip.bones; model.length = clip.animation_length
   } catch (error) { if (error.code !== 'ENOENT') throw error }
+  if (!classic) try {
+    const directory = resolve(root, 'creator-examples/source-overrides', model.id)
+    const texture = await readFile(resolve(directory, 'texture.png'))
+    model.texture = { png: texture, emissive: await readFile(resolve(directory, 'emissive.png')) }
+  } catch (error) { if (error.code !== 'ENOENT') throw error }
 }
 for (const m of models) if (m.texture) m.texture = await m.texture
 const manifest = { version: 1, defaultPlayer: 'MakotoPD', textureSize: [128, 128], models: [] }
@@ -380,6 +385,7 @@ for (const m of models) {
   await writeJson(resolve(exportDirectory, 'geometry.json'), m.geometry())
   await writeJson(resolve(exportDirectory, 'animations.json'), m.animation())
   if (m.channels) await writeJson(resolve(exportDirectory, 'channels.json'), m.channels)
+  if (m.styles) await writeJson(resolve(exportDirectory, 'variants.json'), m.styles)
   await writeFile(resolve(exportDirectory, 'texture.png'), m.texture?.png ?? atlasPng)
   await writeFile(resolve(exportDirectory, 'emissive.png'), m.texture?.emissive ?? emissivePng)
   const variants = []

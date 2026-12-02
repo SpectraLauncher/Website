@@ -6,13 +6,5 @@
   {
     "label": "Wing outline",
     "default": "#c90824"
-  },
-  {
-    "label": "Halo",
-    "default": "#fff2d6"
-  },
-  {
-    "label": "Halo outline",
-    "default": "#c90824"
   }
 ]

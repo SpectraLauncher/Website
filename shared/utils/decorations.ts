@@ -19,6 +19,7 @@ export interface Decoration {
   /** Color channels of an uploaded model, from its channels.json. */
   channels?: { label: string, default: string }[]
   allowOutline?: boolean
+  variants?: { id: string, label: string, hide?: string[] }[]
   version?: string
   status?: string
   previewPlayer?: DecorationPlayer

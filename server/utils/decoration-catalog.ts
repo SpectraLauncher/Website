@@ -5,7 +5,7 @@ import { AUTHORSHIP_TERMS } from './catalog-licensing'
 import { isAdmin } from '../../shared/utils/staff-roles'
 import { q, one, usePool } from './db'
 import { validateDecorationBundle } from './decoration-bundle'
-import { parseDecorationChannels } from '../../shared/utils/decoration-options'
+import { parseDecorationChannels, parseDecorationVariants } from '../../shared/utils/decoration-options'
 import { requireDecorationsRead } from './decorations-gate'
 import { DEFAULT_DECORATION_PLAYER } from '../../shared/utils/decoration-player'
 import { decorationPlayerSnapshot } from './decoration-player'
@@ -44,6 +44,7 @@ export async function listDecorations(ownerId?: string): Promise<Decoration[]> {
     collections: Array.isArray(row.meta.collections) ? row.meta.collections : [],
     assetFiles: Array.isArray(row.meta.assetFiles) ? row.meta.assetFiles : [],
     ...(Array.isArray(row.meta.channels) ? { channels: row.meta.channels } : {}),
+    ...(Array.isArray(row.meta.variants) ? { variants: row.meta.variants } : {}),
     ...(typeof row.meta.allowOutline === 'boolean' ? { allowOutline: row.meta.allowOutline } : {}),
     previewPlayer: row.meta.previewPlayer && row.sha512 ? { ...row.meta.previewPlayer, skin: `/api/catalog/decorations/files/${row.sha512}/preview-skin.png` } : { ...DEFAULT_DECORATION_PLAYER },
   } satisfies Decoration))
@@ -61,7 +62,7 @@ export async function publishDecoration(userId: string, input: Record<string, un
   if (!builtinId) parsed = await validateDecorationBundle({ ...parsed.bundle, previewPlayer: await decorationPlayerSnapshot(input.previewPlayerName) })
   const previewPlayer = parsed.bundle.previewPlayer
   const playerMeta = previewPlayer ? { name: previewPlayer.name, uuid: previewPlayer.uuid, model: previewPlayer.model } : undefined
-  const outlineMeta = parsed.bundle.allowOutline === undefined ? {} : { allowOutline: parsed.bundle.allowOutline }
+  const outlineMeta = { ...(parsed.bundle.allowOutline === undefined ? {} : { allowOutline: parsed.bundle.allowOutline }), ...(parsed.bundle.files['variants.json'] ? { variants: parseDecorationVariants(parsed.bundle.files['variants.json']) } : {}) }
   const id = newId(), version = newId(), fileId = newId(), now = Date.now()
   const status = input.publish === true ? 'published' : 'draft'
   const client = await usePool().connect()

@@ -2,10 +2,10 @@ import { createHash } from 'node:crypto'
 import sharp, { type Metadata } from 'sharp'
 import { DECORATION_SLOTS, type DecorationSlot } from '../../shared/utils/decorations'
 import { isDecorationPlayerName, type DecorationPlayer } from '../../shared/utils/decoration-player'
-import { parseDecorationChannels } from '../../shared/utils/decoration-options'
+import { parseDecorationChannels, parseDecorationVariants } from '../../shared/utils/decoration-options'
 import { channelMap, parseGeometry } from '../../app/lib/decorations/bedrock'
 
-export const DECORATION_FILES = ['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'channels.json', 'particle.json', 'particle.png'] as const
+export const DECORATION_FILES = ['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'channels.json', 'variants.json', 'particle.json', 'particle.png'] as const
 export const TEXTURE_SIZE = 512
 export const TEXTURE_MAX_BYTES = 512 * 1024
 export interface DecorationBundle { format: 1, slot: DecorationSlot, files: Record<string, unknown>, previewPlayer?: DecorationPlayer, allowOutline?: boolean }
@@ -85,6 +85,7 @@ export async function validateDecorationBundle(input: unknown) {
   const dimensions = particle ? (validateParticles(files['particle.json']), null) : validateGeometry(files['geometry.json'])
   if (files['animations.json']) { if (!object(files['animations.json']) || !object(files['animations.json'].animations)) invalid('Invalid animation file'); safeTree(files['animations.json']) }
   if (particle && files['channels.json'] !== undefined) invalid('Particle effects have no color channels')
+  if (particle && files['variants.json'] !== undefined) invalid('Particle effects have no model styles')
   if (dimensions) {
     let channels = 0
     if (files['channels.json'] !== undefined) {
@@ -93,6 +94,11 @@ export async function validateDecorationBundle(input: unknown) {
       safeTree(files['channels.json'])
     }
     const bones = parseGeometry(files['geometry.json'])
+    if (files['variants.json'] !== undefined) {
+      try { parseDecorationVariants(files['variants.json'], new Set(bones.map(bone => bone.name))) }
+      catch (error) { invalid((error as Error).message) }
+      safeTree(files['variants.json'])
+    }
     const highest = Math.max(-1, ...bones.map(bone => bone.channel ?? -1))
     if (highest >= channels) invalid(channels ? `color_${highest} has no entry in channels.json` : 'Add channels.json to name the color_<n> channels')
     // A tint is baked into the texels its faces use, so those texels must belong to that channel alone.
