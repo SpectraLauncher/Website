@@ -1,0 +1,164 @@
+# Jak robić modele z kolorami do wyboru
+
+Ta instrukcja opisuje, jak przygotować kosmetyk, którego kolory gracz zmienia na
+stronie, tak jak w sklepie Laby: kolor jest nakładany przy rysowaniu, a nie
+zapisany w teksturze. Podstawy (format, osie, mocowanie, eksport) są w
+`START-TUTAJ.md`; tutaj jest tylko to, co dochodzi.
+
+> **Stan wsparcia.** Spectra jeszcze nie barwi kości `color_N`. Ta instrukcja
+> opisuje docelową konwencję. Dopóki strona, launcher i mod jej nie obsługują,
+> warstwy koloru będą widoczne jako białe lub szare. Możesz już modelować według
+> niej — nic nie trzeba będzie przerabiać, gdy wsparcie zostanie dodane.
+
+## 1. Zasada
+
+Model ma dwa rodzaje elementów:
+
+- **Warstwa bazowa** — wszystko, co ma stały kolor: obrys namalowany na stałe,
+  oczy, metal, gałązka. Malujesz ją normalnie, w kolorze.
+- **Warstwy koloru** — części, które gracz przebarwia. Malujesz je **na biało i
+  w odcieniach szarości**. Przy rysowaniu każdy piksel jest mnożony przez kolor
+  wybrany przez gracza:
+
+| Piksel w teksturze | Gracz wybrał czerwony `#ff3040` | Efekt |
+| --- | --- | --- |
+| `#ffffff` biały | × czerwony | pełny czerwony |
+| `#c0c0c0` jasnoszary | × czerwony | nieco ciemniejszy czerwony |
+| `#808080` szary | × czerwony | ciemny czerwony (cień) |
+| `#000000` czarny | × czerwony | czarny (nie barwi się) |
+
+Szarość niesie więc tylko światło i cień, a barwę daje gracz. Nie używaj koloru w
+warstwach koloru — żółty piksel pomnożony przez niebieski da prawie czarny.
+
+## 2. Nazwy kości
+
+Kolor wybiera kość, w której leży sześcian lub płaszczyzna:
+
+| Nazwa kości | Co robi |
+| --- | --- |
+| `head`, `body`, `right_arm`, … | Mocowanie do części ciała (bez zmian, patrz `START-TUTAJ.md`). |
+| `color_0`, `color_0_lewe_skrzydlo`, … | Wszystko w środku barwi **kolor 1** na stronie. |
+| `color_1…` | **Kolor 2**. |
+| `color_2…` | **Kolor 3** — np. obrys, jeśli ma być do wyboru. |
+| każda inna nazwa | Warstwa bazowa, bez barwienia. |
+
+Reguły:
+
+- Liczy się **najbliższa** kość nadrzędna zaczynająca się od `color_<cyfra>`.
+  Sześcian w `color_1_piora` wewnątrz `color_0_skrzydlo` ma kolor 2.
+- Kości `color_…` umieszczaj **wewnątrz** kości, którą animujesz, nie obok niej.
+  Przykład: `left_wing` (animowana) → `color_0_left_wing` (bez animacji). Wtedy
+  warstwa koloru porusza się razem ze skrzydłem.
+- Nie animuj samych kości `color_…`, chyba że ta część ma ruszać się osobno.
+- Maksymalnie 4 kanały (`color_0` … `color_3`).
+
+## 3. Dwa sposoby budowy
+
+### A. Osobne części
+
+Każdy element należy do jednego kanału: np. obręcz korony w bazie, kryształy w
+`color_0`. Najprostsze i bez pułapek — używaj zawsze, gdy się da.
+
+### B. Warstwy na sobie (jak skrzydła 2D)
+
+Ta sama płaszczyzna jest powtórzona w kilku kościach w tym samym miejscu: baza
+(np. obrys i gałązka) oraz warstwa koloru (np. płatki). Każda kopia pobiera
+**inny fragment tekstury**; tam, gdzie warstwa nie ma rysunku, jest przezroczysta.
+
+- Przesuń każdą kolejną kopię o **0,01** w stronę oglądającego (dla skrzydeł na
+  plecach: w stronę +Z), żeby powierzchnie nie migotały.
+- Kolejność od spodu: baza → `color_0` → `color_1` → `color_2`.
+- Przezroczystość jest zero-jedynkowa: piksel albo jest, albo go nie ma
+  (próg ok. 10% krycia). Półprzezroczystych pikseli nie używaj.
+
+## 4. Płaskie elementy (skrzydła 2D, iskierki)
+
+- Płaszczyzna to sześcian o grubości **0** (np. rozmiar `16 × 14 × 0`).
+- Zostaw teksturę tylko na **jednej** ścianie — **południowej (south)**, czyli od
+  strony pleców. Ścianę północną ustaw w Blockbenchu na brak tekstury. Dwie ściany
+  w tym samym miejscu migoczą i pokazują swoje lustrzane odbicie.
+- Jedna ściana jest widoczna z obu stron; od przodu obraz jest odbity w poziomie.
+- Prawe i lewe skrzydło malujesz jako lustrzane odbicia w dwóch miejscach
+  tekstury, żeby od tyłu wyglądały symetrycznie.
+- Zanim pomalujesz wszystko, wyeksportuj szkic i sprawdź w podglądzie Spectry,
+  czy obraz nie jest odwrócony (góra/dół, lewo/prawo).
+- Znane ograniczenie: w Minecraft 1.21.11 i 26.x mod rysuje z ukrywaniem tylnych
+  ścian, więc płaszczyzna może zniknąć od strony bez tekstury. Zostanie to
+  poprawione razem z obsługą kolorów.
+
+### Iskierki i inne „cząsteczki” w modelu
+
+Laby robi opadające drobiny jako małe płaszczyzny 2 × 2 w samym modelu — nie jako
+osobny emiter. Każda drobina to osobna kość z animacją:
+
+1. **scale** `0 → 1` na początku (pojawienie się),
+2. **position** w dół i lekko na zewnątrz,
+3. **rotation** wokół Z,
+4. **scale** `1 → 0` przed końcem pętli.
+
+Przesuń w czasie start każdej drobiny, żeby nie spadały razem. Umieść je w
+`color_1…`, jeśli gracz ma wybierać ich kolor.
+
+## 5. Tekstura
+
+- Rozmiar 32 × 32, 64 × 64 albo 128 × 128 (potęga dwójki; mod przyjmuje najwyżej 256 × 256).
+- 1 piksel tekstury na 1 jednostkę modelu — wtedy wszystko ma ten sam „piksel”.
+- Rozplanuj regiony: osobno baza, osobno każdy kanał koloru, osobno drobiny.
+- Biel `#ffffff` dla najjaśniejszych miejsc kanału; cienie 15–35% ciemniej.
+- `emissive.png` działa jak dotąd: widoczne piksele świecą. Świecące piksele w
+  warstwie koloru też są barwione.
+- Obrys: albo namaluj go w bazie (stały kolor), albo w osobnym kanale
+  `color_2` (do wyboru). Automatyczny obrys ze strony nadaje się do brył, nie do
+  płaskich skrzydeł.
+
+## 6. Kolory domyślne i nazwy kanałów
+
+Obok eksportu zapisz `channels.json` z domyślnym kolorem i nazwą każdego kanału,
+w kolejności `color_0`, `color_1`, …:
+
+```json
+[
+  { "label": "Petals", "default": "#f7a8c4" },
+  { "label": "Sparkles", "default": "#fff6a8" }
+]
+```
+
+Nazwy są po angielsku, bo pojawią się w interfejsie strony. Ten plik zacznie być
+odczytywany razem z obsługą kanałów; do tego czasu strona go nie przyjmuje przy
+publikacji, więc trzymaj go tylko w swoim projekcie.
+
+## 7. Animacje
+
+- Jak w `START-TUTAJ.md`: zapętlona animacja `idle` (albo `….idle`).
+- Animuj kości nadrzędne (skrzydło, lampion), a warstwy koloru niech dziedziczą
+  ruch.
+- Płynny ruch: kilka klatek kluczowych z interpolacją **Catmull-Rom**
+  (Blockbench: prawy klik na klatkę → Interpolation). Wystarczą 3–5 klatek na
+  wahnięcie.
+- Skrzydła 2D: wolne wahanie 15–35° w osi Y co 4 s. Trzepot wróżki: szybkie
+  wahania (np. 8 na 4 s).
+
+## 8. Lista kontrolna przed eksportem
+
+- [ ] Kości mocowania mają właściwe nazwy (`body`, `head`, …).
+- [ ] Każdy barwiony element leży w kości `color_<n>…`.
+- [ ] Warstwy koloru są białe/szare, bez barwy.
+- [ ] Płaszczyzny mają teksturę tylko na ścianie południowej.
+- [ ] Nałożone warstwy są przesunięte o 0,01.
+- [ ] Brak półprzezroczystych pikseli.
+- [ ] Wzorzec postaci `ref_…` jest wyłączony z eksportu.
+- [ ] Eksport: `geometry.json`, `animations.json`, `texture.png`, opcjonalnie
+      `emissive.png`, oraz `channels.json` w projekcie.
+- [ ] Podgląd w Spectrze z kilkoma kolorami: biały, ciemny i mocno nasycony.
+
+## 9. Przykład: przerobienie `blossom_wings`
+
+1. W `left_wing` zostaw płaszczyznę bazową z gałązką, środkami kwiatów i
+   ciemniejszym obrysem.
+2. Dodaj w `left_wing` kość `color_0_left_wing` z kopią płaszczyzny przesuniętą o
+   0,01 w +Z. Jej fragment tekstury zawiera same płatki, białe i jasnoszare;
+   reszta jest przezroczysta.
+3. Zrób to samo po prawej stronie z lustrzanym fragmentem tekstury.
+4. `channels.json`: `[{ "label": "Petals", "default": "#f7a8c4" }]`.
+5. Gracz wybierający niebieski dostanie niebieskie płatki, a gałązka i obrys
+   zostaną bez zmian.

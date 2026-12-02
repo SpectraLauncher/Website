@@ -4,6 +4,8 @@ Czternaście różnych projektów: sześć na plecy, trzy na głowę, po dwa na 
 i efekt enchantu oraz jeden towarzysz.
 Modele są celowo niewielkie, z nazwanymi częściami, aby dało się na nich uczyć.
 Wzorzec postaci to MakotoPD, domyślnie Slim. Zobacz `PREVIEW.png`.
+Kolory do wyboru na stronie (białe warstwy barwione kolorem gracza) opisuje
+`KOLOROWANE-MODELE.md`.
 
 | Folder | Przykład | Czego się na nim nauczysz |
 | --- | --- | --- |
