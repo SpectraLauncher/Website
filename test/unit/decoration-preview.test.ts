@@ -2,6 +2,49 @@ import { readFileSync } from 'node:fs'
 import * as THREE from 'three'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { wearCosmetic, type SkinParts } from '../../app/lib/decorations/cosmeticModel'
+import { parseGeometry } from '../../app/lib/decorations/bedrock'
+
+describe('outline hulls', () => {
+  const corners = (positions: number[]) => {
+    const seen = new Map<string, number>()
+    for (let i = 0; i < positions.length; i += 3) {
+      const key = positions.slice(i, i + 3).map(v => v.toFixed(4)).join(',')
+      seen.set(key, (seen.get(key) ?? 0) + 1)
+    }
+    return seen
+  }
+  const facesOut = (positions: number[], normals: number[]) => {
+    for (let i = 0; i < positions.length; i += 12) {
+      const [a, b, c] = [0, 1, 2].map(k => new THREE.Vector3().fromArray(positions, i + k * 3))
+      const winding = new THREE.Vector3().subVectors(b!, a!).cross(new THREE.Vector3().subVectors(c!, a!)).normalize()
+      expect(winding.dot(new THREE.Vector3().fromArray(normals, i))).toBeGreaterThan(0.99)
+    }
+  }
+  const cube = (extra: Record<string, unknown>) => ({ 'minecraft:geometry': [{ description: { texture_width: 64, texture_height: 64 }, bones: [{ name: 'tail', pivot: [0, 12, 2], cubes: [{ origin: [-1, 10, 2], size: [2, 3, 4], uv: [0, 0], rotation: [20, 10, 0], pivot: [0, 12, 2], ...extra }] }] }] })
+
+  it('grows whole cubes so every hull corner joins three faces', () => {
+    for (const file of ['fox_tail', 'moth_wings', 'crystal_crown', 'wisp']) {
+      const geometry = JSON.parse(readFileSync(`server/assets/cosmetics/${file}/geometry.json`, 'utf8'))
+      for (const bone of parseGeometry(geometry, 0.2)) {
+        if (!bone.positions.length) continue
+        expect(bone.positions.length % 72, `${file}/${bone.name}`).toBe(0)
+        for (const [corner, count] of corners(bone.positions)) expect(count % 3, `${file}/${bone.name} ${corner}`).toBe(0)
+      }
+    }
+  })
+
+  it('keeps faces pointing out, also for mirrored cubes and faces without texture', () => {
+    for (const extra of [{}, { mirror: true }]) {
+      const [plain] = parseGeometry(cube(extra))
+      const [hull] = parseGeometry(cube(extra), 0.2)
+      facesOut(plain!.positions, plain!.normals)
+      facesOut(hull!.positions, hull!.normals)
+    }
+    const partial = cube({ uv: { north: { uv: [0, 0], uv_size: [2, 3] } } })
+    expect(parseGeometry(partial)[0]!.positions).toHaveLength(12)
+    expect(parseGeometry(partial, 0.2)[0]!.positions).toHaveLength(72)
+  })
+})
 
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals() })
 function skin() {

@@ -30,7 +30,10 @@ export interface WornCosmetic {
   remove: () => void
 }
 
-interface Files { bones: BedrockBone[], idle: BedrockAnimation | null, clips: Map<string, BedrockAnimation>, texture: Texture | null, emissive: Texture | null, particles: Awaited<ReturnType<typeof loadParticlePreview>> | null }
+/** Pixels each cube grows by to make its outline. */
+const OUTLINE_WIDTH = 0.2
+
+interface Files { bones: BedrockBone[], hulls: BedrockBone[], idle: BedrockAnimation | null, clips: Map<string, BedrockAnimation>, texture: Texture | null, emissive: Texture | null, particles: Awaited<ReturnType<typeof loadParticlePreview>> | null }
 const files = new Map<string, Promise<Files>>()
 
 function load(selection: CosmeticSelection): Promise<Files> {
@@ -72,6 +75,7 @@ function load(selection: CosmeticSelection): Promise<Files> {
     }
     return {
       bones: geometry ? parseGeometry(geometry) : [],
+      hulls: geometry ? parseGeometry(geometry, OUTLINE_WIDTH) : [],
       idle: animations ? parseAnimation(animations, 'idle') : null,
       clips,
       texture: geometry ? await picture('texture.png') : null,
@@ -139,7 +143,7 @@ async function recolor(texture: Texture | null, emissive: Texture | null, base: 
 /** Puts a cosmetic on a skinview3d player, hung on the parts the game hangs it on. */
 export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts, outline = false): Promise<WornCosmetic> {
   const three = await import('three')
-  const { bones, idle, clips, texture, emissive, particles } = await load(selection)
+  const { bones, hulls, idle, clips, texture, emissive, particles } = await load(selection)
   const item = typeof selection === 'string' ? COSMETICS.find(entry => entry.id === selection)! : selection
   const options = resolveDecorationSettings(item, typeof selection === 'string' ? undefined : selection.settings)
   const shift = (layer: string) => {
@@ -159,34 +163,34 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
   const roots: Group[] = []
   const groups = new Map<string, { outer: Group, inner: Group, bone: BedrockBone }>()
 
-  for (const bone of bones) {
+  const mesh = (source: BedrockBone) => {
+    const geometry = new three.BufferGeometry()
+    geometry.setAttribute('position', new three.Float32BufferAttribute(source.positions, 3))
+    geometry.setAttribute('uv', new three.Float32BufferAttribute(source.uvs, 2))
+    geometry.setAttribute('normal', new three.Float32BufferAttribute(source.normals, 3))
+    const faces = source.positions.length / 12
+    geometry.setIndex(Array.from({ length: faces }, (_, i) => [0, 1, 2, 0, 2, 3].map(k => i * 4 + k)).flat())
+    geometries.push(geometry)
+    return geometry
+  }
+  const inked = options.outline || (outline && options.caps.outline)
+
+  bones.forEach((bone, index) => {
     const pivot = bone.part ? PART_PIVOT[bone.part] : bone.pivot
     const outer = new three.Group()
     const inner = new three.Group()
     outer.rotation.order = 'ZYX'
     inner.position.set(-pivot[0], -pivot[1], -pivot[2])
     outer.add(inner)
+    // Whole cubes grown on every side, drawn from the inside, so the outline's edges meet at the corners.
+    if (inked && hulls[index]?.positions.length) inner.add(new three.Mesh(mesh(hulls[index]!), ink))
     if (bone.positions.length) {
-      const geometry = new three.BufferGeometry()
-      geometry.setAttribute('position', new three.Float32BufferAttribute(bone.positions, 3))
-      geometry.setAttribute('uv', new three.Float32BufferAttribute(bone.uvs, 2))
-      geometry.setAttribute('normal', new three.Float32BufferAttribute(bone.normals, 3))
-      const faces = bone.positions.length / 12
-      geometry.setIndex(Array.from({ length: faces }, (_, i) => [0, 1, 2, 0, 2, 3].map(k => i * 4 + k)).flat())
-      geometries.push(geometry)
-      if (options.outline || (outline && options.caps.outline)) {
-        const hull = geometry.clone()
-        const position = hull.getAttribute('position')
-        const normal = hull.getAttribute('normal')
-        for (let i = 0; i < position.count; i++) position.setXYZ(i, position.getX(i) + normal.getX(i) * 0.16, position.getY(i) + normal.getY(i) * 0.16, position.getZ(i) + normal.getZ(i) * 0.16)
-        geometries.push(hull)
-        inner.add(new three.Mesh(hull, ink))
-      }
+      const geometry = mesh(bone)
       inner.add(new three.Mesh(geometry, solid))
       if (glow) inner.add(new three.Mesh(geometry, glow))
     }
     groups.set(bone.name, { outer, inner, bone })
-  }
+  })
 
   for (const { outer, bone } of groups.values()) {
     const parent = bone.parent ? groups.get(bone.parent) : undefined

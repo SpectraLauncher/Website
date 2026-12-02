@@ -62,7 +62,7 @@ upload. A player can select one effect in the particle slot at a time.
 Catalog thumbnails are generated from the same assets by the website's existing
 skin renderer. They use posed characters, studio lighting and a soft ground
 shadow. Details and the wardrobe retain animated WebGL previews. The outline
-option uses an expanded mesh with inward-facing surfaces; it is not a 180°
+option grows every cube of the model and draws it from the inside, so its edges meet at the corners; it is not a 180°
 rotation of the original model.
 
 ## Options
