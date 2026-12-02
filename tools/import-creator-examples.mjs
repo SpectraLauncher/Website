@@ -37,7 +37,7 @@ const summaries = {
   blue_butterfly_wings: 'Four simple blue butterfly wings with soft, independent movement.',
   ember_butterfly_wings: 'Dark butterfly wings edged with a warm ember pattern.',
   monarch_butterfly_wings: 'Orange monarch-inspired butterfly wings with dark branching veins.',
-  ender_dragon_wings: 'Purple dragon membranes, dark bones and pale claws with articulated wing tips.',
+  ender_dragon_wings: 'Three articulated wing sections with a solid dark skeleton, purple membranes and pale claws.',
   angel_wings: 'Wide feathered wings and a floating halo, each with a separately colored painted outline.',
 }
 const saved = []

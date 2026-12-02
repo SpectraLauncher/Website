@@ -26,7 +26,7 @@ Kolory do wyboru na stronie (białe warstwy barwione kolorem gracza) opisuje
 | `blue_butterfly_wings` | Niebieski motyl | Dokładnie cztery kwadratowe płaszczyzny; kształt i żyłki są narysowane na teksturze. |
 | `ember_butterfly_wings` | Ciemny motyl z żarzącą obwódką | Ta sama prosta geometria, ale ciemny środek i jasny ciepły brzeg. |
 | `monarch_butterfly_wings` | Pomarańczowy motyl | Trzeci wzór z ciemnymi rozgałęzionymi żyłkami i niezależnym kolorem dolnej pary. |
-| `ender_dragon_wings` | Skrzydła smoka z Endu | Fioletowe błony, ciemne kości, jasne pazury i opóźniona animacja zewnętrznych części. |
+| `ender_dragon_wings` | Skrzydła smoka z Endu | Przestrzenne kości i pazury, trzy zawiasy na stronę oraz cienkie błony między segmentami. |
 | `angel_wings` | Duże anielskie skrzydła z aureolą | Osobne płaskie warstwy piór i obrysu; aureola przy głowie z własnym obrysem. |
 
 `NEW-WINGS.png` pokazuje pięć nowych modeli. Każdy folder zawiera również

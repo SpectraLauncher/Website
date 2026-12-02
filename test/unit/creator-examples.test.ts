@@ -16,6 +16,16 @@ async function texture(bytes: Buffer): Promise<Texture> {
 const png = (result: { data: Uint8ClampedArray, width: number, height: number }) => sharp(Buffer.from(result.data), { raw: { width: result.width, height: result.height, channels: 4 } }).png().toBuffer()
 
 describe('editable creator examples', () => {
+  it('builds dragon wings with a volumetric skeleton and three articulated sections on each side', () => {
+    const bones = json(root + '/ender_dragon_wings/export/geometry.json')['minecraft:geometry'][0].bones
+    const cubes = bones.flatMap((bone: any) => bone.cubes || [])
+    expect(cubes.filter((cube: any) => cube.size.every((value: number) => value >= .9))).toHaveLength(20)
+    expect(cubes.filter((cube: any) => cube.name.includes('membrane'))).toHaveLength(6)
+    for (const side of ['left', 'right']) {
+      expect(bones.find((bone: any) => bone.name === side + '_middle_wing').parent).toBe(side + '_wing')
+      expect(bones.find((bone: any) => bone.name === side + '_forewing').parent).toBe(side + '_middle_wing')
+    }
+  })
   it('builds each butterfly from exactly four square planes with different painted patterns', () => {
     const patterns = new Set<string>()
     for (const id of ['blue_butterfly_wings', 'ember_butterfly_wings', 'monarch_butterfly_wings']) {

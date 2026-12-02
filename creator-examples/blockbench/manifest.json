@@ -390,8 +390,8 @@
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
-      "cubes": 12,
-      "bones": 17,
+      "cubes": 26,
+      "bones": 33,
       "animationLength": 4,
       "variants": [],
       "channels": [

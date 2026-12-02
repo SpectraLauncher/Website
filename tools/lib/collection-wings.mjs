@@ -57,40 +57,51 @@ export function designButterflies(api) {
   })
 }
 
-export function designDragon({ Model, paintedTexture, paintPair, plane, flat, outward, wave }) {
+export function designDragon({ Model, paintedTexture, outward, wave }) {
   const m = new Model('ender_dragon_wings', 'Ender dragon wings', 'back', 'back', 'body')
   m.allowOutline = false
   m.channels = [{ label: 'Bones', default: '#282234' }, { label: 'Membranes', default: '#9b48e5' }, { label: 'Claws', default: '#eee1ff' }]
-  const W = 25, H = 26
-  const skeleton = new Map()
-  for (const path of [
-    [[0, 12], [4, 23], [12, 24], [23, 19], [21, 7], [19, 2]],
-    [[4, 23], [8, 16], [11, 5]], [[12, 24], [13, 17], [16, 3]],
-    [[23, 19], [24, 16]],
-  ]) for (const [key, value] of rasterPath(path, 2)) skeleton.set(key, value)
-  const membranes = [
-    [[5, 21], [10, 22], [12, 16], [14, 6], [11, 5], [8, 9], [7, 16]],
-    [[14, 22], [22, 18], [20, 7], [18, 3], [16, 4], [15, 11], [14, 17]],
-    [[1, 12], [4, 20], [6, 15], [8, 8], [5, 8], [3, 10]],
+  const panels = [
+    { u: 0, w: 8, h: 16, points: [[0, 3], [1, 10], [5, 15], [7, 15], [7, 1], [5, 3], [3, 2]] },
+    { u: 10, w: 12, h: 20, points: [[0, 19], [11, 19], [11, 1], [8, 3], [6, 1], [3, 4], [0, 3]] },
+    { u: 24, w: 10, h: 18, points: [[0, 17], [8, 12], [9, 0], [6, 2], [4, 0], [1, 3], [0, 3]] },
   ]
-  const claw = new Set([rasterPath([[4, 23], [3, 25]], 1), rasterPath([[19, 2], [18, 0]], 1), rasterPath([[11, 5], [10, 4]], 1), rasterPath([[16, 3], [16, 1]], 1)].flatMap(path => [...path.keys()]))
-  const art = [
-    (x, y) => skeleton.has(`${x},${y}`) ? [gray((x + y) % 4 === 0 ? .55 : .85)] : null,
-    (x, y) => !skeleton.has(`${x},${y}`) && membranes.some(mask => inPolygon(x + .5, y + .5, mask)) ? [gray(.43 + (1 - y / H) * .48 + ((x * 3 + y) % 4) * .025)] : null,
-    (x, y) => claw.has(`${x},${y}`) ? ['#ffffff', true] : null,
-  ]
-  m.texture = paintedTexture(put => art.forEach((paint, layer) => paintPair(put, paint, W, H, 0, 28, layer * 28)))
+  m.texture = paintedTexture(put => {
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+      put(x, y, gray(.65 + y * .04))
+      put(x + 10, y, gray(.85 + x * .02))
+    }
+    for (const panel of panels) for (let y = 0; y < panel.h; y++) for (let x = 0; x < panel.w; x++) {
+      if (!inPolygon(x + .5, y + .5, panel.points)) continue
+      put(panel.u + x, 12 + panel.h - 1 - y, gray(.48 + (1 - y / panel.h) * .42 + Math.floor(x / 3) % 2 * .04))
+    }
+  })
+  const allFaces = uv => Object.fromEntries(['north', 'south', 'east', 'west', 'up', 'down'].map(face => [face, uv]))
+  const bar = (bone, name, origin, size, channel, options = {}) => {
+    const color = m.bone(`color_${channel}_${name}`, bone.name, [...bone.pivot])
+    color.cubes.push({ name, origin, size, uv: allFaces({ uv: [channel === 2 ? 10 : 0, 0], uv_size: [8, 8] }), ...options })
+  }
   const body = m.bone('body', null)
   for (const sign of [-1, 1]) {
     const side = sign < 0 ? 'right' : 'left'
-    const inner = m.bone(side + '_wing', body.name, [sign, 18, 3], [0, -sign * 8, 0])
-    const outer = m.bone(side + '_forewing', inner.name, [sign * 12, 24, 3], [0, -sign * 18, 0])
-    for (const [parent, start, width] of [[inner, 0, 11], [outer, 11, 14]]) for (const channel of [0, 1, 2]) {
-      const color = m.bone(`color_${channel}_${parent.name}`, parent.name, [...parent.pivot])
-      plane(color, color.name, [outward(sign, 1 + start, width), 6, 3], [width, H], flat(mirroredU(sign, start, width, W, 28), channel * 28, width, H), channel === 1 ? 0 : channel + 1)
+    const inner = m.bone(side + '_wing', body.name, [sign * 2.4, 18, 3.8], [0, -sign * 18, 0])
+    const middle = m.bone(side + '_middle_wing', inner.name, [sign * 8, 24, 3.8], [0, -sign * 12, 0])
+    const outer = m.bone(side + '_forewing', middle.name, [sign * 19, 24, 3.8], [0, -sign * 8, 0])
+    bar(inner, side + '_upper_arm', [outward(sign, 2.4, 8.2), 17.25, 3.05], [8.2, 1.5, 1.5], 0, { pivot: [...inner.pivot], rotation: [0, 0, sign * 47] })
+    bar(middle, side + '_forearm', [outward(sign, 8, 11), 23.3, 3.1], [11, 1.4, 1.4], 0)
+    bar(outer, side + '_hand', [outward(sign, 19, 8), 23.45, 3.25], [8, 1.1, 1.1], 0, { pivot: [...outer.pivot], rotation: [0, 0, -sign * 34] })
+    for (const [parent, x, y, length, angle] of [[middle, 9.5, 24, 13, 5], [middle, 18.5, 24, 17, 7], [outer, 25, 20, 13, 3]]) {
+      const pivot = [sign * x, y, 3.8]
+      bar(parent, `${side}_finger_${x}`, [sign * x - .45, y - length, 3.15], [.9, length, 1.3], 0, { pivot, rotation: [0, 0, sign * angle] })
+      bar(parent, `${side}_claw_${x}`, [sign * x - .55, y - length - 1.6, 3.1], [1.1, 1.8, 1.4], 2, { pivot, rotation: [0, 0, sign * angle] })
     }
-    m.animate(inner, 'rotation', wave(32, t => [0, sign * 11 * Math.sin(t * Math.PI * 2), sign * 2 * Math.sin(t * Math.PI * 2)]))
-    m.animate(outer, 'rotation', wave(32, t => [0, sign * 16 * Math.sin((t - .1) * Math.PI * 2), 0]))
+    bar(middle, side + '_elbow_claw', [sign * 8 - .65, 24, 3.05], [1.3, 2.2, 1.5], 2)
+    for (const [index, parent, x, y, w, h] of [[0, inner, 2.4, 8, 5.6, 16], [1, middle, 8, 5, 11, 19], [2, outer, 19, 7, 8, 17]]) {
+      const panel = panels[index], color = m.bone(`color_1_${parent.name}_membrane`, parent.name, [...parent.pivot])
+      const uv = { uv: [panel.u, 12], uv_size: [panel.w, panel.h] }
+      color.cubes.push({ name: side + '_membrane_' + index, origin: [outward(sign, x, w), y, 3.71], size: [w, h, .18], uv: { north: uv, south: uv } })
+    }
+    for (const [joint, phase, amplitude] of [[inner, 0, 12], [middle, .10, 18], [outer, .18, 22]]) m.animate(joint, 'rotation', wave(32, t => [2 * Math.sin((t - phase) * Math.PI * 2), sign * amplitude * Math.sin((t - phase) * Math.PI * 2), sign * 2 * Math.sin(t * Math.PI * 2)]))
   }
   return m
 }
