@@ -2,8 +2,10 @@ import { createHash } from 'node:crypto'
 import sharp, { type Metadata } from 'sharp'
 import { DECORATION_SLOTS, type DecorationSlot } from '../../shared/utils/decorations'
 import { isDecorationPlayerName, type DecorationPlayer } from '../../shared/utils/decoration-player'
+import { parseDecorationChannels } from '../../shared/utils/decoration-options'
+import { channelMap, parseGeometry } from '../../app/lib/decorations/bedrock'
 
-export const DECORATION_FILES = ['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'particle.json', 'particle.png'] as const
+export const DECORATION_FILES = ['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'channels.json', 'particle.json', 'particle.png'] as const
 export const TEXTURE_SIZE = 512
 export const TEXTURE_MAX_BYTES = 512 * 1024
 export interface DecorationBundle { format: 1, slot: DecorationSlot, files: Record<string, unknown>, previewPlayer?: DecorationPlayer }
@@ -81,6 +83,20 @@ export async function validateDecorationBundle(input: unknown) {
   if (!particle && (files['particle.json'] || files['particle.png'])) invalid('Model decorations must not include particle files')
   const dimensions = particle ? (validateParticles(files['particle.json']), null) : validateGeometry(files['geometry.json'])
   if (files['animations.json']) { if (!object(files['animations.json']) || !object(files['animations.json'].animations)) invalid('Invalid animation file'); safeTree(files['animations.json']) }
+  if (particle && files['channels.json'] !== undefined) invalid('Particle effects have no color channels')
+  if (dimensions) {
+    let channels = 0
+    if (files['channels.json'] !== undefined) {
+      try { channels = parseDecorationChannels(files['channels.json']).length }
+      catch (error) { invalid((error as Error).message) }
+      safeTree(files['channels.json'])
+    }
+    const bones = parseGeometry(files['geometry.json'])
+    const highest = Math.max(-1, ...bones.map(bone => bone.channel ?? -1))
+    if (highest >= channels) invalid(channels ? `color_${highest} has no entry in channels.json` : 'Add channels.json to name the color_<n> channels')
+    // A tint is baked into the texels its faces use, so those texels must belong to that channel alone.
+    if (channels && channelMap(bones, dimensions.texture_width, dimensions.texture_height).shared) invalid('A color channel shares texture pixels with another part; give each channel its own area of the texture')
+  }
   for (const name of particle ? ['particle.png'] : ['texture.png', ...(files['emissive.png'] ? ['emissive.png'] : [])]) {
     const encoded = files[name]
     if (typeof encoded !== 'string' || encoded.length > 700_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) invalid(`${name} must be a PNG encoded as base64`)

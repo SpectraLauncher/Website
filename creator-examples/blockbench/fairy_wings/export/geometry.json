@@ -115,7 +115,7 @@
           ],
           "cubes": [
             {
-              "name": "right_upper_plane",
+              "name": "right_upper_outline",
               "origin": [
                 -12.5,
                 20.2,
@@ -142,6 +142,42 @@
           ]
         },
         {
+          "name": "color_0_right_upper",
+          "parent": "right_upper_wing",
+          "pivot": [
+            -0.5,
+            21.2,
+            2.7
+          ],
+          "cubes": [
+            {
+              "name": "right_upper_fill",
+              "origin": [
+                -12.5,
+                20.2,
+                2.71
+              ],
+              "size": [
+                12,
+                12,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    42,
+                    24
+                  ],
+                  "uv_size": [
+                    12,
+                    12
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
           "name": "right_lower_wing",
           "parent": "body",
           "pivot": [
@@ -156,7 +192,7 @@
           ],
           "cubes": [
             {
-              "name": "right_lower_plane",
+              "name": "right_lower_outline",
               "origin": [
                 -11.5,
                 13,
@@ -183,7 +219,43 @@
           ]
         },
         {
-          "name": "right_sparkle_1",
+          "name": "color_1_right_lower",
+          "parent": "right_lower_wing",
+          "pivot": [
+            -0.5,
+            20.6,
+            2.7
+          ],
+          "cubes": [
+            {
+              "name": "right_lower_fill",
+              "origin": [
+                -11.5,
+                13,
+                2.71
+              ],
+              "size": [
+                11,
+                8,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    42,
+                    40
+                  ],
+                  "uv_size": [
+                    11,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_2_right_sparkle_1",
           "parent": "body",
           "pivot": [
             -5,
@@ -192,7 +264,7 @@
           ],
           "cubes": [
             {
-              "name": "right_sparkle_1_plane",
+              "name": "color_2_right_sparkle_1_plane",
               "origin": [
                 -6,
                 25,
@@ -206,7 +278,7 @@
               "uv": {
                 "south": {
                   "uv": [
-                    32,
+                    56,
                     24
                   ],
                   "uv_size": [
@@ -219,7 +291,7 @@
           ]
         },
         {
-          "name": "right_sparkle_2",
+          "name": "color_2_right_sparkle_2",
           "parent": "body",
           "pivot": [
             -7.6,
@@ -228,7 +300,7 @@
           ],
           "cubes": [
             {
-              "name": "right_sparkle_2_plane",
+              "name": "color_2_right_sparkle_2_plane",
               "origin": [
                 -8.6,
                 22,
@@ -242,7 +314,7 @@
               "uv": {
                 "south": {
                   "uv": [
-                    32,
+                    56,
                     24
                   ],
                   "uv_size": [
@@ -255,7 +327,7 @@
           ]
         },
         {
-          "name": "right_sparkle_3",
+          "name": "color_2_right_sparkle_3",
           "parent": "body",
           "pivot": [
             -10.2,
@@ -264,7 +336,7 @@
           ],
           "cubes": [
             {
-              "name": "right_sparkle_3_plane",
+              "name": "color_2_right_sparkle_3_plane",
               "origin": [
                 -11.2,
                 19,
@@ -278,7 +350,7 @@
               "uv": {
                 "south": {
                   "uv": [
-                    32,
+                    56,
                     24
                   ],
                   "uv_size": [
@@ -305,7 +377,7 @@
           ],
           "cubes": [
             {
-              "name": "left_upper_plane",
+              "name": "left_upper_outline",
               "origin": [
                 0.5,
                 20.2,
@@ -332,6 +404,42 @@
           ]
         },
         {
+          "name": "color_0_left_upper",
+          "parent": "left_upper_wing",
+          "pivot": [
+            0.5,
+            21.2,
+            2.7
+          ],
+          "cubes": [
+            {
+              "name": "left_upper_fill",
+              "origin": [
+                0.5,
+                20.2,
+                2.71
+              ],
+              "size": [
+                12,
+                12,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    28,
+                    24
+                  ],
+                  "uv_size": [
+                    12,
+                    12
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
           "name": "left_lower_wing",
           "parent": "body",
           "pivot": [
@@ -346,7 +454,7 @@
           ],
           "cubes": [
             {
-              "name": "left_lower_plane",
+              "name": "left_lower_outline",
               "origin": [
                 0.5,
                 13,
@@ -373,7 +481,43 @@
           ]
         },
         {
-          "name": "left_sparkle_1",
+          "name": "color_1_left_lower",
+          "parent": "left_lower_wing",
+          "pivot": [
+            0.5,
+            20.6,
+            2.7
+          ],
+          "cubes": [
+            {
+              "name": "left_lower_fill",
+              "origin": [
+                0.5,
+                13,
+                2.71
+              ],
+              "size": [
+                11,
+                8,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    28,
+                    40
+                  ],
+                  "uv_size": [
+                    11,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_2_left_sparkle_1",
           "parent": "body",
           "pivot": [
             5,
@@ -382,7 +526,7 @@
           ],
           "cubes": [
             {
-              "name": "left_sparkle_1_plane",
+              "name": "color_2_left_sparkle_1_plane",
               "origin": [
                 4,
                 25,
@@ -396,7 +540,7 @@
               "uv": {
                 "south": {
                   "uv": [
-                    32,
+                    56,
                     24
                   ],
                   "uv_size": [
@@ -409,7 +553,7 @@
           ]
         },
         {
-          "name": "left_sparkle_2",
+          "name": "color_2_left_sparkle_2",
           "parent": "body",
           "pivot": [
             7.6,
@@ -418,7 +562,7 @@
           ],
           "cubes": [
             {
-              "name": "left_sparkle_2_plane",
+              "name": "color_2_left_sparkle_2_plane",
               "origin": [
                 6.6,
                 22,
@@ -432,7 +576,7 @@
               "uv": {
                 "south": {
                   "uv": [
-                    32,
+                    56,
                     24
                   ],
                   "uv_size": [
@@ -445,7 +589,7 @@
           ]
         },
         {
-          "name": "left_sparkle_3",
+          "name": "color_2_left_sparkle_3",
           "parent": "body",
           "pivot": [
             10.2,
@@ -454,7 +598,7 @@
           ],
           "cubes": [
             {
-              "name": "left_sparkle_3_plane",
+              "name": "color_2_left_sparkle_3_plane",
               "origin": [
                 9.2,
                 19,
@@ -468,7 +612,7 @@
               "uv": {
                 "south": {
                   "uv": [
-                    32,
+                    56,
                     24
                   ],
                   "uv_size": [

@@ -150,8 +150,8 @@
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
-      "cubes": 11,
-      "bones": 11,
+      "cubes": 15,
+      "bones": 15,
       "animationLength": 4,
       "variants": []
     },
@@ -161,8 +161,8 @@
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
-      "cubes": 2,
-      "bones": 3,
+      "cubes": 4,
+      "bones": 5,
       "animationLength": 4,
       "variants": []
     }

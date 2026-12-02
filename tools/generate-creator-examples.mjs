@@ -329,20 +329,17 @@ function paintPair(put, art, width, height, left, mirror, top) {
  */
 const flat = (u, v, w, h) => ({ south: { uv: [u, v], uv_size: [w, h] } })
 const inside = (art, w, h) => (x, y) => x >= 0 && y >= 0 && x < w && y < h && art(x, y)
-const outlined = (shape, w, h, outline, fill) => (x, y) => {
-  if (!shape(x, y)) return null
-  const edge = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !inside(shape, w, h)(x + dx, y + dy))
-  return edge ? [outline] : fill(x, y)
-}
 function line(x0, y0, x1, y1, plot) {
   const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))
   for (let i = 0; i <= steps; i++) plot(Math.round(x0 + (x1 - x0) * i / steps), Math.round(y0 + (y1 - y0) * i / steps))
 }
 
+/** Puts a flat plane in a bone; color layers sit .01 nearer the viewer behind the player so they never fight the base. */
+const plane = (bone, name, origin, size, uv, layer = 0) => bone.cubes.push({ name, origin: [origin[0], origin[1], origin[2] + layer * .01], size: [size[0], size[1], 0], uv })
 function blossomWings() {
   const m = new Model('blossom_wings', 'Blossom wings', 'back', 'back', 'body')
+  m.channels = [{ label: 'Petals', default: '#f7a8c4' }]
   const W = 18, H = 16
-  // The inner edge sits at x = 0 by the shoulders; the tip sweeps up to the top right.
   const shape = (x, y) => {
     const t = x / (W - 1), top = Math.round(6 - t * 6), bottom = Math.round(15 - t * 7) - (x % 4 === 1 ? 1 : 0)
     return y >= top && y <= bottom && !(t > .88 && y > top + 3)
@@ -352,20 +349,24 @@ function blossomWings() {
   line(0, 13, 15, 2, (x, y) => twigs.add(x + ',' + y))
   line(7, 8, 9, 12, (x, y) => twigs.add(x + ',' + y))
   line(11, 5, 13, 9, (x, y) => twigs.add(x + ',' + y))
-  const art = outlined(shape, W, H, '#c96a91', (x, y) => {
-    for (const [fx, fy] of flowers) {
-      if (fx === x && fy === y) return ['#ffe08a']
-      if (Math.abs(fx - x) + Math.abs(fy - y) === 1) return ['#fff0f6']
-    }
-    if (twigs.has(x + ',' + y)) return ['#5a3a2e']
-    return [y < 6 + (x % 3) ? '#ffc4dc' : (x + y) % 5 === 0 ? '#ef93b8' : '#f7a8c4']
-  })
-  m.texture = paintedTexture(put => paintPair(put, art, W, H, 0, 24, 0))
+  const edge = (x, y) => shape(x, y) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !inside(shape, W, H)(x + dx, y + dy))
+  const core = (x, y) => flowers.some(([fx, fy]) => fx === x && fy === y)
+  // Base: what keeps its color whatever the player picks.
+  const base = (x, y) => !shape(x, y) ? null : edge(x, y) ? ['#5b3446'] : core(x, y) ? ['#ffe08a'] : twigs.has(x + ',' + y) ? ['#5a3a2e'] : null
+  // Petals in white and greys: the chosen color multiplies them.
+  const petals = (x, y) => {
+    if (!shape(x, y) || base(x, y)) return null
+    if (flowers.some(([fx, fy]) => Math.abs(fx - x) + Math.abs(fy - y) === 1)) return ['#ffffff']
+    return [y < 6 + (x % 3) ? '#ffffff' : (x + y) % 5 === 0 ? '#dcdcdc' : '#f0f0f0']
+  }
+  m.texture = paintedTexture(put => { paintPair(put, base, W, H, 0, 24, 0); paintPair(put, petals, W, H, 0, 24, 18) })
   const body = m.bone('body', null)
   for (const sign of [-1, 1]) {
-    const side = sign < 0 ? 'right' : 'left'
+    const side = sign < 0 ? 'right' : 'left', u = sign > 0 ? 0 : 24
     const wing = m.bone(side + '_wing', body.name, [sign * 1, 21.5, 2.6], [0, -sign * 38, 0])
-    wing.cubes.push({ name: side + '_blossom_plane', origin: [outward(sign, 1, W), 14.5, 2.6], size: [W, H, 0], uv: flat(sign > 0 ? 0 : 24, 0, W, H) })
+    plane(wing, side + '_branch_and_outline', [outward(sign, 1, W), 14.5, 2.6], [W, H], flat(u, 0, W, H))
+    const petalLayer = m.bone('color_0_' + side + '_petals', wing.name, [sign * 1, 21.5, 2.6])
+    plane(petalLayer, side + '_petals', [outward(sign, 1, W), 14.5, 2.6], [W, H], flat(u, 18, W, H), 1)
     m.animate(wing, 'rotation', wave(16, t => [0, sign * 14 * Math.sin(t * Math.PI * 2), sign * 3 * Math.sin(t * Math.PI * 2 - .6)]))
   }
   return m
@@ -373,36 +374,46 @@ function blossomWings() {
 
 function fairyWings() {
   const m = new Model('fairy_wings', 'Fairy wings', 'back', 'back', 'body')
+  m.channels = [{ label: 'Upper wings', default: '#a9f0dc' }, { label: 'Lower wings', default: '#ffd6e6' }, { label: 'Sparkles', default: '#fff6a8' }]
   const upper = { w: 12, h: 12 }, lower = { w: 11, h: 8 }
   const ellipse = (cx, cy, rx, ry, turn) => (x, y) => {
     const dx = x + .5 - cx, dy = y + .5 - cy, c = Math.cos(turn), s = Math.sin(turn)
     return ((dx * c + dy * s) / rx) ** 2 + ((-dx * s + dy * c) / ry) ** 2 <= 1
   }
   const veins = (rootX, rootY, tips) => { const set = new Set(); for (const [x, y] of tips) line(rootX, rootY, x, y, (a, b) => set.add(a + ',' + b)); return set }
-  const upperShape = ellipse(6.6, 5.4, 6.4, 4.3, -Math.PI / 4), upperVeins = veins(1, 10, [[10, 1]])
-  const lowerShape = ellipse(5.6, 3.2, 5.6, 2.9, Math.PI / 9), lowerVeins = veins(1, 1, [[9, 5]])
-  const upperArt = outlined(upperShape, upper.w, upper.h, '#8f7ad0', (x, y) => upperVeins.has(x + ',' + y) ? ['#ffffff', true] : [Math.abs(x - y - 1) > 3 ? '#9fe9d3' : '#c9f8ea'])
-  const lowerArt = outlined(lowerShape, lower.w, lower.h, '#c77fb0', (x, y) => lowerVeins.has(x + ',' + y) ? ['#ffffff', true] : [y < 2 || y > 5 ? '#f7c4dc' : '#ffdcec'])
+  const wing = (shape, w, h, vein, outline) => {
+    const edge = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !inside(shape, w, h)(x + dx, y + dy))
+    return {
+      base: (x, y) => !shape(x, y) ? null : edge(x, y) ? [outline] : vein.has(x + ',' + y) ? ['#ffffff', true] : null,
+      fill: (x, y, light) => shape(x, y) && !edge(x, y) && !vein.has(x + ',' + y) ? [light(x, y) ? '#ffffff' : '#d4d4d4'] : null,
+    }
+  }
+  const top = wing(ellipse(6.6, 5.4, 6.4, 4.3, -Math.PI / 4), upper.w, upper.h, veins(1, 10, [[10, 1]]), '#6f5fae')
+  const bottom = wing(ellipse(5.6, 3.2, 5.6, 2.9, Math.PI / 9), lower.w, lower.h, veins(1, 1, [[9, 5]]), '#9a5c88')
   m.texture = paintedTexture(put => {
-    paintPair(put, upperArt, upper.w, upper.h, 0, 14, 24)
-    paintPair(put, lowerArt, lower.w, lower.h, 0, 14, 40)
-    for (const [x, y] of [[32, 24], [33, 24], [32, 25], [33, 25]]) put(x, y, '#fff6a8', true)
+    paintPair(put, top.base, upper.w, upper.h, 0, 14, 24)
+    paintPair(put, (x, y) => top.fill(x, y, (a, b) => Math.abs(a - b - 1) <= 3), upper.w, upper.h, 28, 42, 24)
+    paintPair(put, bottom.base, lower.w, lower.h, 0, 14, 40)
+    paintPair(put, (x, y) => bottom.fill(x, y, (a, b) => b >= 2 && b <= 5), lower.w, lower.h, 28, 42, 40)
+    for (const [x, y] of [[56, 24], [57, 24], [56, 25], [57, 25]]) put(x, y, '#ffffff', true)
   })
   const body = m.bone('body', null)
   m.cube(body, 'wing_root', [-.8, 19.4, 2.05], [1.6, 2.6, .6], 'lilac')
   for (const sign of [-1, 1]) {
-    const side = sign < 0 ? 'right' : 'left', u = sign > 0 ? 0 : 14
-    const top = m.bone(side + '_upper_wing', body.name, [sign * .5, 21.2, 2.7], [0, -sign * 24, 0])
-    top.cubes.push({ name: side + '_upper_plane', origin: [outward(sign, .5, upper.w), 20.2, 2.7], size: [upper.w, upper.h, 0], uv: flat(u, 24, upper.w, upper.h) })
-    const bottom = m.bone(side + '_lower_wing', body.name, [sign * .5, 20.6, 2.7], [0, -sign * 20, sign * 10])
-    bottom.cubes.push({ name: side + '_lower_plane', origin: [outward(sign, .5, lower.w), 13, 2.7], size: [lower.w, lower.h, 0], uv: flat(u, 40, lower.w, lower.h) })
-    m.animate(top, 'rotation', wave(32, t => [0, sign * 22 * Math.sin(t * 8 * Math.PI * 2), 0]))
-    m.animate(bottom, 'rotation', wave(32, t => [0, sign * 18 * Math.sin((t * 8 - .15) * Math.PI * 2), 0]))
+    const side = sign < 0 ? 'right' : 'left', u = sign > 0 ? 0 : 14, c = sign > 0 ? 28 : 42
+    const topWing = m.bone(side + '_upper_wing', body.name, [sign * .5, 21.2, 2.7], [0, -sign * 24, 0])
+    plane(topWing, side + '_upper_outline', [outward(sign, .5, upper.w), 20.2, 2.7], [upper.w, upper.h], flat(u, 24, upper.w, upper.h))
+    plane(m.bone('color_0_' + side + '_upper', topWing.name, [sign * .5, 21.2, 2.7]), side + '_upper_fill', [outward(sign, .5, upper.w), 20.2, 2.7], [upper.w, upper.h], flat(c, 24, upper.w, upper.h), 1)
+    const bottomWing = m.bone(side + '_lower_wing', body.name, [sign * .5, 20.6, 2.7], [0, -sign * 20, sign * 10])
+    plane(bottomWing, side + '_lower_outline', [outward(sign, .5, lower.w), 13, 2.7], [lower.w, lower.h], flat(u, 40, lower.w, lower.h))
+    plane(m.bone('color_1_' + side + '_lower', bottomWing.name, [sign * .5, 20.6, 2.7]), side + '_lower_fill', [outward(sign, .5, lower.w), 13, 2.7], [lower.w, lower.h], flat(c, 40, lower.w, lower.h), 1)
+    m.animate(topWing, 'rotation', wave(32, t => [0, sign * 22 * Math.sin(t * 8 * Math.PI * 2), 0]))
+    m.animate(bottomWing, 'rotation', wave(32, t => [0, sign * 18 * Math.sin((t * 8 - .15) * Math.PI * 2), 0]))
     // Sparkles are small planes in the model: they pop in, drift down while turning and shrink away.
     for (let i = 0; i < 3; i++) {
-      const x = sign * (5 + i * 2.6), y = 26 - i * 3, id = side + '_sparkle_' + (i + 1)
+      const x = sign * (5 + i * 2.6), y = 26 - i * 3, id = 'color_2_' + side + '_sparkle_' + (i + 1)
       const sparkle = m.bone(id, body.name, [x, y, 3.6])
-      sparkle.cubes.push({ name: id + '_plane', origin: [x - 1, y - 1, 3.6], size: [2, 2, 0], uv: flat(32, 24, 2, 2) })
+      plane(sparkle, id + '_plane', [x - 1, y - 1, 3.6], [2, 2], flat(56, 24, 2, 2))
       const phase = (t, k) => (t + k / 3 + (sign > 0 ? 0 : .5)) % 1
       m.animate(sparkle, 'position', wave(24, t => { const q = phase(t, i); return [sign * q * 1.5, -q * 9, q * 1.2] }))
       m.animate(sparkle, 'rotation', wave(24, t => [0, 0, phase(t, i) * 180 * sign]))
@@ -470,6 +481,7 @@ for (const m of models) {
   await writeJson(resolve(directory, m.id + '.bbmodel'), project(m))
   await writeJson(resolve(exportDirectory, 'geometry.json'), m.geometry())
   await writeJson(resolve(exportDirectory, 'animations.json'), m.animation())
+  if (m.channels) await writeJson(resolve(exportDirectory, 'channels.json'), m.channels)
   await writeFile(resolve(exportDirectory, 'texture.png'), m.texture?.png ?? atlasPng)
   await writeFile(resolve(exportDirectory, 'emissive.png'), m.texture?.emissive ?? emissivePng)
   const variants = []

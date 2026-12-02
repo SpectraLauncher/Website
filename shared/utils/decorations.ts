@@ -16,6 +16,8 @@ export interface Decoration {
   collections?: string[]
   assetUrl?: string
   assetFiles?: string[]
+  /** Color channels of an uploaded model, from its channels.json. */
+  channels?: { label: string, default: string }[]
   version?: string
   status?: string
   previewPlayer?: DecorationPlayer

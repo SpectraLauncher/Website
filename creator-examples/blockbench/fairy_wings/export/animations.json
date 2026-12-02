@@ -343,7 +343,7 @@
             ]
           }
         },
-        "right_sparkle_1": {
+        "color_2_right_sparkle_1": {
           "position": {
             "0": [
               -0.75,
@@ -726,7 +726,7 @@
             ]
           }
         },
-        "right_sparkle_2": {
+        "color_2_right_sparkle_2": {
           "position": {
             "0": [
               -1.25,
@@ -1109,7 +1109,7 @@
             ]
           }
         },
-        "right_sparkle_3": {
+        "color_2_right_sparkle_3": {
           "position": {
             "0": [
               -0.25,
@@ -1830,7 +1830,7 @@
             ]
           }
         },
-        "left_sparkle_1": {
+        "color_2_left_sparkle_1": {
           "position": {
             "0": [
               0,
@@ -2213,7 +2213,7 @@
             ]
           }
         },
-        "left_sparkle_2": {
+        "color_2_left_sparkle_2": {
           "position": {
             "0": [
               0.5,
@@ -2596,7 +2596,7 @@
             ]
           }
         },
-        "left_sparkle_3": {
+        "color_2_left_sparkle_3": {
           "position": {
             "0": [
               1,

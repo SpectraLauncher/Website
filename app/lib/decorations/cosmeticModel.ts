@@ -1,7 +1,7 @@
 import type { Group, Object3D, Texture } from 'three'
 import { colorShift, resolveDecorationSettings, type DecorationSettings } from '../../../shared/utils/decoration-options'
 import { loadParticlePreview, wearParticlePreview } from './particlePreview'
-import { parseGeometry, parseAnimation, poseBone, PART_PIVOT, type BedrockBone, type BedrockAnimation } from './bedrock'
+import { bakeTints, channelMap, parseGeometry, parseAnimation, poseBone, PART_PIVOT, type BedrockBone, type BedrockAnimation } from './bedrock'
 
 export const COSMETICS_VERSION = '0.5.2'
 
@@ -15,7 +15,7 @@ export const COSMETICS = [
 ] as const
 
 export type CosmeticId = typeof COSMETICS[number]['id']
-export type CosmeticSelection = CosmeticId | { id: string, slot: string, builtinId?: string, assetUrl?: string, assetFiles?: string[], settings?: DecorationSettings }
+export type CosmeticSelection = CosmeticId | { id: string, slot: string, builtinId?: string, assetUrl?: string, assetFiles?: string[], channels?: { label: string, default: string }[], settings?: DecorationSettings }
 export type CosmeticSlot = typeof COSMETICS[number]['slot']
 export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'back', 'tail', 'companion']
 
@@ -105,9 +105,12 @@ function pixels(image: unknown) {
   return { canvas, context, data: context.getImageData(0, 0, canvas.width, canvas.height) }
 }
 
-/** Copies of the textures with each color channel moved, split by the emissive mask. */
-async function recolor(texture: Texture | null, emissive: Texture | null, base: Shift, glow: Shift) {
-  if (!texture || (!base && !glow)) return null
+/**
+ * Copies of the textures with each color channel moved, split by the emissive mask,
+ * and with every color_<n> channel's texels multiplied by its color.
+ */
+async function recolor(texture: Texture | null, emissive: Texture | null, base: Shift, glow: Shift, tints: { bones: BedrockBone[], colors: string[] } | null) {
+  if (!texture || (!base && !glow && !tints)) return null
   const color = pixels(texture.image)
   if (!color) return null
   const three = await import('three')
@@ -124,11 +127,11 @@ async function recolor(texture: Texture | null, emissive: Texture | null, base: 
     }
   }
   apply(color.data.data, i => mask && mask[i + 3]! >= 128 ? glow : base)
+  if (tints) bakeTints(color.data.data, channelMap(tints.bones, color.canvas.width, color.canvas.height).map, tints.colors)
   color.context.putImageData(color.data, 0, 0)
-  if (light && glow) {
-    apply(light.data.data, () => glow)
-    light.context.putImageData(light.data, 0, 0)
-  }
+  if (light && glow) apply(light.data.data, () => glow)
+  if (light && tints) bakeTints(light.data.data, channelMap(tints.bones, light.canvas.width, light.canvas.height).map, tints.colors)
+  if (light && (glow || tints)) light.context.putImageData(light.data, 0, 0)
   const wrap = (canvas: HTMLCanvasElement) => {
     const result = new three.CanvasTexture(canvas)
     result.magFilter = result.minFilter = three.NearestFilter
@@ -137,7 +140,7 @@ async function recolor(texture: Texture | null, emissive: Texture | null, base: 
     result.colorSpace = three.SRGBColorSpace
     return result
   }
-  return { texture: wrap(color.canvas), emissive: light && glow ? wrap(light.canvas) : null }
+  return { texture: wrap(color.canvas), emissive: light && (glow || tints) ? wrap(light.canvas) : null }
 }
 
 /** Puts a cosmetic on a skinview3d player, hung on the parts the game hangs it on. */
@@ -151,7 +154,8 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
     return channel ? colorShift(channel.default, options.colors[channel.id]!) : null
   }
   const effect = particles ? await wearParticlePreview(particles, skin, shift('particles')) : null
-  const painted = await recolor(texture, emissive, shift('base'), shift('glow'))
+  const channels = options.caps.colors.filter(entry => entry.layer === 'tint')
+  const painted = await recolor(texture, emissive, shift('base'), shift('glow'), channels.length ? { bones, colors: channels.map(entry => options.colors[entry.id]!) } : null)
   const hidden = new Set(options.variant?.hide ?? [])
 
   const solid = new three.MeshBasicMaterial({ map: painted?.texture ?? texture, side: three.DoubleSide, alphaTest: 0.1 })

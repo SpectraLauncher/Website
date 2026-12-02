@@ -5,6 +5,7 @@ import { AUTHORSHIP_TERMS } from './catalog-licensing'
 import { isAdmin } from '../../shared/utils/staff-roles'
 import { q, one, usePool } from './db'
 import { validateDecorationBundle } from './decoration-bundle'
+import { parseDecorationChannels } from '../../shared/utils/decoration-options'
 import { requireDecorationsRead } from './decorations-gate'
 import { DEFAULT_DECORATION_PLAYER } from '../../shared/utils/decoration-player'
 import { decorationPlayerSnapshot } from './decoration-player'
@@ -42,6 +43,7 @@ export async function listDecorations(ownerId?: string): Promise<Decoration[]> {
     assetUrl: row.sha512 ? `/api/catalog/decorations/files/${row.sha512}/bundle.spectra-cosmetic` : undefined,
     collections: Array.isArray(row.meta.collections) ? row.meta.collections : [],
     assetFiles: Array.isArray(row.meta.assetFiles) ? row.meta.assetFiles : [],
+    ...(Array.isArray(row.meta.channels) ? { channels: row.meta.channels } : {}),
     previewPlayer: row.meta.previewPlayer && row.sha512 ? { ...row.meta.previewPlayer, skin: `/api/catalog/decorations/files/${row.sha512}/preview-skin.png` } : { ...DEFAULT_DECORATION_PLAYER },
   } satisfies Decoration))
   return custom
@@ -67,7 +69,7 @@ export async function publishDecoration(userId: string, input: Record<string, un
     await client.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, requested_status, license,
       categories, meta, authorship_by, authorship_at, authorship_terms, created, updated, published)
       VALUES ($1,$2,'cosmetic',$3,$4,$5,$6,$7,'published','LicenseRef-All-Rights-Reserved',$8,$9,$3,$10,$11,$10,$10,$12)`,
-    [id, slug, userId, title, summary, typeof input.description === 'string' ? input.description.slice(0, 20_000) : summary, status, [parsed.bundle.slot], JSON.stringify({ slot: parsed.bundle.slot, priceMinor: 0, currency: 'USD', format: 1, assetFiles: Object.keys(parsed.bundle.files), ...(playerMeta ? { previewPlayer: playerMeta } : {}), ...(builtinId ? { builtinId, builtinOrder: BUILTIN_DECORATIONS.findIndex(item => item.id === builtinId) } : {}) }), now, AUTHORSHIP_TERMS, status === 'published' ? now : null])
+    [id, slug, userId, title, summary, typeof input.description === 'string' ? input.description.slice(0, 20_000) : summary, status, [parsed.bundle.slot], JSON.stringify({ slot: parsed.bundle.slot, priceMinor: 0, currency: 'USD', format: 1, assetFiles: Object.keys(parsed.bundle.files), ...(parsed.bundle.files['channels.json'] ? { channels: parseDecorationChannels(parsed.bundle.files['channels.json']) } : {}), ...(playerMeta ? { previewPlayer: playerMeta } : {}), ...(builtinId ? { builtinId, builtinOrder: BUILTIN_DECORATIONS.findIndex(item => item.id === builtinId) } : {}) }), now, AUTHORSHIP_TERMS, status === 'published' ? now : null])
     await client.query(`INSERT INTO version (id, project_id, number, name, channel, meta, created) VALUES ($1,$2,'1.0.0','1.0.0','release',$3,$4)`, [version, id, JSON.stringify({ format: 'spectra-cosmetic', slot: parsed.bundle.slot }), now])
     await client.query('INSERT INTO cosmetic_blob (sha512, content, created) VALUES ($1,$2,$3) ON CONFLICT (sha512) DO NOTHING', [parsed.sha512, parsed.content, now])
     await client.query(`INSERT INTO version_file (id, version_id, filename, size, sha1, sha512, is_primary, object_key, created) VALUES ($1,$2,$3,$4,$5,$6,TRUE,$7,$8)`, [fileId, version, `${slug}-1.0.0.spectra-cosmetic`, parsed.content.length, parsed.sha1, parsed.sha512, `cosmetics:${parsed.sha512}`, now])

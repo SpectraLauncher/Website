@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 import { validateDecorationBundle } from '../../server/utils/decoration-bundle'
@@ -25,6 +25,7 @@ describe('editable creator examples', () => {
   for (const item of manifest.models) it(`validates the ${item.id} project, animation, textures and Spectra exports`, async () => {
     const directory = root + '/' + item.id
     const files: Record<string, any> = { 'geometry.json': json(directory + '/export/geometry.json'), 'animations.json': json(directory + '/export/animations.json'), 'texture.png': readFileSync(directory + '/export/texture.png').toString('base64'), 'emissive.png': readFileSync(directory + '/export/emissive.png').toString('base64') }
+    if (existsSync(directory + '/export/channels.json')) files['channels.json'] = json(directory + '/export/channels.json')
     // Arms has no website slot yet; validate the mesh format independently of its future category.
     await expect(validateDecorationBundle({ format: 1, slot: ['head', 'companion'].includes(item.category) ? item.category : 'back', files })).resolves.toHaveProperty('sha512')
     const bones = files['geometry.json']['minecraft:geometry'][0].bones

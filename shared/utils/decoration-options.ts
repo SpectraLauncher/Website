@@ -2,13 +2,28 @@ import type { Decoration } from './decorations'
 
 /**
  * `base` recolors texture pixels outside the emissive mask, `glow` recolors the
- * emissive mask and the texture pixels under it, `outline` is the ink hull and
- * `particles` tints the emitter.
+ * emissive mask and the texture pixels under it, `outline` is the ink hull,
+ * `particles` tints the emitter and `tint` multiplies the white texels of one
+ * `color_<n>` channel of an uploaded model.
  */
-export type DecorationColorLayer = 'base' | 'glow' | 'outline' | 'particles'
+export type DecorationColorLayer = 'base' | 'glow' | 'outline' | 'particles' | 'tint'
 export type DecorationSide = 'right' | 'left'
 
-export interface DecorationColorChannel { id: string, label: string, layer: DecorationColorLayer, default: string }
+export interface DecorationColorChannel { id: string, label: string, layer: DecorationColorLayer, default: string, channel?: number }
+export interface DecorationTintChannel { label: string, default: string }
+export const MAX_TINT_CHANNELS = 4
+
+/** Reads a creator's channels.json: up to four named channels with their default colors. */
+export function parseDecorationChannels(raw: unknown): DecorationTintChannel[] {
+  if (!Array.isArray(raw) || !raw.length || raw.length > MAX_TINT_CHANNELS) throw new Error('channels.json must list 1–4 color channels')
+  return raw.map((entry, index) => {
+    const label = entry && typeof entry === 'object' && typeof entry.label === 'string' ? entry.label.trim() : ''
+    const color = entry && typeof entry === 'object' && typeof entry.default === 'string' ? entry.default.toLowerCase() : ''
+    if (!label || label.length > 32) throw new Error(`Channel ${index + 1} needs a label of up to 32 characters`)
+    if (!/^#[0-9a-f]{6}$/.test(color)) throw new Error(`Channel ${index + 1} needs a default color like #ff8800`)
+    return { label, default: color }
+  })
+}
 export interface DecorationVariant { id: string, label: string, hide?: string[], glow?: false }
 
 export interface DecorationCapabilities {
@@ -65,10 +80,15 @@ const BUILTIN_CAPABILITIES: Record<string, DecorationCapabilities> = {
 const MODEL_CAPABILITIES: DecorationCapabilities = { colors: [OUTLINE], variants: [], outline: true, sides: [] }
 const FIXED: DecorationCapabilities = { colors: [], variants: [], outline: false, sides: [] }
 
-type Identified = Pick<Decoration, 'id' | 'builtinId'> & { slot: string }
+type Identified = Pick<Decoration, 'id' | 'builtinId' | 'channels'> & { slot: string }
 
 export function decorationCapabilities(item: Identified): DecorationCapabilities {
-  return BUILTIN_CAPABILITIES[item.builtinId || item.id] ?? (item.slot === 'particles' ? FIXED : MODEL_CAPABILITIES)
+  const builtin = BUILTIN_CAPABILITIES[item.builtinId || item.id]
+  if (builtin) return builtin
+  if (item.slot === 'particles') return FIXED
+  if (!item.channels?.length) return MODEL_CAPABILITIES
+  const tints = item.channels.map((channel, index): DecorationColorChannel => ({ id: `color_${index}`, label: channel.label, layer: 'tint', channel: index, default: channel.default }))
+  return { ...MODEL_CAPABILITIES, colors: [...tints, OUTLINE] }
 }
 
 export function isConfigurable(item: Identified) {
@@ -163,7 +183,9 @@ export function resolveDecorationSettings(item: Identified, raw: unknown) {
  * declaration: colors move `from` the authored average `to` the chosen one.
  */
 export interface DecorationLook {
-  colors?: { layer: Exclude<DecorationColorLayer, 'outline'>, from: string, to: string }[]
+  colors?: { layer: Exclude<DecorationColorLayer, 'outline' | 'tint'>, from: string, to: string }[]
+  /** Every channel's color, in channel order, when any differs from its default. */
+  tints?: string[]
   hide?: string[]
   glow?: false
   outline?: string
@@ -174,9 +196,11 @@ export function decorationLook(item: Identified, raw: unknown): DecorationLook {
   const resolved = resolveDecorationSettings(item, raw)
   const look: DecorationLook = {}
   const colors = resolved.caps.colors
-    .filter(channel => channel.layer !== 'outline' && resolved.colors[channel.id] !== channel.default)
-    .map(channel => ({ layer: channel.layer as Exclude<DecorationColorLayer, 'outline'>, from: channel.default, to: resolved.colors[channel.id]! }))
+    .filter(channel => channel.layer !== 'outline' && channel.layer !== 'tint' && resolved.colors[channel.id] !== channel.default)
+    .map(channel => ({ layer: channel.layer as Exclude<DecorationColorLayer, 'outline' | 'tint'>, from: channel.default, to: resolved.colors[channel.id]! }))
   if (colors.length) look.colors = colors
+  const tints = resolved.caps.colors.filter(channel => channel.layer === 'tint')
+  if (tints.some(channel => resolved.colors[channel.id] !== channel.default)) look.tints = tints.map(channel => resolved.colors[channel.id]!)
   if (resolved.variant?.hide?.length) look.hide = [...resolved.variant.hide]
   if (resolved.variant?.glow === false) look.glow = false
   if (resolved.outline) look.outline = resolved.colors.outline ?? '#080a0c'

@@ -10,7 +10,8 @@ const files = shallowRef<File[]>([])
 const busy = ref(false)
 const problem = ref('')
 const result = ref<{ id: string, slug: string, status: string, sha512: string, previewPlayer: Decoration['previewPlayer'] } | null>(null)
-const preview = computed<Decoration | null>(() => result.value ? { id: result.value.id, slug: result.value.slug, title: form.title, summary: form.summary, slot: form.slot as Decoration['slot'], priceMinor: 0, currency: 'USD', assetUrl: `/api/catalog/decorations/files/${result.value.sha512}/bundle.spectra-cosmetic`, assetFiles: files.value.map(file => file.name) } : null)
+const channels = shallowRef<Decoration['channels']>()
+const preview = computed<Decoration | null>(() => result.value ? { id: result.value.id, slug: result.value.slug, title: form.title, summary: form.summary, slot: form.slot as Decoration['slot'], priceMinor: 0, currency: 'USD', assetUrl: `/api/catalog/decorations/files/${result.value.sha512}/bundle.spectra-cosmetic`, assetFiles: files.value.map(file => file.name), channels: channels.value } : null)
 function selectFiles(event: Event) { files.value = [...((event.target as HTMLInputElement).files || [])]; result.value = null; problem.value = '' }
 function followTitle() { if (!result.value) form.slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64) }
 async function saveDraft() {
@@ -24,6 +25,7 @@ async function saveDraft() {
       else if (file.name.endsWith('.png')) { const bytes = new Uint8Array(await file.arrayBuffer()); let binary = ''; for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]!); assets[file.name] = btoa(binary) }
       else throw new Error('Upload the exported JSON and PNG files.')
     }
+    channels.value = Array.isArray(assets['channels.json']) ? assets['channels.json'] as Decoration['channels'] : undefined
     result.value = await $fetch('/api/catalog/decorations/publish', { method: 'POST', body: { ...form, previewPlayerName: previewPlayer.value.name, publish: false, bundle: { format: 1, slot: form.slot, files: assets } } })
     if (result.value?.previewPlayer) previewPlayer.value = result.value.previewPlayer
     await refresh()
@@ -47,7 +49,7 @@ async function changeStatus(id: string, publish: boolean) {
       <UFormField label="Summary" required><UTextarea v-model="form.summary" class="w-full" maxlength="400" :disabled="!!result" /></UFormField>
       <UFormField label="Category"><USelect v-model="form.slot" :items="DECORATION_SLOTS.map(value => ({ value, label: value.charAt(0).toUpperCase() + value.slice(1) }))" class="w-full" :disabled="!!result" /></UFormField>
       <DecorationsPlayerPicker v-model="previewPlayer" v-model:pending="playerPending" :disabled="busy || !!result" label="Catalog player" description="This player's skin will appear in the default catalog renders. A copy is saved with the decoration." />
-      <UFormField label="Exported files" required><label class="publisher-files"><input type="file" multiple accept=".json,.png" :disabled="!!result" class="sr-only" aria-label="Choose exported decoration files" @change="selectFiles" /><span>Choose files</span><span>{{ files.length ? `${files.length} files selected` : 'No files selected' }}</span></label><p class="file-hint">Models: geometry.json, texture.png, optional animations.json and emissive.png. Particles: particle.json and particle.png.</p><ul v-if="files.length" class="file-list"><li v-for="file in files" :key="file.name">{{ file.name }} <span>{{ Math.ceil(file.size / 1024) }} KB</span></li></ul></UFormField>
+      <UFormField label="Exported files" required><label class="publisher-files"><input type="file" multiple accept=".json,.png" :disabled="!!result" class="sr-only" aria-label="Choose exported decoration files" @change="selectFiles" /><span>Choose files</span><span>{{ files.length ? `${files.length} files selected` : 'No files selected' }}</span></label><p class="file-hint">Models: geometry.json, texture.png, optional animations.json, emissive.png and channels.json for color_&lt;n&gt; channels. Particles: particle.json and particle.png.</p><ul v-if="files.length" class="file-list"><li v-for="file in files" :key="file.name">{{ file.name }} <span>{{ Math.ceil(file.size / 1024) }} KB</span></li></ul></UFormField>
       <UiUploadHint id="cosmeticTexture" />
       <UCheckbox v-model="form.authorship" :disabled="!!result" label="I created these files or have permission to publish them on Spectra." />
       <p class="file-hint">All decorations are free. Models use Bedrock exports from Blockbench; particle definitions use the supported sphere emitter format. Custom decorations are available on the website. In-game support for newly uploaded items is coming.</p>

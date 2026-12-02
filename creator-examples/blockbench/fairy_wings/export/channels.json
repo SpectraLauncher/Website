@@ -1,0 +1,14 @@
+[
+  {
+    "label": "Upper wings",
+    "default": "#a9f0dc"
+  },
+  {
+    "label": "Lower wings",
+    "default": "#ffd6e6"
+  },
+  {
+    "label": "Sparkles",
+    "default": "#fff6a8"
+  }
+]

@@ -1,7 +1,8 @@
 import { Euler, Matrix4, Quaternion, Vector3 } from 'three'
 import { renderSkin, type RenderFace, type SkinRenderResult, type Texture } from '../../utils/mc/skinRender'
 import { cameraFor, poseById, posedParts, type Pose, type PoseVec } from '../../utils/mc/skinPose'
-import { parseAnimation, parseGeometry, PART_PIVOT, poseBone, type BedrockBone } from './bedrock'
+import { bakeTints, channelMap, parseAnimation, parseGeometry, PART_PIVOT, poseBone, type BedrockBone } from './bedrock'
+import { parseDecorationChannels } from '../../../shared/utils/decoration-options'
 import { compileMolang, type MolangContext } from './molang'
 import type { SkinModel } from '../../utils/mc/skin'
 import { sphereParticleSpawn } from './particleSpawn'
@@ -11,6 +12,8 @@ export interface CatalogRenderSource {
   files: Record<string, any>
   textures: Record<string, Texture>
   model?: SkinModel
+  /** Channel colors in channel order; channels.json defaults fill the rest. */
+  tints?: (string | undefined)[]
 }
 
 export function catalogPose(slot: string, alternate = false): Pose {
@@ -27,8 +30,15 @@ export function decorationRenderFaces(source: CatalogRenderSource, pose: Pose): 
   const bones = parseGeometry(source.files['geometry.json'])
   const idle = source.files['animations.json'] ? parseAnimation(source.files['animations.json'], 'idle') : null
   const groups = new Map<string, { matrix: Matrix4, bone: BedrockBone }>()
-  const texture = source.textures['texture.png']!
-  const emissive = source.textures['emissive.png']
+  const channels = source.files['channels.json'] ? parseDecorationChannels(source.files['channels.json']) : null
+  const tinted = (picture: Texture | undefined) => {
+    if (!picture || !channels) return picture
+    const data = new Uint8ClampedArray(picture.data)
+    bakeTints(data, channelMap(bones, picture.width, picture.height).map, channels.map((channel, i) => source.tints?.[i] ?? channel.default))
+    return { ...picture, data }
+  }
+  const texture = tinted(source.textures['texture.png'])!
+  const emissive = tinted(source.textures['emissive.png'])
   const parts = posedParts(pose, source.model ?? 'classic', false)
   for (const bone of bones) {
     const pivot = bone.part ? PART_PIVOT[bone.part] : bone.pivot
