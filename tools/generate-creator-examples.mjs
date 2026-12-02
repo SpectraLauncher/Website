@@ -230,6 +230,7 @@ function squareHalo() {
   m.cube(halo, 'back_bar', [-half, y, half - bar], [half * 2, height, bar], 'warmGlow')
   m.cube(halo, 'right_bar', [-half, y, -half + bar], [bar, height, half * 2 - bar * 2], 'warmGlow')
   m.cube(halo, 'left_bar', [half - bar, y, -half + bar], [bar, height, half * 2 - bar * 2], 'warmGlow')
+  m.animate(halo, 'rotation', loop(4, t => [0, 360 * t, 0]).map(([t, v]) => [t * m.length, v]))
   m.animate(halo, 'position', loop(8, t => [0, .3 * Math.sin(t * Math.PI * 2), 0]).map(([t, v]) => [t * m.length, v]))
   return m
 }
