@@ -1,0 +1,290 @@
+{
+  "graphite": {
+    "color": "#263440",
+    "uv": [
+      1,
+      1
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "dark": {
+    "color": "#15202c",
+    "uv": [
+      9,
+      1
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "steel": {
+    "color": "#75899a",
+    "uv": [
+      17,
+      1
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "silver": {
+    "color": "#c4d6db",
+    "uv": [
+      25,
+      1
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "white": {
+    "color": "#eaf2ee",
+    "uv": [
+      33,
+      1
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "cream": {
+    "color": "#fff2c9",
+    "uv": [
+      41,
+      1
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "gold": {
+    "color": "#e6ae3b",
+    "uv": [
+      49,
+      1
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "goldLight": {
+    "color": "#ffcf60",
+    "uv": [
+      57,
+      1
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "goldDark": {
+    "color": "#a66f27",
+    "uv": [
+      1,
+      9
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "warmGlow": {
+    "color": "#fff2a1",
+    "uv": [
+      9,
+      9
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": true
+  },
+  "cyan": {
+    "color": "#66dfe6",
+    "uv": [
+      17,
+      9
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "cyanGlow": {
+    "color": "#a1ffff",
+    "uv": [
+      25,
+      9
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": true
+  },
+  "teal": {
+    "color": "#287f90",
+    "uv": [
+      33,
+      9
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "navy": {
+    "color": "#314865",
+    "uv": [
+      41,
+      9
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "red": {
+    "color": "#b52840",
+    "uv": [
+      49,
+      9
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "redLight": {
+    "color": "#e84955",
+    "uv": [
+      57,
+      9
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "redDark": {
+    "color": "#6e1d35",
+    "uv": [
+      1,
+      17
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "horn": {
+    "color": "#ffccac",
+    "uv": [
+      9,
+      17
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "purple": {
+    "color": "#8a66c9",
+    "uv": [
+      17,
+      17
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "violetGlow": {
+    "color": "#c9a6ff",
+    "uv": [
+      25,
+      17
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": true
+  },
+  "leather": {
+    "color": "#684c44",
+    "uv": [
+      33,
+      17
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "copper": {
+    "color": "#b77851",
+    "uv": [
+      41,
+      17
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "blue": {
+    "color": "#719abc",
+    "uv": [
+      49,
+      17
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  },
+  "black": {
+    "color": "#101821",
+    "uv": [
+      57,
+      17
+    ],
+    "uv_size": [
+      6,
+      6
+    ],
+    "emissive": false
+  }
+}

@@ -64,7 +64,7 @@ function validateParticles(file: unknown) {
   const sphere = c['minecraft:emitter_shape_sphere']
   const billboard = c['minecraft:particle_appearance_billboard']
   if (!object(rate) || typeof rate.spawn_rate !== 'number' || rate.spawn_rate <= 0 || rate.spawn_rate > 64 || !Number.isInteger(rate.max_particles) || rate.max_particles < 1 || rate.max_particles > 128) invalid('Use a steady emitter with up to 64 particles/s and 128 live particles')
-  if (!object(sphere) || typeof sphere.radius !== 'number' || sphere.radius < 0 || sphere.radius > 4 || !vector(sphere.offset) || !vector(sphere.direction)) invalid('Use a sphere emitter within four blocks')
+  if (!object(sphere) || typeof sphere.radius !== 'number' || sphere.radius < 0 || sphere.radius > 4 || !vector(sphere.offset) || (sphere.direction !== undefined && sphere.direction !== 'inwards' && sphere.direction !== 'outwards' && !vector(sphere.direction)) || (sphere.surface_only !== undefined && typeof sphere.surface_only !== 'boolean')) invalid('Use a sphere emitter within four blocks with a vector, inward or outward direction')
   if (!object(billboard) || !Array.isArray(billboard.size) || billboard.size.length !== 2) invalid('Use billboard particles with two size expressions')
   if (!object(c['minecraft:particle_lifetime_expression']) || c['minecraft:particle_lifetime_expression'].max_lifetime === undefined) invalid('Particle lifetime is required')
   if (!object(c['minecraft:particle_appearance_tinting']) || !Array.isArray(c['minecraft:particle_appearance_tinting'].color) || c['minecraft:particle_appearance_tinting'].color.length !== 4) invalid('Particle color needs four expressions')

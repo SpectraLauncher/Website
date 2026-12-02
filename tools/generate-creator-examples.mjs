@@ -1,0 +1,272 @@
+import { createHash } from 'node:crypto'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { resolve, dirname } from 'node:path'
+import sharp from 'sharp'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const output = resolve(root, 'creator-examples/blockbench')
+const round = value => Math.round(value * 10000) / 10000
+const vec = values => values.map(round)
+const uuid = name => { const h = createHash('sha256').update('spectra-examples-v1:' + name).digest('hex'); return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}` }
+const sides = ['north', 'east', 'south', 'west', 'up', 'down']
+const palette = {
+  graphite: '#263440', dark: '#15202c', steel: '#75899a', silver: '#c4d6db', white: '#eaf2ee', cream: '#fff2c9',
+  gold: '#e6ae3b', goldLight: '#ffcf60', goldDark: '#a66f27', warmGlow: '#fff2a1', cyan: '#66dfe6', cyanGlow: '#a1ffff',
+  teal: '#287f90', navy: '#314865', red: '#b52840', redLight: '#e84955', redDark: '#6e1d35', horn: '#ffccac',
+  purple: '#8a66c9', violetGlow: '#c9a6ff', leather: '#684c44', copper: '#b77851', blue: '#719abc', black: '#101821',
+}
+const glowing = new Set(['warmGlow', 'cyanGlow', 'violetGlow'])
+const colorNames = Object.keys(palette)
+const glyphs = [
+  ['11100','00100','11110','10000','10111'], ['00100','10101','11111','00100','01110'],
+  ['11011','01010','01110','01000','11100'], ['10001','11101','00100','10111','10001'],
+  ['01110','01000','11011','00010','11110'], ['10100','00111','11100','00101','10111'],
+  ['11110','00010','01110','01000','11011'], ['01001','11011','01100','00110','11010'],
+  ['11100','10110','00101','11101','00111'], ['10010','11010','01111','01000','11101'],
+  ['00111','10100','11110','00010','11011'], ['11001','01011','11100','10011','10101'],
+  ['10110','11100','00101','01111','11000'], ['01010','11001','01111','00100','11110'],
+  ['11101','10001','10111','00100','11011'], ['10111','00100','11101','01001','01110'],
+]
+const rgba = hex => [...hex.match(/\w\w/g).map(value => parseInt(value, 16)), 255]
+const atlas = Buffer.alloc(128 * 128 * 4), emissive = Buffer.alloc(atlas.length)
+const pixel = (buffer, x, y, color) => { if (x >= 0 && x < 128 && y >= 0 && y < 128) buffer.set(color, (y * 128 + x) * 4) }
+for (const [index, name] of colorNames.entries()) {
+  const color = rgba(palette[name]), left = index % 8 * 8, top = Math.floor(index / 8) * 8
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const shade = ((x * 7 + y * 3 + index) % 11 - 5) / 220
+    const painted = color.map((value, i) => i === 3 ? value : Math.min(255, Math.round(value * (1 + shade))))
+    pixel(atlas, left + x, top + y, painted)
+    if (glowing.has(name)) pixel(emissive, left + x, top + y, painted)
+  }
+}
+for (const [index, glyph] of glyphs.entries()) for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (glyph[y][x] === '1') {
+  const px = index % 8 * 8 + x + 1, py = 64 + Math.floor(index / 8) * 8 + y + 1
+  pixel(atlas, px, py, [218, 246, 255, 255]); pixel(emissive, px, py, [218, 246, 255, 255])
+}
+const skin = await sharp(resolve(root, 'public/skins/makotopd-c99628852983.png')).ensureAlpha().raw().toBuffer()
+for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) pixel(atlas, x + 64, y, skin.subarray((y * 64 + x) * 4, (y * 64 + x) * 4 + 4))
+const png = data => sharp(data, { raw: { width: 128, height: 128, channels: 4 } }).png().toBuffer()
+const atlasPng = await png(atlas), emissivePng = await png(emissive)
+const colorUv = name => { const i = colorNames.indexOf(name); if (i < 0) throw new Error('Unknown palette color ' + name); return { uv: [i % 8 * 8 + 1, Math.floor(i / 8) * 8 + 1], uv_size: [6, 6] } }
+const faces = name => Object.fromEntries(sides.map(side => [side, colorUv(name)]))
+const glyphUv = index => ({ uv: [index % 8 * 8, 64 + Math.floor(index / 8) * 8], uv_size: [8, 8] })
+
+class Model {
+  constructor(id, title, category, slot, attachment, length = 4) { Object.assign(this, { id, title, category, slot, attachment, length, bones: [], tracks: {} }) }
+  bone(name, parent, pivot = [0, 24, 0], rotation = [0, 0, 0]) { const bone = { name, ...(parent ? { parent } : {}), pivot: vec(pivot), ...(rotation.some(Boolean) ? { rotation: vec(rotation) } : {}), cubes: [] }; this.bones.push(bone); return bone }
+  cube(bone, name, origin, size, color, options = {}) { bone.cubes.push({ name, origin: vec(origin), size: vec(size), uv: faces(color), ...options }); return bone.cubes.at(-1) }
+  glyph(bone, index, center, size = 1.8) { bone.cubes.push({ name: 'rune_' + (index + 1), origin: vec([center[0] - size / 2, center[1] - size / 2, center[2] - .015]), size: [size, size, .03], uv: { north: glyphUv(index % 16), south: glyphUv(index % 16) } }) }
+  animate(bone, channel, points) { const track = this.tracks[bone.name] ??= {}; track[channel] = Object.fromEntries(points.map(([time, value]) => [String(round(time)), vec(value)])) }
+  animation() { return { format_version: '1.8.0', animations: { [`animation.spectra.${this.id}.idle`]: { loop: true, animation_length: this.length, bones: this.tracks } } } }
+  geometry() { return { format_version: '1.12.0', 'minecraft:geometry': [{ description: { identifier: `geometry.spectra.${this.id}`, texture_width: 128, texture_height: 128, visible_bounds_width: 6, visible_bounds_height: 5, visible_bounds_offset: [0, 1.25, 0] }, bones: this.bones }] } }
+}
+
+function minerHelmet() {
+  const m = new Model('miner_helmet', 'Miner helmet', 'head', 'head', 'head')
+  const head = m.bone('head', null), shell = m.bone('helmet_shell', head.name)
+  m.cube(shell, 'reinforced_brim', [-5, 30.9, -5.2], [10, .7, 10.1], 'goldDark')
+  m.cube(shell, 'yellow_shell', [-4.6, 31.6, -4.6], [9.2, 3.2, 9.2], 'gold')
+  m.cube(shell, 'rounded_top_step', [-3.6, 34.8, -3.8], [7.2, .65, 7.6], 'goldLight')
+  m.cube(shell, 'centre_ridge', [-.65, 35.1, -3.9], [1.3, .7, 7.8], 'goldLight')
+  for (const sign of [-1, 1]) {
+    m.cube(shell, 'side_rail_' + sign, [sign < 0 ? -4.9 : 4.5, 32.3, -3.1], [.4, .55, 6.2], 'goldDark')
+    for (const z of [-3.6, 2.8]) m.cube(shell, 'rivet_' + sign + '_' + z, [sign < 0 ? -4.98 : 4.7, 31.3, z], [.28, .3, .3], 'silver')
+  }
+  const lamp = m.bone('headlamp', shell.name, [0, 33.2, -4.9])
+  m.cube(lamp, 'lamp_housing', [-1.65, 31.95, -5.8], [3.3, 2.6, 1.1], 'graphite')
+  m.cube(lamp, 'lamp_metal_rim', [-1.32, 32.18, -6.08], [2.64, 2.14, .3], 'silver')
+  m.cube(lamp, 'emissive_lens', [-1, 32.4, -6.25], [2, 1.7, .22], 'warmGlow')
+  m.cube(lamp, 'lens_highlight', [-.7, 33.35, -6.28], [.55, .4, .05], 'white')
+  m.animate(lamp, 'scale', [[0, [1, 1, 1]], [2, [1.035, 1.035, 1]], [4, [1, 1, 1]]])
+  return m
+}
+function devilHorns() {
+  const m = new Model('devil_horns', 'Devil horns', 'head', 'head', 'head')
+  const rootBone = m.bone('head', null)
+  m.cube(rootBone, 'thin_headband', [-4.35, 31.3, -4.35], [8.7, .5, 8.7], 'dark')
+  for (const sign of [-1, 1]) {
+    const side = sign < 0 ? 'right' : 'left'
+    const horn = m.bone(side + '_horn', rootBone.name, [sign * 3.5, 31.4, 0], [0, 0, -sign * 13])
+    m.cube(horn, side + '_socket', [sign * 3.5 - 1.35, 31.4, -1.35], [2.7, .65, 2.7], 'redDark')
+    m.cube(horn, side + '_base', [sign * 3.5 - 1.05, 32, -1.05], [2.1, 3.3, 2.1], 'red')
+    const mid = m.bone(side + '_curve', horn.name, [sign * 3.5, 35, 0], [0, 0, sign * 27])
+    m.cube(mid, side + '_middle', [sign * 3.5 - .8, 34.9, -.8], [1.6, 2.8, 1.6], 'redLight')
+    const tip = m.bone(side + '_tip', mid.name, [sign * 3.5, 37.4, 0], [0, 0, sign * 24])
+    m.cube(tip, side + '_tip_base', [sign * 3.5 - .5, 37.3, -.5], [1, 1.8, 1], 'red')
+    m.cube(tip, side + '_point', [sign * 3.5 - .22, 39, -.22], [.44, 1.1, .44], 'horn')
+    m.animate(horn, 'rotation', [[0, [0, 0, 0]], [2, [0, 0, sign * 2]], [4, [0, 0, 0]]])
+  }
+  return m
+}
+function katana() {
+  const m = new Model('back_katana', 'Back katana', 'back', 'back', 'body')
+  const body = m.bone('body', null), mount = m.bone('back_harness', body.name)
+  m.cube(mount, 'harness_plate', [-2.4, 17.5, 2.35], [4.8, 5.2, .6], 'leather')
+  for (const y of [18.1, 21.1]) m.cube(mount, 'gold_mount_' + y, [-2.8, y, 2.7], [5.6, .7, .6], 'goldDark')
+  const sword = m.bone('katana', body.name, [0, 20, 4], [0, 0, -34])
+  m.cube(sword, 'scabbard', [-.85, 7, 3.2], [1.7, 20, 1.6], 'navy')
+  m.cube(sword, 'scabbard_edge', [-.88, 8, 4.77], [1.76, 17.9, .18], 'teal')
+  m.cube(sword, 'scabbard_tip', [-1, 6.65, 3.05], [2, 1.2, 1.9], 'goldDark')
+  m.cube(sword, 'scabbard_collar', [-1.05, 25.9, 3], [2.1, 1.1, 2], 'gold')
+  m.cube(sword, 'blade_collar', [-.5, 27, 3.5], [1, .9, 1], 'silver')
+  m.cube(sword, 'tsuba_guard', [-2.2, 27.8, 2.5], [4.4, .55, 3], 'goldLight')
+  m.cube(sword, 'handle_core', [-.75, 28.35, 3.3], [1.5, 6.4, 1.4], 'dark')
+  for (let i = 0; i < 6; i++) m.cube(sword, 'handle_wrap_' + (i + 1), [-.82, 28.5 + i * .98, 3.23], [1.64, .4, 1.54], 'teal')
+  m.cube(sword, 'pommel', [-.88, 34.7, 3.18], [1.76, .6, 1.64], 'gold')
+  m.animate(sword, 'rotation', [[0, [0, 0, 0]], [2, [0, 0, 1.2]], [4, [0, 0, 0]]])
+  return m
+}
+function wings() {
+  const m = new Model('skyfeather_wings', 'Skyfeather wings', 'back', 'back', 'body')
+  const body = m.bone('body', null)
+  m.cube(body, 'back_mount', [-2, 18.5, 2.3], [4, 5, 1.4], 'graphite')
+  m.cube(body, 'mount_crystal', [-.7, 20.1, 3.7], [1.4, 1.8, .45], 'cyanGlow')
+  for (const sign of [-1, 1]) {
+    const side = sign < 0 ? 'right' : 'left', wing = m.bone(side + '_wing', body.name, [sign * 1.8, 22, 3.5], [0, -sign * 12, 0])
+    m.cube(wing, 'hinge_' + side, [sign * 1.8 - .9, 21.2, 2.8], [1.8, 1.8, 1.8], 'gold')
+    const spine = m.bone(side + '_spine', wing.name, [sign * 2, 22.4, 3.5], [0, 0, -sign * 16])
+    m.cube(spine, 'swept_spine_' + side, [sign < 0 ? -16.8 : 2, 22.1, 3.1], [14.8, .95, 1.1], 'navy')
+    for (let i = 0; i < 7; i++) {
+      const x = sign * (3.4 + i * 1.9), length = 6.8 + Math.sin((i + 1) / 8 * Math.PI) * 5
+      const feather = m.bone(side + '_feather_' + (i + 1), spine.name, [x, 22.3, 3.5], [0, 0, -sign * (12 + i * 3)])
+      m.cube(feather, 'feather_' + side + '_' + i, [x - 1, 22.3 - length, 3], [2, length, .85], i % 2 ? 'silver' : 'white')
+      m.cube(feather, 'cyan_tip_' + side + '_' + i, [x - .77, 21.35 - length, 2.95], [1.54, 2.4, .95], i % 3 ? 'cyan' : 'cyanGlow')
+    }
+    m.animate(wing, 'rotation', [[0, [0, sign * 5, sign * 2]], [1, [0, -sign * 8, -sign * 3]], [2, [0, sign * 5, sign * 2]], [3, [0, -sign * 8, -sign * 3]], [4, [0, sign * 5, sign * 2]]])
+  }
+  return m
+}
+function cuff(m, arm, width, enchanted = false) {
+  const center = -4 - width / 2, left = -4 - width - .4, right = -3.6
+  const band = m.bone(enchanted ? 'rune_cuff' : 'bracelet_band', arm.name, [center, 14.5, 0])
+  m.cube(band, 'outer_edge', [left, 13.4, -2.4], [.45, 2.2, 4.8], enchanted ? 'graphite' : 'gold')
+  m.cube(band, 'inner_edge', [right - .45, 13.4, -2.4], [.45, 2.2, 4.8], enchanted ? 'graphite' : 'gold')
+  for (const z of [-2.4, 1.95]) m.cube(band, 'wrist_band_' + z, [left + .45, 13.4, z], [right - left - .9, 2.2, .45], enchanted ? 'graphite' : 'gold')
+  m.cube(band, 'gem_frame', [center - .95, 13.45, -2.75], [1.9, 2.1, .45], 'goldDark')
+  m.cube(band, 'gem', [center - .6, 13.8, -2.98], [1.2, 1.4, .3], enchanted ? 'violetGlow' : 'cyanGlow')
+  return band
+}
+function bracelet(width = 3) {
+  const m = new Model('crystal_bracelet', 'Crystal bracelet', 'arms', null, 'right_arm')
+  const arm = m.bone('right_arm', null, [-5, 22, 0]); cuff(m, arm, width)
+  return m
+}
+function runeMotion(m, bone, phase, sample, segments = 32) {
+  const position = [], rotation = [], scale = []
+  for (let i = 0; i <= segments; i++) {
+    const time = i / segments * m.length, p = (i / segments + phase) % 1
+    const value = sample(p)
+    position.push([time, value.position]); rotation.push([time, value.rotation || [0, 0, 0]])
+    const s = p < .82 ? Math.sin(Math.PI * Math.min(1, p / .82)) ** .65 : 0
+    scale.push([time, [s, s, s]])
+  }
+  m.animate(bone, 'position', position); m.animate(bone, 'rotation', rotation); m.animate(bone, 'scale', scale)
+}
+function enchantedArm(width = 3) {
+  const m = new Model('enchanted_arm', 'Enchanted arm', 'arms', null, 'right_arm')
+  const arm = m.bone('right_arm', null, [-5, 22, 0]); cuff(m, arm, width, true)
+  const center = -4 - width / 2
+  for (let i = 0; i < 12; i++) {
+    const bone = m.bone('rune_' + String(i + 1).padStart(2, '0'), arm.name, [center, 18, 0])
+    m.glyph(bone, i, [center, 18, 0], 2.4)
+    runeMotion(m, bone, i / 12, p => { const angle = p * Math.PI * 3 + i * .7, radius = 4.4 - Math.min(1, p / .82); return { position: [Math.cos(angle) * radius, -4 + p * 11, Math.sin(angle) * radius], rotation: [0, -angle * 180 / Math.PI + 90, Math.sin(angle) * 12] } })
+  }
+  return m
+}
+function enchant(id, intense = false) {
+  const m = new Model(id, intense ? 'Arcane convergence' : 'Enchant pull', 'particles', 'particles', 'body', intense ? 3 : 4)
+  const body = m.bone('body', null)
+  const count = intense ? 24 : 16, radius = intense ? 28 : 20
+  for (let i = 0; i < count; i++) {
+    const bone = m.bone('rune_' + String(i + 1).padStart(2, '0'), body.name, [0, 17, 0])
+    m.glyph(bone, i, [0, 17, 0], intense ? 2.4 : 1.8)
+    const a = i / count * Math.PI * 2, vertical = Math.sin(i * 2.39996) * .65
+    runeMotion(m, bone, i / count, p => {
+      const k = Math.min(1, p / .82), r = radius * (1 - k) + 2.4
+      return { position: [Math.cos(a) * r, vertical * r, Math.sin(a) * r], rotation: [0, -a * 180 / Math.PI + 90, intense ? Math.sin(p * Math.PI * 2) * 20 : 0] }
+    })
+  }
+  return m
+}
+
+function boxUv([u, v], [w, h, d]) { return { north: { uv: [u + d, v + d], uv_size: [w, h] }, east: { uv: [u, v + d], uv_size: [d, h] }, south: { uv: [u + d + w + d, v + d], uv_size: [w, h] }, west: { uv: [u + d + w, v + d], uv_size: [d, h] }, up: { uv: [u + d, v], uv_size: [w, d] }, down: { uv: [u + d + w, v + d], uv_size: [w, -d] } } }
+function reference(width) {
+  const ref = { name: 'ref_MakotoPD_DO_NOT_EXPORT', pivot: [0, 24, 0], cubes: [] }
+  for (const [name, origin, size, uv] of [
+    ['head', [-4, 24, -4], [8, 8, 8], [0, 0]], ['body', [-4, 12, -2], [8, 12, 4], [16, 16]],
+    ['right_arm', [-4 - width, 12, -2], [width, 12, 4], [40, 16]], ['left_arm', [4, 12, -2], [width, 12, 4], [32, 48]],
+    ['right_leg', [-4, 0, -2], [4, 12, 4], [0, 16]], ['left_leg', [0, 0, -2], [4, 12, 4], [16, 48]],
+  ]) { const mapped = boxUv(uv, size); for (const face of Object.values(mapped)) face.uv[0] += 64; ref.cubes.push({ name: 'ref_' + name, origin, size, uv: mapped }) }
+  return ref
+}
+function project(m, width = 3) {
+  const all = [...m.bones, reference(width)], byName = new Map(), elements = []
+  const mirror = ([x, y, z]) => [-x, y, z], rotation = ([x, y, z]) => [-x, -y, z]
+  for (const bone of all) {
+    const isRef = bone.name.startsWith('ref_'), group = { name: bone.name, uuid: uuid(m.id + width + bone.name), origin: mirror(bone.pivot), rotation: rotation(bone.rotation || [0, 0, 0]), export: !isRef, visibility: true, isOpen: !isRef, children: [] }
+    byName.set(bone.name, group)
+    for (const [index, cube] of bone.cubes.entries()) {
+      const id = uuid(m.id + width + bone.name + ':' + index), [x, y, z] = cube.origin, [w, h, d] = cube.size
+      const f = Object.fromEntries(sides.map(side => { const face = cube.uv[side]; let uv = face ? [...face.uv, face.uv[0] + face.uv_size[0], face.uv[1] + face.uv_size[1]] : [0, 0, 0, 0]; if (side === 'up' || side === 'down') uv = [uv[2], uv[3], uv[0], uv[1]]; return [side, { uv, texture: face ? 0 : null }] }))
+      elements.push({ type: 'cube', name: cube.name, uuid: id, from: [-x - w, y, z], to: [-x, y + h, z + d], origin: mirror(cube.pivot || bone.pivot), rotation: rotation(cube.rotation || [0, 0, 0]), box_uv: false, autouv: 0, color: isRef ? 0 : 4, export: !isRef, visibility: true, faces: f })
+      group.children.push(id)
+    }
+  }
+  const outliner = []
+  for (const bone of all) { const group = byName.get(bone.name); if (bone.parent) byName.get(bone.parent).children.push(group); else outliner.push(group) }
+  const animators = {}
+  for (const [name, channels] of Object.entries(m.tracks)) {
+    const keyframes = []
+    for (const [channel, times] of Object.entries(channels)) for (const [time, value] of Object.entries(times)) keyframes.push({ channel, data_points: [{ x: String(value[0]), y: String(value[1]), z: String(value[2]) }], time: Number(time), interpolation: 'linear', uuid: uuid(m.id + width + name + channel + time) })
+    animators[byName.get(name).uuid] = { name, type: 'bone', keyframes }
+  }
+  return { meta: { format_version: '4.10', model_format: 'bedrock', box_uv: false }, name: m.title, model_identifier: 'spectra.' + m.id, visible_box: [6, 5, 1.25], resolution: { width: 128, height: 128 }, elements, outliner, textures: [{ name: 'texture.png', uuid: uuid('atlas'), id: '0', mode: 'bitmap', source: 'data:image/png;base64,' + atlasPng.toString('base64'), internal: true, width: 128, height: 128, uv_width: 128, uv_height: 128, visible: true, saved: true }], animations: Object.keys(animators).length ? [{ uuid: uuid(m.id + width + 'idle'), name: `animation.spectra.${m.id}.idle`, loop: 'loop', override: false, length: m.length, snapping: 24, animators }] : [] }
+}
+function emitter(id, intense) {
+  return { format_version: '1.10.0', particle_effect: { description: { identifier: 'spectra:' + id, basic_render_parameters: { material: 'particles_blend', texture: 'particle' } }, components: {
+    'minecraft:emitter_local_space': { position: true, rotation: true },
+    'minecraft:emitter_lifetime_looping': { active_time: 4, sleep_time: 0 },
+    'minecraft:emitter_rate_steady': { spawn_rate: intense ? 32 : 20, max_particles: 64 },
+    'minecraft:emitter_shape_sphere': { offset: [0, intense ? 1.25 : 1.05, 0], radius: intense ? 1.75 : 1.25, surface_only: true, direction: 'inwards' },
+    'minecraft:particle_lifetime_expression': { max_lifetime: intense ? 1.05 : 1.1 },
+    'minecraft:particle_initial_speed': intense ? 1.55 : 1,
+    'minecraft:particle_motion_dynamic': { linear_acceleration: [0, 0, 0], linear_drag_coefficient: 0 },
+    'minecraft:particle_initial_spin': { rotation: 'variable.particle_random_4 * 70 - 35', rotation_rate: intense ? 18 : 0 },
+    'minecraft:particle_appearance_billboard': { size: [intense ? '0.105 * math.sin(180 * variable.particle_age / variable.particle_lifetime)' : '0.075 * math.sin(180 * variable.particle_age / variable.particle_lifetime)', intense ? '0.105 * math.sin(180 * variable.particle_age / variable.particle_lifetime)' : '0.075 * math.sin(180 * variable.particle_age / variable.particle_lifetime)'], facing_camera_mode: 'rotate_xyz', uv: { texture_width: 16, texture_height: 16, uv: [0, 0], uv_size: [16, 16] } },
+    'minecraft:particle_appearance_tinting': { color: intense ? [.6, .82, 1, 'math.sin(180 * variable.particle_age / variable.particle_lifetime)'] : [1, 1, .92, 'math.sin(180 * variable.particle_age / variable.particle_lifetime)'] },
+  } } }
+}
+async function writeJson(path, data) { await writeFile(path, JSON.stringify(data, null, 2) + '\n') }
+const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true)]
+const manifest = { version: 1, defaultPlayer: 'MakotoPD', textureSize: [128, 128], models: [] }
+await mkdir(output, { recursive: true })
+for (const m of models) {
+  const directory = resolve(output, m.id), exportDirectory = resolve(directory, 'export')
+  await mkdir(exportDirectory, { recursive: true })
+  await writeJson(resolve(directory, m.id + '.bbmodel'), project(m))
+  await writeJson(resolve(exportDirectory, 'geometry.json'), m.geometry())
+  await writeJson(resolve(exportDirectory, 'animations.json'), m.animation())
+  await writeFile(resolve(exportDirectory, 'texture.png'), atlasPng)
+  await writeFile(resolve(exportDirectory, 'emissive.png'), emissivePng)
+  const variants = []
+  if (m.category === 'arms') {
+    const classic = m.id === 'crystal_bracelet' ? bracelet(4) : enchantedArm(4)
+    const variant = resolve(directory, 'classic'); await mkdir(variant, { recursive: true })
+    await writeJson(resolve(variant, m.id + '-classic.bbmodel'), project(classic, 4))
+    await writeJson(resolve(variant, 'geometry.json'), classic.geometry())
+    variants.push('classic')
+  }
+  if (m.category === 'particles') {
+    const native = resolve(directory, 'particle'); await mkdir(native, { recursive: true })
+    await writeJson(resolve(native, 'particle.json'), emitter(m.id, m.id === 'arcane_convergence'))
+    const data = Buffer.alloc(16 * 16 * 4), glyph = glyphs[m.id === 'enchant_pull' ? 0 : 3]
+    for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (glyph[y][x] === '1') for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) data.set([255, 255, 255, 255], ((y * 2 + 3 + dy) * 16 + x * 2 + 3 + dx) * 4)
+    await writeFile(resolve(native, 'particle.png'), await sharp(data, { raw: { width: 16, height: 16, channels: 4 } }).png().toBuffer())
+  }
+  const entry = { id: m.id, title: m.title, category: m.category, websiteSlot: m.slot, attachment: m.attachment, cubes: m.bones.reduce((n, b) => n + b.cubes.length, 0), bones: m.bones.length, animationLength: m.length, variants, ...(m.category === 'particles' ? { note: 'The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export.' } : {}) }
+  manifest.models.push(entry)
+}
+await writeJson(resolve(output, 'manifest.json'), manifest)
+await writeFile(resolve(output, 'palette.json'), JSON.stringify(Object.fromEntries(colorNames.map(name => [name, { color: palette[name], ...colorUv(name), emissive: glowing.has(name) }])), null, 2) + '\n')
+console.log(`Created ${models.length} editable projects plus two Classic-arm variants in ${output}`)

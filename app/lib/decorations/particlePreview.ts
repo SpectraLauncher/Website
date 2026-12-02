@@ -1,6 +1,7 @@
 import type { Object3D, Sprite, Texture, Vector3 } from 'three'
 import { compileMolang, type MolangContext } from './molang'
 import type { WornCosmetic } from './cosmeticModel'
+import { sphereParticleSpawn } from './particleSpawn'
 
 /* The wardrobe previews the bundled sphere emitters; the game's parser owns authoring support. */
 export async function loadParticlePreview(id: string, definitionUrl = `/api/catalog/decorations/assets/${id}/particle.json`, custom = false) {
@@ -75,16 +76,13 @@ export async function wearParticlePreview({ textureUrl, file }: Preview, skin: O
         if (age >= variables.particle_lifetime) continue
         keep.add(birth)
         if (!particle) {
-          const azimuth = random(birth * 7 + 5) * Math.PI * 2
-          const y = random(birth * 7 + 6) * 2 - 1
-          const radius = sphere.radius * Math.cbrt(random(birth * 7 + 7))
-          const circle = Math.sqrt(1 - y * y) * radius
+          const spawn = sphereParticleSpawn(sphere, [random(birth * 7 + 5), random(birth * 7 + 6), random(birth * 7 + 7)])
           const origin = new three.Vector3(
-            (sphere.offset[0] + Math.cos(azimuth) * circle) * 16,
-            (sphere.offset[1] + y * radius) * 16 - 24,
-            (sphere.offset[2] + Math.sin(azimuth) * circle) * 16,
+            spawn.position[0] * 16,
+            spawn.position[1] * 16 - 24,
+            spawn.position[2] * 16,
           )
-          const direction = new three.Vector3(...sphere.direction as [number, number, number]).normalize()
+          const direction = new three.Vector3(...spawn.direction)
           if (!local) { origin.applyMatrix4(skin.matrixWorld); direction.applyQuaternion(orientation) }
           const material = new three.SpriteMaterial({ map: texture, transparent: true, depthWrite: false })
           material.toneMapped = false

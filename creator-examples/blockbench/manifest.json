@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "defaultPlayer": "MakotoPD",
+  "textureSize": [
+    128,
+    128
+  ],
+  "models": [
+    {
+      "id": "miner_helmet",
+      "title": "Miner helmet",
+      "category": "head",
+      "websiteSlot": "head",
+      "attachment": "head",
+      "cubes": 14,
+      "bones": 3,
+      "animationLength": 4,
+      "variants": []
+    },
+    {
+      "id": "devil_horns",
+      "title": "Devil horns",
+      "category": "head",
+      "websiteSlot": "head",
+      "attachment": "head",
+      "cubes": 11,
+      "bones": 7,
+      "animationLength": 4,
+      "variants": []
+    },
+    {
+      "id": "back_katana",
+      "title": "Back katana",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 17,
+      "bones": 3,
+      "animationLength": 4,
+      "variants": []
+    },
+    {
+      "id": "skyfeather_wings",
+      "title": "Skyfeather wings",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 34,
+      "bones": 19,
+      "animationLength": 4,
+      "variants": []
+    },
+    {
+      "id": "crystal_bracelet",
+      "title": "Crystal bracelet",
+      "category": "arms",
+      "websiteSlot": null,
+      "attachment": "right_arm",
+      "cubes": 6,
+      "bones": 2,
+      "animationLength": 4,
+      "variants": [
+        "classic"
+      ]
+    },
+    {
+      "id": "enchanted_arm",
+      "title": "Enchanted arm",
+      "category": "arms",
+      "websiteSlot": null,
+      "attachment": "right_arm",
+      "cubes": 18,
+      "bones": 14,
+      "animationLength": 4,
+      "variants": [
+        "classic"
+      ]
+    },
+    {
+      "id": "enchant_pull",
+      "title": "Enchant pull",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "body",
+      "cubes": 16,
+      "bones": 17,
+      "animationLength": 4,
+      "variants": [],
+      "note": "The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export."
+    },
+    {
+      "id": "arcane_convergence",
+      "title": "Arcane convergence",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "body",
+      "cubes": 24,
+      "bones": 25,
+      "animationLength": 3,
+      "variants": [],
+      "note": "The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export."
+    }
+  ]
+}

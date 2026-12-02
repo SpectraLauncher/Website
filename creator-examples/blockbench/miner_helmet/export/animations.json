@@ -1,0 +1,30 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.spectra.miner_helmet.idle": {
+      "loop": true,
+      "animation_length": 4,
+      "bones": {
+        "headlamp": {
+          "scale": {
+            "0": [
+              1,
+              1,
+              1
+            ],
+            "2": [
+              1.035,
+              1.035,
+              1
+            ],
+            "4": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    }
+  }
+}

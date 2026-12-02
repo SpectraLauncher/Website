@@ -4,6 +4,7 @@ import { cameraFor, poseById, posedParts, type Pose, type PoseVec } from '../../
 import { parseAnimation, parseGeometry, PART_PIVOT, poseBone, type BedrockBone } from './bedrock'
 import { compileMolang, type MolangContext } from './molang'
 import type { SkinModel } from '../../utils/mc/skin'
+import { sphereParticleSpawn } from './particleSpawn'
 
 export interface CatalogRenderSource {
   slot: string
@@ -92,10 +93,9 @@ function particleFaces(source: CatalogRenderSource, pose: Pose): RenderFace[] {
     const context: MolangContext = { animTime: time, lifeTime: time, distanceMoved: 0, moveSpeed: 0, variables }
     variables.particle_lifetime = Math.min(10, Math.max(0.05, lifetime(context)))
     if (age >= variables.particle_lifetime) continue
-    const angle = random(birth * 7 + 5) * Math.PI * 2, y = random(birth * 7 + 6) * 2 - 1
-    const radius = sphere.radius * Math.cbrt(random(birth * 7 + 7)), circle = Math.sqrt(1 - y * y) * radius
-    const center = new Vector3((sphere.offset[0] + Math.cos(angle) * circle) * 16, (sphere.offset[1] + y * radius) * 16, (sphere.offset[2] + Math.sin(angle) * circle) * 16)
-    center.addScaledVector(new Vector3(...sphere.direction as PoseVec).normalize(), components['minecraft:particle_initial_speed'] * age * 16)
+    const spawn = sphereParticleSpawn(sphere, [random(birth * 7 + 5), random(birth * 7 + 6), random(birth * 7 + 7)])
+    const center = new Vector3(...spawn.position).multiplyScalar(16)
+    center.addScaledVector(new Vector3(...spawn.direction), components['minecraft:particle_initial_speed'] * age * 16)
     center.addScaledVector(new Vector3(...components['minecraft:particle_motion_dynamic'].linear_acceleration as PoseVec), age * age * 8)
     if (!local) center.x -= age * 12
     const spin = (rotation(context) + rotationRate(context) * age) * Math.PI / 180

@@ -1,0 +1,766 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.spectra.enchant_pull",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "rune_01",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_1",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_02",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_2",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    8,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    8,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_03",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_3",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    16,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    16,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_04",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_4",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    24,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    24,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_05",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_5",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_06",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_6",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    40,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    40,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_07",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_7",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    48,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    48,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_08",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_8",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    56,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    56,
+                    64
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_09",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_9",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_10",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_10",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    8,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    8,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_11",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_11",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    16,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    16,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_12",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_12",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    24,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    24,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_13",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_13",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_14",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_14",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    40,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    40,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_15",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_15",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    48,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    48,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rune_16",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rune_16",
+              "origin": [
+                -0.9,
+                16.1,
+                -0.015
+              ],
+              "size": [
+                1.8,
+                1.8,
+                0.03
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    56,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    56,
+                    72
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

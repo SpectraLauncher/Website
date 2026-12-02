@@ -20,6 +20,11 @@ Use Blockbench's **Bedrock Model** format. Export these files together:
 - Optional `emissive.png`: same dimensions as the base texture. Transparent areas
   stay unlit; visible pixels add emissive color.
 
+Eight editable examples, Slim/Classic arm variants, preview images and a Polish
+authoring guide are available in [creator-examples/blockbench](creator-examples/blockbench/START-TUTAJ.md).
+The arm examples demonstrate the existing `right_arm` attachment; a dedicated
+Arms category and distribution of these new items are not part of this pack.
+
 Bones named `head`, `body`, `rightArm`, `leftArm`, `rightLeg` and `leftLeg` follow
 the corresponding player part. Reference bones starting with `ref_` are excluded
 from the cosmetic mesh. Follow the shipped examples under
@@ -45,6 +50,9 @@ Start with the complete working examples in
 - Supported Molang expressions for age, lifetime and deterministic random values.
 - Local position enabled for an aura that follows the player; disabled for a
   trail that stays in the world as the player moves.
+- Sphere surface emission and `direction: "inwards"` for enchant glyphs travelling
+  toward the player; `"outwards"` and numeric direction vectors are also supported
+  in the website preview, catalog renderer and game.
 
 Choose **Particles** in the publisher. Do not mix model and particle files in one
 upload. A player can select one effect in the particle slot at a time.

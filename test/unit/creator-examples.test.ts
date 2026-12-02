@@ -1,0 +1,91 @@
+import { readFileSync, writeFileSync } from 'node:fs'
+import sharp from 'sharp'
+import { describe, expect, it } from 'vitest'
+import { validateDecorationBundle } from '../../server/utils/decoration-bundle'
+import { parseAnimation, parseGeometry, poseBone } from '../../app/lib/decorations/bedrock'
+import { catalogPose, decorationRenderFaces, renderCatalogDecoration, trimCatalogRender } from '../../app/lib/decorations/catalogRender'
+import type { Texture } from '../../app/utils/mc/skinRender'
+
+const root = 'creator-examples/blockbench'
+const manifest = JSON.parse(readFileSync(root + '/manifest.json', 'utf8'))
+const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
+async function texture(bytes: Buffer): Promise<Texture> {
+  const { data, info } = await sharp(bytes).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  return { data: new Uint8ClampedArray(data), width: info.width, height: info.height }
+}
+const png = (result: { data: Uint8ClampedArray, width: number, height: number }) => sharp(Buffer.from(result.data), { raw: { width: result.width, height: result.height, channels: 4 } }).png().toBuffer()
+
+describe('editable creator examples', () => {
+  it('includes two distinct examples for every requested attachment category', () => {
+    expect(manifest.models).toHaveLength(8)
+    for (const category of ['head', 'back', 'arms', 'particles']) expect(manifest.models.filter((model: any) => model.category === category)).toHaveLength(2)
+  })
+  for (const item of manifest.models) it(`validates the ${item.id} project, animation, textures and Spectra exports`, async () => {
+    const directory = root + '/' + item.id
+    const files: Record<string, any> = { 'geometry.json': json(directory + '/export/geometry.json'), 'animations.json': json(directory + '/export/animations.json'), 'texture.png': readFileSync(directory + '/export/texture.png').toString('base64'), 'emissive.png': readFileSync(directory + '/export/emissive.png').toString('base64') }
+    // Arms has no website slot yet; validate the mesh format independently of its future category.
+    await expect(validateDecorationBundle({ format: 1, slot: item.category === 'head' ? 'head' : 'back', files })).resolves.toHaveProperty('sha512')
+    const bones = files['geometry.json']['minecraft:geometry'][0].bones
+    expect(bones.every((bone: any) => !bone.name.startsWith('ref_'))).toBe(true)
+    expect(bones[0].name).toBe(item.attachment)
+    expect(bones.length).toBeLessThanOrEqual(64)
+    expect(item.cubes).toBeLessThanOrEqual(400)
+    const parsed = parseGeometry(files['geometry.json'])
+    expect(parsed.flatMap(bone => bone.positions).every(Number.isFinite)).toBe(true)
+    const animation = parseAnimation(files['animations.json'], 'idle')!
+    for (const name of animation.bones.keys()) {
+      expect(bones.some((bone: any) => bone.name === name)).toBe(true)
+      for (const time of [0, .35, 1.15, item.animationLength - .01]) {
+        const pose = poseBone(animation, name, time)!
+        expect([...pose.position, ...pose.rotation, ...pose.scale].every(Number.isFinite)).toBe(true)
+      }
+    }
+    const project = json(directory + '/' + item.id + '.bbmodel')
+    const groups: any[] = []
+    const visit = (nodes: any[]) => nodes.forEach(node => { if (typeof node !== 'string') { groups.push(node); visit(node.children) } })
+    visit(project.outliner)
+    expect(project.meta.model_format).toBe('bedrock')
+    expect(project.textures[0].source.startsWith('data:image/png;base64,')).toBe(true)
+    expect(project.elements.filter((element: any) => element.export !== false)).toHaveLength(item.cubes)
+    expect(project.elements.filter((element: any) => element.export === false)).toHaveLength(6)
+    expect(groups.find(group => group.name.startsWith('ref_')).export).toBe(false)
+    for (const a of project.animations) for (const id of Object.keys(a.animators)) expect(groups.some(group => group.uuid === id)).toBe(true)
+    if (item.category === 'arms') {
+      const classic = json(directory + '/classic/geometry.json')
+      expect(classic).not.toEqual(files['geometry.json'])
+      await expect(validateDecorationBundle({ format: 1, slot: 'back', files: { ...files, 'geometry.json': classic } })).resolves.toHaveProperty('sha512')
+    }
+    const textures = { 'texture.png': await texture(Buffer.from(files['texture.png'], 'base64')), 'emissive.png': await texture(Buffer.from(files['emissive.png'], 'base64')) }
+    const skin = await texture(readFileSync('public/skins/makotopd-c99628852983.png'))
+    const source = { slot: item.category, files, textures, model: 'slim' as const }
+    const geometryRender = trimCatalogRender(renderCatalogDecoration(skin, { ...source, slot: item.category === 'particles' ? 'effect-model' : item.category }, 512))
+    if (process.env.SPECTRA_EXAMPLE_PREVIEWS) writeFileSync(directory + '/blockbench-preview.png', await png(geometryRender))
+    let preview = geometryRender
+    if (item.category === 'particles') {
+      const particle = json(directory + '/particle/particle.json'), image = readFileSync(directory + '/particle/particle.png')
+      await expect(validateDecorationBundle({ format: 1, slot: 'particles', files: { 'particle.json': particle, 'particle.png': image.toString('base64') } })).resolves.toHaveProperty('sha512')
+      const emitter = { slot: 'particles', files: { 'particle.json': particle }, textures: { 'particle.png': await texture(image) }, model: 'slim' as const }
+      const faces = decorationRenderFaces(emitter, catalogPose('particles'))
+      expect(faces.length).toBeGreaterThan(10)
+      expect(faces.flatMap(face => face.corners.flat()).every(Number.isFinite)).toBe(true)
+      preview = trimCatalogRender(renderCatalogDecoration(skin, emitter, 512))
+    }
+    if (process.env.SPECTRA_EXAMPLE_PREVIEWS) {
+      writeFileSync(directory + '/preview.png', await png(preview))
+      if (item.category === 'arms' || item.category === 'particles') {
+        const frames: Buffer[] = []
+        for (let frame = 0; frame < 24; frame++) {
+          const time = frame / 24 * item.animationLength
+          const snapshot = Object.fromEntries([...animation.bones.keys()].map(name => {
+            const value = poseBone(animation, name, time)!
+            return [name, { position: value.position, rotation: value.rotation.map(r => r * 180 / Math.PI), scale: value.scale }]
+          }))
+          const still = { ...source, slot: 'effect-model', files: { ...files, 'animations.json': { animations: { idle: { loop: true, animation_length: 1, bones: snapshot } } } } }
+          const result = renderCatalogDecoration(skin, still, 320)
+          frames.push(Buffer.from(result.data))
+        }
+        writeFileSync(directory + '/animation.gif', await sharp(Buffer.concat(frames), { raw: { width: 320, height: 320 * 24, channels: 4, pageHeight: 320 } }).gif({ loop: 0, delay: Math.round(item.animationLength / 24 * 1000) }).toBuffer())
+      }
+    }
+  })
+})
