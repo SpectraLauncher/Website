@@ -5,10 +5,20 @@ stronie, tak jak w sklepie Laby: kolor jest nakładany przy rysowaniu, a nie
 zapisany w teksturze. Podstawy (format, osie, mocowanie, eksport) są w
 `START-TUTAJ.md`; tutaj jest tylko to, co dochodzi.
 
-> **Stan wsparcia.** Spectra jeszcze nie barwi kości `color_N`. Ta instrukcja
-> opisuje docelową konwencję. Dopóki strona, launcher i mod jej nie obsługują,
-> warstwy koloru będą widoczne jako białe lub szare. Możesz już modelować według
-> niej — nic nie trzeba będzie przerabiać, gdy wsparcie zostanie dodane.
+> **Gdzie to działa.** Strona (podgląd 3D, miniatury katalogu, konfigurator
+> i garderoba), launcher (podgląd) i mod Spectra Cosmetics od wersji 0.6.1
+> barwią kości `color_N`. Kolor wybrany w garderobie trafia do gry razem ze
+> strojem. Nowe paczki wgrane na stronę nie są jeszcze rozsyłane do gry; w grze
+> działają kosmetyki dołączone do moda i te z `config/spectra-cosmetics/<id>/`.
+
+## Jak to działa w środku
+
+Kolor jest „wypiekany” w teksturę: każdy piksel tekstury, którego używa ściana z
+kości `color_N`, jest mnożony przez kolor kanału, zanim tekstura trafi do karty
+graficznej. Dzięki temu działa tak samo na stronie, w launcherze i w każdej
+wersji Minecrafta. Wynika z tego jedna zasada: **każdy kanał musi mieć własny
+obszar tekstury.** Jeśli ten sam piksel pobiera warstwa koloru i inna część
+modelu, strona odrzuci paczkę przy publikacji.
 
 ## 1. Zasada
 
@@ -83,8 +93,7 @@ Ta sama płaszczyzna jest powtórzona w kilku kościach w tym samym miejscu: baz
 - Zanim pomalujesz wszystko, wyeksportuj szkic i sprawdź w podglądzie Spectry,
   czy obraz nie jest odwrócony (góra/dół, lewo/prawo).
 - Znane ograniczenie: w Minecraft 1.21.11 i 26.x mod rysuje z ukrywaniem tylnych
-  ścian, więc płaszczyzna może zniknąć od strony bez tekstury. Zostanie to
-  poprawione razem z obsługą kolorów.
+  ścian, więc płaszczyzna może zniknąć od strony bez tekstury.
 
 ### Iskierki i inne „cząsteczki” w modelu
 
@@ -123,9 +132,10 @@ w kolejności `color_0`, `color_1`, …:
 ]
 ```
 
-Nazwy są po angielsku, bo pojawią się w interfejsie strony. Ten plik zacznie być
-odczytywany razem z obsługą kanałów; do tego czasu strona go nie przyjmuje przy
-publikacji, więc trzymaj go tylko w swoim projekcie.
+Nazwy są po angielsku, bo pojawią się w interfejsie strony. Wgraj `channels.json`
+razem z resztą plików w studiu twórcy. Strona sprawdza, czy każdy kanał
+`color_N` z modelu ma tu swój wpis (najwyżej 4), a w konfiguratorze pokazuje
+jeden wybór koloru na kanał.
 
 ## 7. Animacje
 
@@ -145,13 +155,20 @@ publikacji, więc trzymaj go tylko w swoim projekcie.
 - [ ] Warstwy koloru są białe/szare, bez barwy.
 - [ ] Płaszczyzny mają teksturę tylko na ścianie południowej.
 - [ ] Nałożone warstwy są przesunięte o 0,01.
+- [ ] Każdy kanał ma własny obszar tekstury, niewspółdzielony z inną częścią.
 - [ ] Brak półprzezroczystych pikseli.
 - [ ] Wzorzec postaci `ref_…` jest wyłączony z eksportu.
 - [ ] Eksport: `geometry.json`, `animations.json`, `texture.png`, opcjonalnie
       `emissive.png`, oraz `channels.json` w projekcie.
 - [ ] Podgląd w Spectrze z kilkoma kolorami: biały, ciemny i mocno nasycony.
 
-## 9. Przykład: przerobienie `blossom_wings`
+## 9. Przykład: `blossom_wings` i `fairy_wings`
+
+Oba przykłady w tym folderze są już zrobione tą techniką; otwórz je w
+Blockbenchu i porównaj z opisem poniżej. `fairy_wings` ma trzy kanały: górne
+skrzydła, dolne skrzydła i iskierki.
+
+### Jak zbudowane są `blossom_wings`
 
 1. W `left_wing` zostaw płaszczyznę bazową z gałązką, środkami kwiatów i
    ciemniejszym obrysem.

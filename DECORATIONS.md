@@ -104,6 +104,24 @@ on 2026-12-02 from the official profile's [Minecraft texture](https://textures.m
 The user explicitly selected this character as the default. It is an original
 skin asset, not a crop from a mockup or a generated character image.
 
+## Color channels
+
+Uploaded models can offer exact colors the way white-texture cosmetics do: bones
+named `color_0`, `color_1_…` (up to four channels; the nearest such ancestor
+counts) are tinted by the color the player picks. Add `channels.json` with an
+English label and default color per channel:
+
+```json
+[{ "label": "Petals", "default": "#f7a8c4" }]
+```
+
+Every renderer bakes the tint into the texels those faces use: the live preview,
+catalog thumbnails, the launcher preview and Spectra Cosmetics 0.6.1+. A channel
+must therefore own its texture area; publishing rejects a texel shared between a
+channel and another part. The configurator shows one color per channel, the
+wardrobe saves them like other options and the game receives them as `tints`.
+`creator-examples/blockbench/KOLOROWANE-MODELE.md` is the creator guide.
+
 ## Options
 
 Each decoration declares what can be changed, and the item page and wardrobe
