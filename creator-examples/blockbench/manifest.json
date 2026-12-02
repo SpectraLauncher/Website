@@ -112,13 +112,13 @@
       "variants": []
     },
     {
-      "id": "ember_halo",
-      "title": "Ember halo",
+      "id": "square_halo",
+      "title": "Square halo",
       "category": "head",
       "websiteSlot": "head",
       "attachment": "head",
-      "cubes": 28,
-      "bones": 8,
+      "cubes": 4,
+      "bones": 2,
       "animationLength": 4,
       "variants": []
     },

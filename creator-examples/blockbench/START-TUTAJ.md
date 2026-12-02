@@ -16,7 +16,7 @@ Wzorzec postaci to MakotoPD, domyślnie Slim. Zobacz `PREVIEW.png`.
 | `enchant_pull` | Białe runy przyciągane do gracza | Prosty efekt enchantu: ruch do środka, skala i zanik. |
 | `arcane_convergence` | Większy niebieski enchant | Gęstsza, szybsza odmiana z większym promieniem. |
 | `clockwork_wings` | Mechaniczne skrzydła z kołem zębatym | Zęby obracane wokół jednego pivotu, wachlarz ostrzy z fazą animacji, świecące szczeliny. |
-| `ember_halo` | Aureola z żarzącymi się iskrami | Pierścień z obróconych ogniw, obrót całej kości i niezależne pulsowanie iskier. |
+| `square_halo` | Prosta kwadratowa aureola | Cztery belki w jednej kości, świecenie przez emissive i delikatne unoszenie. |
 | `lantern_familiar` | Lampion-towarzysz przy prawym ramieniu | Wolna kość jak Wisp (bez części ciała), kołysanie i spóźniony ruch chwostu. |
 
 ## 1. Otwórz projekt

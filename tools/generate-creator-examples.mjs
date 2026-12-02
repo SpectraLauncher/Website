@@ -221,25 +221,16 @@ function clockworkWings() {
   }
   return m
 }
-function emberHalo() {
-  const m = new Model('ember_halo', 'Ember halo', 'head', 'head', 'head')
+function squareHalo() {
+  const m = new Model('square_halo', 'Square halo', 'head', 'head', 'head')
   const head = m.bone('head', null)
-  const halo = m.bone('halo', head.name, [0, 34.6, 0])
-  const radius = 4.7, count = 16
-  for (let i = 0; i < count; i++) {
-    const a = i / count * Math.PI * 2, x = Math.cos(a) * radius, z = Math.sin(a) * radius
-    m.cube(halo, 'halo_link_' + (i + 1), [x - 1.05, 34.25, z - .4], [2.1, .7, .8], i % 2 ? 'brass' : 'goldLight', { pivot: [x, 34.6, z], rotation: [0, -a * 180 / Math.PI + 90, 0] })
-  }
-  m.animate(halo, 'rotation', loop(4, t => [0, 360 * t, 0]).map(([t, v]) => [t * m.length, v]))
-  m.animate(halo, 'position', loop(8, t => [0, .35 * Math.sin(t * Math.PI * 2), 0]).map(([t, v]) => [t * m.length, v]))
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6 + 1 / 28) * Math.PI * 2, x = Math.cos(a) * radius, z = Math.sin(a) * radius
-    const ember = m.bone('ember_' + (i + 1), halo.name, [x, 35.4, z])
-    m.cube(ember, 'ember_flame_' + (i + 1), [x - .6, 34.95, z - .6], [1.2, 1.5, 1.2], 'ember')
-    m.cube(ember, 'ember_core_' + (i + 1), [x - .38, 35.15, z - .38], [.76, 1.45, .76], 'emberGlow')
-    m.animate(ember, 'position', loop(8, t => [0, .45 * Math.sin((t + i / 6) * Math.PI * 4), 0]).map(([t, v]) => [t * m.length, v]))
-    m.animate(ember, 'scale', loop(8, t => { const s = 1 + .18 * Math.sin((t + i / 6) * Math.PI * 4); return [s, s, s] }).map(([t, v]) => [t * m.length, v]))
-  }
+  const halo = m.bone('halo', head.name, [0, 34.5, 0])
+  const half = 4, bar = .8, y = 34.2, height = .6
+  m.cube(halo, 'front_bar', [-half, y, -half], [half * 2, height, bar], 'warmGlow')
+  m.cube(halo, 'back_bar', [-half, y, half - bar], [half * 2, height, bar], 'warmGlow')
+  m.cube(halo, 'right_bar', [-half, y, -half + bar], [bar, height, half * 2 - bar * 2], 'warmGlow')
+  m.cube(halo, 'left_bar', [half - bar, y, -half + bar], [bar, height, half * 2 - bar * 2], 'warmGlow')
+  m.animate(halo, 'position', loop(8, t => [0, .3 * Math.sin(t * Math.PI * 2), 0]).map(([t, v]) => [t * m.length, v]))
   return m
 }
 function lanternFamiliar() {
@@ -316,7 +307,7 @@ function emitter(id, intense) {
   } } }
 }
 async function writeJson(path, data) { await writeFile(path, JSON.stringify(data, null, 2) + '\n') }
-const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true), clockworkWings(), emberHalo(), lanternFamiliar()]
+const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true), clockworkWings(), squareHalo(), lanternFamiliar()]
 const manifest = { version: 1, defaultPlayer: 'MakotoPD', textureSize: [128, 128], models: [] }
 await mkdir(output, { recursive: true })
 for (const m of models) {
