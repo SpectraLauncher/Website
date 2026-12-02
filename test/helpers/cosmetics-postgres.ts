@@ -22,6 +22,9 @@ export async function cosmeticsPostgres() {
     await pool.query('CREATE TABLE "user" (id TEXT PRIMARY KEY, role TEXT, banned BOOLEAN DEFAULT FALSE); INSERT INTO "user"(id, role) VALUES (\'game-test-admin\', \'admin\')')
     await pool.query(COSMETICS_SCHEMA_SQL)
     await pool.query(COSMETICS_SCHEMA_SQL)
+    // The website wardrobe whose decoration options the game state reads.
+    await pool.query(`CREATE TABLE cosmetic_wardrobe (user_id TEXT PRIMARY KEY, wear TEXT[] NOT NULL DEFAULT '{}',
+      revision INTEGER NOT NULL DEFAULT 0, updated BIGINT NOT NULL DEFAULT 0, settings JSONB NOT NULL DEFAULT '{}'::jsonb)`)
     for (const [letter, uuid] of [['h', '3c5ae9e3-4797-4f36-a037-b32f7977cf02'], ['g', 'c157afbf-d3ae-3ee2-a8ed-c832d4745939']]) {
       await pool.query('INSERT INTO cosmetic_profile(uuid) VALUES ($1)', [uuid])
       await pool.query('INSERT INTO cosmetic_session(token_hash, uuid, expires, owner_id) VALUES ($1, $2, $3, $4)',

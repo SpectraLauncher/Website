@@ -1,6 +1,8 @@
 import { createHash, randomBytes } from 'node:crypto'
 import type { H3Event } from 'h3'
 import { isAdmin } from '../../shared/utils/staff-roles'
+import { BUILTIN_DECORATIONS } from '../../shared/utils/decorations'
+import { readWardrobeSettings, type DecorationSettings } from '../../shared/utils/decoration-options'
 import { one, q, exec } from './db'
 import { optionalUser } from './auth'
 import { rateLimit, clientIp } from './rateLimit'
@@ -43,10 +45,25 @@ export function cosmeticTokenHash(token: string): string {
   return createHash('sha256').update(token).digest('hex')
 }
 
+/**
+ * The look a player chose in their website wardrobe, for what they wear in game.
+ * A Minecraft profile takes it from the Spectra account of its newest live session.
+ */
+export function cosmeticSettings(wear: string[], saved: unknown): Record<string, DecorationSettings> {
+  return readWardrobeSettings(BUILTIN_DECORATIONS, wear, saved)
+}
+
+const OWNER_SETTINGS = `LEFT JOIN LATERAL (
+    SELECT w.settings FROM cosmetic_session s JOIN cosmetic_wardrobe w ON w.user_id = s.owner_id
+    WHERE s.uuid = p.uuid AND s.expires > $2 ORDER BY s.expires DESC LIMIT 1
+  ) owner ON TRUE`
+
 export async function createCosmeticSession(event: H3Event, read: () => Promise<unknown>) {
   const publicAccess = cosmeticsArePublic()
-  const user = publicAccess ? null : await optionalUser(event)
-  if (!publicAccess && (!isAdmin(user) || (user as { banned?: boolean } | null)?.banned)) throw missing()
+  // A signed-in launcher links the profile to its account, so the website wardrobe's options reach the game.
+  const signedIn = await optionalUser(event)
+  const user = (signedIn as { banned?: boolean } | null)?.banned ? null : signedIn
+  if (!publicAccess && !isAdmin(user)) throw missing()
   rateLimit(event, { key: `cosmetics-session:${clientIp(event)}`, limit: 20, windowMs: 60_000 })
   const { minecraftToken, wear } = (await read() ?? {}) as { minecraftToken?: unknown, wear?: unknown }
   const selected = cosmeticWear(wear)
@@ -72,8 +89,9 @@ export async function createCosmeticSession(event: H3Event, read: () => Promise<
   )`, [uuid])
   await exec('INSERT INTO cosmetic_session(token_hash, uuid, expires, owner_id) VALUES ($1, $2, $3, $4)',
     [cosmeticTokenHash(token), uuid, expires, user?.id ?? null])
+  const wardrobe = user ? await one<{ settings: unknown }>('SELECT settings FROM cosmetic_wardrobe WHERE user_id = $1', [user.id]) : undefined
   setResponseHeader(event, 'cache-control', 'no-store')
-  return { protocol: 1, uuid, token, expires }
+  return { protocol: 1, uuid, token, expires, settings: cosmeticSettings(selected, wardrobe?.settings) }
 }
 
 export async function updateCosmeticState(event: H3Event, read: () => Promise<unknown>) {
@@ -92,9 +110,15 @@ export async function updateCosmeticState(event: H3Event, read: () => Promise<un
   const requested = cosmeticPlayers(players)
   const now = Date.now()
   await exec('UPDATE cosmetic_profile SET wear = $1::text[], last_seen = $2 WHERE uuid = $3', [selected, now, session.uuid])
-  const rows = requested.length ? await q<{ uuid: string, wear: string[] }>(
-    'SELECT uuid, wear FROM cosmetic_profile WHERE uuid = ANY($1::uuid[]) AND last_seen > $2',
-    [requested, now - COSMETIC_PRESENCE_MS]) : []
+  const rows = await q<{ uuid: string, wear: string[], settings: unknown }>(
+    `SELECT p.uuid, p.wear, owner.settings FROM cosmetic_profile p ${OWNER_SETTINGS}
+     WHERE p.uuid = ANY($1::uuid[]) AND p.last_seen > $3`,
+    [[...new Set([session.uuid, ...requested])], now, now - COSMETIC_PRESENCE_MS])
+  const own = rows.find(row => row.uuid === session.uuid)
   setResponseHeader(event, 'cache-control', 'no-store')
-  return { protocol: 1, ttl: 30_000, players: rows.map(row => ({ uuid: row.uuid, wear: row.wear, badge: true })) }
+  return {
+    protocol: 1, ttl: 30_000,
+    settings: cosmeticSettings(selected, own?.settings),
+    players: rows.filter(row => requested.includes(row.uuid)).map(row => ({ uuid: row.uuid, wear: row.wear, badge: true, settings: cosmeticSettings(row.wear, row.settings) })),
+  }
 }
