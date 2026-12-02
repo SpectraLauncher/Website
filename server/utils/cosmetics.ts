@@ -56,7 +56,7 @@ export function cosmeticLooks(wear: string[], saved: unknown): Record<string, De
 }
 
 const OWNER_SETTINGS = `LEFT JOIN LATERAL (
-    SELECT w.settings FROM cosmetic_session s JOIN cosmetic_wardrobe w ON w.user_id = s.owner_id
+    SELECT w.settings FROM cosmetic_session s LEFT JOIN cosmetic_wardrobe w ON w.user_id = s.owner_id
     WHERE s.uuid = p.uuid AND s.expires > $2 ORDER BY s.expires DESC LIMIT 1
   ) owner ON TRUE`
 

@@ -115,7 +115,7 @@ describe('opcje dekoracji z garderoby WWW', () => {
     const result = await updateCosmeticState(event, read({ wear: ['wisp'], players: [remote] }))
     expect(result.looks).toEqual({ wisp: { mirror: true } })
     expect(result.players).toEqual([{ uuid: remote, wear: ['moth_wings', 'crystal_crown'], badge: true, looks: { moth_wings: { colors: [{ layer: 'base', from: '#8868a1', to: '#2f9e5a' }], glow: false } } }])
-    expect(vi.mocked(q).mock.calls[0]![0]).toContain('JOIN cosmetic_wardrobe w ON w.user_id = s.owner_id')
+    expect(vi.mocked(q).mock.calls[0]![0]).toContain('LEFT JOIN cosmetic_wardrobe w ON w.user_id = s.owner_id')
   })
   it('nie zwraca wlasnego profilu jako innego gracza, gdy nie zostal zazadany', async () => {
     vi.mocked(one).mockResolvedValueOnce({ uuid, role: 'admin' })
