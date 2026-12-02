@@ -117,3 +117,9 @@ REA source evidence:
 Its source selection covers the renderer bundle; the application graph is partial
 and does not prove execution of every branch. Findings above are limited to the
 specific inspected definitions, methods and reproduced UI changes.
+
+## Catalog framing and collection scenes
+
+Catalog PNGs centre the visible character and decoration, rather than the bounding box of the ground shadow. The renderer caps the shadow pass at alpha 70; foreground pixels above that threshold set the centre, with a fallback for fully faint images. Symmetric padding retains the complete shadow even when the frame needs transparent pixels beyond the original canvas. The catalog uses a shorter projected shadow; other skin renders retain their existing default. Render cache and image URL revision v4 invalidate previous off-centre images. Tests cover centring and preservation of visible pixels for all six built-ins, plus a long-shadow case that needs padding outside the source canvas.
+
+Discover uses the same guarded PNG renders and original models in three collection-specific scenes. Night and daytime terrain reuse public/bg.webp and public/bg-day.webp. Collection art is decorative and has no nested retry button inside its navigation link; unavailable art leaves the title and link usable. Only currently returned catalog items contribute imagery and counts; empty collections are omitted.

@@ -17,7 +17,7 @@ const filtered = computed(() => filterDecorations(items.value, { q: queryValue('
 const isGallery = computed(() => !queryValue('q') && category.value === 'featured' && !queryValue('collection'))
 const title = computed(() => queryValue('q') ? `Results for “${queryValue('q')}”` : collection.value?.title || DECORATION_CATEGORIES.find(item => item.id === category.value)?.label || 'Decorations')
 const count = (id: string) => items.value.filter(item => id === 'all' || item.slot === id).length
-const collectionCount = (id: string) => filterDecorations(items.value, { collection: id }).length
+const collections = computed(() => DECORATION_COLLECTIONS.filter(entry => filterDecorations(items.value, { collection: entry.id }).length > 0))
 const categoryPath = (id: string) => ({ path: localePath('/decorations'), query: id === 'featured' ? {} : { category: id } })
 let searchTimer: ReturnType<typeof setTimeout> | undefined
 watch(search, value => {
@@ -56,12 +56,10 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
           <div class="section-heading"><h2 id="all-decorations">All decorations <span>{{ items.length }}</span></h2><NuxtLink :to="categoryPath('all')" class="view-all">View all <UIcon name="i-pixelarticons-arrow-right" aria-hidden="true" /></NuxtLink></div>
           <div class="product-grid"><DecorationsProductCard v-for="item in items" :key="item.id" :item="item" /></div>
         </section>
-        <section class="gallery-section" aria-labelledby="discover-decorations">
+        <section v-if="collections.length" class="gallery-section" aria-labelledby="discover-decorations">
           <div class="section-heading"><h2 id="discover-decorations">Discover</h2><p>Find something that feels like you.</p></div>
           <div class="discovery-grid">
-            <NuxtLink v-for="entry in DECORATION_COLLECTIONS" :key="entry.id" :to="{ path: localePath('/decorations'), query: { collection: entry.id } }" class="discovery-collection" :class="`collection-${entry.id}`">
-              <UIcon :name="entry.icon" class="collection-icon" aria-hidden="true" /><h3>{{ entry.title }}</h3><p>{{ entry.summary }}</p><span>Explore {{ collectionCount(entry.id) }} decorations <UIcon name="i-pixelarticons-arrow-right" aria-hidden="true" /></span>
-            </NuxtLink>
+            <DecorationsCollectionCard v-for="entry in collections" :key="entry.id" :collection="entry" :items="items" />
           </div>
         </section>
       </template>
@@ -98,20 +96,6 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
 .section-heading p { color: var(--ui-text-muted); font-size: 13px; }
 .section-heading h2 > span { margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--ui-text-dimmed); }
 .discovery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.discovery-collection { display: flex; flex-direction: column; min-width: 0; padding: 16px; border: 1px solid #354950; border-radius: 10px; background: #1d2c32; transition: background .16s ease, border-color .16s ease; }
-.discovery-collection:hover { background: #243941; border-color: #4a899c; }
-.collection-stardust { background: #282337; border-color: #463d5b; }
-.collection-stardust:hover { background: #332b46; border-color: #756195; }
-.collection-wild-side { background: #2e2822; border-color: #514133; }
-.collection-wild-side:hover { background: #3a3027; border-color: #8a6746; }
-.collection-icon { width: 20px; height: 20px; margin-bottom: 12px; color: #58d1e8; }
-.collection-stardust .collection-icon { color: #c4a4ef; }
-.collection-wild-side .collection-icon { color: #edbe8c; }
-.discovery-collection h3 { font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
-.discovery-collection p { margin: 6px 0 14px; color: #c0d0d5; font-size: 13px; line-height: 1.5; }
-.collection-stardust p { color: #d1c5e0; }
-.collection-wild-side p { color: #d8cabc; }
-.discovery-collection > span:last-child { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; font-size: 12px; font-weight: 600; }
 .product-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .view-all { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #55d3ed; }
 .results-heading { margin-top: 24px; }
@@ -121,8 +105,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
 .gallery-state h2 { font-size: 20px; font-weight: 600; }
 .gallery-state p { color: var(--ui-text-muted); max-width: 45ch; font-size: 14px; line-height: 1.6; }
 @media (max-width: 1100px) { .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }.gallery-featured { height: 280px; } }
-@media (max-width: 820px) { .gallery-heading { flex-direction: column; align-items: stretch; }.gallery-search { flex: 1; width: auto; }.gallery-featured { grid-template-columns: 1fr 1fr; height: 240px; }.gallery-secondary { grid-template-rows: 1fr; }.gallery-secondary > :last-child { display: none; }.product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }.discovery-grid { grid-template-columns: 1fr; }.discovery-collection { display: grid; grid-template-columns: 24px 1fr; column-gap: 12px; }.collection-icon { grid-row: 1 / 4; margin: 0; }.discovery-collection p, .discovery-collection > span:last-child { grid-column: 2; }.discovery-collection p { margin-bottom: 10px; } }
+@media (max-width: 820px) { .gallery-heading { flex-direction: column; align-items: stretch; }.gallery-search { flex: 1; width: auto; }.gallery-featured { grid-template-columns: 1fr 1fr; height: 240px; }.gallery-secondary { grid-template-rows: 1fr; }.gallery-secondary > :last-child { display: none; }.product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }.discovery-grid { grid-template-columns: 1fr; } }
 @media (max-width: 540px) { .gallery-content { padding: 92px 16px 32px; }.gallery-heading { gap: 16px; margin-bottom: 16px; }.gallery-heading h1 { font-size: 24px; }.gallery-heading p { font-size: 13px; }.gallery-categories { margin-inline: -16px; padding-inline: 16px; border-radius: 0; border-inline: 0; top: 68px; }.gallery-featured { grid-template-columns: 1fr; height: 210px; }.gallery-secondary { display: none; }.product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }.section-heading > p { display: none; }.sort-label > span { display: none; }.wardrobe-link { white-space: nowrap; }.wardrobe-link > span:first-child { display: none; } }
 @media (pointer: coarse) { .gallery-categories a, .view-all, .gallery-search :deep(input) { min-height: 44px; } }
-@media (prefers-reduced-motion: reduce) { .discovery-collection { transition: none; } }
 </style>

@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
-import { catalogPose, decorationRenderFaces, renderCatalogDecoration, type CatalogRenderSource } from '../../app/lib/decorations/catalogRender'
+import { catalogPose, decorationRenderFaces, renderCatalogDecoration, trimCatalogRender, type CatalogRenderSource } from '../../app/lib/decorations/catalogRender'
 import { renderSkin, type Texture } from '../../app/utils/mc/skinRender'
 import { BUILTIN_DECORATIONS } from '../../shared/utils/decorations'
 
@@ -39,9 +39,29 @@ describe('decoration catalog renders', () => {
     expect(opaque).toBeGreaterThan(1500)
     expect(shadow).toBeGreaterThan(30)
     expect(digest(renderCatalogDecoration(skin, assets, 256).data)).toBe(digest(result.data))
+    const framed = trimCatalogRender(result)
+    const subject = { left: framed.width, right: -1, top: framed.height, bottom: -1 }
+    for (let y = 0; y < framed.height; y++) for (let x = 0; x < framed.width; x++) {
+      if (framed.data[(y * framed.width + x) * 4 + 3]! <= 70) continue
+      subject.left = Math.min(subject.left, x); subject.right = Math.max(subject.right, x)
+      subject.top = Math.min(subject.top, y); subject.bottom = Math.max(subject.bottom, y)
+    }
+    expect(Math.abs((subject.left + subject.right) / 2 - (framed.width - 1) / 2)).toBeLessThanOrEqual(.5)
+    expect(Math.abs((subject.top + subject.bottom) / 2 - (framed.height - 1) / 2)).toBeLessThanOrEqual(.5)
+    const visiblePixels = (data: Uint8ClampedArray) => data.filter((value, i) => i % 4 === 3 && value >= 2).length
+    expect(visiblePixels(framed.data)).toBe(visiblePixels(result.data))
     const flat = renderSkin({ skin, pose, crop: 'full', model: 'classic', size: 256, faces, margin: .84 })
     expect(digest(result.data)).not.toBe(digest(flat.data))
     if (process.env.SPECTRA_RENDER_ARTIFACTS) writeFileSync(`${process.env.SPECTRA_RENDER_ARTIFACTS}/${item.id}.png`, await sharp(Buffer.from(result.data), { raw: { width: 256, height: 256, channels: 4 } }).png().toBuffer())
+  })
+  it('pads beyond the original canvas to centre a subject without clipping its shadow', () => {
+    const data = new Uint8ClampedArray(100 * 100 * 4)
+    for (let y = 10; y <= 80; y++) for (let x = 20; x <= 40; x++) data[(y * 100 + x) * 4 + 3] = 255
+    data[(85 * 100 + 90) * 4 + 3] = 40
+    const framed = trimCatalogRender({ data, width: 100, height: 100 })
+    expect(framed.width).toBeGreaterThan(100)
+    expect(framed.data.filter((value, i) => i % 4 === 3 && value === 40)).toHaveLength(1)
+    expect(framed.data.filter((value, i) => i % 4 === 3 && value === 255)).toHaveLength(21 * 71)
   })
   it('keeps Wisp separate from the particle slot and lights emissive faces', async () => {
     const assets = await source('wisp', 'companion')

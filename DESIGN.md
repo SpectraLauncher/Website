@@ -98,7 +98,7 @@ The palette lifts related graphite tones into foreground panels. Cyan identifies
 
 **The selection rule.** Use the active background, border and text together. Selection must remain distinguishable without relying on text color alone.
 
-Discover collections use localized teal, violet and warm brown fields. These are collection treatments, not replacements for the workspace palette.
+Discover collections use original cosmetic renders in distinct scenes: crown and wings in a teal studio, Stardust over the night landscape, and fox tail with Wisp over daytime terrain. Keep the text clear of the art; smaller layouts simplify secondary characters. These are collection treatments, not replacements for the workspace palette.
 
 ## Typography
 
@@ -134,7 +134,7 @@ Inputs use raised graphite, visible muted placeholders and a cyan focus outline.
 
 Side navigation shares one registry per panel. The current item uses the full active treatment. Account links, creator capabilities and staff roles determine which destinations are offered; their server guards remain authoritative.
 
-Catalog exhibits and product thumbnails use the website's existing CPU skin renderer. Render original decoration geometry and textures on posed characters, with the shared studio lighting preset, emissive textures and soft projected ground shadows. Render PNGs on the server, cache by immutable bundle hash, and check publication visibility before returning even a cached image. Fit and trim the complete character, decoration and shadow. Use a rear angle for wings and tails, and two angles for the main exhibit. These are product renders, never crops from a mockup.
+Catalog exhibits and product thumbnails use the website's existing CPU skin renderer. Render original decoration geometry and textures on posed characters, with the shared studio lighting preset, emissive textures and soft projected ground shadows. Render PNGs on the server, cache by immutable bundle hash, and check publication visibility before returning even a cached image. Fit and trim the complete character, decoration and shadow. Centre the character and decoration foreground independently of the shadow: retain symmetric transparent space around that centre so one-sided shadows cannot shift the subject. Catalog shadows are short and soft to keep the figure at a consistent useful scale. Use a rear angle for wings and tails, and two angles for the main exhibit. These are product renders, never crops from a mockup.
 
 Detail pages and the private fitting room retain live WebGL scenes. Model rotation and walking are stage controls; colors, styles, outline and position come from each decoration's declared options, in a configurator beside the stage, and every control changes the model. Putting a decoration on presents it once: the camera, the player's reaction and the decoration's own clip move independently, and a drag hands the camera back to the user. Prefer automatic framing over clipped cosmetics. Replacing or removing a decoration releases its old meshes and particles. Offscreen previews pause; reduced-motion preferences stop automatic animation. Keep a readable error state when a 3D preview cannot load.
 

@@ -109,23 +109,37 @@ function particleFaces(source: CatalogRenderSource, pose: Pose): RenderFace[] {
 
 export function renderCatalogDecoration(skin: Texture, source: CatalogRenderSource, size = 512, alternate = false): SkinRenderResult {
   const pose = catalogPose(source.slot, alternate)
-  return renderSkin({ skin, pose, crop: 'full', model: 'classic', size, light: 'studio', groundShadow: true, margin: 0.84, faces: decorationRenderFaces(source, pose) })
+  return renderSkin({ skin, pose, crop: 'full', model: 'classic', size, light: 'studio', groundShadow: true, shadowLength: 0.18, margin: 0.84, faces: decorationRenderFaces(source, pose) })
 }
 
 export function trimCatalogRender(result: SkinRenderResult): SkinRenderResult {
   const { width, height, data } = result
   let left = width, top = height, right = 0, bottom = 0
+  let subjectLeft = width, subjectTop = height, subjectRight = -1, subjectBottom = -1
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    if (data[(y * width + x) * 4 + 3]! < 2) continue
+    const alpha = data[(y * width + x) * 4 + 3]!
+    if (alpha < 2) continue
     left = Math.min(left, x); right = Math.max(right, x)
     top = Math.min(top, y); bottom = Math.max(bottom, y)
+    // The ground-shadow pass is capped at alpha 70; it must fit without moving the subject off centre.
+    if (alpha > 70) {
+      subjectLeft = Math.min(subjectLeft, x); subjectRight = Math.max(subjectRight, x)
+      subjectTop = Math.min(subjectTop, y); subjectBottom = Math.max(subjectBottom, y)
+    }
   }
   if (left > right) return result
+  const cx = subjectRight >= 0 ? (subjectLeft + subjectRight) / 2 : (left + right) / 2
+  const cy = subjectBottom >= 0 ? (subjectTop + subjectBottom) / 2 : (top + bottom) / 2
   const padding = Math.ceil(width * .025)
-  left = Math.max(0, left - padding); top = Math.max(0, top - padding)
-  right = Math.min(width - 1, right + padding); bottom = Math.min(height - 1, bottom + padding)
+  const halfWidth = Math.max(cx - left, right - cx) + padding
+  const halfHeight = Math.max(cy - top, bottom - cy) + padding
+  left = Math.floor(cx - halfWidth); top = Math.floor(cy - halfHeight)
+  right = Math.ceil(cx + halfWidth); bottom = Math.ceil(cy + halfHeight)
   const w = right - left + 1, h = bottom - top + 1
   const cropped = new Uint8ClampedArray(w * h * 4)
-  for (let y = 0; y < h; y++) cropped.set(data.subarray(((top + y) * width + left) * 4, ((top + y) * width + right + 1) * 4), y * w * 4)
+  const start = Math.max(0, left), end = Math.min(width - 1, right)
+  for (let y = Math.max(0, top); y <= Math.min(height - 1, bottom); y++) {
+    cropped.set(data.subarray((y * width + start) * 4, (y * width + end + 1) * 4), ((y - top) * w + start - left) * 4)
+  }
   return { data: cropped, width: w, height: h }
 }

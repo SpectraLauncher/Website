@@ -38,6 +38,7 @@ export interface RenderOptions {
   rim?: number
   faces?: RenderFace[]
   groundShadow?: boolean
+  shadowLength?: number
   margin?: number
 }
 
@@ -368,9 +369,9 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
   const ground = Math.min(...quads.filter(quad => quad.castsShadow !== false).flatMap(quad => quad.solid.map(point => point[1]))) - 0.02
   const source = keyDir(lamp)
   const shadowPoint = (point: PoseVec): PoseVec => view([
-    point[0] - (point[1] - ground) * source[0] * 0.4 / Math.max(0.5, source[1]),
+    point[0] - (point[1] - ground) * source[0] * (opts.shadowLength ?? 0.4) / Math.max(0.5, source[1]),
     ground,
-    point[2] - (point[1] - ground) * source[2] * 0.4 / Math.max(0.5, source[1]),
+    point[2] - (point[1] - ground) * source[2] * (opts.shadowLength ?? 0.4) / Math.max(0.5, source[1]),
   ])
   const shadowQuads = opts.groundShadow ? quads.filter(quad => quad.castsShadow !== false).map(quad => ({ ...quad, corners: quad.solid.map(shadowPoint) })) : []
 

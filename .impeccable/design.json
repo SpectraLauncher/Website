@@ -123,6 +123,11 @@
         "name": "Density",
         "body": "24px task titles, 26–28px catalog titles, six desktop and two phone product columns. Catalog cards use 84–86% graphite opacity over the existing Minecraft landscape. Touch controls retain 44px targets.",
         "section": "layout"
+      },
+      {
+        "name": "Collection scenes",
+        "body": "Discover pairs the original rendered cosmetics with distinct teal studio, nighttime Stardust and daytime terrain scenes. Foreground subjects, not shadows, set the centre of catalog product renders.",
+        "section": "components"
       }
     ],
     "dos": [

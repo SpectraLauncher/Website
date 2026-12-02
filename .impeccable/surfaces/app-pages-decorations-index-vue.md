@@ -66,3 +66,7 @@ Current rendered evidence: `.impeccable/review/rendered/1487x1058.png` and `390x
 ## Density and background refinement — 2026-12-02
 
 The user explicitly requested a more compact scale, a Nuxt UI color picker, the landscape background used by /tools at the top of the shop, and slightly translucent catalog cards. These refinements supersede the original oversized exhibit sizes: 300px desktop / 210px phone exhibits, six desktop / two phone product columns, smaller task headings and 204px panel navigation. Preserve the floating navigation, original rendered cosmetics and gallery identity. New rendered evidence is in .impeccable/review/density-after at 1440x1000, 820x1000 and 390x844. Functional fitting-room and color-picker verification uses the running in-app browser; CLI captures do not establish WebGL rendering correctness.
+
+## Centred renders and illustrated Discover — 2026-12-02
+
+The user identified off-centre product figures and monotonous, image-free collection cards. Centre the original character-plus-decoration foreground independently of ground shadows and retain all shadow pixels. Discover now uses original cosmetic renders: crown and wings on teal, the star trail in a night landscape, and fox tail with Wisp in daytime terrain. These scenes replace the icon-plus-text tiles. Keep collection titles, summaries, counts and links unchanged, and simplify secondary figures at smaller widths. Final captures are in .impeccable/review/collection-art-final at 1440x1000, 1024x900 and 390x844 (full-page).

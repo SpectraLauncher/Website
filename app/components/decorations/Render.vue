@@ -1,20 +1,20 @@
 <script setup lang="ts">
 import type { Decoration } from '~~/shared/utils/decorations'
 
-const props = withDefaults(defineProps<{ item: Decoration, alternate?: boolean, size?: number }>(), { alternate: false, size: 512 })
+const props = withDefaults(defineProps<{ item: Decoration, alternate?: boolean, size?: number, decorative?: boolean }>(), { alternate: false, size: 512, decorative: false })
 const error = ref(false)
 const attempt = ref(0)
 const image = computed(() => {
   const hash = props.item.assetUrl?.match(/^\/api\/catalog\/decorations\/files\/([a-f0-9]{128})\/bundle\.spectra-cosmetic$/)?.[1]
-  return hash ? `/api/catalog/decorations/renders/${hash}/${props.alternate ? 'alternate' : 'primary'}.png?size=${props.size}${attempt.value ? `&retry=${attempt.value}` : ''}` : ''
+  return hash ? `/api/catalog/decorations/renders/${hash}/${props.alternate ? 'alternate' : 'primary'}.png?v=4&size=${props.size}${attempt.value ? `&retry=${attempt.value}` : ''}` : ''
 })
 watch(image, () => { error.value = false })
 </script>
 
 <template>
-  <div class="decoration-render">
-    <img v-if="image && !error" :src="image" :width="size" :height="size" :alt="`${item.title} on a character, with studio lighting and a soft shadow`" decoding="async" loading="lazy" draggable="false" @error="error = true" />
-    <div v-if="error || !image" class="render-state" role="status">Render unavailable. <button type="button" @click="attempt++">Try again</button></div>
+  <div class="decoration-render" :aria-hidden="decorative || undefined">
+    <img v-if="image && !error" :src="image" :width="size" :height="size" :alt="decorative ? '' : `${item.title} on a character, with studio lighting and a soft shadow`" decoding="async" loading="lazy" draggable="false" @error="error = true" />
+    <div v-if="(error || !image) && !decorative" class="render-state" role="status">Render unavailable. <button type="button" @click="attempt++">Try again</button></div>
   </div>
 </template>
 
