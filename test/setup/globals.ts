@@ -25,6 +25,7 @@ const g = globalThis as Record<string, unknown>
 g.createError = (input: { statusCode?: number, statusMessage?: string }) => new TestHttpError(input)
 g.defineEventHandler = vi.fn()
 g.defineCachedEventHandler = vi.fn()
+g.defineCachedFunction = vi.fn((handler: unknown) => handler)
 
 // Attribution reads request headers; a test supplies them as a plain object.
 g.getHeader = (event: { headers?: Record<string, string> }, name: string) =>

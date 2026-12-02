@@ -53,10 +53,14 @@ upload. A player can select one effect in the particle slot at a time.
 
 1. Open **Creator studio** or **Administration → Decorations**.
 2. Enter an English name, unique URL slug, summary and category.
-3. Select the exported JSON and PNG files together. Do not upload `.bbmodel`, ZIP
+3. Keep **MakotoPD** as the **Catalog player**, or enter another Minecraft username
+   and choose **Load skin**. The preview uses the player's Classic or Slim model.
+4. Select the exported JSON and PNG files together. Do not upload `.bbmodel`, ZIP
    archives, scripts or external asset URLs. The complete bundle is limited to 2 MB.
-4. Confirm authorship, then choose **Validate & save draft**.
-5. Inspect the live 3D preview, then publish. An unpublished draft is visible only
+5. Confirm authorship, then choose **Validate & save draft**. The server saves a
+   copy of the selected skin with the decoration; later skin changes do not alter
+   the catalog renders. Load an edited username before saving the draft.
+6. Inspect the live 3D preview, then publish. An unpublished draft is visible only
    to its owner and administrators, including its files and generated renders.
 
 Catalog thumbnails are generated from the same assets by the website's existing
@@ -64,6 +68,33 @@ skin renderer. They use posed characters, studio lighting and a soft ground
 shadow. Details and the wardrobe retain animated WebGL previews. The outline
 option grows every cube of the model and draws it from the inside, so its edges meet at the corners; it is not a 180°
 rotation of the original model.
+
+## Try a player's skin
+
+Every decoration page has **Try your Minecraft skin**. Enter a Minecraft username
+and choose **Load skin**; **Reset** returns to the decoration's catalog player.
+This changes that page's preview only, preserving its decoration options. It does
+not change the catalog model or the visitor's account. No login is needed when
+the catalog is open. An invalid or unavailable player leaves the previous skin
+visible and shows an error.
+
+Existing decorations and new uploads default to **MakotoPD**, with Slim arms.
+The wardrobe still loads the signed-in player's linked Minecraft skin.
+
+Publishing accepts `previewPlayerName`. The server resolves it through the
+existing Mojang lookup, validates and downloads only an official Minecraft
+texture, and stores the name, UUID, model and PNG in `bundle.previewPlayer`.
+The snapshot contributes to the bundle's SHA-1 and SHA-512. Project metadata
+contains the name, UUID and model; client responses expose the guarded
+`/api/catalog/decorations/files/<sha512>/preview-skin.png` URL. The skin is private
+while the decoration is a draft and becomes private again upon unpublishing.
+Older bundles without a snapshot use the bundled default skin.
+
+Default skin provenance: `public/skins/makotopd-c99628852983.png` is the unmodified
+64 × 64 texture for MakotoPD (UUID `779ef44e8940480383787209b0f12825`), retrieved
+on 2026-12-02 from the official profile's [Minecraft texture](https://textures.minecraft.net/texture/c996288529838efb8f2101e45429e5a16c43719fa4e70eee826cb14562b2c1f).
+The user explicitly selected this character as the default. It is an original
+skin asset, not a crop from a mockup or a generated character image.
 
 ## Options
 

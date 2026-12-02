@@ -1,16 +1,20 @@
 <script setup lang="ts">
 import { DECORATION_SLOTS, type Decoration } from '~~/shared/utils/decorations'
+import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
 const localePath = useLocalePath()
 const { data, refresh } = await useFetch('/api/catalog/decorations/creator')
 const form = reactive({ title: '', slug: '', summary: '', slot: 'head', authorship: false })
+const previewPlayer = ref({ ...DEFAULT_DECORATION_PLAYER })
+const playerPending = ref(false)
 const files = shallowRef<File[]>([])
 const busy = ref(false)
 const problem = ref('')
-const result = ref<{ id: string, slug: string, status: string, sha512: string } | null>(null)
+const result = ref<{ id: string, slug: string, status: string, sha512: string, previewPlayer: Decoration['previewPlayer'] } | null>(null)
 const preview = computed<Decoration | null>(() => result.value ? { id: result.value.id, slug: result.value.slug, title: form.title, summary: form.summary, slot: form.slot as Decoration['slot'], priceMinor: 0, currency: 'USD', assetUrl: `/api/catalog/decorations/files/${result.value.sha512}/bundle.spectra-cosmetic`, assetFiles: files.value.map(file => file.name) } : null)
 function selectFiles(event: Event) { files.value = [...((event.target as HTMLInputElement).files || [])]; result.value = null; problem.value = '' }
 function followTitle() { if (!result.value) form.slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64) }
 async function saveDraft() {
+  if (playerPending.value) return
   busy.value = true; problem.value = ''
   try {
     const assets: Record<string, unknown> = {}
@@ -20,7 +24,8 @@ async function saveDraft() {
       else if (file.name.endsWith('.png')) { const bytes = new Uint8Array(await file.arrayBuffer()); let binary = ''; for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]!); assets[file.name] = btoa(binary) }
       else throw new Error('Upload the exported JSON and PNG files.')
     }
-    result.value = await $fetch('/api/catalog/decorations/publish', { method: 'POST', body: { ...form, publish: false, bundle: { format: 1, slot: form.slot, files: assets } } })
+    result.value = await $fetch('/api/catalog/decorations/publish', { method: 'POST', body: { ...form, previewPlayerName: previewPlayer.value.name, publish: false, bundle: { format: 1, slot: form.slot, files: assets } } })
+    if (result.value?.previewPlayer) previewPlayer.value = result.value.previewPlayer
     await refresh()
   } catch (error: any) { problem.value = error.data?.statusMessage || error.message || 'The decoration could not be saved.' }
   finally { busy.value = false }
@@ -41,15 +46,16 @@ async function changeStatus(id: string, publish: boolean) {
       <UFormField label="URL slug" required hint="Lowercase letters, numbers and hyphens"><UInput v-model="form.slug" class="w-full" maxlength="64" :disabled="!!result" /></UFormField>
       <UFormField label="Summary" required><UTextarea v-model="form.summary" class="w-full" maxlength="400" :disabled="!!result" /></UFormField>
       <UFormField label="Category"><USelect v-model="form.slot" :items="DECORATION_SLOTS.map(value => ({ value, label: value.charAt(0).toUpperCase() + value.slice(1) }))" class="w-full" :disabled="!!result" /></UFormField>
+      <DecorationsPlayerPicker v-model="previewPlayer" v-model:pending="playerPending" :disabled="busy || !!result" label="Catalog player" description="This player's skin will appear in the default catalog renders. A copy is saved with the decoration." />
       <UFormField label="Exported files" required><label class="publisher-files"><input type="file" multiple accept=".json,.png" :disabled="!!result" class="sr-only" aria-label="Choose exported decoration files" @change="selectFiles" /><span>Choose files</span><span>{{ files.length ? `${files.length} files selected` : 'No files selected' }}</span></label><p class="file-hint">Models: geometry.json, texture.png, optional animations.json and emissive.png. Particles: particle.json and particle.png.</p><ul v-if="files.length" class="file-list"><li v-for="file in files" :key="file.name">{{ file.name }} <span>{{ Math.ceil(file.size / 1024) }} KB</span></li></ul></UFormField>
       <UiUploadHint id="cosmeticTexture" />
       <UCheckbox v-model="form.authorship" :disabled="!!result" label="I created these files or have permission to publish them on Spectra." />
       <p class="file-hint">All decorations are free. Models use Bedrock exports from Blockbench; particle definitions use the supported sphere emitter format. Custom decorations are available on the website. In-game support for newly uploaded items is coming.</p>
       <p v-if="problem" role="alert" class="text-sm leading-relaxed text-red-300">{{ problem }}</p>
-      <UButton v-if="!result" type="submit" :loading="busy" :disabled="!form.title || !form.slug || !form.summary || !files.length || !form.authorship" label="Validate & save draft" icon="i-pixelarticons-check" />
-      <div v-else class="flex flex-wrap gap-3"><UButton :loading="busy" :label="result.status === 'published' ? 'Unpublish' : 'Publish decoration'" @click="changeStatus(result.id, result.status !== 'published')" /><UButton color="neutral" variant="subtle" label="Create another" @click="result = null; files = []; form.title = ''; form.slug = ''; form.summary = ''; form.authorship = false" /></div>
+      <UButton v-if="!result" type="submit" :loading="busy" :disabled="playerPending || !form.title || !form.slug || !form.summary || !files.length || !form.authorship" label="Validate & save draft" icon="i-pixelarticons-check" />
+      <div v-else class="flex flex-wrap gap-3"><UButton :loading="busy" :label="result.status === 'published' ? 'Unpublish' : 'Publish decoration'" @click="changeStatus(result.id, result.status !== 'published')" /><UButton color="neutral" variant="subtle" label="Create another" @click="result = null; files = []; form.title = ''; form.slug = ''; form.summary = ''; form.authorship = false; previewPlayer = { ...DEFAULT_DECORATION_PLAYER }" /></div>
     </form>
-    <div><div class="publisher-preview"><ClientOnly><DecorationsPreview v-if="preview" :cosmetics="[preview]" :yaw="form.slot === 'back' || form.slot === 'tail' ? 155 : -25" /><div v-else class="preview-empty"><UIcon name="i-pixelarticons-blocks" class="size-10" /><p>Your 3D preview appears here after validation.</p></div></ClientOnly></div><p v-if="result" class="mt-3 text-sm text-muted">{{ result.status === 'published' ? 'Published in the catalog.' : 'Draft saved. Review the model before publishing.' }}</p>
+    <div><div class="publisher-preview"><ClientOnly><DecorationsPreview :cosmetics="preview ? [preview] : []" :skin-url="previewPlayer.skin" :model="previewPlayer.model" :yaw="form.slot === 'back' || form.slot === 'tail' ? 155 : -25" fit /></ClientOnly></div><p class="mt-3 text-xs text-muted">Catalog player: {{ previewPlayer.name }}. {{ result ? (result.status === 'published' ? 'Published in the catalog.' : 'Draft saved. Review the model before publishing.') : 'Your decoration appears after validation.' }}</p>
       <section class="publisher-projects"><h2>Your decorations</h2><div v-if="!data?.items.length" class="mt-4 text-sm text-muted">Your saved drafts and published decorations will appear here.</div><div v-for="item in data?.items" :key="item.id" class="publisher-project"><div><NuxtLink v-if="item.status === 'published'" :to="localePath(`/decorations/${item.slug}`)" class="font-semibold hover:text-primary">{{ item.title }}</NuxtLink><span v-else class="font-semibold">{{ item.title }}</span><p>{{ item.status === 'published' ? 'Published' : 'Draft' }} · {{ item.version }}</p></div><UButton color="neutral" variant="subtle" size="sm" :disabled="busy" :label="item.status === 'published' ? 'Unpublish' : 'Publish'" @click="changeStatus(item.projectId || item.id, item.status !== 'published')" /></div></section>
     </div>
   </div>

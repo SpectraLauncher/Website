@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { DECORATION_CATEGORIES, DECORATION_SLOTS, type Decoration } from '~~/shared/utils/decorations'
 import { isConfigurable, readDecorationSettings, sameDecorationSettings, type DecorationSettings } from '~~/shared/utils/decoration-options'
+import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
 import type { SkinAnimation } from '~/utils/mc/skin'
 definePageMeta({ middleware: 'decorations', layout: 'account' })
 useSeoMeta({ title: 'My wardrobe · Spectra' })
@@ -19,8 +20,8 @@ const animation = ref<SkinAnimation>('none')
 const saving = ref(false)
 const message = ref('')
 const failure = ref(false)
-const skinUrl = ref('/skins/steve.png')
-const skinModel = ref<'classic' | 'slim'>('classic')
+const skinUrl = ref(DEFAULT_DECORATION_PLAYER.skin)
+const skinModel = ref<'classic' | 'slim'>(DEFAULT_DECORATION_PLAYER.model)
 onMounted(async () => {
   if (!wardrobe.value?.mcUsername) return
   try {

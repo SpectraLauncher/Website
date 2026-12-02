@@ -3,11 +3,13 @@ import { renderSkin, type RenderFace, type SkinRenderResult, type Texture } from
 import { cameraFor, poseById, posedParts, type Pose, type PoseVec } from '../../utils/mc/skinPose'
 import { parseAnimation, parseGeometry, PART_PIVOT, poseBone, type BedrockBone } from './bedrock'
 import { compileMolang, type MolangContext } from './molang'
+import type { SkinModel } from '../../utils/mc/skin'
 
 export interface CatalogRenderSource {
   slot: string
   files: Record<string, any>
   textures: Record<string, Texture>
+  model?: SkinModel
 }
 
 export function catalogPose(slot: string, alternate = false): Pose {
@@ -26,7 +28,7 @@ export function decorationRenderFaces(source: CatalogRenderSource, pose: Pose): 
   const groups = new Map<string, { matrix: Matrix4, bone: BedrockBone }>()
   const texture = source.textures['texture.png']!
   const emissive = source.textures['emissive.png']
-  const parts = posedParts(pose, 'classic', false)
+  const parts = posedParts(pose, source.model ?? 'classic', false)
   for (const bone of bones) {
     const pivot = bone.part ? PART_PIVOT[bone.part] : bone.pivot
     const at = bone.part ? pivot : bone.pivot
@@ -109,7 +111,7 @@ function particleFaces(source: CatalogRenderSource, pose: Pose): RenderFace[] {
 
 export function renderCatalogDecoration(skin: Texture, source: CatalogRenderSource, size = 512, alternate = false): SkinRenderResult {
   const pose = catalogPose(source.slot, alternate)
-  return renderSkin({ skin, pose, crop: 'full', model: 'classic', size, light: 'studio', groundShadow: true, shadowLength: 0.18, margin: 0.84, faces: decorationRenderFaces(source, pose) })
+  return renderSkin({ skin, pose, crop: 'full', model: source.model ?? 'classic', size, light: 'studio', groundShadow: true, shadowLength: 0.18, margin: 0.84, faces: decorationRenderFaces(source, pose) })
 }
 
 export function trimCatalogRender(result: SkinRenderResult): SkinRenderResult {

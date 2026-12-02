@@ -11,7 +11,7 @@ vi.mock('../../server/utils/db', () => ({ one: vi.fn(async () => undefined), q: 
 describe('decoration routes over HTTP', () => {
   const server = createServer()
   let base = ''
-  const paths = ['/gate', '/', '/creator', '/publish', '/status', '/wardrobe', '/assets/wisp/geometry.json', '/files/' + 'a'.repeat(128) + '/texture.png', '/renders/' + 'a'.repeat(128) + '/primary.png', '/admin/creators']
+  const paths = ['/gate', '/', '/creator', '/publish', '/status', '/wardrobe', '/assets/wisp/geometry.json', '/files/' + 'a'.repeat(128) + '/texture.png', '/renders/' + 'a'.repeat(128) + '/primary.png', '/admin/creators', '/files/' + 'a'.repeat(128) + '/preview-skin.png']
   beforeAll(async () => {
     const require = createRequire(import.meta.url)
     const h3 = createRequire(require.resolve('nuxt/package.json'))('h3')
@@ -37,6 +37,7 @@ describe('decoration routes over HTTP', () => {
       (await import('../../server/api/catalog/decorations/files/[hash]/[name].get')).default,
       (await import('../../server/api/catalog/decorations/renders/[hash]/[view].get')).default,
       (await import('../../server/api/admin/decorations/creators.get')).default,
+      (await import('../../server/api/catalog/decorations/files/[hash]/[name].get')).default,
     ]
     const router = h3.createRouter()
     handlers.forEach((handler, index) => router.use(paths[index], handler))

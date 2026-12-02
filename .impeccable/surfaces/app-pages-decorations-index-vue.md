@@ -70,3 +70,7 @@ The user explicitly requested a more compact scale, a Nuxt UI color picker, the 
 ## Centred renders and illustrated Discover — 2026-12-02
 
 The user identified off-centre product figures and monotonous, image-free collection cards. Centre the original character-plus-decoration foreground independently of ground shadows and retain all shadow pixels. Discover now uses original cosmetic renders: crown and wings on teal, the star trail in a night landscape, and fox tail with Wisp in daytime terrain. These scenes replace the icon-plus-text tiles. Keep collection titles, summaries, counts and links unchanged, and simplify secondary figures at smaller widths. Final captures are in .impeccable/review/collection-art-final at 1440x1000, 1024x900 and 390x844 (full-page).
+
+## Catalog player and visitor try-on — 2026-12-02
+
+The user selected MakotoPD as the default character for all decoration renders. Keep its original skin and Slim proportions. Creators can choose a different Minecraft username while uploading; its skin is saved in the immutable bundle for stable catalog imagery. Item details allow any visitor to load a username for their own preview and reset to the catalog character, without changing publication metadata or the account. Preserve the compact gallery, centring, lighting, options and illustrated Discover scenes. Captures: review/player-default and review/player-picker at 1440x1000 and 390x844; live WebGL switching, invalid input and reset were checked separately in the in-app browser.

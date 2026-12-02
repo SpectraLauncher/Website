@@ -2,8 +2,9 @@
 import type { CosmeticSelection } from '~/lib/decorations/cosmeticModel'
 import type { SkinAnimation, SkinModel } from '~/utils/mc/skin'
 import { loadSkinCanvas } from '~/utils/mc/skinCanvas'
+import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
 
-const props = withDefaults(defineProps<{ cosmetics: CosmeticSelection[], yaw?: number, spin?: boolean, outline?: boolean, skinUrl?: string, model?: SkinModel, animation?: SkinAnimation, distance?: number, fit?: boolean, presentation?: { id: string, key: number } | null }>(), { yaw: -25, spin: false, outline: false, skinUrl: '/skins/steve.png', model: 'classic', animation: 'none', distance: 47, fit: false, presentation: null })
+const props = withDefaults(defineProps<{ cosmetics: CosmeticSelection[], yaw?: number, spin?: boolean, outline?: boolean, skinUrl?: string, model?: SkinModel, animation?: SkinAnimation, distance?: number, fit?: boolean, presentation?: { id: string, key: number } | null }>(), { yaw: -25, spin: false, outline: false, skinUrl: DEFAULT_DECORATION_PLAYER.skin, model: DEFAULT_DECORATION_PLAYER.model, animation: 'none', distance: 47, fit: false, presentation: null })
 const skin = shallowRef<HTMLCanvasElement | null>(null)
 const error = ref('')
 const near = ref(false)

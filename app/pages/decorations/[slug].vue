@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { decorationPrice, DECORATION_CATEGORIES } from '~~/shared/utils/decorations'
 import { isConfigurable, type DecorationSettings } from '~~/shared/utils/decoration-options'
+import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
 definePageMeta({ middleware: 'decorations' })
 const route = useRoute()
 const localePath = useLocalePath()
@@ -10,6 +11,8 @@ if (!item.value) throw createError({ statusCode: 404 })
 useSeoMeta({ title: () => `${item.value?.title} · Spectra` })
 const spin = ref(false)
 const settings = ref<DecorationSettings>({})
+const catalogPlayer = computed(() => item.value?.previewPlayer ?? DEFAULT_DECORATION_PLAYER)
+const previewPlayer = ref({ ...catalogPlayer.value })
 const presentation = ref({ id: item.value.id, key: 1 })
 const cosmetics = computed(() => item.value ? [{ ...item.value, settings: settings.value }] : [])
 const configurable = computed(() => item.value ? isConfigurable(item.value) : false)
@@ -18,6 +21,7 @@ const tryOn = computed(() => ({ path: localePath('/dashboard/decorations'), quer
 watch(() => item.value?.id, (id) => {
   if (!id) return
   settings.value = {}
+  previewPlayer.value = { ...catalogPlayer.value }
   presentation.value = { id, key: presentation.value.key + 1 }
 })
 function replay() { if (item.value) presentation.value = { id: item.value.id, key: presentation.value.key + 1 } }
@@ -28,7 +32,7 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
     <NuxtLink :to="localePath('/decorations')" class="mb-6 inline-flex items-center gap-2 text-sm text-muted hover:text-primary"><UIcon name="i-pixelarticons-arrow-left" /> All decorations</NuxtLink>
     <div class="decoration-detail">
       <div class="detail-stage">
-        <ClientOnly><DecorationsPreview :cosmetics="cosmetics" :spin="spin" :distance="48" :presentation="presentation" fit /></ClientOnly>
+        <ClientOnly><DecorationsPreview :cosmetics="cosmetics" :skin-url="previewPlayer.skin" :model="previewPlayer.model" :spin="spin" :distance="48" :presentation="presentation" fit /></ClientOnly>
         <div class="stage-controls"><button type="button" :aria-pressed="spin" @click="spin = !spin"><UIcon name="i-pixelarticons-reload" />Auto rotate</button><button type="button" @click="replay"><UIcon name="i-pixelarticons-play" />Replay</button></div>
       </div>
       <div class="detail-copy">
@@ -37,6 +41,7 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
         <p class="detail-summary">{{ item.summary }}</p>
         <p class="detail-price">{{ decorationPrice(item) }}</p>
         <NuxtLink :to="tryOn" class="spectra-action primary-action" :prefetch="false">Try on in your wardrobe <UIcon name="i-pixelarticons-arrow-right" /></NuxtLink>
+        <DecorationsPlayerPicker v-model="previewPlayer" :default-player="catalogPlayer" label="Try your Minecraft skin" class="detail-player" />
         <section v-if="configurable" class="detail-options" aria-labelledby="detail-options-title">
           <h2 id="detail-options-title">Make it yours</h2>
           <DecorationsConfigurator v-model="settings" :item="item" />
@@ -52,6 +57,7 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
 .decoration-detail { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 28px; align-items: start; }
 .detail-stage { position: sticky; top: 88px; min-width: 0; overflow: hidden; height: min(480px, calc(100vh - 120px)); min-height: 380px; border: 1px solid #30363f; background: #1d2025; border-radius: 12px; }
 .detail-copy { min-width: 0; padding-top: 12px; }
+.detail-player { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--color-panel-line); }
 .detail-copy h1 { font-size: 28px; font-weight: 600; letter-spacing: -.035em; line-height: 1.15; }
 .detail-category { margin-top: 8px; color: #43d1ed; font-size: 14px; }
 .detail-summary { margin: 16px 0; color: #b5bdc9; line-height: 1.8; max-width: 40ch; }

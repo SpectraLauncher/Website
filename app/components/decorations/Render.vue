@@ -6,7 +6,7 @@ const error = ref(false)
 const attempt = ref(0)
 const image = computed(() => {
   const hash = props.item.assetUrl?.match(/^\/api\/catalog\/decorations\/files\/([a-f0-9]{128})\/bundle\.spectra-cosmetic$/)?.[1]
-  return hash ? `/api/catalog/decorations/renders/${hash}/${props.alternate ? 'alternate' : 'primary'}.png?v=4&size=${props.size}${attempt.value ? `&retry=${attempt.value}` : ''}` : ''
+  return hash ? `/api/catalog/decorations/renders/${hash}/${props.alternate ? 'alternate' : 'primary'}.png?v=5&size=${props.size}${attempt.value ? `&retry=${attempt.value}` : ''}` : ''
 })
 watch(image, () => { error.value = false })
 </script>

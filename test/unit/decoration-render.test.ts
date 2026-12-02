@@ -77,4 +77,12 @@ describe('decoration catalog renders', () => {
     expect(trail.every(face => face.unlit && face.castsShadow === false)).toBe(true)
     expect(Math.min(...trail.flatMap(face => face.corners.map(corner => corner[0])))).toBeLessThan(-5)
   })
+  it('renders the selected player with its actual Slim or Classic arm model', async () => {
+    const skin = await texture('public/skins/makotopd-c99628852983.png')
+    const assets = await source('crystal_crown', 'head')
+    const slim = renderCatalogDecoration(skin, { ...assets, model: 'slim' }, 128)
+    const classic = renderCatalogDecoration(skin, { ...assets, model: 'classic' }, 128)
+    expect(digest(slim.data)).not.toBe(digest(classic.data))
+    expect(digest(slim.data)).not.toBe(digest(renderCatalogDecoration(await texture('public/skins/steve.png'), assets, 128).data))
+  })
 })

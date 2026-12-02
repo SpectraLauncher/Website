@@ -1,3 +1,5 @@
+import type { DecorationPlayer } from './decoration-player'
+
 export const DECORATION_SLOTS = ['head', 'back', 'tail', 'companion', 'particles'] as const
 export type DecorationSlot = typeof DECORATION_SLOTS[number]
 
@@ -16,6 +18,7 @@ export interface Decoration {
   assetFiles?: string[]
   version?: string
   status?: string
+  previewPlayer?: DecorationPlayer
 }
 
 export const DECORATION_CATEGORIES = [

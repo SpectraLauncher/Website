@@ -1,11 +1,12 @@
 import { createHash } from 'node:crypto'
 import sharp, { type Metadata } from 'sharp'
 import { DECORATION_SLOTS, type DecorationSlot } from '../../shared/utils/decorations'
+import { isDecorationPlayerName, type DecorationPlayer } from '../../shared/utils/decoration-player'
 
 export const DECORATION_FILES = ['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'particle.json', 'particle.png'] as const
 export const TEXTURE_SIZE = 512
 export const TEXTURE_MAX_BYTES = 512 * 1024
-export interface DecorationBundle { format: 1, slot: DecorationSlot, files: Record<string, unknown> }
+export interface DecorationBundle { format: 1, slot: DecorationSlot, files: Record<string, unknown>, previewPlayer?: DecorationPlayer }
 function invalid(message: string): never { throw createError({ statusCode: 400, statusMessage: message }) }
 const object = (value: unknown): value is Record<string, any> => Boolean(value && typeof value === 'object' && !Array.isArray(value))
 const vector = (value: unknown, length = 3) => Array.isArray(value) && value.length === length && value.every(n => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= 512)
@@ -92,7 +93,19 @@ export async function validateDecorationBundle(input: unknown) {
     if (meta!.format !== 'png' || !meta!.width || !meta!.height || meta!.width > 512 || meta!.height > 512 || (meta!.pages || 1) !== 1) invalid('Textures may be single-frame PNGs up to 512 × 512')
     if (dimensions && (meta!.width !== dimensions.texture_width || meta!.height !== dimensions.texture_height)) invalid('Texture dimensions do not match the model')
   }
-  const bundle: DecorationBundle = { format: 1, slot: input.slot, files: Object.fromEntries(Object.keys(files).sort().map(key => [key, files[key]])) }
+  let previewPlayer: DecorationPlayer | undefined
+  if (input.previewPlayer !== undefined) {
+    const player = input.previewPlayer
+    if (!object(player) || typeof player.name !== 'string' || !isDecorationPlayerName(player.name) || typeof player.uuid !== 'string' || !/^[a-f0-9]{32}$/.test(player.uuid) || !['classic', 'slim'].includes(player.model) || typeof player.skin !== 'string' || player.skin.length > 700_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(player.skin)) invalid('Invalid catalog player snapshot')
+    try {
+      const skin = sharp(Buffer.from(player.skin, 'base64'), { limitInputPixels: 64 * 64 })
+      const meta = await skin.metadata()
+      if (meta.format !== 'png' || meta.width !== 64 || ![32, 64].includes(meta.height!) || (meta.pages || 1) !== 1) invalid('Catalog skins must be 64 × 64 or 64 × 32 PNGs')
+      await skin.raw().toBuffer()
+    } catch { invalid('The catalog player skin could not be decoded') }
+    previewPlayer = { name: player.name, uuid: player.uuid, model: player.model, skin: player.skin }
+  }
+  const bundle: DecorationBundle = { format: 1, slot: input.slot, files: Object.fromEntries(Object.keys(files).sort().map(key => [key, files[key]])), ...(previewPlayer ? { previewPlayer } : {}) }
   const content = Buffer.from(JSON.stringify(bundle))
   if (content.length > 2_000_000) invalid('The decoration bundle exceeds 2 MB')
   return { bundle, content, sha1: createHash('sha1').update(content).digest('hex'), sha512: createHash('sha512').update(content).digest('hex') }
