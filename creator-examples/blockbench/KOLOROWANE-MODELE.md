@@ -92,6 +92,9 @@ Ta sama płaszczyzna jest powtórzona w kilku kościach w tym samym miejscu: baz
   tekstury, żeby od tyłu wyglądały symetrycznie.
 - Zanim pomalujesz wszystko, wyeksportuj szkic i sprawdź w podglądzie Spectry,
   czy obraz nie jest odwrócony (góra/dół, lewo/prawo).
+- Przy publikowaniu płaskiego modelu **Allow outline** jest automatycznie
+  wyłączone i zablokowane. Serwer wymusza tę zasadę również dla ręcznie
+  przygotowanej paczki. Automatyczny obrys jest przeznaczony do brył.
 - Znane ograniczenie: w Minecraft 1.21.11 i 26.x mod rysuje z ukrywaniem tylnych
   ścian, więc płaszczyzna może zniknąć od strony bez tekstury.
 
@@ -162,23 +165,28 @@ jeden wybór koloru na kanał.
       `emissive.png`, oraz `channels.json` w projekcie.
 - [ ] Podgląd w Spectrze z kilkoma kolorami: biały, ciemny i mocno nasycony.
 
-## 9. Przykład: `blossom_wings` i `fairy_wings`
+## 9. Przykłady skrzydeł 2D
 
-Oba przykłady w tym folderze są już zrobione tą techniką; otwórz je w
-Blockbenchu i porównaj z opisem poniżej. `fairy_wings` ma trzy kanały: górne
-skrzydła, dolne skrzydła i iskierki.
+`REFERENCE-WINGS.png` pokazuje aktualne trzy projekty. Ich zawiasy są dziećmi
+`body`, na wysokości Y=17–18, a nie przy głowie. Górna końcówka skrzydła może
+sięgać wyżej niż zawias. Nie podnoś całego skrzydła do pivotu `body` na Y=24.
 
-### Jak zbudowane są `blossom_wings`
+- **Blossom:** osobne gałązki w bazie oraz trzy warstwy: `color_0` płatki,
+  `color_1` środki kwiatów i `color_2` liście. Przezroczyste przerwy między
+  kwiatami pozostają puste. Kolor gałązek jest stały.
+- **Fairy:** górna i dolna para spiczastych skrzydeł. `color_0` barwi górę,
+  `color_1` dół, a `color_2` dwanaście opadających iskierek. Kości
+  `fairy_dust_left_1` itd. animują ruch i skalę; ich dzieci `color_2_…`
+  zawierają białe płaszczyzny. Początki są przesunięte w czasie, żeby drobiny
+  spadały kolejno. To elementy modelu podążające za graczem, nie ślad w świecie.
+- **Demon:** `left_wing` → `left_forewing` i odpowiedniki po prawej. Zewnętrzna
+  część jest zgięta w osobnym zawiasie i porusza się z opóźnieniem wobec nasady.
+  `color_0` barwi szkielet, `color_1` błony, `color_2` pazury.
 
-1. W `left_wing` zostaw płaszczyznę bazową z gałązką, środkami kwiatów i
-   ciemniejszym obrysem.
-2. Dodaj w `left_wing` kość `color_0_left_wing` z kopią płaszczyzny przesuniętą o
-   0,01 w +Z. Jej fragment tekstury zawiera same płatki, białe i jasnoszare;
-   reszta jest przezroczysta.
-3. Zrób to samo po prawej stronie z lustrzanym fragmentem tekstury.
-4. `channels.json`: `[{ "label": "Petals", "default": "#f7a8c4" }]`.
-5. Gracz wybierający niebieski dostanie niebieskie płatki, a gałązka i obrys
-   zostaną bez zmian.
+Każda strona używa osobnego, odbitego fragmentu atlasu. Ściana South odwraca
+kierunek U względem osi X modelu — porównaj nasadę i końcówkę po eksporcie.
+Wszystkie trzy projekty mają **outline wyłączony**; namalowany kontur i jego
+kanał koloru są częścią tekstury, niezależną od automatycznego obrysu.
 
 ## Przygotowane projekty — 2026-12-02
 
@@ -199,9 +207,9 @@ każdy kanał i nadaje mu domyślną barwę. Wzorzec MakotoPD pozostaje kolorowy
 | Clockwork wings | Frame, Blades, Light |
 | Square halo | Halo |
 | Lantern familiar | Paper, Light, Frame |
-| Demon wings | Membranes, Frame, Claws |
-| Fairy wings | Upper wings, Lower wings, Sparkles |
-| Blossom wings | Petals |
+| Demon wings | Frame, Membranes, Claws |
+| Fairy wings | Upper wings, Lower wings, Fairy dust |
+| Blossom wings | Petals, Flower centers, Leaves |
 
 Prawdziwe emitery z folderów `particle` nadal używają białej tekstury i barwy
 z `particle.json`; nie mają kości `color_N` ani `channels.json`.

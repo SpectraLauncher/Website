@@ -9,7 +9,7 @@
   (12 run). Oryginalne kości animacji i klatki pozostają bez zmian.
 - 14 modeli, warianty Classic i 2 emitery przechodzą rzeczywisty rdzeń Java
   Spectra Cosmetics z Gson 2.2.4: 100 klatek każdego modelu i 120 ticków emitera,
-  łącznie 541032 skończonych, poprawnych wierzchołków.
+  łącznie 401032 skończonych, poprawnych wierzchołków po przebudowie skrzydeł.
 - W lokalnej bazie strony opublikowano 14 pozycji obok sześciu dotychczasowych.
   Rzeczywiste endpointy potwierdziły wszystkie pliki, metadane kanałów, domyślną
   postać MakotoPD i 14 poprawnych renderów PNG. Ponowny import nie utworzył
@@ -18,7 +18,14 @@
   koloru do garderoby. Bransoletka zastępuje enchant w Arms. Miniatury to PNG,
   a przymierzalnia zachowuje jeden działający podgląd 3D.
 - Katalog Arms sprawdzono przy szerokościach 1440 i 390 px.
-- 1401 testów repozytorium przechodzi; 142 pominięte warunkowo i 1 TODO.
+- Demon, Fairy i Blossom mają nasady na Y=17–18. Demon ma drugi, zgięty
+  zawias z opóźnieniem ruchu, a Fairy dwanaście kolejno opadających drobin.
+  Testy sprawdzają mocowanie, odbicie UV, animację i maksymalną wysokość.
+- W przeglądarce sprawdzono trzy nowe rendery i brak opcji outline. W studiu
+  twórcy wybór płaskiej geometrii wyłącza i blokuje Allow outline; po wyborze
+  bryły przełącznik działa. Testy serwera sprawdzają zapis flagi i odrzucanie
+  niedozwolonych ustawień garderoby.
+- 1407 testów repozytorium przechodzi; 142 pominięte warunkowo i 1 TODO.
   Sześć istniejących testów instalatora linuksowego wyłączono na Windows
   (--exclude test/install-script.test.ts).
 

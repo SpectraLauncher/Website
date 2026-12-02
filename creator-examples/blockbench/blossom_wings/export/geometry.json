@@ -29,36 +29,36 @@
           "parent": "body",
           "pivot": [
             -1,
-            21.5,
-            2.6
+            17,
+            3
           ],
           "rotation": [
             0,
-            38,
+            12,
             0
           ],
           "cubes": [
             {
-              "name": "right_branch_and_outline",
+              "name": "right_branches",
               "origin": [
-                -19,
-                14.5,
-                2.6
+                -20.5,
+                9.25,
+                3
               ],
               "size": [
-                18,
-                16,
+                19.5,
+                21,
                 0
               ],
               "uv": {
                 "south": {
                   "uv": [
-                    24,
+                    0,
                     0
                   ],
                   "uv_size": [
-                    18,
-                    16
+                    26,
+                    28
                   ]
                 }
               }
@@ -70,31 +70,103 @@
           "parent": "right_wing",
           "pivot": [
             -1,
-            21.5,
-            2.6
+            17,
+            3
           ],
           "cubes": [
             {
               "name": "right_petals",
               "origin": [
-                -19,
-                14.5,
-                2.61
+                -20.5,
+                9.25,
+                3.01
               ],
               "size": [
-                18,
-                16,
+                19.5,
+                21,
                 0
               ],
               "uv": {
                 "south": {
                   "uv": [
-                    24,
-                    18
+                    0,
+                    30
                   ],
                   "uv_size": [
-                    18,
-                    16
+                    26,
+                    28
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_1_right_centers",
+          "parent": "right_wing",
+          "pivot": [
+            -1,
+            17,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "right_centers",
+              "origin": [
+                -20.5,
+                9.25,
+                3.02
+              ],
+              "size": [
+                19.5,
+                21,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    60
+                  ],
+                  "uv_size": [
+                    26,
+                    28
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_2_right_leaves",
+          "parent": "right_wing",
+          "pivot": [
+            -1,
+            17,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "right_leaves",
+              "origin": [
+                -20.5,
+                9.25,
+                3.03
+              ],
+              "size": [
+                19.5,
+                21,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    90
+                  ],
+                  "uv_size": [
+                    26,
+                    28
                   ]
                 }
               }
@@ -106,36 +178,36 @@
           "parent": "body",
           "pivot": [
             1,
-            21.5,
-            2.6
+            17,
+            3
           ],
           "rotation": [
             0,
-            -38,
+            -12,
             0
           ],
           "cubes": [
             {
-              "name": "left_branch_and_outline",
+              "name": "left_branches",
               "origin": [
                 1,
-                14.5,
-                2.6
+                9.25,
+                3
               ],
               "size": [
-                18,
-                16,
+                19.5,
+                21,
                 0
               ],
               "uv": {
                 "south": {
                   "uv": [
-                    0,
+                    30,
                     0
                   ],
                   "uv_size": [
-                    18,
-                    16
+                    26,
+                    28
                   ]
                 }
               }
@@ -147,31 +219,103 @@
           "parent": "left_wing",
           "pivot": [
             1,
-            21.5,
-            2.6
+            17,
+            3
           ],
           "cubes": [
             {
               "name": "left_petals",
               "origin": [
                 1,
-                14.5,
-                2.61
+                9.25,
+                3.01
               ],
               "size": [
-                18,
-                16,
+                19.5,
+                21,
                 0
               ],
               "uv": {
                 "south": {
                   "uv": [
-                    0,
-                    18
+                    30,
+                    30
                   ],
                   "uv_size": [
-                    18,
-                    16
+                    26,
+                    28
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_1_left_centers",
+          "parent": "left_wing",
+          "pivot": [
+            1,
+            17,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "left_centers",
+              "origin": [
+                1,
+                9.25,
+                3.02
+              ],
+              "size": [
+                19.5,
+                21,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    30,
+                    60
+                  ],
+                  "uv_size": [
+                    26,
+                    28
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_2_left_leaves",
+          "parent": "left_wing",
+          "pivot": [
+            1,
+            17,
+            3
+          ],
+          "cubes": [
+            {
+              "name": "left_leaves",
+              "origin": [
+                1,
+                9.25,
+                3.03
+              ],
+              "size": [
+                19.5,
+                21,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    30,
+                    90
+                  ],
+                  "uv_size": [
+                    26,
+                    28
                   ]
                 }
               }

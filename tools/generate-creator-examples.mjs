@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve, dirname } from 'node:path'
 import sharp from 'sharp'
+import { designDemon, designFairy, designBlossom } from './lib/reference-wings.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const output = resolve(root, 'creator-examples/blockbench')
@@ -264,42 +265,8 @@ function lanternFamiliar() {
 /** x origin of a cube that runs `length` outward from `from` on the given side (left +x, right -x). */
 const outward = (sign, from, length) => sign > 0 ? from : -from - length
 const wave = (count, value) => loop(count, value).map(([t, v]) => [t * 4, v])
-function demonWings() {
-  const m = new Model('demon_wings', 'Demon wings', 'back', 'back', 'body')
-  const body = m.bone('body', null)
-  m.cube(body, 'spine_mount', [-1.6, 18, 2.05], [3.2, 5.5, .8], 'boneDark')
-  // Stepped membrane under a bone; local -y points toward the next finger, so each step fills the gap.
-  const membrane = (bone, name, from, length, depth, z, color, sign, grow = true) => {
-    for (let j = 0; j < 4; j++) {
-      const d = depth * (grow ? j + 1 : 4 - j) / 4
-      m.cube(bone, name + '_' + (j + 1), [outward(sign, from + j * length / 4, length / 4), 22.3 - d, z], [length / 4, d, .22], color)
-    }
-  }
-  for (const sign of [-1, 1]) {
-    const side = sign < 0 ? 'right' : 'left'
-    const wing = m.bone(side + '_wing', body.name, [sign * 1.6, 22.4, 3.2], [0, -sign * 22, 0])
-    m.cube(wing, side + '_shoulder', [sign * 1.6 - .7, 21.7, 2.8], [1.4, 1.4, 1], 'boneDark')
-    const arm = m.bone(side + '_arm', wing.name, [sign * 1.6, 22.4, 3.2], [0, 0, -sign * 34])
-    m.cube(arm, side + '_upper_bone', [outward(sign, 1.6, 6.6), 22, 2.95], [6.6, .85, .7], 'boneDark')
-    membrane(arm, side + '_arm_membrane', 1.6, 6.6, 3.4, 3.3, 'redDark', sign, false)
-    const fore = m.bone(side + '_forearm', arm.name, [sign * 8.2, 22.4, 3.2], [0, 0, sign * 30])
-    m.cube(fore, side + '_fore_bone', [outward(sign, 8.2, 7.6), 22.05, 2.98], [7.6, .75, .65], 'boneDark')
-    m.cube(fore, side + '_wrist_claw', [sign * 15.8 - .3, 22.6, 2.95], [.6, 1.5, .6], 'horn')
-    membrane(fore, side + '_fore_membrane', 8.2, 7.6, 3, 3.31, 'redDark', sign, false)
-    const lengths = [9.5, 8.4, 6.8]
-    for (let i = 0; i < 3; i++) {
-      const length = lengths[i], id = side + '_finger_' + (i + 1)
-      const finger = m.bone(id, fore.name, [sign * 15.8, 22.4, 3.2], [0, 0, sign * (12 + i * 28)])
-      m.cube(finger, id + '_bone', [outward(sign, 15.8, length), 22.1, 3], [length, .5, .55], 'boneDark')
-      m.cube(finger, id + '_claw', [outward(sign, 15.8 + length, .9), 22.05, 2.98], [.9, .6, .6], 'horn')
-      membrane(finger, id + '_membrane', 15.8, length, length * (i === 2 ? .85 : .55), 3.28 + i * .03, i % 2 ? 'redLight' : 'red', sign)
-      m.animate(finger, 'rotation', wave(8, t => [0, 0, sign * 5 * Math.sin((t - .1) * Math.PI * 2)]))
-    }
-    m.animate(wing, 'rotation', wave(8, t => [0, sign * 12 * Math.sin(t * Math.PI * 2), sign * 3 * Math.sin(t * Math.PI * 2)]))
-    m.animate(fore, 'rotation', wave(8, t => [0, 0, sign * 6 * Math.sin((t - .05) * Math.PI * 2)]))
-  }
-  return m
-}
+function demonWings() { return designDemon({ Model, paintedTexture, paintPair, plane, flat, outward, wave }) }
+
 /**
  * A texture of its own for flat, painted cosmetics: the reference skin stays on the
  * right half for the Blockbench project, the pixel art goes into the left 64 x 64.
@@ -336,92 +303,9 @@ function line(x0, y0, x1, y1, plot) {
 
 /** Puts a flat plane in a bone; color layers sit .01 nearer the viewer behind the player so they never fight the base. */
 const plane = (bone, name, origin, size, uv, layer = 0) => bone.cubes.push({ name, origin: [origin[0], origin[1], origin[2] + layer * .01], size: [size[0], size[1], 0], uv })
-function blossomWings() {
-  const m = new Model('blossom_wings', 'Blossom wings', 'back', 'back', 'body')
-  m.channels = [{ label: 'Petals', default: '#f7a8c4' }]
-  const W = 18, H = 16
-  const shape = (x, y) => {
-    const t = x / (W - 1), top = Math.round(6 - t * 6), bottom = Math.round(15 - t * 7) - (x % 4 === 1 ? 1 : 0)
-    return y >= top && y <= bottom && !(t > .88 && y > top + 3)
-  }
-  const flowers = [[3, 11], [6, 7], [9, 10], [12, 5], [5, 14], [14, 8], [11, 2], [8, 4], [16, 3], [2, 8]]
-  const twigs = new Set()
-  line(0, 13, 15, 2, (x, y) => twigs.add(x + ',' + y))
-  line(7, 8, 9, 12, (x, y) => twigs.add(x + ',' + y))
-  line(11, 5, 13, 9, (x, y) => twigs.add(x + ',' + y))
-  const edge = (x, y) => shape(x, y) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !inside(shape, W, H)(x + dx, y + dy))
-  const core = (x, y) => flowers.some(([fx, fy]) => fx === x && fy === y)
-  // Base: what keeps its color whatever the player picks.
-  const base = (x, y) => !shape(x, y) ? null : edge(x, y) ? ['#5b3446'] : core(x, y) ? ['#ffe08a'] : twigs.has(x + ',' + y) ? ['#5a3a2e'] : null
-  // Petals in white and greys: the chosen color multiplies them.
-  const petals = (x, y) => {
-    if (!shape(x, y) || base(x, y)) return null
-    if (flowers.some(([fx, fy]) => Math.abs(fx - x) + Math.abs(fy - y) === 1)) return ['#ffffff']
-    return [y < 6 + (x % 3) ? '#ffffff' : (x + y) % 5 === 0 ? '#dcdcdc' : '#f0f0f0']
-  }
-  m.texture = paintedTexture(put => { paintPair(put, base, W, H, 0, 24, 0); paintPair(put, petals, W, H, 0, 24, 18) })
-  const body = m.bone('body', null)
-  for (const sign of [-1, 1]) {
-    const side = sign < 0 ? 'right' : 'left', u = sign > 0 ? 0 : 24
-    const wing = m.bone(side + '_wing', body.name, [sign * 1, 21.5, 2.6], [0, -sign * 38, 0])
-    plane(wing, side + '_branch_and_outline', [outward(sign, 1, W), 14.5, 2.6], [W, H], flat(u, 0, W, H))
-    const petalLayer = m.bone('color_0_' + side + '_petals', wing.name, [sign * 1, 21.5, 2.6])
-    plane(petalLayer, side + '_petals', [outward(sign, 1, W), 14.5, 2.6], [W, H], flat(u, 18, W, H), 1)
-    m.animate(wing, 'rotation', wave(16, t => [0, sign * 14 * Math.sin(t * Math.PI * 2), sign * 3 * Math.sin(t * Math.PI * 2 - .6)]))
-  }
-  return m
-}
+function blossomWings() { return designBlossom({ Model, paintedTexture, paintPair, plane, flat, outward, wave }) }
 
-function fairyWings() {
-  const m = new Model('fairy_wings', 'Fairy wings', 'back', 'back', 'body')
-  m.channels = [{ label: 'Upper wings', default: '#a9f0dc' }, { label: 'Lower wings', default: '#ffd6e6' }, { label: 'Sparkles', default: '#fff6a8' }]
-  const upper = { w: 12, h: 12 }, lower = { w: 11, h: 8 }
-  const ellipse = (cx, cy, rx, ry, turn) => (x, y) => {
-    const dx = x + .5 - cx, dy = y + .5 - cy, c = Math.cos(turn), s = Math.sin(turn)
-    return ((dx * c + dy * s) / rx) ** 2 + ((-dx * s + dy * c) / ry) ** 2 <= 1
-  }
-  const veins = (rootX, rootY, tips) => { const set = new Set(); for (const [x, y] of tips) line(rootX, rootY, x, y, (a, b) => set.add(a + ',' + b)); return set }
-  const wing = (shape, w, h, vein, outline) => {
-    const edge = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !inside(shape, w, h)(x + dx, y + dy))
-    return {
-      base: (x, y) => !shape(x, y) ? null : edge(x, y) ? [outline] : vein.has(x + ',' + y) ? ['#ffffff', true] : null,
-      fill: (x, y, light) => shape(x, y) && !edge(x, y) && !vein.has(x + ',' + y) ? [light(x, y) ? '#ffffff' : '#d4d4d4'] : null,
-    }
-  }
-  const top = wing(ellipse(6.6, 5.4, 6.4, 4.3, -Math.PI / 4), upper.w, upper.h, veins(1, 10, [[10, 1]]), '#6f5fae')
-  const bottom = wing(ellipse(5.6, 3.2, 5.6, 2.9, Math.PI / 9), lower.w, lower.h, veins(1, 1, [[9, 5]]), '#9a5c88')
-  m.texture = paintedTexture(put => {
-    paintPair(put, top.base, upper.w, upper.h, 0, 14, 24)
-    paintPair(put, (x, y) => top.fill(x, y, (a, b) => Math.abs(a - b - 1) <= 3), upper.w, upper.h, 28, 42, 24)
-    paintPair(put, bottom.base, lower.w, lower.h, 0, 14, 40)
-    paintPair(put, (x, y) => bottom.fill(x, y, (a, b) => b >= 2 && b <= 5), lower.w, lower.h, 28, 42, 40)
-    for (const [x, y] of [[56, 24], [57, 24], [56, 25], [57, 25]]) put(x, y, '#ffffff', true)
-  })
-  const body = m.bone('body', null)
-  m.cube(body, 'wing_root', [-.8, 19.4, 2.05], [1.6, 2.6, .6], 'lilac')
-  for (const sign of [-1, 1]) {
-    const side = sign < 0 ? 'right' : 'left', u = sign > 0 ? 0 : 14, c = sign > 0 ? 28 : 42
-    const topWing = m.bone(side + '_upper_wing', body.name, [sign * .5, 21.2, 2.7], [0, -sign * 24, 0])
-    plane(topWing, side + '_upper_outline', [outward(sign, .5, upper.w), 20.2, 2.7], [upper.w, upper.h], flat(u, 24, upper.w, upper.h))
-    plane(m.bone('color_0_' + side + '_upper', topWing.name, [sign * .5, 21.2, 2.7]), side + '_upper_fill', [outward(sign, .5, upper.w), 20.2, 2.7], [upper.w, upper.h], flat(c, 24, upper.w, upper.h), 1)
-    const bottomWing = m.bone(side + '_lower_wing', body.name, [sign * .5, 20.6, 2.7], [0, -sign * 20, sign * 10])
-    plane(bottomWing, side + '_lower_outline', [outward(sign, .5, lower.w), 13, 2.7], [lower.w, lower.h], flat(u, 40, lower.w, lower.h))
-    plane(m.bone('color_1_' + side + '_lower', bottomWing.name, [sign * .5, 20.6, 2.7]), side + '_lower_fill', [outward(sign, .5, lower.w), 13, 2.7], [lower.w, lower.h], flat(c, 40, lower.w, lower.h), 1)
-    m.animate(topWing, 'rotation', wave(32, t => [0, sign * 22 * Math.sin(t * 8 * Math.PI * 2), 0]))
-    m.animate(bottomWing, 'rotation', wave(32, t => [0, sign * 18 * Math.sin((t * 8 - .15) * Math.PI * 2), 0]))
-    // Sparkles are small planes in the model: they pop in, drift down while turning and shrink away.
-    for (let i = 0; i < 3; i++) {
-      const x = sign * (5 + i * 2.6), y = 26 - i * 3, id = 'color_2_' + side + '_sparkle_' + (i + 1)
-      const sparkle = m.bone(id, body.name, [x, y, 3.6])
-      plane(sparkle, id + '_plane', [x - 1, y - 1, 3.6], [2, 2], flat(56, 24, 2, 2))
-      const phase = (t, k) => (t + k / 3 + (sign > 0 ? 0 : .5)) % 1
-      m.animate(sparkle, 'position', wave(24, t => { const q = phase(t, i); return [sign * q * 1.5, -q * 9, q * 1.2] }))
-      m.animate(sparkle, 'rotation', wave(24, t => [0, 0, phase(t, i) * 180 * sign]))
-      m.animate(sparkle, 'scale', wave(24, t => { const q = phase(t, i), k = q < .08 ? q / .08 : q > .75 ? (1 - q) / .25 : 1; return [k, k, k] }))
-    }
-  }
-  return m
-}
+function fairyWings() { return designFairy({ Model, paintedTexture, paintPair, plane, flat, outward, wave }) }
 
 function boxUv([u, v], [w, h, d]) { return { north: { uv: [u + d, v + d], uv_size: [w, h] }, east: { uv: [u, v + d], uv_size: [d, h] }, south: { uv: [u + d + w + d, v + d], uv_size: [w, h] }, west: { uv: [u + d + w, v + d], uv_size: [d, h] }, up: { uv: [u + d, v], uv_size: [w, d] }, down: { uv: [u + d + w, v + d], uv_size: [w, -d] } } }
 function reference(width) {
@@ -512,7 +396,7 @@ for (const m of models) {
     for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (glyph[y][x] === '1') for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) data.set([255, 255, 255, 255], ((y * 2 + 3 + dy) * 16 + x * 2 + 3 + dx) * 4)
     await writeFile(resolve(native, 'particle.png'), await sharp(data, { raw: { width: 16, height: 16, channels: 4 } }).png().toBuffer())
   }
-  const entry = { id: m.id, title: m.title, category: m.category, websiteSlot: m.slot, attachment: m.attachment, cubes: m.bones.reduce((n, b) => n + b.cubes.length, 0), bones: m.bones.length, animationLength: m.length, variants, ...(m.category === 'particles' ? { note: 'The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export.' } : {}) }
+  const entry = { ...(m.allowOutline === undefined ? {} : { allowOutline: m.allowOutline }), id: m.id, title: m.title, category: m.category, websiteSlot: m.slot, attachment: m.attachment, cubes: m.bones.reduce((n, b) => n + b.cubes.length, 0), bones: m.bones.length, animationLength: m.length, variants, ...(m.category === 'particles' ? { note: 'The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export.' } : {}) }
   manifest.models.push(entry)
 }
 await writeJson(resolve(output, 'manifest.json'), manifest)

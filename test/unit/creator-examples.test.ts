@@ -16,6 +16,42 @@ async function texture(bytes: Buffer): Promise<Texture> {
 const png = (result: { data: Uint8ClampedArray, width: number, height: number }) => sharp(Buffer.from(result.data), { raw: { width: result.width, height: result.height, channels: 4 } }).png().toBuffer()
 
 describe('editable creator examples', () => {
+  it('attaches the redesigned wings below the head, with mirrored roots and articulated demon tips', () => {
+    for (const id of ['fairy_wings', 'blossom_wings', 'demon_wings']) {
+      const file = json(root + '/' + id + '/export/geometry.json')
+      const bones = file['minecraft:geometry'][0].bones
+      expect(bones[0].name).toBe('body')
+      expect(manifest.models.find((model: any) => model.id === id).allowOutline).toBe(false)
+      const anchors = bones.filter((bone: any) => /^(left|right)_(upper_|lower_)?wing$/.test(bone.name))
+      expect(anchors.length).toBeGreaterThanOrEqual(2)
+      expect(anchors.every((bone: any) => bone.parent === 'body' && bone.pivot[1] >= 16 && bone.pivot[1] <= 18)).toBe(true)
+      const cubes = bones.flatMap((bone: any) => bone.cubes || [])
+      expect(Math.max(...cubes.map((cube: any) => cube.origin[1] + cube.size[1]))).toBeLessThanOrEqual(33)
+      const left = cubes.find((cube: any) => cube.name.startsWith('left_') && !cube.name.includes('dust'))
+      expect(left.uv.south.uv[0]).toBeGreaterThanOrEqual(18)
+    }
+    const bones = json(root + '/demon_wings/export/geometry.json')['minecraft:geometry'][0].bones
+    expect(bones.filter((bone: any) => /^(left|right)_forewing$/.test(bone.name))).toHaveLength(2)
+    for (const side of ['left', 'right']) expect(Math.abs(bones.find((bone: any) => bone.name === side + '_forewing').rotation[1])).toBeGreaterThan(20)
+  })
+  it('animates twelve separate falling fairy-dust planes with staggered starts', () => {
+    const file = json(root + '/fairy_wings/export/geometry.json')
+    const bones = file['minecraft:geometry'][0].bones
+    const dust = bones.filter((bone: any) => /^fairy_dust_/.test(bone.name))
+    expect(dust).toHaveLength(12)
+    const animation = parseAnimation(json(root + '/fairy_wings/export/animations.json'), 'idle')!
+    const first = dust.find((bone: any) => bone.name === 'fairy_dust_left_1')
+    expect(poseBone(animation, first.name, 1.5)!.position[1]).toBeLessThan(poseBone(animation, first.name, .5)!.position[1] - 2)
+    expect(poseBone(animation, first.name, 0)!.scale[0]).toBe(0)
+    expect(poseBone(animation, first.name, 1)!.scale[0]).toBeGreaterThan(.9)
+    const initial = dust.map((bone: any) => poseBone(animation, bone.name, 0)!.position[1])
+    expect(new Set(initial).size).toBeGreaterThan(6)
+    for (const bone of dust) {
+      const layer = bones.find((child: any) => child.parent === bone.name && child.name.startsWith('color_2_'))
+      expect(layer.cubes[0].size[2]).toBe(0)
+      expect(Object.keys(layer.cubes[0].uv)).toEqual(['south'])
+    }
+  })
   it('keeps the edited horns and removes the cuff from the enchanted arm', () => {
     const horns = json(root + '/devil_horns/export/geometry.json')['minecraft:geometry'][0].bones
     expect(horns.reduce((n: number, bone: any) => n + (bone.cubes?.length || 0), 0)).toBe(8)
@@ -100,7 +136,7 @@ describe('editable creator examples', () => {
     }
     if (process.env.SPECTRA_EXAMPLE_PREVIEWS) {
       writeFileSync(directory + '/preview.png', await png(preview))
-      if (item.category === 'arms' || item.category === 'particles') {
+      if (item.category === 'arms' || item.category === 'particles' || ['fairy_wings', 'blossom_wings', 'demon_wings'].includes(item.id)) {
         const frames: Buffer[] = []
         for (let frame = 0; frame < 24; frame++) {
           const time = frame / 24 * item.animationLength
@@ -108,7 +144,7 @@ describe('editable creator examples', () => {
             const value = poseBone(animation, name, time)!
             return [name, { position: value.position, rotation: value.rotation.map(r => r * 180 / Math.PI), scale: value.scale }]
           }))
-          const still = { ...source, slot: 'effect-model', files: { ...files, 'animations.json': { animations: { idle: { loop: true, animation_length: 1, bones: snapshot } } } } }
+          const still = { ...source, slot: item.category === 'particles' ? 'effect-model' : item.category, files: { ...files, 'animations.json': { animations: { idle: { loop: true, animation_length: 1, bones: snapshot } } } } }
           const result = renderCatalogDecoration(skin, still, 320)
           frames.push(Buffer.from(result.data))
         }

@@ -17,3 +17,12 @@ for (const [index, itemIndex] of order.entries()) {
 }
 await sharp({ create: { width: 1440, height: Math.ceil(order.length / 4) * 410, channels: 4, background: '#20262f' } }).composite(layers).png().toFile(resolve(root, 'PREVIEW.png'))
 console.log(`Created the ${order.length}-model overview`)
+
+const wings = []
+for (const [index, id] of ['demon_wings', 'fairy_wings', 'blossom_wings'].entries()) {
+  const item = manifest.models.find(model => model.id === id)
+  const image = await sharp(resolve(root, id, 'preview.png')).resize({ width: 420, height: 420, fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer()
+  wings.push({ input: image, left: index * 440 + 10, top: 10 })
+  wings.push({ input: Buffer.from(`<svg width="440" height="50"><text x="220" y="28" text-anchor="middle" fill="#edf2f2" font-size="20" font-family="Arial">${item.title}</text></svg>`), left: index * 440, top: 430 })
+}
+await sharp({ create: { width: 1320, height: 480, channels: 4, background: '#20262f' } }).composite(wings).png().toFile(resolve(root, 'REFERENCE-WINGS.png'))

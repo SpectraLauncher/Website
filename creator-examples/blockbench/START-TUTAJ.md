@@ -20,9 +20,9 @@ Kolory do wyboru na stronie (białe warstwy barwione kolorem gracza) opisuje
 | `clockwork_wings` | Mechaniczne skrzydła z kołem zębatym | Zęby obracane wokół jednego pivotu, wachlarz ostrzy z fazą animacji, świecące szczeliny. |
 | `square_halo` | Prosta kwadratowa aureola | Cztery belki w jednej kości, świecenie przez emissive i delikatne unoszenie. |
 | `lantern_familiar` | Lampion-towarzysz przy prawym ramieniu | Wolna kość jak Wisp (bez części ciała), kołysanie i spóźniony ruch chwostu. |
-| `demon_wings` | Demoniczne skrzydła nietoperza | Łańcuch kości ramię → przedramię → palce i stopniowana błona między palcami. |
+| `demon_wings` | Demoniczne skrzydła nietoperza | Dwa zawiasy na stronę, zgięta zewnętrzna część i opóźniona animacja płaskich błon. |
 | `fairy_wings` | Skrzydła wróżki | Płaskie płaszczyzny z narysowaną teksturą (górna i dolna para) oraz iskierki jako małe płaszczyzny: pojawiają się, opadają z obrotem i znikają. |
-| `blossom_wings` | Kwitnące skrzydła | Jedna płaska płaszczyzna na stronę z teksturą 2D i przezroczystym tłem; animacja to tylko kołysanie. |
+| `blossom_wings` | Kwitnące skrzydła | Otwarte gałązki z osobnymi warstwami płatków, środków i liści oraz delikatnym kołysaniem. |
 
 ## 1. Otwórz projekt
 
@@ -37,7 +37,7 @@ Kolory do wyboru na stronie (białe warstwy barwione kolorem gracza) opisuje
    i naciśnij **Play** albo spację. Statyczna bransoletka nie potrzebuje animacji.
 
 Tekstura jest osadzona w projekcie, więc nie powinna wymagać szukania pliku.
-`animation.gif` w folderach rąk i enchantów pokazuje również przykładowy ruch
+`animation.gif` w folderach rąk, enchantów i trzech płaskich skrzydeł pokazuje przykładowy ruch
 wyrenderowany przez silnik Spectry. Blockbench nie symuluje oświetlenia gry
 ani dodatkowej warstwy `emissive.png`; świecenie sprawdzaj w Spectrze.
 
@@ -185,6 +185,10 @@ Na stronie jest osobna kategoria **Arms**. Wybierz ją dla bransoletki i
 enchantowanej ręki; można założyć jedną z nich obok dekoracji innych części
 ciała. Modelowych wersji enchantu nie wgrywaj jako particle.json.
 Kategoria Particles przyjmuje emiter z folderu `particle`.
+
+W publikatorze **Allow outline** określa, czy gracz może włączyć automatyczny
+obrys. Dla płaskich modeli, w tym Demon, Fairy i Blossom, opcja jest wyłączona
+i zablokowana. Pomalowany w teksturze kontur nadal może mieć własny kanał koloru.
 
 ## 8. Próba lokalnie w grze
 

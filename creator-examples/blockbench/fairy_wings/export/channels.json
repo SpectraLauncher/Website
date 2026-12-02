@@ -1,14 +1,14 @@
 [
   {
     "label": "Upper wings",
-    "default": "#a9f0dc"
+    "default": "#f164ef"
   },
   {
     "label": "Lower wings",
-    "default": "#ffd6e6"
+    "default": "#c637df"
   },
   {
-    "label": "Sparkles",
-    "default": "#fff6a8"
+    "label": "Fairy dust",
+    "default": "#fff0fa"
   }
 ]

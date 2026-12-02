@@ -1,14 +1,14 @@
 [
   {
-    "label": "Membranes",
-    "default": "#e84955"
+    "label": "Frame",
+    "default": "#bd1539"
   },
   {
-    "label": "Frame",
-    "default": "#2b1c24"
+    "label": "Membranes",
+    "default": "#302a40"
   },
   {
     "label": "Claws",
-    "default": "#ffccac"
+    "default": "#ec2450"
   }
 ]

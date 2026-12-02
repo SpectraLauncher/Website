@@ -240,69 +240,80 @@
       ]
     },
     {
+      "allowOutline": false,
       "id": "demon_wings",
       "title": "Demon wings",
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
-      "cubes": 61,
-      "bones": 44,
+      "cubes": 12,
+      "bones": 17,
       "animationLength": 4,
       "variants": [],
       "channels": [
         {
-          "label": "Membranes",
-          "default": "#e84955"
+          "label": "Frame",
+          "default": "#bd1539"
         },
         {
-          "label": "Frame",
-          "default": "#2b1c24"
+          "label": "Membranes",
+          "default": "#302a40"
         },
         {
           "label": "Claws",
-          "default": "#ffccac"
+          "default": "#ec2450"
         }
       ]
     },
     {
+      "allowOutline": false,
       "id": "fairy_wings",
       "title": "Fairy wings",
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
-      "cubes": 15,
-      "bones": 15,
+      "cubes": 20,
+      "bones": 33,
       "animationLength": 4,
       "variants": [],
       "channels": [
         {
           "label": "Upper wings",
-          "default": "#a9f0dc"
+          "default": "#f164ef"
         },
         {
           "label": "Lower wings",
-          "default": "#ffd6e6"
+          "default": "#c637df"
         },
         {
-          "label": "Sparkles",
-          "default": "#fff6a8"
+          "label": "Fairy dust",
+          "default": "#fff0fa"
         }
       ]
     },
     {
+      "allowOutline": false,
       "id": "blossom_wings",
       "title": "Blossom wings",
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
-      "cubes": 4,
-      "bones": 5,
+      "cubes": 8,
+      "bones": 9,
       "animationLength": 4,
       "variants": [],
       "channels": [
         {
           "label": "Petals",
-          "default": "#f7a8c4"
+          "default": "#fff2d6"
+        },
+        {
+          "label": "Flower centers",
+          "default": "#ff973f"
+        },
+        {
+          "label": "Leaves",
+          "default": "#567851"
         }
       ]
     }

@@ -1,6 +1,14 @@
 [
   {
     "label": "Petals",
-    "default": "#f7a8c4"
+    "default": "#fff2d6"
+  },
+  {
+    "label": "Flower centers",
+    "default": "#ff973f"
+  },
+  {
+    "label": "Leaves",
+    "default": "#567851"
   }
 ]
