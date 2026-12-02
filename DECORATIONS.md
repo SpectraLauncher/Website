@@ -105,15 +105,36 @@ own clip once (`flare`, `hop`, `startle`, `spin`). Dragging the character stops
 the camera and lets the pose settle. A new item starts from the current view.
 With reduced motion the camera moves straight to the angle without animation.
 
+## In the launcher and the game
+
+Options chosen for the six bundled cosmetics reach the launcher and the game:
+
+1. A signed-in launcher creates its game cosmetics session with the Spectra
+   account token, which links the Minecraft profile to that account
+   (`cosmetic_session.owner_id`).
+2. `POST /api/cosmetics/state` answers with `looks`: render instructions built by
+   `decorationLook()` from the account's `cosmetic_wardrobe.settings`, for the
+   items that profile wears in game. Each player row carries its own `looks`, so
+   other players with Spectra Cosmetics 0.6.0 see the same colors, styles,
+   outline and side. Older mods ignore the field and draw the authored look.
+3. The mod recolors textures, hides bones, drops the glow, mirrors companions and
+   draws the outline as grown, inside-out cubes with back faces culled. This works
+   on every Fabric, Forge and NeoForge target; it was checked in game on 1.21.1
+   and 1.8.9.
+4. `GET /api/cosmetics/looks` gives the launcher the account's looks for its
+   preview.
+
+Which items are worn in game still comes from the launcher's own selection, and
+options apply to an item only while it is also worn in the website wardrobe,
+because that is where they are saved. Both endpoints keep the cosmetics flag:
+closed, only administrators get a session or looks.
+
 ## Current integration boundary
 
-New uploads, wardrobe saves and decoration options belong to the website in this
-release. Colors, styles, outlines and positions are shown on the website only;
-the launcher, the mod and other players do not receive them yet. Distribution
-of newly uploaded bundles to the Minecraft mod, and synchronization of website
-outfits with the launcher's local selection, still need a separate integration.
-The six bundled cosmetics already supported by the launcher are preserved; this
-website change does not add a new game protocol or automatic mod deployment.
+New uploads belong to the website in this release. Distributing newly uploaded
+bundles to the Minecraft mod, and synchronizing which items are worn between the
+website and the launcher, still need a separate integration. Paid decorations and
+entitlements do not exist yet.
 
 The existing catalog flag controls visibility. It stays closed by default; local
 preview settings do not change production configuration. All new APIs and pages

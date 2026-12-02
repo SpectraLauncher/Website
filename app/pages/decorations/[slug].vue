@@ -40,7 +40,7 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
         <section v-if="configurable" class="detail-options" aria-labelledby="detail-options-title">
           <h2 id="detail-options-title">Make it yours</h2>
           <DecorationsConfigurator v-model="settings" :item="item" />
-          <p class="detail-note">These options change this preview and carry over when you try it on. Your wardrobe saves them to your Spectra account; the launcher and the game don't use them yet.</p>
+          <p class="detail-note">These options change this preview and carry over when you try it on. Save them in your wardrobe to wear them in game through Spectra Launcher.</p>
         </section>
         <p v-else class="detail-note">Drag the character to see every angle.</p>
       </div>

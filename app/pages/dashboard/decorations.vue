@@ -131,7 +131,7 @@ async function reload() { await refresh(); discard(); failure.value = false }
           <button v-if="changed" type="button" class="reset-outfit" @click="discard">Discard changes</button>
           <p v-if="message" role="status" :class="failure ? 'text-red-300' : 'text-emerald-300'" class="mt-4 text-sm leading-relaxed">{{ message }}</p>
           <button v-if="failure" type="button" class="mt-3 text-sm text-primary underline" @click="reload">Reload saved outfit</button>
-          <p v-if="customized" class="sync-note">Colors, styles and positions are saved to your Spectra account and shown on this website. Spectra Launcher and the game don't use them yet.</p>
+          <p v-if="customized" class="sync-note">Colors, styles and positions are saved to your Spectra account. When you wear the same decoration in Spectra Launcher, signed in to this account, the game draws it this way for you and for other players with Spectra Cosmetics 0.6.</p>
           <NuxtLink v-if="wardrobe?.canPublish" :to="localePath('/dashboard/publish-decoration')" class="creator-link"><UIcon name="i-pixelarticons-upload" />Publish a decoration</NuxtLink>
         </aside>
       </div>
