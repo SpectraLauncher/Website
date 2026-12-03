@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { DECORATION_CATEGORIES, DECORATION_COLLECTIONS, filterDecorations } from '~~/shared/utils/decorations'
+import { DECORATION_CATEGORIES, DECORATION_TAGS, filterDecorations } from '~~/shared/utils/decorations'
 
 definePageMeta({ middleware: 'decorations' })
-useSeoMeta({ title: 'Decorations · Spectra', description: 'Explore animated decorations, discover collections and try them on in 3D.' })
+useSeoMeta({ title: 'Decorations · Spectra', description: 'Explore animated decorations, discover bundles and try them on in 3D.' })
 const route = useRoute()
 const router = useRouter()
 const localePath = useLocalePath()
@@ -10,15 +10,21 @@ const { data, status, error, refresh } = await useFetch('/api/catalog/decoration
 const queryValue = (key: string) => typeof route.query[key] === 'string' ? route.query[key] as string : ''
 const search = ref(queryValue('q'))
 const category = computed(() => queryValue('category') || 'featured')
-const collection = computed(() => DECORATION_COLLECTIONS.find(item => item.id === queryValue('collection')))
+const bundle = computed(() => data.value?.bundles.find(item => item.slug === queryValue('bundle')))
+const tag = computed(() => DECORATION_TAGS.find(item => item.id === queryValue('tag')))
 const sort = computed(() => queryValue('sort') === 'name' ? 'name' : 'featured')
 const items = computed(() => data.value?.items || [])
-const filtered = computed(() => filterDecorations(items.value, { q: queryValue('q'), category: category.value === 'featured' ? 'all' : category.value, collection: queryValue('collection'), sort: sort.value }))
-const isGallery = computed(() => !queryValue('q') && category.value === 'featured' && !queryValue('collection'))
-const title = computed(() => queryValue('q') ? `Results for “${queryValue('q')}”` : collection.value?.title || DECORATION_CATEGORIES.find(item => item.id === category.value)?.label || 'Decorations')
+const filtered = computed(() => filterDecorations(items.value, { q: queryValue('q'), category: category.value === 'featured' ? 'all' : category.value, tag: tag.value?.id, bundle: bundle.value, sort: sort.value }))
+const isGallery = computed(() => !queryValue('q') && category.value === 'featured' && !bundle.value && !tag.value)
+const title = computed(() => queryValue('q') ? `Results for “${queryValue('q')}”` : bundle.value?.title || tag.value?.shelf || DECORATION_CATEGORIES.find(item => item.id === category.value)?.label || 'Decorations')
 const count = (id: string) => items.value.filter(item => id === 'all' || item.slot === id).length
-const collections = computed(() => DECORATION_COLLECTIONS.filter(entry => filterDecorations(items.value, { collection: entry.id }).length > 0))
 const categoryPath = (id: string) => ({ path: localePath('/decorations'), query: id === 'featured' ? {} : { category: id } })
+/** Tagged decorations first, then the bundles in the order they were arranged, then every category. */
+const shelves = computed(() => [
+  ...DECORATION_TAGS.map(entry => ({ key: `tag-${entry.id}`, title: entry.shelf, summary: '', items: filterDecorations(items.value, { tag: entry.id }), to: { path: localePath('/decorations'), query: { tag: entry.id } } })),
+  ...(data.value?.bundles ?? []).map(entry => ({ key: `bundle-${entry.id}`, title: entry.title, summary: entry.summary, items: filterDecorations(items.value, { bundle: entry }), to: { path: localePath('/decorations'), query: { bundle: entry.slug } } })),
+  ...DECORATION_CATEGORIES.filter(entry => entry.id !== 'all').map(entry => ({ key: entry.id, title: entry.label, summary: '', items: filterDecorations(items.value, { category: entry.id }), to: categoryPath(entry.id) })),
+].filter(shelf => shelf.items.length))
 let searchTimer: ReturnType<typeof setTimeout> | undefined
 watch(search, value => {
   clearTimeout(searchTimer)
@@ -42,7 +48,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
       </header>
       <nav class="gallery-categories" aria-label="Decoration categories">
         <NuxtLink :to="categoryPath('featured')" :aria-current="isGallery ? 'page' : undefined" :class="{ selected: isGallery }"><UIcon name="i-pixelarticons-star" aria-hidden="true" />Featured</NuxtLink>
-        <NuxtLink v-for="entry in DECORATION_CATEGORIES" :key="entry.id" :to="categoryPath(entry.id)" :class="{ selected: category === entry.id && !collection }" :aria-current="category === entry.id && !collection ? 'page' : undefined"><UIcon :name="entry.icon" aria-hidden="true" />{{ entry.label }}<span class="category-count">{{ count(entry.id) }}</span></NuxtLink>
+        <NuxtLink v-for="entry in DECORATION_CATEGORIES" :key="entry.id" :to="categoryPath(entry.id)" :class="{ selected: category === entry.id && !bundle && !tag }" :aria-current="category === entry.id && !bundle && !tag ? 'page' : undefined"><UIcon :name="entry.icon" aria-hidden="true" />{{ entry.label }}<span class="category-count">{{ count(entry.id) }}</span></NuxtLink>
         <NuxtLink :to="categoryPath('animations')" :class="{ selected: category === 'animations' }" :aria-current="category === 'animations' ? 'page' : undefined"><UIcon name="i-pixelarticons-play" aria-hidden="true" />Animations<span class="coming-soon">Soon</span></NuxtLink>
       </nav>
       <div v-if="error" class="gallery-state" role="alert"><h2>Decorations could not load</h2><p>Please try again in a moment.</p><button class="spectra-action" type="button" @click="refresh()">Try again</button></div>
@@ -52,19 +58,10 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
           <DecorationsExhibit v-if="items[0]" :item="items[0]" featured />
           <div class="gallery-secondary"><DecorationsExhibit v-for="item in items.slice(1, 3)" :key="item.id" :item="item" /></div>
         </section>
-        <section class="gallery-section" aria-labelledby="all-decorations">
-          <div class="section-heading"><h2 id="all-decorations">All decorations <span>{{ items.length }}</span></h2><NuxtLink :to="categoryPath('all')" class="view-all">View all <UIcon name="i-pixelarticons-arrow-right" aria-hidden="true" /></NuxtLink></div>
-          <div class="product-grid"><DecorationsProductCard v-for="item in items" :key="item.id" :item="item" /></div>
-        </section>
-        <section v-if="collections.length" class="gallery-section" aria-labelledby="discover-decorations">
-          <div class="section-heading"><h2 id="discover-decorations">Discover</h2><p>Find something that feels like you.</p></div>
-          <div class="discovery-grid">
-            <DecorationsCollectionCard v-for="entry in collections" :key="entry.id" :collection="entry" :items="items" />
-          </div>
-        </section>
+        <DecorationsShelf v-for="shelf in shelves" :key="shelf.key" :title="shelf.title" :summary="shelf.summary" :items="shelf.items" :to="shelf.to" />
       </template>
       <template v-else>
-        <div class="section-heading results-heading"><div><h2>{{ title }}</h2><p v-if="collection">{{ collection.summary }}</p><p v-else-if="category !== 'animations'">{{ filtered.length }} {{ filtered.length === 1 ? 'decoration' : 'decorations' }}</p></div><div v-if="filtered.length" class="sort-label"><span>Sort by</span><USelect :model-value="sort" :items="[{ label: 'Featured', value: 'featured' }, { label: 'Name: A–Z', value: 'name' }]" aria-label="Sort decorations" size="sm" @update:model-value="router.replace({ query: { ...route.query, sort: $event } })" /></div></div>
+        <div class="section-heading results-heading"><div><h2>{{ title }}</h2><p v-if="bundle?.summary">{{ bundle.summary }}</p><p v-else-if="category !== 'animations'">{{ filtered.length }} {{ filtered.length === 1 ? 'decoration' : 'decorations' }}</p></div><div v-if="filtered.length" class="sort-label"><span>Sort by</span><USelect :model-value="sort" :items="[{ label: 'Featured', value: 'featured' }, { label: 'Name: A–Z', value: 'name' }]" aria-label="Sort decorations" size="sm" @update:model-value="router.replace({ query: { ...route.query, sort: $event } })" /></div></div>
         <div v-if="category === 'animations'" class="gallery-state"><UIcon name="i-pixelarticons-play" class="size-10 text-primary" aria-hidden="true" /><h2>Animations are coming</h2><p>This is where you’ll discover emotes and character animations when they are published.</p><NuxtLink :to="categoryPath('all')" class="spectra-action">Explore decorations</NuxtLink></div>
         <div v-else-if="filtered.length" class="product-grid"><DecorationsProductCard v-for="item in filtered" :key="item.id" :item="item" /></div>
         <div v-else class="gallery-state" role="status"><h2>No decorations found</h2><p>Try a different name or category.</p><NuxtLink :to="categoryPath('all')" class="spectra-action" @click="search = ''">Clear filters</NuxtLink></div>
@@ -90,14 +87,11 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
 .coming-soon { font-size: 10px; border-radius: 4px; background: var(--color-raised); padding: 2px 4px; color: var(--ui-text-muted); }
 .gallery-featured { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; height: 300px; }
 .gallery-secondary { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); min-width: 0; min-height: 0; gap: 12px; }
-.gallery-section { margin-top: 28px; }
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
 .section-heading h2 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
 .section-heading p { color: var(--ui-text-muted); font-size: 13px; }
 .section-heading h2 > span { margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--ui-text-dimmed); }
-.discovery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .product-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-.view-all { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #55d3ed; }
 .results-heading { margin-top: 24px; }
 .results-heading p { margin-top: 6px; }
 .sort-label { display: flex; align-items: center; gap: 8px; color: var(--ui-text-muted); font-size: 12px; }
@@ -105,7 +99,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
 .gallery-state h2 { font-size: 20px; font-weight: 600; }
 .gallery-state p { color: var(--ui-text-muted); max-width: 45ch; font-size: 14px; line-height: 1.6; }
 @media (max-width: 1100px) { .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }.gallery-featured { height: 280px; } }
-@media (max-width: 820px) { .gallery-heading { flex-direction: column; align-items: stretch; }.gallery-search { flex: 1; width: auto; }.gallery-featured { grid-template-columns: 1fr 1fr; height: 240px; }.gallery-secondary { grid-template-rows: 1fr; }.gallery-secondary > :last-child { display: none; }.product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }.discovery-grid { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .gallery-heading { flex-direction: column; align-items: stretch; }.gallery-search { flex: 1; width: auto; }.gallery-featured { grid-template-columns: 1fr 1fr; height: 240px; }.gallery-secondary { grid-template-rows: 1fr; }.gallery-secondary > :last-child { display: none; }.product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }}
 @media (max-width: 540px) { .gallery-content { padding: 92px 16px 32px; }.gallery-heading { gap: 16px; margin-bottom: 16px; }.gallery-heading h1 { font-size: 24px; }.gallery-heading p { font-size: 13px; }.gallery-categories { margin-inline: -16px; padding-inline: 16px; border-radius: 0; border-inline: 0; top: 68px; }.gallery-featured { grid-template-columns: 1fr; height: 210px; }.gallery-secondary { display: none; }.product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }.section-heading > p { display: none; }.sort-label > span { display: none; }.wardrobe-link { white-space: nowrap; }.wardrobe-link > span:first-child { display: none; } }
-@media (pointer: coarse) { .gallery-categories a, .view-all, .gallery-search :deep(input) { min-height: 44px; } }
+@media (pointer: coarse) { .gallery-categories a, .gallery-search :deep(input) { min-height: 44px; } }
 </style>

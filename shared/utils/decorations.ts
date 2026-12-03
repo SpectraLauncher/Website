@@ -13,7 +13,7 @@ export interface Decoration {
   priceMinor: number
   currency: string
   builtinId?: string
-  collections?: string[]
+  tags?: DecorationTag[]
   assetUrl?: string
   assetFiles?: string[]
   /** Color channels of an uploaded model, from its channels.json. */
@@ -36,21 +36,37 @@ export const DECORATION_CATEGORIES = [
   { id: 'aura', label: 'Auras', icon: 'i-pixelarticons-sparkles' },
 ] as const
 
-export const DECORATION_COLLECTIONS = [
-  { id: 'christmas', title: 'Christmas', summary: 'Candlelight, little reindeer and a little holiday magic.', ids: [], icon: 'i-pixelarticons-gift' },
-  { id: 'arcana', title: 'Arcana', summary: 'An ancient book, a celestial dragon and glowing runes.', ids: [], icon: 'i-pixelarticons-sparkles' },
-  { id: 'crystal-and-glow', title: 'Crystal & glow', summary: 'Crystals, violet wings and a luminous companion.', ids: ['crystal_crown', 'moth_wings', 'wisp'], icon: 'i-pixelarticons-sparkles' },
-  { id: 'stardust', title: 'Stardust', summary: 'Keep the stars close, or leave them in your wake.', ids: ['stardust_aura', 'stardust_trail'], icon: 'i-pixelarticons-sparkles' },
-  { id: 'wild-side', title: 'A little wild', summary: 'Add a fox tail and bring a friend along.', ids: ['fox_tail', 'wisp'], icon: 'i-pixelarticons-heart' },
+/** Marks an administrator puts on a decoration, shown on its card and as a shelf of their own. */
+export const DECORATION_TAGS = [
+  { id: 'new', label: 'New', shelf: 'New arrivals' },
+  { id: 'popular', label: 'Popular', shelf: 'Popular right now' },
+  { id: 'seasonal', label: 'Seasonal', shelf: 'In season' },
+  { id: 'limited', label: 'Limited time', shelf: 'Limited time' },
 ] as const
+export type DecorationTag = typeof DECORATION_TAGS[number]['id']
 
-export function filterDecorations(items: Decoration[], filters: { q?: string, category?: string, collection?: string, sort?: string }) {
+export function decorationTags(value: unknown): DecorationTag[] {
+  return Array.isArray(value) ? DECORATION_TAGS.map(tag => tag.id).filter(id => value.includes(id)) : []
+}
+
+/** A set of decorations an administrator put together; `items` are project ids, in order. */
+export interface CatalogBundle {
+  id: string
+  slug: string
+  title: string
+  summary: string
+  items: string[]
+}
+
+export function filterDecorations(items: Decoration[], filters: { q?: string, category?: string, tag?: string, bundle?: CatalogBundle, sort?: string }) {
   const search = (filters.q || '').trim().toLowerCase()
-  const collection = DECORATION_COLLECTIONS.find(item => item.id === filters.collection)
+  const order = (item: Decoration) => filters.bundle!.items.indexOf(item.projectId ?? '')
   const result = items.filter(item => (!search || `${item.title} ${item.summary}`.toLowerCase().includes(search))
     && (!filters.category || filters.category === 'all' || item.slot === filters.category)
-    && (!filters.collection || item.collections?.includes(filters.collection) || (collection?.ids as readonly string[] | undefined)?.includes(item.builtinId || item.id)))
-  return filters.sort === 'name' ? [...result].sort((a, b) => a.title.localeCompare(b.title, 'en')) : result
+    && (!filters.tag || (item.tags as readonly string[] | undefined)?.includes(filters.tag))
+    && (!filters.bundle || order(item) >= 0))
+  if (filters.sort === 'name') return result.sort((a, b) => a.title.localeCompare(b.title, 'en'))
+  return filters.bundle ? result.sort((a, b) => order(a) - order(b)) : result
 }
 
 export const BUILTIN_DECORATIONS: Decoration[] = [

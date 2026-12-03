@@ -53,9 +53,9 @@ describe('decoration bundles', () => {
     corrupt.files['texture.png'] = Buffer.from('not an image').toString('base64')
     await expect(validateDecorationBundle(corrupt)).rejects.toMatchObject({ statusCode: 400 })
   })
-  it('combines category, search, collection and alphabetical ordering', () => {
+  it('combines category, search, bundle and alphabetical ordering', () => {
     expect(filterDecorations(BUILTIN_DECORATIONS, { category: 'particles', q: 'trail' }).map(item => item.id)).toEqual(['stardust_trail'])
-    expect(filterDecorations(BUILTIN_DECORATIONS, { collection: 'stardust' })).toHaveLength(2)
+    expect(filterDecorations(BUILTIN_DECORATIONS.map(item => ({ ...item, projectId: item.id })), { bundle: { id: 'b', slug: 'stardust', title: 'Stardust', summary: '', items: ['stardust_trail', 'stardust_aura'] } }).map(item => item.id)).toEqual(['stardust_trail', 'stardust_aura'])
     expect(filterDecorations(BUILTIN_DECORATIONS, { q: 'nothing' })).toEqual([])
     expect(filterDecorations(BUILTIN_DECORATIONS, { sort: 'name' })[0]?.id).toBe('crystal_crown')
     expect(filterDecorations(BUILTIN_DECORATIONS, { category: 'animations' })).toEqual([])

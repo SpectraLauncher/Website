@@ -291,6 +291,39 @@ export const MIGRATIONS: readonly Migration[] = [
       WHERE type = 'addon';
     `,
   },
+  {
+    // Bundles of decorations made on the website. The collections that were
+    // written into the code before then become its first bundles.
+    id: '006-decoration-bundles',
+    up: `
+      CREATE TABLE IF NOT EXISTS cosmetic_bundle (
+        id       TEXT PRIMARY KEY,
+        slug     TEXT NOT NULL UNIQUE,
+        title    TEXT NOT NULL,
+        summary  TEXT NOT NULL DEFAULT '',
+        items    TEXT[] NOT NULL DEFAULT '{}',
+        position INTEGER NOT NULL DEFAULT 0,
+        created  BIGINT NOT NULL,
+        updated  BIGINT NOT NULL
+      );
+      INSERT INTO cosmetic_bundle (id, slug, title, summary, items, position, created, updated)
+      SELECT md5(b.slug), b.slug, b.title, b.summary,
+        ARRAY(SELECT p.id FROM project p WHERE p.type = 'cosmetic'
+          AND (p.meta->>'builtinId' = ANY(b.builtins) OR COALESCE(p.meta->'collections', '[]'::jsonb) ? b.slug)
+          ORDER BY p.created),
+        b.position, (extract(epoch FROM now()) * 1000)::bigint, (extract(epoch FROM now()) * 1000)::bigint
+      FROM (VALUES
+        ('christmas', 'Christmas', 'Candlelight, little reindeer and a little holiday magic.', ARRAY[]::text[], 0),
+        ('arcana', 'Arcana', 'An ancient book, a celestial dragon and glowing runes.', ARRAY[]::text[], 1),
+        ('crystal-and-glow', 'Crystal & glow', 'Crystals, violet wings and a luminous companion.', ARRAY['crystal_crown', 'moth_wings', 'wisp'], 2),
+        ('stardust', 'Stardust', 'Keep the stars close, or leave them in your wake.', ARRAY['stardust_aura', 'stardust_trail'], 3),
+        ('wild-side', 'A little wild', 'Add a fox tail and bring a friend along.', ARRAY['fox_tail', 'wisp'], 4)
+      ) AS b(slug, title, summary, builtins, position)
+      ON CONFLICT (slug) DO NOTHING;
+    `,
+    // Bundles made since are lost with the table.
+    down: `DROP TABLE IF EXISTS cosmetic_bundle;`,
+  },
 ]
 
 // Chosen once and never changed: two instances booting together must queue on

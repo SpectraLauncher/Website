@@ -1,6 +1,6 @@
 import { newId } from './ids'
 import type { H3Event } from 'h3'
-import { BUILTIN_DECORATIONS, DECORATION_SLOTS, type Decoration } from '../../shared/utils/decorations'
+import { BUILTIN_DECORATIONS, DECORATION_SLOTS, decorationTags, type Decoration, type CatalogBundle } from '../../shared/utils/decorations'
 import { AUTHORSHIP_TERMS } from './catalog-licensing'
 import { isAdmin } from '../../shared/utils/staff-roles'
 import { q, one, usePool } from './db'
@@ -41,7 +41,7 @@ export async function listDecorations(ownerId?: string): Promise<Decoration[]> {
     slug: row.slug, title: row.title, summary: row.summary, slot: row.meta.slot,
     priceMinor: 0, currency: 'USD', version: row.number || undefined, status: row.status,
     assetUrl: row.sha512 ? `/api/catalog/decorations/files/${row.sha512}/bundle.spectra-cosmetic` : undefined,
-    collections: Array.isArray(row.meta.collections) ? row.meta.collections : [],
+    tags: decorationTags(row.meta.tags),
     assetFiles: Array.isArray(row.meta.assetFiles) ? row.meta.assetFiles : [],
     ...(Array.isArray(row.meta.channels) ? { channels: row.meta.channels } : {}),
     ...(Array.isArray(row.meta.variants) ? { variants: row.meta.variants } : {}),
@@ -49,6 +49,10 @@ export async function listDecorations(ownerId?: string): Promise<Decoration[]> {
     previewPlayer: row.meta.previewPlayer && row.sha512 ? { ...row.meta.previewPlayer, skin: `/api/catalog/decorations/files/${row.sha512}/preview-skin.png` } : { ...DEFAULT_DECORATION_PLAYER },
   } satisfies Decoration))
   return custom
+}
+
+export function listDecorationBundles(): Promise<CatalogBundle[]> {
+  return q<CatalogBundle>('SELECT id, slug, title, summary, items FROM cosmetic_bundle ORDER BY position, created')
 }
 
 export async function publishDecoration(userId: string, input: Record<string, unknown>, admin = false, builtinId?: string) {

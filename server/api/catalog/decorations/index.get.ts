@@ -1,6 +1,7 @@
-import { listDecorations } from '../../../utils/decoration-catalog'
+import { listDecorationBundles, listDecorations } from '../../../utils/decoration-catalog'
 
 export default defineEventHandler(async (event) => {
   await requireDecorationsRead(event)
-  return { items: await listDecorations() }
+  const [items, bundles] = await Promise.all([listDecorations(), listDecorationBundles()])
+  return { items, bundles }
 })

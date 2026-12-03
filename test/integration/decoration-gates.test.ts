@@ -11,7 +11,7 @@ vi.mock('../../server/utils/db', () => ({ one: vi.fn(async () => undefined), q: 
 describe('decoration routes over HTTP', () => {
   const server = createServer()
   let base = ''
-  const paths = ['/gate', '/', '/creator', '/publish', '/status', '/wardrobe', '/assets/wisp/geometry.json', '/files/' + 'a'.repeat(128) + '/texture.png', '/renders/' + 'a'.repeat(128) + '/primary.png', '/admin/creators', '/files/' + 'a'.repeat(128) + '/preview-skin.png']
+  const paths = ['/gate', '/', '/creator', '/publish', '/status', '/wardrobe', '/assets/wisp/geometry.json', '/files/' + 'a'.repeat(128) + '/texture.png', '/renders/' + 'a'.repeat(128) + '/primary.png', '/admin/creators', '/files/' + 'a'.repeat(128) + '/preview-skin.png', '/admin/bundles']
   beforeAll(async () => {
     const require = createRequire(import.meta.url)
     const h3 = createRequire(require.resolve('nuxt/package.json'))('h3')
@@ -38,11 +38,16 @@ describe('decoration routes over HTTP', () => {
       (await import('../../server/api/catalog/decorations/renders/[hash]/[view].get')).default,
       (await import('../../server/api/admin/decorations/creators.get')).default,
       (await import('../../server/api/catalog/decorations/files/[hash]/[name].get')).default,
+      (await import('../../server/api/admin/decorations/bundles.get')).default,
     ]
     const router = h3.createRouter()
     handlers.forEach((handler, index) => router.use(paths[index], handler))
     router.put('/wardrobe-save', (await import('../../server/api/catalog/decorations/wardrobe.put')).default)
     router.post('/admin/creators-save', (await import('../../server/api/admin/decorations/creators.post')).default)
+    router.post('/admin/bundles-save', (await import('../../server/api/admin/decorations/bundles.post')).default)
+    router.post('/admin/bundles-order', (await import('../../server/api/admin/decorations/bundles/order.post')).default)
+    router.delete('/admin/bundles/:id', (await import('../../server/api/admin/decorations/bundles/[id].delete')).default)
+    router.post('/admin/tags', (await import('../../server/api/admin/decorations/tags.post')).default)
     const app = h3.createApp({ onError: (error: any) => { error.statusCode ||= 500 } })
     app.use(router)
     server.on('request', h3.toNodeListener(app))
@@ -56,6 +61,7 @@ describe('decoration routes over HTTP', () => {
     for (const path of paths) expect((await fetch(base + path, { headers })).status, path).toBe(404)
     expect((await fetch(base + '/wardrobe-save', { method: 'PUT', headers })).status).toBe(404)
     expect((await fetch(base + '/admin/creators-save', { method: 'POST', headers })).status).toBe(404)
+    for (const [method, path] of [['POST', '/admin/bundles-save'], ['POST', '/admin/bundles-order'], ['DELETE', '/admin/bundles/x'], ['POST', '/admin/tags']]) expect((await fetch(base + path, { method, headers })).status, path).toBe(404)
   })
   it('opening the catalog does not grant publishing or creator management', async () => {
     ;(runtimeConfig.public as any).catalogPublic = true
