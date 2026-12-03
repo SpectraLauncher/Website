@@ -1,70 +1,305 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-03T16:00:58.100Z",
   "title": "Design System: Spectra Workspace",
   "extensions": {
     "colorMeta": {
       "primary": {
         "role": "primary",
-        "displayName": "Spectra cyan"
+        "displayName": "Spectra cyan",
+        "tonalRamp": [
+          "oklch(15.00% 0.06004 217.87)",
+          "oklch(26.43% 0.09762 217.87)",
+          "oklch(37.86% 0.12275 217.87)",
+          "oklch(49.29% 0.13222 217.87)",
+          "oklch(60.71% 0.12484 217.87)",
+          "oklch(72.14% 0.10153 217.87)",
+          "oklch(83.57% 0.06527 217.87)",
+          "oklch(95.00% 0.02069 217.87)"
+        ]
+      },
+      "primary-text": {
+        "role": "primary",
+        "displayName": "Readable cyan",
+        "tonalRamp": [
+          "oklch(15.00% 0.05517 213.45)",
+          "oklch(26.43% 0.08970 213.45)",
+          "oklch(37.86% 0.11279 213.45)",
+          "oklch(49.29% 0.12150 213.45)",
+          "oklch(60.71% 0.11471 213.45)",
+          "oklch(72.14% 0.09329 213.45)",
+          "oklch(83.57% 0.05997 213.45)",
+          "oklch(95.00% 0.01901 213.45)"
+        ]
+      },
+      "active-bg": {
+        "role": "primary",
+        "displayName": "Selected graphite teal",
+        "tonalRamp": [
+          "oklch(15.00% 0.01625 222.57)",
+          "oklch(26.43% 0.02642 222.57)",
+          "oklch(37.86% 0.03322 222.57)",
+          "oklch(49.29% 0.03579 222.57)",
+          "oklch(60.71% 0.03379 222.57)",
+          "oklch(72.14% 0.02748 222.57)",
+          "oklch(83.57% 0.01767 222.57)",
+          "oklch(95.00% 0.00560 222.57)"
+        ]
+      },
+      "active-border": {
+        "role": "primary",
+        "displayName": "Selection edge",
+        "tonalRamp": [
+          "oklch(15.00% 0.02637 218.77)",
+          "oklch(26.43% 0.04287 218.77)",
+          "oklch(37.86% 0.05391 218.77)",
+          "oklch(49.29% 0.05807 218.77)",
+          "oklch(60.71% 0.05482 218.77)",
+          "oklch(72.14% 0.04459 218.77)",
+          "oklch(83.57% 0.02866 218.77)",
+          "oklch(95.00% 0.00909 218.77)"
+        ]
       },
       "page": {
         "role": "neutral",
-        "displayName": "Graphite ground"
+        "displayName": "Graphite ground",
+        "tonalRamp": [
+          "oklch(15.00% 0.00386 264.37)",
+          "oklch(26.43% 0.00628 264.37)",
+          "oklch(37.86% 0.00789 264.37)",
+          "oklch(49.29% 0.00850 264.37)",
+          "oklch(60.71% 0.00803 264.37)",
+          "oklch(72.14% 0.00653 264.37)",
+          "oklch(83.57% 0.00420 264.37)",
+          "oklch(95.00% 0.00133 264.37)"
+        ]
       },
       "panel": {
         "role": "neutral",
-        "displayName": "Graphite panel"
+        "displayName": "Graphite panel",
+        "tonalRamp": [
+          "oklch(15.00% 0.00479 260.69)",
+          "oklch(26.43% 0.00778 260.69)",
+          "oklch(37.86% 0.00979 260.69)",
+          "oklch(49.29% 0.01054 260.69)",
+          "oklch(60.71% 0.00995 260.69)",
+          "oklch(72.14% 0.00809 260.69)",
+          "oklch(83.57% 0.00520 260.69)",
+          "oklch(95.00% 0.00165 260.69)"
+        ]
+      },
+      "exhibit": {
+        "role": "neutral",
+        "displayName": "Exhibit graphite",
+        "tonalRamp": [
+          "oklch(15.00% 0.00473 260.70)",
+          "oklch(26.43% 0.00768 260.70)",
+          "oklch(37.86% 0.00966 260.70)",
+          "oklch(49.29% 0.01041 260.70)",
+          "oklch(60.71% 0.00982 260.70)",
+          "oklch(72.14% 0.00799 260.70)",
+          "oklch(83.57% 0.00514 260.70)",
+          "oklch(95.00% 0.00163 260.70)"
+        ]
       },
       "raised": {
         "role": "neutral",
-        "displayName": "Raised graphite"
+        "displayName": "Raised graphite",
+        "tonalRamp": [
+          "oklch(15.00% 0.00568 258.37)",
+          "oklch(26.43% 0.00924 258.37)",
+          "oklch(37.86% 0.01162 258.37)",
+          "oklch(49.29% 0.01252 258.37)",
+          "oklch(60.71% 0.01182 258.37)",
+          "oklch(72.14% 0.00961 258.37)",
+          "oklch(83.57% 0.00618 258.37)",
+          "oklch(95.00% 0.00196 258.37)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Graphite divider",
+        "tonalRamp": [
+          "oklch(15.00% 0.00815 258.37)",
+          "oklch(26.43% 0.01325 258.37)",
+          "oklch(37.86% 0.01666 258.37)",
+          "oklch(49.29% 0.01794 258.37)",
+          "oklch(60.71% 0.01694 258.37)",
+          "oklch(72.14% 0.01378 258.37)",
+          "oklch(83.57% 0.00886 258.37)",
+          "oklch(95.00% 0.00281 258.37)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Reading silver",
+        "tonalRamp": [
+          "oklch(15.00% 0.00418 258.34)",
+          "oklch(26.43% 0.00680 258.34)",
+          "oklch(37.86% 0.00855 258.34)",
+          "oklch(49.29% 0.00921 258.34)",
+          "oklch(60.71% 0.00869 258.34)",
+          "oklch(72.14% 0.00707 258.34)",
+          "oklch(83.57% 0.00455 258.34)",
+          "oklch(95.00% 0.00144 258.34)"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Muted silver",
+        "tonalRamp": [
+          "oklch(15.00% 0.00869 258.36)",
+          "oklch(26.43% 0.01414 258.36)",
+          "oklch(37.86% 0.01777 258.36)",
+          "oklch(49.29% 0.01915 258.36)",
+          "oklch(60.71% 0.01808 258.36)",
+          "oklch(72.14% 0.01470 258.36)",
+          "oklch(83.57% 0.00945 258.36)",
+          "oklch(95.00% 0.00300 258.36)"
+        ]
+      },
+      "text-highlighted": {
+        "role": "neutral",
+        "displayName": "Highlighted silver",
+        "tonalRamp": [
+          "oklch(15.00% 0.00130 264.54)",
+          "oklch(26.43% 0.00212 264.54)",
+          "oklch(37.86% 0.00267 264.54)",
+          "oklch(49.29% 0.00287 264.54)",
+          "oklch(60.71% 0.00271 264.54)",
+          "oklch(72.14% 0.00220 264.54)",
+          "oklch(83.57% 0.00142 264.54)",
+          "oklch(95.00% 0.00045 264.54)"
+        ]
+      },
+      "action-bg": {
+        "role": "neutral",
+        "displayName": "Action graphite",
+        "tonalRamp": [
+          "oklch(15.00% 0.00889 251.50)",
+          "oklch(26.43% 0.01446 251.50)",
+          "oklch(37.86% 0.01818 251.50)",
+          "oklch(49.29% 0.01959 251.50)",
+          "oklch(60.71% 0.01849 251.50)",
+          "oklch(72.14% 0.01504 251.50)",
+          "oklch(83.57% 0.00967 251.50)",
+          "oklch(95.00% 0.00306 251.50)"
+        ]
+      },
+      "action-hover": {
+        "role": "neutral",
+        "displayName": "Hovered action graphite",
+        "tonalRamp": [
+          "oklch(15.00% 0.01440 245.20)",
+          "oklch(26.43% 0.02341 245.20)",
+          "oklch(37.86% 0.02944 245.20)",
+          "oklch(49.29% 0.03171 245.20)",
+          "oklch(60.71% 0.02994 245.20)",
+          "oklch(72.14% 0.02435 245.20)",
+          "oklch(83.57% 0.01565 245.20)",
+          "oklch(95.00% 0.00496 245.20)"
+        ]
+      },
+      "navigation": {
+        "role": "neutral",
+        "displayName": "Floating graphite",
+        "tonalRamp": [
+          "oklch(15.00% 0.00479 260.69 / 0.78)",
+          "oklch(26.43% 0.00778 260.69 / 0.78)",
+          "oklch(37.86% 0.00979 260.69 / 0.78)",
+          "oklch(49.29% 0.01054 260.69 / 0.78)",
+          "oklch(60.71% 0.00995 260.69 / 0.78)",
+          "oklch(72.14% 0.00809 260.69 / 0.78)",
+          "oklch(83.57% 0.00520 260.69 / 0.78)",
+          "oklch(95.00% 0.00165 260.69 / 0.78)"
+        ]
       }
     },
     "typographyMeta": {
       "headline": {
         "displayName": "Gallery heading",
-        "purpose": "Catalog and showcase titles."
+        "purpose": "Compact gallery and showcase headlines."
       },
       "page-title": {
         "displayName": "Task heading",
-        "purpose": "Account and administration page titles."
+        "purpose": "Account, settings and administration page titles."
+      },
+      "section-title": {
+        "displayName": "Section heading",
+        "purpose": "Related task controls and catalog sections."
+      },
+      "body": {
+        "displayName": "Reading text",
+        "purpose": "Descriptions, help text and form explanations."
+      },
+      "action": {
+        "displayName": "Action label",
+        "purpose": "Compact shared workspace actions."
       }
     },
     "shadows": [
       {
         "name": "floating-navigation",
-        "purpose": "Requested floating global navigation.",
-        "value": "0 12px 36px rgb(0 0 0 / 18%)"
+        "value": "0 12px 36px rgb(0 0 0 / 18%)",
+        "purpose": "Soft structural shadow below the floating global header; ordinary task panels stay flat."
       }
     ],
     "motion": [
       {
         "name": "control-state",
         "value": "background .16s ease, border-color .16s ease",
-        "purpose": "Shared action hover and pressed states."
+        "purpose": "Shared spectra-action hover and pressed states, from main.css."
       },
       {
-        "name": "page-transition",
+        "name": "layout-transition",
         "value": "opacity .16s ease-out",
-        "purpose": "Layout transitions; disabled for reduced motion."
+        "purpose": "Layout changes in app.vue; disabled for prefers-reduced-motion."
+      },
+      {
+        "name": "mobile-navigation",
+        "value": "grid-template-rows .3s ease-out",
+        "purpose": "Mobile menu expansion in site/Navbar.vue; disabled for prefers-reduced-motion."
       }
     ],
     "breakpoints": [
       {
+        "name": "wardrobe-small-phone",
+        "value": "420px"
+      },
+      {
+        "name": "detail-small-phone",
+        "value": "450px"
+      },
+      {
         "name": "gallery-phone",
         "value": "540px"
+      },
+      {
+        "name": "floating-navigation-phone",
+        "value": "640px"
       },
       {
         "name": "wardrobe-stack",
         "value": "800px"
       },
       {
-        "name": "publisher-stack",
+        "name": "gallery-tablet",
+        "value": "820px"
+      },
+      {
+        "name": "publisher-and-detail-stack",
         "value": "900px"
       },
       {
-        "name": "gallery-and-settings-stack",
+        "name": "panel-navigation-desktop",
+        "value": "1024px"
+      },
+      {
+        "name": "gallery-and-wardrobe-compact",
+        "value": "1100px"
+      },
+      {
+        "name": "settings-stack",
         "value": "1150px"
       }
     ],
@@ -75,68 +310,102 @@
   },
   "components": [
     {
+      "name": "Primary action",
+      "kind": "button",
+      "description": "Nuxt UI solid action for saving or publishing; inherits the configured Nuxt primary color. Source: app/app.config.ts and DecorationsPublisher.",
+      "html": "<button type=\"button\" class=\"ds-primary\">Validate &amp; save draft</button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border:0;border-radius:12px;background:var(--ui-primary,#25c8ec);color:var(--ui-text-inverted,#18181b);font:500 14px/20px Inter,sans-serif;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease}.ds-primary:hover,.ds-primary:active{background:color-mix(in oklab,var(--ui-primary,#25c8ec) 75%,transparent)}.ds-primary:active{transform:scale(.98)}.ds-primary:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}.ds-primary:disabled{opacity:.75;cursor:not-allowed;background:var(--ui-primary,#25c8ec)}"
+    },
+    {
       "name": "Secondary action",
       "kind": "button",
       "refersTo": "action-secondary",
-      "description": "A clear graphite action with a cyan keyboard-focus state.",
-      "html": "<button class=\"action\">Explore decorations</button>",
-      "css": ".action{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 12px;border:1px solid #3c4651;border-radius:8px;background:#2a323b;color:#f0f3f6;font:600 13px/1.3 Inter,sans-serif;cursor:pointer;transition:background .16s ease,border-color .16s ease}.action:hover{background:#334351;border-color:#587386}.action:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}.action:disabled{opacity:.5;cursor:not-allowed}"
+      "description": "The existing spectra-action control: compact graphite fill with complete border, hover, pressed and disabled states. Source: app/assets/css/main.css.",
+      "html": "<button type=\"button\" class=\"ds-secondary\">Explore decorations</button>",
+      "css": ".ds-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:8px 12px;border:1px solid #3c4651;border-radius:7px;background:#2a323b;color:#f0f3f6;font:600 13px/1.3 Inter,sans-serif;cursor:pointer;transition:background .16s ease,border-color .16s ease}.ds-secondary:hover{background:#334351;border-color:#587386}.ds-secondary:active{background:#25313b}.ds-secondary:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}.ds-secondary:disabled{opacity:.5;cursor:not-allowed}@media(pointer:coarse){.ds-secondary{min-height:44px}}"
     },
     {
-      "name": "Selected navigation item",
+      "name": "Ghost action",
+      "kind": "button",
+      "description": "Nuxt UI ghost action for secondary utilities such as Reset. Source: app/app.config.ts.",
+      "html": "<button type=\"button\" class=\"ds-ghost\">Reset</button>",
+      "css": ".ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border:0;border-radius:12px;background:transparent;color:var(--ui-text-muted,#b5bdc9);font:500 14px/20px Inter,sans-serif;cursor:pointer;transition:background .15s ease,transform .15s ease}.ds-ghost:hover{background:rgb(255 255 255 / 10%);color:var(--ui-text-highlighted,#f4f5f7)}.ds-ghost:active{transform:scale(.98)}.ds-ghost:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}.ds-ghost:disabled{opacity:.75;cursor:not-allowed}"
+    },
+    {
+      "name": "Workspace text field",
+      "kind": "input",
+      "description": "Nuxt UI outline field with the raised, opaque account/admin workspace override; the label is explicit. Sources: app/app.config.ts and app/assets/css/main.css.",
+      "html": "<label class=\"ds-field-label\">Minecraft username<input class=\"ds-field\" type=\"text\" placeholder=\"MakotoPD\" autocomplete=\"off\" /></label>",
+      "css": ".ds-field-label{display:flex;flex-direction:column;gap:6px;color:var(--ui-text,#e1e5eb);font:400 13px/1.5 Inter,sans-serif}.ds-field{width:100%;max-width:256px;padding:6px 10px;border:0;border-radius:12px;background:var(--color-raised,#24282e);box-shadow:inset 0 0 0 1px rgb(82 82 91 / 50%);color:var(--ui-text-highlighted,#f4f5f7);font:400 14px/20px Inter,sans-serif;transition:background .15s ease,box-shadow .15s ease}.ds-field::placeholder{color:var(--ui-text-dimmed,#a0aab8)}.ds-field:focus-visible{outline:2px solid #25c8ec;outline-offset:3px;box-shadow:inset 0 0 0 1px #a1a1aa}.ds-field:disabled{opacity:.75;cursor:not-allowed}"
+    },
+    {
+      "name": "Panel navigation",
       "kind": "nav",
       "refersTo": "navigation-active",
-      "description": "The same selected treatment for account and administrative navigation.",
-      "html": "<a class=\"nav-item\" aria-current=\"page\" href=\"#\">My wardrobe</a>",
-      "css": ".nav-item{display:flex;align-items:center;padding:8px 10px;border:1px solid #285a68;border-radius:7px;background:#19333c;color:#49d3ee;text-decoration:none;font:500 13px/1.4 Inter,sans-serif}.nav-item:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}"
+      "description": "Shared UiSideNav treatment: a full tinted border marks the current destination; inactive links stay quiet. Source: app/components/ui/SideNav.vue.",
+      "html": "<nav class=\"ds-side-nav\" aria-label=\"Panel navigation\"><a class=\"ds-side-link\" href=\"#\" aria-current=\"page\">My wardrobe</a><a class=\"ds-side-link\" href=\"#\">Account settings</a></nav>",
+      "css": ".ds-side-nav{display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--color-panel-line,#2b3037);border-radius:12px;background:var(--color-panel,#1d2025)}.ds-side-link{display:flex;align-items:center;gap:8px;min-height:36px;padding:8px 10px;border:1px solid transparent;border-radius:6px;color:var(--ui-text-muted,#b5bdc9);font:500 13px/1.4 Inter,sans-serif;text-decoration:none;transition:color .15s ease,background .15s ease,border-color .15s ease}.ds-side-link:hover{background:rgb(255 255 255 / 5%);color:var(--ui-text-highlighted,#f4f5f7)}.ds-side-link[aria-current=page]{border-color:#285a68;background:#19333c;color:#49d3ee}.ds-side-link:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}@media(pointer:coarse){.ds-side-link{min-height:44px}}"
+    },
+    {
+      "name": "Floating navigation",
+      "kind": "nav",
+      "description": "Global header material, shown in normal flow for the panel. The application fixes it 16px from the top and at least 20px from the sides. Source: app/components/site/Navbar.vue.",
+      "html": "<nav class=\"ds-floating-nav\" aria-label=\"Main navigation\"><a class=\"ds-brand\" href=\"#\">Spectra</a><a class=\"ds-header-link\" href=\"#\">Decorations</a></nav>",
+      "css": ".ds-floating-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 20px;padding:8px 20px;border:1px solid rgb(211 226 242 / 14%);border-radius:18px;background:rgb(29 32 37 / 78%);backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%);box-shadow:0 12px 36px rgb(0 0 0 / 18%);color:#f0f2f5;font-family:Inter,sans-serif}.ds-brand{color:inherit;text-decoration:none;font-size:20px;font-weight:600;letter-spacing:-.025em}.ds-header-link{padding:8px;border-radius:8px;color:var(--ui-text-muted,#b5bdc9);text-decoration:none;font-size:14px}.ds-header-link:hover{color:var(--ui-text-highlighted,#f4f5f7);background:rgb(255 255 255 / 10%)}.ds-brand:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}.ds-header-link:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}@supports not (backdrop-filter:blur(1px)){.ds-floating-nav{background:#1d2025}}@media(max-width:640px){.ds-floating-nav{margin:10px;border-radius:15px}}"
+    },
+    {
+      "name": "Category filter",
+      "kind": "chip",
+      "description": "Compact, horizontally scrollable decoration categories with a complete selected treatment and visible counts. Source: app/pages/decorations/index.vue.",
+      "html": "<nav class=\"ds-categories\" aria-label=\"Decoration categories\"><a class=\"ds-category\" href=\"#\" aria-current=\"page\">Wings &amp; back <span class=\"ds-count\">12</span></a><a class=\"ds-category\" href=\"#\">Capes</a></nav>",
+      "css": ".ds-categories{display:flex;align-items:center;gap:4px;padding:5px;border:1px solid var(--color-panel-line,#2b3037);border-radius:8px;background:var(--color-panel,#1d2025);overflow-x:auto}.ds-category{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 10px;border:1px solid transparent;border-radius:6px;color:var(--ui-text-muted,#b5bdc9);white-space:nowrap;font:600 12px/1.4 Inter,sans-serif;text-decoration:none}.ds-category:hover{background:var(--color-raised,#24282e);color:var(--ui-text-highlighted,#f4f5f7)}.ds-category[aria-current=page]{background:#19333c;border-color:#285a68;color:#49d3ee}.ds-category:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}.ds-count{font-size:11px;color:var(--ui-text-dimmed,#a0aab8)}@media(pointer:coarse){.ds-category{min-height:44px}}"
+    },
+    {
+      "name": "Workspace panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Opaque UiPanel with a complete fine border; padding is supplied by its content, as in task screens. Sources: app/components/ui/Panel.vue and UiPageHeader.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-title\">Appearance</h2><p class=\"ds-panel-description\">Choose how your character appears in Spectra.</p></section>",
+      "css": ".ds-panel{display:block;padding:20px;border:1px solid var(--color-panel-line,#2b3037);border-radius:12px;background:var(--color-panel,#1d2025);color:var(--ui-text,#e1e5eb);font-family:Inter,sans-serif}.ds-panel-title{margin:0;font-size:18px;font-weight:600;letter-spacing:-.025em}.ds-panel-description{margin:6px 0 0;color:var(--ui-text-muted,#b5bdc9);font-size:14px;line-height:1.625}"
+    },
+    {
+      "name": "Decoration color trigger",
+      "kind": "custom",
+      "description": "UiColorField trigger. In the application it opens a Nuxt UI ColorPicker with presets, HEX validation and Reset. This self-contained snippet documents the trigger only. Source: app/components/ui/ColorField.vue.",
+      "html": "<div class=\"ds-color-field\"><span>Wing color</span><button type=\"button\" class=\"ds-color-trigger\" aria-label=\"Choose wing color, #5fe1f3\"><span class=\"ds-color-swatch\" aria-hidden=\"true\"></span>#5FE1F3</button></div>",
+      "css": ".ds-color-field{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;color:var(--ui-text,#e1e5eb);font:400 13px/1.5 Inter,sans-serif}.ds-color-trigger{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--ui-border,#30363f);border-radius:6px;background:var(--color-raised,#24282e);color:var(--ui-text-highlighted,#f4f5f7);font:500 12px/16px ui-monospace,monospace;cursor:pointer}.ds-color-trigger:hover{background:#2e3741}.ds-color-trigger:focus-visible{outline:2px solid #25c8ec;outline-offset:3px}.ds-color-swatch{display:block;width:16px;height:16px;border:1px solid rgb(255 255 255 / 25%);border-radius:4px;background:#5fe1f3}@media(pointer:coarse){.ds-color-trigger{min-height:44px}}"
     }
   ],
   "narrative": {
     "northStar": "The launcher, on the web.",
-    "overview": "A graphite workspace shared with Spectra Launcher. Artifact-led galleries and restrained task panels use the same logo, typography, active states and controls.",
+    "overview": "Spectra uses quiet graphite surfaces, restrained cyan selection and clear task controls. The website shares the launcher’s identity: the cube logo, Inter, flat panels and animated Minecraft characters. English is the interface language.\n\nThis system applies to account, administration, content, tools and decoration pages. The existing homepage body retains its established presentation; its global navigation follows the shared website header.",
     "keyCharacteristics": [
-      "Graphite task surfaces",
-      "Floating translucent navigation",
-      "Cyan selection and focus",
-      "Studio product renders and live fitting room",
-      "English interface",
-      "Compact browsing and task controls",
-      "Minecraft landscape with translucent catalog cards"
+      "Artifacts lead in galleries; task controls lead in panels.",
+      "Selection is visible through a full border and cyan tint.",
+      "Live 3D previews use actual model, texture and animation files."
     ],
     "rules": [
       {
-        "name": "Selection",
-        "body": "Use a full border, tint and text treatment together.",
+        "name": "The selection rule.",
+        "body": "Use the active background, border and text together. Selection must remain distinguishable without relying on text color alone.",
         "section": "colors"
       },
       {
-        "name": "Artifacts",
-        "body": "Emissive light belongs to the cosmetic inside its 3D scene.",
+        "name": "The artifact rule.",
+        "body": "Light and emissive color belong to the cosmetic inside the 3D scene, rather than a glow painted around its container.",
         "section": "elevation"
-      },
-      {
-        "section": "elevation",
-        "name": "Navigation",
-        "body": "The global header is the user-requested exception: 24px backdrop blur, 78% graphite opacity, 16px top and 20px side clearance; phones use 10px."
-      },
-      {
-        "name": "Density",
-        "body": "24px task titles, 26–28px catalog titles, six desktop and two phone product columns. Catalog cards use 84–86% graphite opacity over the existing Minecraft landscape. Touch controls retain 44px targets.",
-        "section": "layout"
-      },
-      {
-        "name": "Collection scenes",
-        "body": "Discover pairs the original rendered cosmetics with distinct teal studio, nighttime Stardust and daytime terrain scenes. Foreground subjects, not shadows, set the centre of catalog product renders.",
-        "section": "components"
       }
     ],
     "dos": [
-      "Reuse the workspace palette and shared navigation.",
-      "Keep loading, error, conflict and saved states readable."
+      "Do reuse the same palette, navigation and control states across non-homepage pages.",
+      "Do render the original cosmetic assets and make category and collection navigation work.",
+      "Do keep loading, empty, error, conflict and successful-save states readable.",
+      "Do keep interface copy in English and make the purpose of each control explicit."
     ],
     "donts": [
-      "Do not replace interactive previews with mockup crops.",
-      "Do not add decorative glass or one-sided selection stripes to task screens."
+      "Don’t replace interactive cosmetic previews with cropped mockup artwork.",
+      "Don’t use decorative glass, gradient headings, emoji icons or one-sided selection stripes in workspace screens.",
+      "Don’t turn account or administrative tasks into promotional hero layouts."
     ]
   }
 }
