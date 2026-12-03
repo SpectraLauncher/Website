@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { DECORATION_CATEGORIES, DECORATION_TAGS, filterDecorations } from '~~/shared/utils/decorations'
+import { decorationCollections, type CollectionTone } from '../../utils/decoration-collections'
 
 definePageMeta({ middleware: 'decorations' })
 useSeoMeta({ title: 'Decorations · Spectra', description: 'Explore animated decorations, discover bundles and try them on in 3D.' })
@@ -14,16 +15,18 @@ const bundle = computed(() => data.value?.bundles.find(item => item.slug === que
 const tag = computed(() => DECORATION_TAGS.find(item => item.id === queryValue('tag')))
 const sort = computed(() => queryValue('sort') === 'name' ? 'name' : 'featured')
 const items = computed(() => data.value?.items || [])
+const collections = computed(() => decorationCollections(items.value, data.value?.bundles ?? []))
 const filtered = computed(() => filterDecorations(items.value, { q: queryValue('q'), category: category.value === 'featured' ? 'all' : category.value, tag: tag.value?.id, bundle: bundle.value, sort: sort.value }))
 const isGallery = computed(() => !queryValue('q') && category.value === 'featured' && !bundle.value && !tag.value)
 const title = computed(() => queryValue('q') ? `Results for “${queryValue('q')}”` : bundle.value?.title || tag.value?.shelf || DECORATION_CATEGORIES.find(item => item.id === category.value)?.label || 'Decorations')
 const count = (id: string) => items.value.filter(item => id === 'all' || item.slot === id).length
 const categoryPath = (id: string) => ({ path: localePath('/decorations'), query: id === 'featured' ? {} : { category: id } })
-/** Tagged decorations first, then the bundles in the order they were arranged, then every category. */
+const tagTones: Record<string, CollectionTone> = { new: 'cyan', popular: 'amber', seasonal: 'green', limited: 'rose' }
+const categoryTones: Record<string, CollectionTone> = { head: 'amber', back: 'violet', arms: 'cyan', tail: 'amber', companion: 'cyan', particles: 'violet', aura: 'amber', cape: 'rose', cloak: 'cyan', pet: 'green' }
 const shelves = computed(() => [
-  ...DECORATION_TAGS.map(entry => ({ key: `tag-${entry.id}`, title: entry.shelf, summary: '', items: filterDecorations(items.value, { tag: entry.id }), to: { path: localePath('/decorations'), query: { tag: entry.id } } })),
-  ...(data.value?.bundles ?? []).map(entry => ({ key: `bundle-${entry.id}`, title: entry.title, summary: entry.summary, items: filterDecorations(items.value, { bundle: entry }), to: { path: localePath('/decorations'), query: { bundle: entry.slug } } })),
-  ...DECORATION_CATEGORIES.filter(entry => entry.id !== 'all').map(entry => ({ key: entry.id, title: entry.label, summary: '', items: filterDecorations(items.value, { category: entry.id }), to: categoryPath(entry.id) })),
+  ...DECORATION_TAGS.map(entry => ({ key: `tag-${entry.id}`, title: entry.shelf, summary: '', tone: tagTones[entry.id], items: filterDecorations(items.value, { tag: entry.id }), to: { path: localePath('/decorations'), query: { tag: entry.id } } })),
+  ...collections.value.map(entry => ({ key: `bundle-${entry.bundle.id}`, title: entry.bundle.title, summary: entry.bundle.summary, tone: entry.tone, items: entry.items, to: { path: localePath('/decorations'), query: { bundle: entry.bundle.slug } } })),
+  ...DECORATION_CATEGORIES.filter(entry => entry.id !== 'all').map(entry => ({ key: entry.id, title: entry.label, summary: '', tone: categoryTones[entry.id], items: filterDecorations(items.value, { category: entry.id }), to: categoryPath(entry.id) })),
 ].filter(shelf => shelf.items.length))
 let searchTimer: ReturnType<typeof setTimeout> | undefined
 watch(search, value => {
@@ -54,11 +57,14 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
       <div v-if="error" class="gallery-state" role="alert"><h2>Decorations could not load</h2><p>Please try again in a moment.</p><button class="spectra-action" type="button" @click="refresh()">Try again</button></div>
       <div v-else-if="status === 'pending'" class="gallery-state" role="status">Loading decorations…</div>
       <template v-else-if="isGallery && items.length">
-        <section class="gallery-featured" aria-label="Featured decorations">
-          <DecorationsExhibit v-if="items[0]" :item="items[0]" featured />
-          <div class="gallery-secondary"><DecorationsExhibit v-for="item in items.slice(1, 3)" :key="item.id" :item="item" /></div>
+        <section v-if="collections.length" class="gallery-featured" aria-label="Featured collections">
+          <DecorationsCollectionCard v-for="collection in collections.slice(0, 3)" :key="collection.bundle.id" :collection="collection" />
         </section>
-        <DecorationsShelf v-for="shelf in shelves" :key="shelf.key" :title="shelf.title" :summary="shelf.summary" :items="shelf.items" :to="shelf.to" />
+        <template v-for="(shelf, index) in shelves" :key="shelf.key">
+          <DecorationsShelf :title="shelf.title" :summary="shelf.summary" :items="shelf.items" :to="shelf.to" :tone="shelf.tone" />
+          <DecorationsCollectionCard v-if="index === 1 && collections[3]" :collection="collections[3]" banner />
+          <DecorationsCollectionCard v-if="index === 5 && collections[4]" :collection="collections[4]" banner />
+        </template>
       </template>
       <template v-else>
         <div class="section-heading results-heading"><div><h2>{{ title }}</h2><p v-if="bundle?.summary">{{ bundle.summary }}</p><p v-else-if="category !== 'animations'">{{ filtered.length }} {{ filtered.length === 1 ? 'decoration' : 'decorations' }}</p></div><div v-if="filtered.length" class="sort-label"><span>Sort by</span><USelect :model-value="sort" :items="[{ label: 'Featured', value: 'featured' }, { label: 'Name: A–Z', value: 'name' }]" aria-label="Sort decorations" size="sm" @update:model-value="router.replace({ query: { ...route.query, sort: $event } })" /></div></div>
@@ -71,7 +77,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
 </template>
 
 <style scoped>
-.decoration-gallery { position: relative; isolation: isolate; background: var(--color-page); color: var(--ui-text-highlighted); }
+.decoration-gallery { --catalog-green: #b7efc5; --catalog-violet: #dac3ff; --catalog-cyan: #9ceaf5; --catalog-amber: #f3d09b; --catalog-rose: #fac0cd; position: relative; isolation: isolate; background: var(--color-page); color: var(--ui-text-highlighted); }
 .gallery-backdrop { position: absolute; z-index: -1; inset: 0 0 auto; height: 440px; pointer-events: none; background: linear-gradient(180deg, rgb(22 24 28 / 10%), rgb(22 24 28 / 50%) 48%, var(--color-page)), url('/bg.webp') center 40% / cover; }
 .gallery-content { max-width: 1320px; margin: 0 auto; padding: 112px 24px 48px; }
 .gallery-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 20px; }
@@ -85,8 +91,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
 .gallery-categories a.selected { background: #19333c; border-color: #285a68; color: #49d3ee; }
 .category-count { font-size: 11px; color: var(--ui-text-dimmed); }
 .coming-soon { font-size: 10px; border-radius: 4px; background: var(--color-raised); padding: 2px 4px; color: var(--ui-text-muted); }
-.gallery-featured { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; height: 300px; }
-.gallery-secondary { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); min-width: 0; min-height: 0; gap: 12px; }
+.gallery-featured { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 12px; padding: 4px; margin: -4px; }
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
 .section-heading h2 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
 .section-heading p { color: var(--ui-text-muted); font-size: 13px; }
@@ -98,8 +103,8 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
 .gallery-state { padding: 48px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
 .gallery-state h2 { font-size: 20px; font-weight: 600; }
 .gallery-state p { color: var(--ui-text-muted); max-width: 45ch; font-size: 14px; line-height: 1.6; }
-@media (max-width: 1100px) { .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }.gallery-featured { height: 280px; } }
-@media (max-width: 820px) { .gallery-heading { flex-direction: column; align-items: stretch; }.gallery-search { flex: 1; width: auto; }.gallery-featured { grid-template-columns: 1fr 1fr; height: 240px; }.gallery-secondary { grid-template-rows: 1fr; }.gallery-secondary > :last-child { display: none; }.product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }}
-@media (max-width: 540px) { .gallery-content { padding: 92px 16px 32px; }.gallery-heading { gap: 16px; margin-bottom: 16px; }.gallery-heading h1 { font-size: 24px; }.gallery-heading p { font-size: 13px; }.gallery-categories { margin-inline: -16px; padding-inline: 16px; border-radius: 0; border-inline: 0; top: 68px; }.gallery-featured { grid-template-columns: 1fr; height: 210px; }.gallery-secondary { display: none; }.product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }.section-heading > p { display: none; }.sort-label > span { display: none; }.wardrobe-link { white-space: nowrap; }.wardrobe-link > span:first-child { display: none; } }
+@media (max-width: 1100px) { .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }.gallery-featured { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2.15); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; overscroll-behavior-x: contain; } }
+@media (max-width: 820px) { .gallery-heading { flex-direction: column; align-items: stretch; }.gallery-search { flex: 1; width: auto; }.gallery-featured { grid-auto-columns: min(86%, 360px); }.product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }}
+@media (max-width: 540px) { .gallery-content { padding: 92px 16px 32px; }.gallery-heading { gap: 16px; margin-bottom: 16px; }.gallery-heading h1 { font-size: 24px; }.gallery-heading p { font-size: 13px; }.gallery-categories { margin-inline: -16px; padding-inline: 16px; border-radius: 0; border-inline: 0; top: 68px; }.product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }.section-heading > p { display: none; }.sort-label > span { display: none; }.wardrobe-link { white-space: nowrap; }.wardrobe-link > span:first-child { display: none; } }
 @media (pointer: coarse) { .gallery-categories a, .gallery-search :deep(input) { min-height: 44px; } }
 </style>
