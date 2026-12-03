@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DecorationsCollectionCard from '../../components/decorations/CollectionCard.vue'
 import { DECORATION_CATEGORIES, DECORATION_TAGS, filterDecorations } from '~~/shared/utils/decorations'
 import { decorationCollections, type CollectionTone } from '../../utils/decoration-collections'
 

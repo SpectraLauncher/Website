@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DecorationsRender from './Render.vue'
 import type { DecorationCollection } from '../../utils/decoration-collections'
 
 defineProps<{ collection: DecorationCollection, banner?: boolean }>()

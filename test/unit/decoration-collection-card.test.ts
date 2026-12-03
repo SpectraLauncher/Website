@@ -9,15 +9,16 @@ import { decorationCollections } from '../../app/utils/decoration-collections'
 import { BUILTIN_DECORATIONS, type CatalogBundle } from '../../shared/utils/decorations'
 
 const require = createRequire(import.meta.url)
+const Render = defineComponent({ props: ['item', 'decorative'], setup: props => () => h('span', { 'data-preview': props.item.slug, 'aria-hidden': props.decorative || undefined }) })
 const { descriptor } = parse(readFileSync('app/components/decorations/CollectionCard.vue', 'utf8'))
 const script = compileScript(descriptor, { id: 'collection-test', inlineTemplate: true, templateOptions: { ssr: true } })
 const compiled = ts.transpileModule(script.content, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
 const componentModule = { exports: {} as { default?: any } }
-new Function('require', 'exports', 'module', 'useLocalePath', compiled)(require, componentModule.exports, componentModule, () => (path: string) => path)
+const componentRequire = (name: string) => name === './Render.vue' ? { default: Render } : require(name)
+new Function('require', 'exports', 'module', 'useLocalePath', compiled)(componentRequire, componentModule.exports, componentModule, () => (path: string) => path)
 const Card = componentModule.exports.default
 
 const Link = defineComponent({ props: ['to', 'ariaCurrentValue'], setup: (props, { slots }) => () => h('a', { href: props.to.path + '?' + new URLSearchParams(props.to.query), 'aria-current': props.ariaCurrentValue }, slots.default?.()) })
-const Render = defineComponent({ props: ['item', 'decorative'], setup: props => () => h('span', { 'data-preview': props.item.slug, 'aria-hidden': props.decorative || undefined }) })
 const items = BUILTIN_DECORATIONS.map(item => ({ ...item, projectId: `project-${item.id}` }))
 
 async function render(overrides: Partial<CatalogBundle> = {}, paid = false, banner = false) {
@@ -25,7 +26,6 @@ async function render(overrides: Partial<CatalogBundle> = {}, paid = false, bann
   const [collection] = decorationCollections(paid ? items.map(item => ({ ...item, priceMinor: 500 })) : items, [bundle])
   const app = createSSRApp(Card, { collection, banner })
   app.component('NuxtLink', Link)
-  app.component('DecorationsRender', Render)
   app.component('UIcon', defineComponent({ setup: () => () => h('span', { 'aria-hidden': 'true' }) }))
   return renderToString(app)
 }
