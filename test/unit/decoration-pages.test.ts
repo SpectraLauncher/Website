@@ -7,6 +7,7 @@ const pages = [
   ['app/pages/decorations/index.vue', 'decorations', '/api/catalog/decorations/gate'],
   ['app/pages/decorations/[slug].vue', 'decorations', '/api/catalog/decorations/gate'],
   ['app/pages/dashboard/decorations.vue', 'decorations', '/api/catalog/decorations/gate'],
+  ['app/pages/pay.vue', 'decorations', '/api/catalog/decorations/gate'],
   ['app/pages/dashboard/publish-decoration.vue', 'decoration-creator', '/api/catalog/decorations/creator'],
   ['app/pages/admin/decorations.vue', 'decoration-creator', '/api/catalog/decorations/creator'],
 ] as const

@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import pg from 'pg'
 import { COSMETICS_SCHEMA_SQL } from '../../server/utils/cosmetics-schema'
+import { MIGRATIONS } from '../../server/utils/migrations'
 
 export async function cosmeticsPostgres() {
   const container = execFileSync('docker', ['run', '--detach', '--rm', '--publish', '127.0.0.1::5432',
@@ -30,7 +31,10 @@ export async function cosmeticsPostgres() {
       CREATE TABLE version (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES project(id), created BIGINT NOT NULL DEFAULT 0);
       CREATE TABLE version_file (id TEXT PRIMARY KEY, version_id TEXT NOT NULL REFERENCES version(id), sha512 TEXT NOT NULL, is_primary BOOLEAN NOT NULL DEFAULT TRUE);
       CREATE TABLE cosmetic_blob (sha512 TEXT PRIMARY KEY, content BYTEA NOT NULL);
-      CREATE TABLE cosmetic_cape_upload (user_id TEXT NOT NULL, sha512 TEXT NOT NULL, PRIMARY KEY (user_id, sha512))`)
+      CREATE TABLE cosmetic_cape_upload (user_id TEXT NOT NULL, sha512 TEXT NOT NULL, PRIMARY KEY (user_id, sha512));
+      CREATE TABLE cosmetic_bundle (id TEXT PRIMARY KEY)`)
+    // Purchases exactly as the migration makes them.
+    await pool.query(MIGRATIONS.find(migration => migration.id === '007-cosmetic-purchases')!.up)
     for (const [letter, uuid] of [['h', '3c5ae9e3-4797-4f36-a037-b32f7977cf02'], ['g', 'c157afbf-d3ae-3ee2-a8ed-c832d4745939']]) {
       await pool.query('INSERT INTO cosmetic_profile(uuid) VALUES ($1)', [uuid])
       await pool.query('INSERT INTO cosmetic_session(token_hash, uuid, expires, owner_id) VALUES ($1, $2, $3, $4)',

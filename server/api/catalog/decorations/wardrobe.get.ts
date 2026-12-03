@@ -11,6 +11,7 @@ export default defineEventHandler(async (event) => {
     wear,
     settings: readWardrobeSettings(known, known.map(item => item.id), row?.settings),
     revision: row?.revision || 0,
+    owned: await ownedDecorations(user.id),
     mcUsername: profile?.mcUsername || null,
     canPublish: await decorationCreator(user as { id: string, role?: string | null }),
   }

@@ -4,7 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { runtimeConfig } from '../setup/globals'
 import { cosmeticsPostgres } from '../helpers/cosmetics-postgres'
 
-const database = vi.hoisted(() => ({ pool: null as import('pg').Pool | null }))
+const database = vi.hoisted(() => ({ pool: null as import('pg').Pool | null, prices: {} as Record<string, number> }))
 const LANTERN = 'Hx7Lk2Qa', DRAFT = 'Dr4ft000', CAPE = 'Cp9Rt4Zm'
 const hash = (letter: string) => letter.repeat(128)
 vi.mock('../../server/utils/auth', () => ({ optionalUser: async () => null }))
@@ -26,7 +26,7 @@ vi.mock('../../server/utils/decoration-catalog', async () => {
         ...BUILTIN_DECORATIONS.map(item => ({ ...item, builtinId: item.id, assetUrl: url('a') })),
         { id: 'Hx7Lk2Qa', slug: 'lantern-hat', title: 'Lantern hat', summary: '', slot: 'head', priceMinor: 0, currency: 'USD', assetUrl: url('b') },
         { id: 'Cp9Rt4Zm', slug: 'storm-cape', title: 'Storm cape', summary: '', slot: 'cloak', priceMinor: 0, currency: 'USD', assetUrl: url('c'), cape: { custom: true, presets: [{ id: 'default', label: 'Default', width: 64, height: 32 }] } },
-      ].filter(item => item.builtinId || published.includes(item.id))
+      ].filter(item => item.builtinId || published.includes(item.id)).map(item => ({ ...item, priceMinor: database.prices[item.id] ?? 0 }))
     },
   }
 })
@@ -62,6 +62,8 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('game protocol 2 a
   })
 
   beforeEach(async () => {
+    database.prices = {}
+    await postgres.pool.query('DELETE FROM cosmetic_purchase')
     runtimeConfig.cosmeticsPublic = true
     const { forgetGameCatalog } = await import('../../server/utils/cosmetics')
     forgetGameCatalog()
@@ -105,6 +107,31 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('game protocol 2 a
     expect(seenByHost.players[0].wear).toEqual(['fox_tail'])
     const old = await post('g', { wear: ['fox_tail'], players: [host] })
     expect(old).toEqual({ protocol: 1, ttl: 30_000, looks: {}, players: [{ uuid: host, wear: ['wisp'], badge: true, looks: { wisp: { mirror: true } } }] })
+  })
+
+  it('a paid decoration is drawn only while its owner has a completed, unrefunded purchase', async () => {
+    database.prices[LANTERN] = 299
+    const { applyPaddleEvent, ownedDecorations } = await import('../../server/utils/decoration-shop')
+    expect((await post('h', { protocol: 2, wear: [], players: [] })).wear).toEqual(['wisp', CAPE])
+    expect((await post('g', { protocol: 2, wear: [LANTERN], players: [host] })).players[0].wear).toEqual(['wisp', CAPE])
+    await postgres.pool.query(`INSERT INTO cosmetic_purchase (transaction_id, user_id, kind, ref_id, items, amount_minor, currency, created, updated)
+      VALUES ('txn_lantern', 'game-test-admin', 'item', $1, $2, 299, 'USD', 0, 0)`, [LANTERN, [LANTERN]])
+    await applyPaddleEvent({ event_type: 'transaction.completed', data: { id: 'txn_lantern', custom_data: { userId: 'second-account' } } })
+    expect(await ownedDecorations('game-test-admin')).toEqual([])
+    await applyPaddleEvent({ event_type: 'transaction.completed', data: { id: 'txn_lantern', custom_data: { userId: 'game-test-admin' } } })
+    await applyPaddleEvent({ event_type: 'transaction.completed', data: { id: 'txn_lantern', custom_data: { userId: 'game-test-admin' } } })
+    expect(await ownedDecorations('game-test-admin')).toEqual([LANTERN])
+    expect((await post('h', { protocol: 2, wear: [], players: [] })).wear).toEqual([LANTERN, 'wisp', CAPE])
+    expect((await post('g', { protocol: 2, wear: [LANTERN], players: [host] })).players[0].wear).toEqual([LANTERN, 'wisp', CAPE])
+    // An unlinked game naming a paid decoration in its own report never wears it.
+    expect((await post('g', { protocol: 2, wear: [LANTERN], players: [] })).wear).toEqual([])
+    await applyPaddleEvent({ event_type: 'adjustment.created', data: { transaction_id: 'txn_lantern', action: 'refund', type: 'full', status: 'pending_approval' } })
+    expect(await ownedDecorations('game-test-admin')).toEqual([LANTERN])
+    await applyPaddleEvent({ event_type: 'adjustment.updated', data: { transaction_id: 'txn_lantern', action: 'refund', type: 'full', status: 'approved' } })
+    expect(await ownedDecorations('game-test-admin')).toEqual([])
+    expect((await post('h', { protocol: 2, wear: [], players: [] })).wear).toEqual(['wisp', CAPE])
+    const wardrobe = (await postgres.pool.query('SELECT wear FROM cosmetic_wardrobe WHERE user_id = $1', ['game-test-admin'])).rows[0]
+    expect(wardrobe.wear).toEqual([LANTERN, 'wisp', CAPE])
   })
 
   it('an unpublished decoration disappears from the outfit and its bundle is no longer served', async () => {

@@ -1,9 +1,10 @@
 // Read-only mode. Downloads keep working, everything that writes stops.
 //
-// Two exemptions, and both exist so the switch can be turned back off: signing
-// in, and the panel itself. Without them a maintenance mode nobody can leave is
-// one bad click away.
-const ALWAYS_OPEN = ['/api/auth/', '/api/admin/']
+// Two exemptions exist so the switch can be turned back off: signing in, and
+// the panel itself. Without them a maintenance mode nobody can leave is one bad
+// click away. Payment notifications stay open too: someone who already paid
+// should not wait for the switch to get what they bought.
+const ALWAYS_OPEN = ['/api/auth/', '/api/admin/', '/api/payments/']
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS'])
 

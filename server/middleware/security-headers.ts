@@ -11,6 +11,9 @@
 // if inline-script injection ever becomes a realistic risk.
 
 const TURNSTILE = 'https://challenges.cloudflare.com'
+// Paddle.js and its checkout frame, only once a client token is configured.
+const PADDLE_SCRIPT = 'https://cdn.paddle.com'
+const PADDLE_FRAMES = 'https://buy.paddle.com https://sandbox-buy.paddle.com'
 
 function originOf(url: string): string | null {
   try {
@@ -27,6 +30,8 @@ function policy(): string {
 
   const umami = originOf(String(useRuntimeConfig().public.umamiSrc || ''))
   const extra = umami ? ` ${umami}` : ''
+  const paddle = useRuntimeConfig().public.paddleClientToken ? ` ${PADDLE_SCRIPT}` : ''
+  const paddleFrames = paddle ? ` ${PADDLE_FRAMES}` : ''
 
   cached = [
     `default-src 'self'`,
@@ -34,15 +39,15 @@ function policy(): string {
     `object-src 'none'`,
     `frame-ancestors 'self'`,
     `form-action 'self'`,
-    `script-src 'self' 'unsafe-inline' ${TURNSTILE}${extra}`,
-    `style-src 'self' 'unsafe-inline'`,
+    `script-src 'self' 'unsafe-inline' ${TURNSTILE}${extra}${paddle}`,
+    `style-src 'self' 'unsafe-inline'${paddle}`,
     // Avatars come from R2, Discord, Google, GitHub and Mojang; skins and heads
     // from textures.minecraft.net and mc-heads.net. Enumerating them would break
     // on the next OAuth provider, so images are allowed from any https origin.
     `img-src 'self' data: blob: https:`,
     `font-src 'self' data:`,
-    `connect-src 'self' ${TURNSTILE}${extra}`,
-    `frame-src ${TURNSTILE}`,
+    `connect-src 'self' ${TURNSTILE}${extra}${paddle}`,
+    `frame-src ${TURNSTILE}${paddleFrames}`,
     `worker-src 'self' blob:`,
     `manifest-src 'self'`,
   ].join('; ')
@@ -56,7 +61,7 @@ export default defineEventHandler((event) => {
     'x-content-type-options': 'nosniff',
     'referrer-policy': 'strict-origin-when-cross-origin',
     'permissions-policy':
-      'camera=(), microphone=(), geolocation=(), payment=()',
+      `camera=(), microphone=(), geolocation=(), payment=(${useRuntimeConfig().public.paddleClientToken ? PADDLE_FRAMES.split(' ').map(origin => `"${origin}"`).join(' ') : ''})`,
     'content-security-policy': policy(),
   })
 })

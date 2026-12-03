@@ -17,7 +17,7 @@ const localePath = useLocalePath()
       <h2>{{ collection.bundle.title }}</h2>
       <p v-if="collection.bundle.summary" class="collection-summary">{{ collection.bundle.summary }}</p>
       <div class="collection-footer">
-        <span class="collection-count">{{ collection.items.length }} {{ collection.items.length === 1 ? 'decoration' : 'decorations' }}<template v-if="collection.items.every(item => item.priceMinor === 0)"> · Free</template></span>
+        <span class="collection-count">{{ collection.items.length }} {{ collection.items.length === 1 ? 'decoration' : 'decorations' }}<template v-if="collection.bundle.priceMinor"> · ${{ (collection.bundle.priceMinor / 100).toFixed(2) }}</template><template v-else-if="collection.items.every(item => item.priceMinor === 0)"> · Free</template></span>
         <span class="collection-browse">Explore collection <UIcon name="i-pixelarticons-arrow-right" aria-hidden="true" /></span>
       </div>
     </div>

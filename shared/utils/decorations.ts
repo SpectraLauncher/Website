@@ -63,6 +63,8 @@ export interface CatalogBundle {
   title: string
   summary: string
   items: string[]
+  /** US cents; 0 or missing is free. */
+  priceMinor?: number
 }
 
 export function filterDecorations(items: Decoration[], filters: { q?: string, category?: string, tag?: string, bundle?: CatalogBundle, sort?: string }) {
@@ -84,6 +86,27 @@ export const BUILTIN_DECORATIONS: Decoration[] = [
   { id: 'stardust_aura', slug: 'stardust-aura', title: 'Stardust aura', slot: 'particles', summary: 'A cloud of violet stars that follows your character.', priceMinor: 0, currency: 'USD', builtinId: 'stardust_aura' },
   { id: 'stardust_trail', slug: 'stardust-trail', title: 'Stardust trail', slot: 'particles', summary: 'Leave a fading trail of stars as you move.', priceMinor: 0, currency: 'USD', builtinId: 'stardust_trail' },
 ]
+
+/** Highest price an administrator can set, in US cents. */
+export const DECORATION_PRICE_MAX = 100_00
+
+/** A stored price in US cents; anything that is not a whole number in range counts as free. */
+export function decorationPriceMinor(value: unknown): number {
+  return Number.isInteger(value) && Number(value) > 0 && Number(value) <= DECORATION_PRICE_MAX ? Number(value) : 0
+}
+
+/** Free decorations are for everyone; paid ones only for accounts that bought them. */
+export function decorationWearable(item: Pick<Decoration, 'id' | 'priceMinor'>, owned: readonly string[]) {
+  return !item.priceMinor || owned.includes(item.id)
+}
+
+/** The published decorations of a wear list that an account may wear. */
+export function wearableIds(wear: readonly string[], items: Pick<Decoration, 'id' | 'priceMinor'>[], owned: readonly string[]) {
+  return wear.filter((id) => {
+    const item = items.find(entry => entry.id === id)
+    return Boolean(item && decorationWearable(item, owned))
+  })
+}
 
 export function decorationPrice(item: Pick<Decoration, 'priceMinor' | 'currency'>) {
   return item.priceMinor === 0 ? 'Free' : new Intl.NumberFormat('en', { style: 'currency', currency: item.currency }).format(item.priceMinor / 100)

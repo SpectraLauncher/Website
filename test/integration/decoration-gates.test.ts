@@ -18,6 +18,8 @@ describe('decoration routes over HTTP', () => {
     const optionalUser = async (event: any) => h3.getHeader(event, 'x-test-user') ? { id: 'ordinary', role: null } : null
     vi.stubGlobal('defineEventHandler', h3.defineEventHandler)
     vi.stubGlobal('getHeader', h3.getHeader)
+    vi.stubGlobal('readRawBody', h3.readRawBody)
+    vi.stubGlobal('verifyPaddleSignature', (await import('../../server/utils/decoration-shop')).verifyPaddleSignature)
     vi.stubGlobal('optionalUser', optionalUser)
     vi.stubGlobal('canModerate', canModerate)
     vi.stubGlobal('isAdmin', isAdmin)
@@ -48,6 +50,9 @@ describe('decoration routes over HTTP', () => {
     router.post('/admin/bundles-order', (await import('../../server/api/admin/decorations/bundles/order.post')).default)
     router.delete('/admin/bundles/:id', (await import('../../server/api/admin/decorations/bundles/[id].delete')).default)
     router.post('/admin/tags', (await import('../../server/api/admin/decorations/tags.post')).default)
+    router.post('/admin/price', (await import('../../server/api/admin/decorations/price.post')).default)
+    router.post('/checkout', (await import('../../server/api/catalog/decorations/checkout.post')).default)
+    router.post('/payments/paddle', (await import('../../server/api/payments/paddle.post')).default)
     const app = h3.createApp({ onError: (error: any) => { error.statusCode ||= 500 } })
     app.use(router)
     server.on('request', h3.toNodeListener(app))
@@ -61,7 +66,7 @@ describe('decoration routes over HTTP', () => {
     for (const path of paths) expect((await fetch(base + path, { headers })).status, path).toBe(404)
     expect((await fetch(base + '/wardrobe-save', { method: 'PUT', headers })).status).toBe(404)
     expect((await fetch(base + '/admin/creators-save', { method: 'POST', headers })).status).toBe(404)
-    for (const [method, path] of [['POST', '/admin/bundles-save'], ['POST', '/admin/bundles-order'], ['DELETE', '/admin/bundles/x'], ['POST', '/admin/tags']]) expect((await fetch(base + path, { method, headers })).status, path).toBe(404)
+    for (const [method, path] of [['POST', '/admin/bundles-save'], ['POST', '/admin/bundles-order'], ['DELETE', '/admin/bundles/x'], ['POST', '/admin/tags'], ['POST', '/admin/price'], ['POST', '/checkout'], ['POST', '/payments/paddle']]) expect((await fetch(base + path, { method, headers })).status, path).toBe(404)
   })
   it('opening the catalog does not grant publishing or creator management', async () => {
     ;(runtimeConfig.public as any).catalogPublic = true

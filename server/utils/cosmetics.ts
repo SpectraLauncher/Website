@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto'
 import type { H3Event } from 'h3'
 import { isAdmin } from '../../shared/utils/staff-roles'
-import { BUILTIN_DECORATIONS, type Decoration } from '../../shared/utils/decorations'
+import { BUILTIN_DECORATIONS, wearableIds, type Decoration } from '../../shared/utils/decorations'
 import { decorationLook, readDecorationSettings, type DecorationLook } from '../../shared/utils/decoration-options'
 import { one, q, exec } from './db'
 import { optionalUser } from './auth'
@@ -66,9 +66,12 @@ export function gameCatalog(): Promise<Decoration[]> {
 }
 export function forgetGameCatalog() { catalog = undefined }
 
-/** What can be drawn of a wear list: published decorations, and for protocol 1 only the bundled ones. */
-export function servedWear(wear: readonly string[], items: Decoration[], protocol: number): string[] {
-  return wear.filter(id => items.some(item => item.id === id) && (protocol >= 2 || BUILTIN_COSMETIC_IDS.includes(id))).slice(0, 16)
+/**
+ * What can be drawn of a wear list: published decorations the wearer may wear (free
+ * ones, or paid ones its account owns), and for protocol 1 only the bundled ones.
+ */
+export function servedWear(wear: readonly string[], items: Decoration[], protocol: number, owned: readonly string[] = []): string[] {
+  return wearableIds(wear, items, owned).filter(id => protocol >= 2 || BUILTIN_COSMETIC_IDS.includes(id)).slice(0, 16)
 }
 
 export type GameLook = DecorationLook & { height?: number, cape?: string }
@@ -108,7 +111,9 @@ export function cosmeticModels(ids: Iterable<string>, items: Decoration[]) {
 }
 
 const OWNER_WARDROBE = `LEFT JOIN LATERAL (
-    SELECT s.owner_id, w.wear, w.settings FROM cosmetic_session s LEFT JOIN cosmetic_wardrobe w ON w.user_id = s.owner_id
+    SELECT s.owner_id, w.wear, w.settings, ARRAY(SELECT DISTINCT unnest(cp.items) FROM cosmetic_purchase cp
+      WHERE cp.user_id = s.owner_id AND cp.status = 'completed') AS owned
+    FROM cosmetic_session s LEFT JOIN cosmetic_wardrobe w ON w.user_id = s.owner_id
     WHERE s.uuid = p.uuid AND s.expires > $2 ORDER BY s.expires DESC LIMIT 1
   ) owner ON TRUE`
 
@@ -189,12 +194,12 @@ export async function updateCosmeticState(event: H3Event, read: () => Promise<un
   const items = await gameCatalog()
   const now = Date.now()
   await exec('UPDATE cosmetic_profile SET wear = $1::text[], last_seen = $2 WHERE uuid = $3', [servedWear(selected, items, 1), now, session.uuid])
-  const rows = await q<{ uuid: string, wear: string[], owner_id?: string | null, owner_wear?: string[] | null, settings: unknown }>(
-    `SELECT p.uuid, p.wear, owner.owner_id, owner.wear AS owner_wear, owner.settings FROM cosmetic_profile p ${OWNER_WARDROBE}
+  const rows = await q<{ uuid: string, wear: string[], owner_id?: string | null, owner_wear?: string[] | null, settings: unknown, owned?: string[] | null }>(
+    `SELECT p.uuid, p.wear, owner.owner_id, owner.wear AS owner_wear, owner.settings, owner.owned FROM cosmetic_profile p ${OWNER_WARDROBE}
      WHERE p.uuid = ANY($1::uuid[]) AND p.last_seen > $3`,
     [[...new Set([session.uuid, ...requested])], now, now - COSMETIC_PRESENCE_MS])
   // A profile linked to a Spectra account wears that account's website wardrobe, whatever its game reports.
-  const wearOf = (row: typeof rows[number]) => servedWear(row.owner_id ? row.owner_wear ?? [] : row.wear, items, protocol)
+  const wearOf = (row: typeof rows[number]) => row.owner_id ? servedWear(row.owner_wear ?? [], items, protocol, row.owned ?? []) : servedWear(row.wear, items, protocol)
   const own = rows.find(row => row.uuid === session.uuid)
   const players = rows.filter(row => requested.includes(row.uuid)).map((row) => {
     const wear = wearOf(row)
@@ -202,7 +207,7 @@ export async function updateCosmeticState(event: H3Event, read: () => Promise<un
   })
   setResponseHeader(event, 'cache-control', 'no-store')
   if (protocol === 1) {
-    return { protocol: 1, ttl: 30_000, looks: cosmeticLooks(servedWear(selected, items, 1), own?.settings, items), players }
+    return { protocol: 1, ttl: 30_000, looks: cosmeticLooks(servedWear(selected, items, 1, own?.owned ?? []), own?.settings, items), players }
   }
   const wear = own ? wearOf(own) : servedWear(selected, items, protocol)
   return {

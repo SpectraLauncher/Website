@@ -1,6 +1,6 @@
 import { newId } from './ids'
 import type { H3Event } from 'h3'
-import { BUILTIN_DECORATIONS, DECORATION_SLOTS, decorationTags, type Decoration, type CatalogBundle } from '../../shared/utils/decorations'
+import { BUILTIN_DECORATIONS, DECORATION_SLOTS, decorationPriceMinor, decorationTags, type Decoration, type CatalogBundle } from '../../shared/utils/decorations'
 import { AUTHORSHIP_TERMS } from './catalog-licensing'
 import { isAdmin } from '../../shared/utils/staff-roles'
 import { q, one, usePool } from './db'
@@ -42,7 +42,7 @@ export async function listDecorations(ownerId?: string): Promise<Decoration[]> {
   const custom = rows.filter(row => DECORATION_SLOTS.includes(row.meta.slot)).map(row => ({
     id: row.meta.builtinId || row.id, projectId: row.id, builtinId: row.meta.builtinId,
     slug: row.slug, title: row.title, summary: row.summary, slot: row.meta.slot,
-    priceMinor: 0, currency: 'USD', version: row.number || undefined, status: row.status,
+    priceMinor: decorationPriceMinor(row.meta.priceMinor), currency: 'USD', version: row.number || undefined, status: row.status,
     assetUrl: row.sha512 ? `/api/catalog/decorations/files/${row.sha512}/bundle.spectra-cosmetic` : undefined,
     tags: decorationTags(row.meta.tags),
     assetFiles: Array.isArray(row.meta.assetFiles) ? row.meta.assetFiles : [],
@@ -67,7 +67,7 @@ async function recordAuthoredSide(projectId: string, sha512: string) {
 }
 
 export function listDecorationBundles(): Promise<CatalogBundle[]> {
-  return q<CatalogBundle>('SELECT id, slug, title, summary, items FROM cosmetic_bundle ORDER BY position, created')
+  return q<CatalogBundle>('SELECT id, slug, title, summary, items, price_minor AS "priceMinor" FROM cosmetic_bundle ORDER BY position, created')
 }
 
 export async function publishDecoration(userId: string, input: Record<string, unknown>, admin = false, builtinId?: string) {

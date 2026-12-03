@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DecorationsCollectionCard from '../../components/decorations/CollectionCard.vue'
-import { DECORATION_CATEGORIES, DECORATION_TAGS, filterDecorations } from '~~/shared/utils/decorations'
+import { decorationPrice, DECORATION_CATEGORIES, DECORATION_TAGS, filterDecorations } from '~~/shared/utils/decorations'
 import { decorationCollections, type CollectionTone } from '../../utils/decoration-collections'
 
 definePageMeta({ middleware: 'decorations' })
@@ -9,10 +9,16 @@ const route = useRoute()
 const router = useRouter()
 const localePath = useLocalePath()
 const { data, status, error, refresh } = await useFetch('/api/catalog/decorations')
+const checkout = usePaddleCheckout(refresh)
 const queryValue = (key: string) => typeof route.query[key] === 'string' ? route.query[key] as string : ''
 const search = ref(queryValue('q'))
 const category = computed(() => queryValue('category') || 'featured')
 const bundle = computed(() => data.value?.bundles.find(item => item.slug === queryValue('bundle')))
+/** A paid bundle the viewer does not fully own yet. */
+const bundleForSale = computed(() => {
+  const owned = data.value?.owned ?? []
+  return bundle.value?.priceMinor && checkout.available && filtered.value.some(item => !owned.includes(item.id)) ? bundle.value : null
+})
 const tag = computed(() => DECORATION_TAGS.find(item => item.id === queryValue('tag')))
 const sort = computed(() => queryValue('sort') === 'name' ? 'name' : 'featured')
 const items = computed(() => data.value?.items || [])
@@ -68,7 +74,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
         </template>
       </template>
       <template v-else>
-        <div class="section-heading results-heading"><div><h2>{{ title }}</h2><p v-if="bundle?.summary">{{ bundle.summary }}</p><p v-else-if="category !== 'animations'">{{ filtered.length }} {{ filtered.length === 1 ? 'decoration' : 'decorations' }}</p></div><div v-if="filtered.length" class="sort-label"><span>Sort by</span><USelect :model-value="sort" :items="[{ label: 'Featured', value: 'featured' }, { label: 'Name: A–Z', value: 'name' }]" aria-label="Sort decorations" size="sm" @update:model-value="router.replace({ query: { ...route.query, sort: $event } })" /></div></div>
+        <div class="section-heading results-heading"><div><h2>{{ title }}</h2><p v-if="bundle?.summary">{{ bundle.summary }}</p><button v-if="bundleForSale" type="button" class="spectra-action bundle-buy" :disabled="!!checkout.busy.value" @click="checkout.buy('bundle', bundleForSale.id)">{{ checkout.busy.value ? 'Opening checkout…' : `Buy the bundle for ${decorationPrice({ priceMinor: bundleForSale.priceMinor!, currency: 'USD' })}` }}</button><p v-if="checkout.problem.value" class="text-sm text-red-300" role="alert">{{ checkout.problem.value }}</p><p v-else-if="category !== 'animations'">{{ filtered.length }} {{ filtered.length === 1 ? 'decoration' : 'decorations' }}</p></div><div v-if="filtered.length" class="sort-label"><span>Sort by</span><USelect :model-value="sort" :items="[{ label: 'Featured', value: 'featured' }, { label: 'Name: A–Z', value: 'name' }]" aria-label="Sort decorations" size="sm" @update:model-value="router.replace({ query: { ...route.query, sort: $event } })" /></div></div>
         <div v-if="category === 'animations'" class="gallery-state"><UIcon name="i-pixelarticons-play" class="size-10 text-primary" aria-hidden="true" /><h2>Animations are coming</h2><p>This is where you’ll discover emotes and character animations when they are published.</p><NuxtLink :to="categoryPath('all')" class="spectra-action">Explore decorations</NuxtLink></div>
         <div v-else-if="filtered.length" class="product-grid"><DecorationsProductCard v-for="item in filtered" :key="item.id" :item="item" /></div>
         <div v-else class="gallery-state" role="status"><h2>No decorations found</h2><p>Try a different name or category.</p><NuxtLink :to="categoryPath('all')" class="spectra-action" @click="search = ''">Clear filters</NuxtLink></div>
@@ -78,6 +84,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
 </template>
 
 <style scoped>
+.bundle-buy { margin-top: 12px; background: #1c6577; border-color: #318ba0; }
 .decoration-gallery { --catalog-green: #b7efc5; --catalog-violet: #dac3ff; --catalog-cyan: #9ceaf5; --catalog-amber: #f3d09b; --catalog-rose: #fac0cd; position: relative; isolation: isolate; background: var(--color-page); color: var(--ui-text-highlighted); }
 .gallery-backdrop { position: absolute; z-index: -1; inset: 0 0 auto; height: 440px; pointer-events: none; background: linear-gradient(180deg, rgb(22 24 28 / 10%), rgb(22 24 28 / 50%) 48%, var(--color-page)), url('/bg.webp') center 40% / cover; }
 .gallery-content { max-width: 1320px; margin: 0 auto; padding: 112px 24px 48px; }

@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { decorationPrice, DECORATION_CATEGORIES } from '~~/shared/utils/decorations'
+import { decorationPrice, decorationWearable, DECORATION_CATEGORIES } from '~~/shared/utils/decorations'
 import { isConfigurable, type DecorationSettings } from '~~/shared/utils/decoration-options'
 import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
 definePageMeta({ middleware: 'decorations' })
 const route = useRoute()
 const localePath = useLocalePath()
-const { data } = await useFetch('/api/catalog/decorations')
+const { data, refresh } = await useFetch('/api/catalog/decorations')
+const checkout = usePaddleCheckout(refresh)
 const item = computed(() => data.value?.items.find(item => item.slug === route.params.slug))
 if (!item.value) throw createError({ statusCode: 404 })
 useSeoMeta({ title: () => `${item.value?.title} · Spectra` })
@@ -16,6 +17,7 @@ const previewPlayer = ref({ ...catalogPlayer.value })
 const presentation = ref({ id: item.value.id, key: 1 })
 const cosmetics = computed(() => item.value ? [{ ...item.value, settings: settings.value }] : [])
 const configurable = computed(() => item.value ? isConfigurable(item.value) : false)
+const owned = computed(() => Boolean(item.value?.priceMinor && decorationWearable(item.value, data.value?.owned ?? [])))
 const category = computed(() => DECORATION_CATEGORIES.find(category => category.id === item.value?.slot)?.label)
 const tryOn = computed(() => ({ path: localePath('/dashboard/decorations'), query: { try: item.value?.slug, ...(Object.keys(settings.value).length ? { options: JSON.stringify(settings.value) } : {}) } }))
 watch(() => item.value?.id, (id) => {
@@ -39,8 +41,13 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
         <h1>{{ item.title }}</h1>
         <p class="detail-category">{{ category }}</p>
         <p class="detail-summary">{{ item.summary }}</p>
-        <p class="detail-price">{{ decorationPrice(item) }}</p>
-        <NuxtLink :to="tryOn" class="spectra-action primary-action" :prefetch="false">Try on in your wardrobe <UIcon name="i-pixelarticons-arrow-right" /></NuxtLink>
+        <p class="detail-price">{{ owned ? 'Owned' : decorationPrice(item) }}</p>
+        <div class="detail-actions">
+          <button v-if="item.priceMinor && !owned && checkout.available" type="button" class="spectra-action primary-action" :disabled="!!checkout.busy.value" @click="checkout.buy('item', item.id)">{{ checkout.busy.value ? 'Opening checkout…' : `Buy for ${decorationPrice(item)}` }}</button>
+          <NuxtLink :to="tryOn" class="spectra-action" :class="{ 'primary-action': !item.priceMinor || owned || !checkout.available }" :prefetch="false">Try on in your wardrobe <UIcon name="i-pixelarticons-arrow-right" /></NuxtLink>
+        </div>
+        <p v-if="checkout.problem.value" class="detail-note text-red-300" role="alert">{{ checkout.problem.value }}</p>
+        <p v-else-if="item.priceMinor && !owned" class="detail-note">{{ checkout.available ? 'Paid once, yours on your Spectra account. Paddle handles the payment as our reseller.' : 'This decoration will be for sale soon.' }}</p>
         <DecorationsPlayerPicker v-model="previewPlayer" :default-player="catalogPlayer" label="Try your Minecraft skin" class="detail-player" />
         <section v-if="configurable" class="detail-options" aria-labelledby="detail-options-title">
           <h2 id="detail-options-title">Make it yours</h2>
@@ -62,6 +69,7 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
 .detail-category { margin-top: 8px; color: #43d1ed; font-size: 14px; }
 .detail-summary { margin: 16px 0; color: #b5bdc9; line-height: 1.8; max-width: 40ch; }
 .detail-price { font-size: 20px; font-weight: 600; margin-bottom: 18px; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .primary-action { background: #1c6577; border-color: #318ba0; }
 .primary-action:hover { background: #237b90; }
 .detail-options { margin-top: 24px; padding: 18px; border: 1px solid #30363f; border-radius: 12px; background: #1d2025; }

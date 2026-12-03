@@ -1,5 +1,5 @@
 import { readWardrobeSettings, validateWardrobeSettings } from '../../../../shared/utils/decoration-options'
-import { DECORATION_SLOTS } from '../../../../shared/utils/decorations'
+import { DECORATION_SLOTS, wearableIds } from '../../../../shared/utils/decorations'
 import { validateCapeUploads } from '../../../utils/decoration-capes'
 
 export default defineEventHandler(async (event) => {
@@ -10,6 +10,8 @@ export default defineEventHandler(async (event) => {
   const known = await listDecorations()
   const selected = body.wear.map(id => known.find(item => item.id === id))
   if (selected.some(item => !item) || new Set(selected.map(item => item!.slot)).size !== selected.length) throw createError({ statusCode: 400, statusMessage: 'Choose one published decoration per slot' })
+  const owned = selected.some(item => item!.priceMinor) ? await ownedDecorations(user.id) : []
+  if (wearableIds(body.wear, known, owned).length !== body.wear.length) throw createError({ statusCode: 403, statusMessage: 'Buy this decoration before wearing it' })
   let settings: Record<string, unknown> | null = null
   // Saves from before decoration options keep the options already stored. Options of
   // decorations taken off stay with the account, so putting one back on restores its look.

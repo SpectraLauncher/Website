@@ -4,7 +4,7 @@ import { DECORATION_CATEGORIES, type Decoration, type CatalogBundle } from '~~/s
 const props = defineProps<{ decorations: Decoration[] }>()
 const { data, refresh } = await useFetch<{ items: CatalogBundle[] }>('/api/admin/decorations/bundles')
 const bundles = computed(() => data.value?.items ?? [])
-const blank = () => ({ id: '', title: '', slug: '', summary: '', items: [] as string[] })
+const blank = () => ({ id: '', title: '', slug: '', summary: '', items: [] as string[], price: 0 })
 const form = reactive(blank())
 const busy = ref(false)
 const problem = ref('')
@@ -13,7 +13,7 @@ const titleOf = (id: string) => props.decorations.find(item => item.projectId ==
 const chosen = computed(() => form.items.map(id => ({ id, title: titleOf(id) })).filter(item => item.title))
 
 function followTitle() { if (!form.id) form.slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64) }
-function edit(bundle: CatalogBundle) { Object.assign(form, { ...bundle, items: [...bundle.items] }); problem.value = '' }
+function edit(bundle: CatalogBundle) { Object.assign(form, { ...bundle, items: [...bundle.items], price: (bundle.priceMinor ?? 0) / 100 }); problem.value = '' }
 function reset() { Object.assign(form, blank()); problem.value = '' }
 function shift<T>(list: T[], index: number, by: -1 | 1) {
   const next = [...list]
@@ -26,7 +26,7 @@ async function run(task: () => Promise<unknown>, fallback: string) {
   catch (error: any) { problem.value = error.data?.statusMessage || fallback }
   finally { busy.value = false }
 }
-const save = () => run(async () => { await $fetch('/api/admin/decorations/bundles', { method: 'POST', body: form }); reset() }, 'The bundle could not be saved.')
+const save = () => run(async () => { const { price, ...bundle } = form; await $fetch('/api/admin/decorations/bundles', { method: 'POST', body: { ...bundle, priceMinor: Math.round(Number(price || 0) * 100) } }); reset() }, 'The bundle could not be saved.')
 function remove(bundle: CatalogBundle) {
   if (!confirm(`Delete the bundle “${bundle.title}”? Its decorations stay in the catalog.`)) return
   run(async () => { await $fetch(`/api/admin/decorations/bundles/${bundle.id}`, { method: 'DELETE' }); if (form.id === bundle.id) reset() }, 'The bundle could not be deleted.')
@@ -43,7 +43,7 @@ const move = (index: number, by: -1 | 1) => run(() => $fetch("/api/admin/decorat
       <li v-for="(bundle, index) in bundles" :key="bundle.id" class="flex items-center justify-between gap-4 border-t border-panel-line py-3">
         <div class="min-w-0">
           <p class="truncate text-sm font-semibold">{{ bundle.title }} <span class="font-normal text-muted">?bundle={{ bundle.slug }}</span></p>
-          <p class="mt-1 text-xs text-muted">{{ bundle.items.length }} {{ bundle.items.length === 1 ? 'decoration' : 'decorations' }}</p>
+          <p class="mt-1 text-xs text-muted">{{ bundle.items.length }} {{ bundle.items.length === 1 ? 'decoration' : 'decorations' }} · {{ bundle.priceMinor ? `${(bundle.priceMinor / 100).toFixed(2)} USD` : 'not sold' }}</p>
         </div>
         <div class="flex shrink-0 gap-1">
           <UButton color="neutral" variant="ghost" size="sm" icon="i-pixelarticons-arrow-up" :disabled="busy || index === 0" :aria-label="`Move ${bundle.title} up`" @click="move(index, -1)" />
@@ -61,6 +61,9 @@ const move = (index: number, by: -1 | 1) => run(() => $fetch("/api/admin/decorat
         <UFormField label="Title" required><UInput v-model="form.title" maxlength="80" class="w-full" @update:model-value="followTitle" /></UFormField>
         <UFormField label="Slug" required help="Used in the catalog link."><UInput v-model="form.slug" maxlength="64" class="w-full" /></UFormField>
       </div>
+      <UFormField label="Price (USD)" help="0 means the bundle is not sold; its decorations keep their own prices. Buying it grants every decoration in it.">
+        <UInput v-model="form.price" type="number" min="0" max="100" step="0.01" class="w-40" />
+      </UFormField>
       <UFormField label="Summary"><UTextarea v-model="form.summary" :rows="2" maxlength="400" class="w-full" /></UFormField>
       <UFormField label="Decorations" help="Shown in the order you add them.">
         <USelectMenu v-model="form.items" :items="options" value-key="value" multiple placeholder="Choose decorations" class="w-full" />

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DECORATION_CATEGORIES, DECORATION_SLOTS, type Decoration } from '~~/shared/utils/decorations'
+import { decorationPrice, decorationWearable, DECORATION_CATEGORIES, DECORATION_SLOTS, type Decoration } from '~~/shared/utils/decorations'
 import { isConfigurable, readDecorationSettings, sameDecorationSettings, type DecorationSettings } from '~~/shared/utils/decoration-options'
 import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
 import type { SkinAnimation } from '~/utils/mc/skin'
@@ -10,6 +10,7 @@ const localePath = useLocalePath()
 const { data: catalog, error: catalogError, refresh: refreshCatalog, status: catalogStatus } = await useFetch('/api/catalog/decorations')
 const { data: wardrobe, error: loadError, refresh } = await useFetch('/api/catalog/decorations/wardrobe')
 if (loadError.value?.statusCode === 401) await navigateTo({ path: localePath('/auth/login'), query: { next: route.fullPath } })
+const checkout = usePaddleCheckout(() => refresh())
 const wear = ref<string[]>([...(wardrobe.value?.wear || [])])
 const settings = ref<Record<string, DecorationSettings>>({ ...(wardrobe.value?.settings || {}) })
 const editing = ref<string | null>(null)
@@ -34,6 +35,10 @@ onMounted(async () => {
 const items = computed(() => catalog.value?.items || [])
 const selected = computed(() => items.value.filter(item => wear.value.includes(item.id)))
 const worn = computed(() => selected.value.map(item => ({ ...item, settings: settings.value[item.id] })))
+const ownedIds = computed(() => wardrobe.value?.owned ?? [])
+const forSale = (item: Decoration) => !decorationWearable(item, ownedIds.value)
+/** Paid decorations being tried on that the account has not bought: the outfit cannot be saved with them. */
+const locked = computed(() => selected.value.filter(forSale))
 const visible = computed(() => items.value.filter(item => activeSlot.value === 'all' || activeSlot.value === item.slot))
 const changed = computed(() => [...wear.value].sort().join(',') !== [...(wardrobe.value?.wear || [])].sort().join(',')
   || wear.value.some(id => !sameDecorationSettings(settings.value[id], wardrobe.value?.settings?.[id])))
@@ -120,6 +125,7 @@ async function reload() { await refresh(); discard(); failure.value = false }
                 <div class="slot-item">
                   <button type="button" class="slot-name" :title="`Show ${item.title}`" @click="present(item)">{{ item.title }}</button>
                   <span class="slot-actions">
+                    <button v-if="forSale(item) && checkout.available" type="button" class="slot-buy" :disabled="!!checkout.busy.value" @click="checkout.buy('item', item.id)">Buy {{ decorationPrice(item) }}</button>
                     <button v-if="isConfigurable(item)" type="button" :aria-expanded="editing === item.id" :aria-controls="`options-${item.id}`" @click="editing = editing === item.id ? null : item.id"><UIcon name="i-pixelarticons-sliders" aria-hidden="true" /><span class="sr-only">Customize {{ item.title }}</span></button>
                     <button type="button" :aria-label="`Remove ${item.title}`" @click="remove(slot)"><UIcon name="i-pixelarticons-close" aria-hidden="true" /></button>
                   </span>
@@ -131,7 +137,9 @@ async function reload() { await refresh(); discard(); failure.value = false }
               <span v-if="!selected.some(entry => entry.slot === slot)" class="slot-empty">None</span>
             </li>
           </ul>
-          <button type="button" class="spectra-action save-outfit" :disabled="saving || !changed" @click="save">{{ saving ? 'Saving…' : 'Save outfit' }}</button>
+          <p v-if="locked.length" class="locked-note">{{ checkout.available ? `Buy ${locked.map(item => item.title).join(' and ')} to save this outfit, or take ${locked.length === 1 ? 'it' : 'them'} off.` : `${locked.map(item => item.title).join(' and ')} can be tried on, but not saved yet.` }}</p>
+          <p v-if="checkout.problem.value" class="mt-2 text-sm text-red-300" role="alert">{{ checkout.problem.value }}</p>
+          <button type="button" class="spectra-action save-outfit" :disabled="saving || !changed || locked.length > 0" @click="save">{{ saving ? 'Saving…' : 'Save outfit' }}</button>
           <button v-if="changed" type="button" class="reset-outfit" @click="discard">Discard changes</button>
           <p v-if="message" role="status" :class="failure ? 'text-red-300' : 'text-emerald-300'" class="mt-4 text-sm leading-relaxed">{{ message }}</p>
           <button v-if="failure" type="button" class="mt-3 text-sm text-primary underline" @click="reload">Reload saved outfit</button>
@@ -144,7 +152,7 @@ async function reload() { await refresh(); discard(); failure.value = false }
         <div class="wardrobe-filters"><button type="button" :aria-pressed="activeSlot === 'all'" @click="activeSlot = 'all'">All</button><button v-for="entry in DECORATION_CATEGORIES.filter(entry => entry.id !== 'all')" :key="entry.id" type="button" :aria-pressed="activeSlot === entry.id" @click="activeSlot = entry.id">{{ entry.label }}</button></div>
         <div v-if="catalogError" class="shelf-empty" role="alert">Decorations could not load. <button type="button" class="text-primary underline" :disabled="catalogStatus === 'pending'" @click="refreshCatalog()">Try again</button></div>
         <p v-else-if="!visible.length" class="shelf-empty">No decorations here yet. <NuxtLink :to="localePath('/decorations')" class="text-primary underline">Explore the catalog</NuxtLink></p>
-        <div v-else class="wardrobe-shelf"><button v-for="item in visible" :key="item.id" type="button" :aria-pressed="wear.includes(item.id)" @click="equip(item)"><span class="shelf-preview"><DecorationsRender :item="item" :size="256" /></span><span>{{ item.title }}</span><span class="shelf-status">{{ wear.includes(item.id) ? 'Equipped' : 'Try on' }}</span></button></div>
+        <div v-else class="wardrobe-shelf"><button v-for="item in visible" :key="item.id" type="button" :aria-pressed="wear.includes(item.id)" @click="equip(item)"><span class="shelf-preview"><DecorationsRender :item="item" :size="256" /></span><span>{{ item.title }}</span><span class="shelf-status">{{ wear.includes(item.id) ? 'Equipped' : forSale(item) ? `Try on · ${decorationPrice(item)}` : 'Try on' }}</span></button></div>
       </section>
     </template>
   </div>
@@ -172,6 +180,8 @@ async function reload() { await refresh(); discard(); failure.value = false }
 .slot-actions button:hover { background: #2a323b; color: #f0f3f6; }
 .slot-actions button[aria-expanded=true] { border-color: #26859b; background: #17333b; color: #5ed9f1; }
 .slot-options { margin-top: 12px; padding: 14px; border: 1px solid #30363f; border-radius: 10px; background: #1d2025; }
+.slot-buy { padding: 4px 8px !important; border-color: #31899f !important; font-size: 12px; color: #5ed9f1 !important; white-space: nowrap; }
+.locked-note { margin-top: 4px; color: #e7c77d; font-size: 12px; line-height: 1.6; }
 .save-outfit { width: 100%; background: #1d6375; border-color: #31899f; margin-top: 7px; }
 .reset-outfit { display: block; margin: 16px auto 0; font-size: 12px; color: #b5bdc9; cursor: pointer; }
 .sync-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #30363f; color: #aeb8c6; font-size: 12px; line-height: 1.7; }

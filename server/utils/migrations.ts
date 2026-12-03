@@ -324,6 +324,33 @@ export const MIGRATIONS: readonly Migration[] = [
     // Bundles made since are lost with the table.
     down: `DROP TABLE IF EXISTS cosmetic_bundle;`,
   },
+  {
+    // Selling decorations and bundles through Paddle. A purchase keeps the
+    // decorations it covered when it was paid for, so editing a bundle later
+    // neither takes them away nor hands out new ones.
+    id: '007-cosmetic-purchases',
+    up: `
+      ALTER TABLE cosmetic_bundle ADD COLUMN IF NOT EXISTS price_minor INTEGER NOT NULL DEFAULT 0;
+      CREATE TABLE IF NOT EXISTS cosmetic_purchase (
+        transaction_id TEXT PRIMARY KEY,
+        user_id        TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+        kind           TEXT NOT NULL CHECK (kind IN ('item', 'bundle')),
+        ref_id         TEXT NOT NULL,
+        items          TEXT[] NOT NULL,
+        amount_minor   INTEGER NOT NULL,
+        currency       TEXT NOT NULL,
+        status         TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'completed', 'refunded')),
+        created        BIGINT NOT NULL,
+        updated        BIGINT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS cosmetic_purchase_owner ON cosmetic_purchase (user_id) WHERE status = 'completed';
+    `,
+    // Purchase records are lost with the table; Paddle still holds every transaction.
+    down: `
+      DROP TABLE IF EXISTS cosmetic_purchase;
+      ALTER TABLE cosmetic_bundle DROP COLUMN IF EXISTS price_minor;
+    `,
+  },
 ]
 
 // Chosen once and never changed: two instances booting together must queue on

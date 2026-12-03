@@ -4,6 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { BUILTIN_DECORATIONS } from '../../shared/utils/decorations'
 
 const one = vi.fn()
+const owned = vi.fn(async () => [] as string[])
 
 describe('wardrobe options over HTTP', () => {
   const server = createServer()
@@ -18,6 +19,7 @@ describe('wardrobe options over HTTP', () => {
     vi.stubGlobal('requireUser', async () => ({ id: 'player' }))
     vi.stubGlobal('listDecorations', async () => BUILTIN_DECORATIONS)
     vi.stubGlobal('decorationCreator', async () => false)
+    vi.stubGlobal('ownedDecorations', owned)
     vi.stubGlobal('rateLimit', () => {})
     vi.stubGlobal('one', one)
     const router = h3.createRouter()
@@ -29,9 +31,24 @@ describe('wardrobe options over HTTP', () => {
     await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
     base = `http://127.0.0.1:${(server.address() as any).port}`
   })
-  beforeEach(() => { one.mockReset(); vi.stubGlobal('listDecorations', async () => BUILTIN_DECORATIONS) })
+  beforeEach(() => { one.mockReset(); owned.mockReset().mockResolvedValue([]); vi.stubGlobal('listDecorations', async () => BUILTIN_DECORATIONS) })
   afterAll(async () => { await new Promise<void>(resolve => server.close(() => resolve())); vi.unstubAllGlobals() })
   const put = (body: unknown) => fetch(base + '/wardrobe', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+
+  it('refuses a paid decoration the account has not bought, and saves it once owned', async () => {
+    vi.stubGlobal('listDecorations', async () => BUILTIN_DECORATIONS.map(item => item.id === 'moth_wings' ? { ...item, priceMinor: 299 } : item))
+    one.mockImplementation(async (_sql?: string, params?: any[]) => params && { wear: params[1], revision: 1, settings: {} })
+    expect((await put({ wear: ['moth_wings', 'wisp'], revision: 0 })).status).toBe(403)
+    expect(one).not.toHaveBeenCalled()
+    owned.mockResolvedValue(['moth_wings'])
+    expect((await put({ wear: ['moth_wings', 'wisp'], revision: 0 })).status).toBe(200)
+  })
+
+  it('lists what the account owns with its wardrobe', async () => {
+    owned.mockResolvedValue(['moth_wings'])
+    one.mockResolvedValue(undefined)
+    expect((await (await fetch(base + '/wardrobe')).json()).owned).toEqual(['moth_wings'])
+  })
 
   it('saves validated options with the outfit', async () => {
     one.mockImplementation(async (_sql?: string, params?: any[]) => params && { wear: params[1], revision: 1, settings: JSON.parse(params[4]) })
