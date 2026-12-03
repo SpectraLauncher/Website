@@ -7,6 +7,10 @@ import { cosmeticsPostgres } from '../helpers/cosmetics-postgres'
 const database = vi.hoisted(() => ({ pool: null as import('pg').Pool | null }))
 vi.mock('../../server/utils/auth', () => ({ optionalUser: async () => null }))
 vi.mock('../../server/utils/rateLimit', () => ({ rateLimit: () => {}, clientIp: () => '127.0.0.1' }))
+vi.mock('../../server/utils/decoration-catalog', async () => {
+  const { BUILTIN_DECORATIONS } = await import('../../shared/utils/decorations')
+  return { listDecorations: async () => BUILTIN_DECORATIONS.map(item => ({ ...item, builtinId: item.id })) }
+})
 vi.mock('../../server/utils/db', () => ({
   one: async (sql: string, params: unknown[]) => (await database.pool!.query(sql, params)).rows[0],
   q: async (sql: string, params: unknown[]) => (await database.pool!.query(sql, params)).rows,
@@ -72,7 +76,7 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('cosmetic options 
   })
 
   it('uses the newest account wardrobe for the wearer and other players', async () => {
-    await postgres.pool.query('INSERT INTO cosmetic_wardrobe(user_id, settings) VALUES ($1, $2)', ['new-account', { wisp: { colors: { glow: '#ff8800' } } }])
+    await postgres.pool.query('INSERT INTO cosmetic_wardrobe(user_id, wear, settings) VALUES ($1, $2, $3)', ['new-account', ['wisp'], { wisp: { colors: { glow: '#ff8800' } } }])
     await session('n', 'new-account', now + 120_000)
     const result = await state()
     const expected = { wisp: { colors: [{ layer: 'glow', from: '#89dfe6', to: '#ff8800' }] } }

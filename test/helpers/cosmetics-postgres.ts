@@ -25,6 +25,12 @@ export async function cosmeticsPostgres() {
     // The website wardrobe whose decoration options the game state reads.
     await pool.query(`CREATE TABLE cosmetic_wardrobe (user_id TEXT PRIMARY KEY, wear TEXT[] NOT NULL DEFAULT '{}',
       revision INTEGER NOT NULL DEFAULT 0, updated BIGINT NOT NULL DEFAULT 0, settings JSONB NOT NULL DEFAULT '{}'::jsonb)`)
+    // The columns of the publication tables the game's model and cape files are served from.
+    await pool.query(`CREATE TABLE project (id TEXT PRIMARY KEY, type TEXT NOT NULL, status TEXT NOT NULL);
+      CREATE TABLE version (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES project(id), created BIGINT NOT NULL DEFAULT 0);
+      CREATE TABLE version_file (id TEXT PRIMARY KEY, version_id TEXT NOT NULL REFERENCES version(id), sha512 TEXT NOT NULL, is_primary BOOLEAN NOT NULL DEFAULT TRUE);
+      CREATE TABLE cosmetic_blob (sha512 TEXT PRIMARY KEY, content BYTEA NOT NULL);
+      CREATE TABLE cosmetic_cape_upload (user_id TEXT NOT NULL, sha512 TEXT NOT NULL, PRIMARY KEY (user_id, sha512))`)
     for (const [letter, uuid] of [['h', '3c5ae9e3-4797-4f36-a037-b32f7977cf02'], ['g', 'c157afbf-d3ae-3ee2-a8ed-c832d4745939']]) {
       await pool.query('INSERT INTO cosmetic_profile(uuid) VALUES ($1)', [uuid])
       await pool.query('INSERT INTO cosmetic_session(token_hash, uuid, expires, owner_id) VALUES ($1, $2, $3, $4)',

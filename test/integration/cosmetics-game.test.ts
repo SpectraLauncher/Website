@@ -11,6 +11,10 @@ const database = vi.hoisted(() => ({
   pool: null as import('pg').Pool | null,
 }))
 vi.mock('../../server/utils/auth', () => ({ optionalUser: async () => null }))
+vi.mock('../../server/utils/decoration-catalog', async () => {
+  const { BUILTIN_DECORATIONS } = await import('../../shared/utils/decorations')
+  return { listDecorations: async () => BUILTIN_DECORATIONS.map(item => ({ ...item, builtinId: item.id })) }
+})
 vi.mock('../../server/utils/db', () => ({
   one: async (sql: string, params: any[]) => {
     return (await database.pool!.query(sql, params)).rows[0]

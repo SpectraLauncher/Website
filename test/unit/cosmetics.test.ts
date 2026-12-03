@@ -2,13 +2,24 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRequire } from 'node:module'
 import { createServer } from 'node:http'
 import { runtimeConfig } from '../setup/globals'
-import { accountCosmeticLooks, cosmeticPlayers, cosmeticTokenHash, cosmeticUuid, cosmeticWear, createCosmeticSession, updateCosmeticState } from '../../server/utils/cosmetics'
+import { accountCosmeticLooks, cosmeticPlayers, cosmeticTokenHash, cosmeticUuid, cosmeticWear, createCosmeticSession, forgetGameCatalog, updateCosmeticState } from '../../server/utils/cosmetics'
 import { optionalUser } from '../../server/utils/auth'
 import { exec, one, q } from '../../server/utils/db'
+import { listDecorations } from '../../server/utils/decoration-catalog'
+import { BUILTIN_DECORATIONS, type Decoration } from '../../shared/utils/decorations'
 
 vi.mock('../../server/utils/auth', () => ({ optionalUser: vi.fn() }))
 vi.mock('../../server/utils/db', () => ({ exec: vi.fn(), one: vi.fn(), q: vi.fn() }))
 vi.mock('../../server/utils/rateLimit', () => ({ rateLimit: vi.fn(), clientIp: () => '127.0.0.1' }))
+vi.mock('../../server/utils/decoration-catalog', () => ({ listDecorations: vi.fn() }))
+
+/** The published catalog as listDecorations gives it: the bundled six, then uploads with project ids. */
+const bundleUrl = (letter: string) => `/api/catalog/decorations/files/${letter.repeat(128)}/bundle.spectra-cosmetic`
+const CATALOG: Decoration[] = [
+  ...BUILTIN_DECORATIONS.map(item => ({ ...item, builtinId: item.id, assetUrl: bundleUrl('a') })),
+  { id: 'Hx7Lk2Qa', slug: 'lantern-hat', title: 'Lantern hat', summary: '', slot: 'head', priceMinor: 0, currency: 'USD', assetUrl: bundleUrl('b'), channels: [{ label: 'Glass', default: '#ffcc00' }] },
+  { id: 'Cp9Rt4Zm', slug: 'storm-cape', title: 'Storm cape', summary: '', slot: 'cloak', priceMinor: 0, currency: 'USD', assetUrl: bundleUrl('c'), cape: { custom: true, presets: [{ id: 'default', label: 'Default', width: 64, height: 32 }, { id: 'night', label: 'Night', width: 128, height: 64 }] } },
+]
 
 const uuid = '3c5ae9e3-4797-4f36-a037-b32f7977cf02'
 const remote = 'c157afbf-d3ae-3ee2-a8ed-c832d4745939'
@@ -22,6 +33,8 @@ beforeEach(() => {
   vi.mocked(optionalUser).mockResolvedValue(null)
   vi.stubGlobal('$fetch', vi.fn(async () => ({ id: uuid.replaceAll('-', '') })))
   vi.stubGlobal('setResponseHeader', vi.fn())
+  vi.mocked(listDecorations).mockResolvedValue(CATALOG)
+  forgetGameCatalog()
 })
 
 describe('identyfikacja i katalog kosmetykow', () => {
@@ -31,7 +44,9 @@ describe('identyfikacja i katalog kosmetykow', () => {
   })
   it('odrzuca nieznane modele i ogranicza partie UUID', () => {
     expect(cosmeticWear(['wisp', 'wisp'])).toEqual(['wisp'])
-    expect(() => cosmeticWear(['https://attacker/model'])).toThrow()
+    expect(cosmeticWear(['Hx7Lk2Qa', 'not_published'])).toEqual(['Hx7Lk2Qa', 'not_published'])
+    for (const bad of [['https://attacker/model'], ['../wisp'], ['a'.repeat(65)], Array(17).fill('wisp'), 'wisp'])
+      expect(() => cosmeticWear(bad)).toThrow()
     expect(() => cosmeticPlayers(Array(129).fill(uuid))).toThrow()
     expect(cosmeticPlayers([uuid, uuid])).toEqual([uuid])
   })
@@ -148,7 +163,7 @@ describe('podglad wygladu w launcherze', () => {
   it('oddaje wyglad z garderoby zalogowanego konta, a zamknieta funkcja ukrywa go przed innymi', async () => {
     vi.mocked(optionalUser).mockResolvedValue({ id: 'admin', role: 'admin' } as any)
     vi.mocked(one).mockResolvedValueOnce({ settings: { wisp: { side: 'right' }, moth_wings: { variant: 'matte' }, fox_tail: { variant: 'gold' } } })
-    expect(await accountCosmeticLooks(event)).toEqual({ protocol: 1, looks: { wisp: { mirror: true }, moth_wings: { glow: false } } })
+    expect(await accountCosmeticLooks(event)).toEqual({ protocol: 2, looks: { wisp: { mirror: true }, moth_wings: { glow: false } } })
     expect(one).toHaveBeenCalledWith(expect.stringContaining('FROM cosmetic_wardrobe WHERE user_id = $1'), ['admin'])
     for (const user of [null, { id: 'ordinary', role: 'user' }, { id: 'suspended', role: 'admin', banned: true }]) {
       vi.mocked(optionalUser).mockResolvedValue(user as any)
@@ -157,7 +172,7 @@ describe('podglad wygladu w launcherze', () => {
     runtimeConfig.cosmeticsPublic = 'true'
     vi.mocked(optionalUser).mockResolvedValue({ id: 'ordinary', role: 'user' } as any)
     vi.mocked(one).mockResolvedValueOnce(undefined)
-    expect(await accountCosmeticLooks(event)).toEqual({ protocol: 1, looks: {} })
+    expect(await accountCosmeticLooks(event)).toEqual({ protocol: 2, looks: {} })
   })
 })
 
