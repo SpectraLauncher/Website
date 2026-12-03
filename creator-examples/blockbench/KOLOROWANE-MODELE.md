@@ -190,7 +190,7 @@ kanał koloru są częścią tekstury, niezależną od automatycznego obrysu.
 
 ## Przygotowane projekty — 2026-12-02
 
-Wszystkie 29 projektów mają teraz neutralne kanały. Zachowano poprawione rogi
+Wszystkie 30 projektów mają teraz neutralne kanały. Zachowano poprawione rogi
 oraz enchantowaną rękę bez bransoletki. Barwione części są dziećmi istniejących
 kości animacji; ich nazwy i klatki pozostają bez zmian. `channels.json` nazywa
 każdy kanał i nadaje mu domyślną barwę. Wzorzec MakotoPD pozostaje kolorowy.
@@ -223,6 +223,7 @@ każdy kanał i nadaje mu domyślną barwę. Wzorzec MakotoPD pozostaje kolorowy
 | Present backpack | Wrapping, Ribbon, Small present |
 | Candy cane staff | Candy stripes, Sugar, Bow |
 | Gingerbread friend | Cookie, Icing, Buttons |
+| Christmas wings | Needles, Baubles & bow, Snow, Branches & fittings |
 
 Nowe modele bryłowe mają malowany światłocień: drobne łuski, fałdy tkaniny,
 kępki futra, przełamania śniegu i zacieki wosku. Zagłębienia są ciemnoszare,

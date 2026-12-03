@@ -406,7 +406,7 @@ for (const m of models) {
     for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (glyph[y][x] === '1') for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) data.set([255, 255, 255, 255], ((y * 2 + 3 + dy) * 16 + x * 2 + 3 + dx) * 4)
     await writeFile(resolve(native, 'particle.png'), await sharp(data, { raw: { width: 16, height: 16, channels: 4 } }).png().toBuffer())
   }
-  const entry = { ...(m.allowOutline === undefined ? {} : { allowOutline: m.allowOutline }), id: m.id, title: m.title, ...(m.collections?.length ? { collections: m.collections } : {}), category: m.category, websiteSlot: m.slot, attachment: m.attachment, cubes: m.bones.reduce((n, b) => n + b.cubes.length, 0), bones: m.bones.length, animationLength: m.length, variants, ...(m.category === 'particles' ? { note: 'The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export.' } : {}) }
+  const entry = { ...(m.allowOutline === undefined ? {} : { allowOutline: m.allowOutline }), id: m.id, title: m.title, ...(m.collections?.length ? { collections: m.collections } : {}), ...(m.tags?.length ? { tags: m.tags } : {}), category: m.category, websiteSlot: m.slot, attachment: m.attachment, cubes: m.bones.reduce((n, b) => n + b.cubes.length, 0), bones: m.bones.length, animationLength: m.length, variants, ...(m.category === 'particles' ? { note: 'The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export.' } : {}) }
   manifest.models.push(entry)
 }
 await writeJson(resolve(output, 'manifest.json'), manifest)

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "branches",
+    "label": "Branches & baubles",
+    "hide": [
+      "bow",
+      "bell_r"
+    ]
+  },
+  {
+    "id": "festive",
+    "label": "With bow & bells"
+  }
+]

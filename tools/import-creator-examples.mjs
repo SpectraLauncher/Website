@@ -49,6 +49,7 @@ const summaries = {
   gift_backpack: 'A stack of wrapped presents on your back, finished with a little bow.',
   candy_cane_staff: 'A striped candy cane worn on your back with a festive green bow.',
   gingerbread_companion: 'A waving gingerbread companion with icing, little buttons and a cheerful smile.',
+  christmas_wings: 'Snow-dusted fir wings with red baubles, little lights and an optional bow with bells.',
 }
 const saved = []
 try {
@@ -68,7 +69,7 @@ try {
     if (previous && (previous.owner_id !== owner.id || previous.meta.creatorExample !== item.id)) throw new Error('The slug belongs to another project: ' + slug)
     if (!previous) {
       const created = await publishDecoration(owner.id, { title: item.title, slug, summary: summaries[item.id], authorship: true, publish: true, previewPlayerName: 'MakotoPD', bundle: raw }, true)
-      await usePool().query("UPDATE project SET meta = meta || jsonb_build_object('creatorExample', $2::text, 'collections', $3::jsonb) WHERE id = $1", [created.id, item.id, JSON.stringify(item.collections ?? [])])
+      await usePool().query("UPDATE project SET meta = meta || jsonb_build_object('creatorExample', $2::text, 'collections', $3::jsonb, 'tags', $4::jsonb) WHERE id = $1", [created.id, item.id, JSON.stringify(item.collections ?? []), JSON.stringify(item.tags ?? (item.collections?.includes('christmas') ? ['seasonal'] : []))])
       saved.push({ id: created.id, slug, result: 'created' })
       continue
     }
@@ -93,6 +94,11 @@ try {
       saved.push({ id: previous.id, slug, result: 'updated' })
     } catch (error) { await client.query('ROLLBACK'); throw error }
     finally { client.release() }
+  }
+  for (const collection of new Set(manifest.models.flatMap(item => item.collections ?? []))) {
+    const ids = manifest.models.filter(item => item.collections?.includes(collection)).map(item => saved.find(entry => entry.slug === item.id.replaceAll('_', '-'))).filter(entry => entry.result === 'created').map(entry => entry.id)
+    if (!ids.length) continue
+    await usePool().query(`UPDATE cosmetic_bundle SET items = items || ARRAY(SELECT id FROM unnest($2::text[]) AS id WHERE NOT id = ANY(items)), updated = $3 WHERE slug = $1 AND NOT items @> $2::text[]`, [collection, ids, Date.now()])
   }
   console.log(JSON.stringify({ imported: saved.length, items: saved }, null, 2))
 } finally { await usePool().end() }

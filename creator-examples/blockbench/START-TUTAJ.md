@@ -1,6 +1,6 @@
 # Przykłady dekoracji Spectra do Blockbencha
 
-Dwadzieścia dziewięć różnych projektów: trzynaście na plecy, cztery na głowę,
+Trzydzieści różnych projektów: czternaście na plecy, cztery na głowę,
 po dwa na rękę i efekt enchantu, sześciu towarzyszy oraz dwie aury modelowe.
 Modele są celowo niewielkie, z nazwanymi częściami, aby dało się na nich uczyć.
 Wzorzec postaci to MakotoPD, domyślnie Slim. Zobacz `PREVIEW.png`.
@@ -38,6 +38,7 @@ Kolory do wyboru na stronie (białe warstwy barwione kolorem gracza) opisuje
 | `gift_backpack` | Prezenty na plecach | Dwa pakunki, wstążki, szelki i animowana kokarda. |
 | `candy_cane_staff` | Cukrowa laska | Ukośne mocowanie, paseczki cukierka i ruch kokardy. |
 | `gingerbread_companion` | Piernikowy towarzysz | Osobno animowane ręce, lukier i guziki. |
+| `christmas_wings` | Świąteczne skrzydła z gałązek i bombek | Trzy zawiasy na stronę, przestrzenne bombki, oddzielne barwy igliwia i śniegu oraz wariant z kokardą i dzwonkami. |
 
 `CHRISTMAS.png` oraz `ARCANA.png` pokazują nowe kolekcje. Szczegóły ich budowy,
 wariantów i malowania światłocienia są w `SWIETA-I-ARCANA.md`. **Auras** to

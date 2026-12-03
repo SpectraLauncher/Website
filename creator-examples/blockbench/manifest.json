@@ -708,6 +708,43 @@
           "default": "#d82e49"
         }
       ]
+    },
+    {
+      "allowOutline": false,
+      "id": "christmas_wings",
+      "title": "Christmas wings",
+      "collections": [
+        "christmas"
+      ],
+      "tags": [
+        "limited",
+        "seasonal"
+      ],
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 110,
+      "bones": 59,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Needles",
+          "default": "#257b48"
+        },
+        {
+          "label": "Baubles & bow",
+          "default": "#cf3044"
+        },
+        {
+          "label": "Snow",
+          "default": "#f2f6ec"
+        },
+        {
+          "label": "Branches & fittings",
+          "default": "#c9b57e"
+        }
+      ]
     }
   ]
 }

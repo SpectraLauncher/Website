@@ -179,4 +179,14 @@ export function gingerbread(api) {
   return k.finish()
 }
 
-export const christmasModels = api => [santaHat(api), snowman(api), reindeer(api), candleAura(api), giftBackpack(api), candyCane(api), gingerbread(api)]
+export function christmasWings({ Model }) {
+  const m = new Model('christmas_wings', 'Christmas wings', 'back', 'back', 'body', 5)
+  m.collections = christmas
+  m.tags = ['limited', 'seasonal']
+  m.allowOutline = false
+  m.channels = [['Needles', '#257b48'], ['Baubles & bow', '#cf3044'], ['Snow', '#f2f6ec'], ['Branches & fittings', '#c9b57e']].map(([label, color]) => ({ label, default: color }))
+  m.styles = [{ id: 'branches', label: 'Branches & baubles', hide: ['bow', 'bell_r'] }, { id: 'festive', label: 'With bow & bells' }]
+  return m
+}
+
+export const christmasModels = api => [santaHat(api), snowman(api), reindeer(api), candleAura(api), giftBackpack(api), candyCane(api), gingerbread(api), christmasWings(api)]

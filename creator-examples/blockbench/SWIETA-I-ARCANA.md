@@ -2,8 +2,9 @@
 
 Otwieraj plik `.bbmodel` z folderu dekoracji. Model, tekstura i animacja są w nim
 osadzone; grupa `ref_MakotoPD_DO_NOT_EXPORT` służy wyłącznie do dopasowania.
-Zestaw zawiera 3 modele Arcana i 7 świątecznych. Wszystkie są autorskimi
-przykładami; nie zawierają modeli ani tekstur pobranych ze sklepu Laby.
+Zestaw zawiera 3 modele Arcana i 8 świątecznych. Pierwsze dziesięć to autorskie
+przykłady. Dodane później Christmas wings są adaptacją plików przekazanych
+przez użytkownika w folderze `chris wings`.
 
 ## Światło, cień i barwienie
 
@@ -59,6 +60,15 @@ brodę i rozgałęzione rogi. Łapy kończą się trzema pazurami. Tylko turkuso
 | Present backpack | `present_stack`, `gift_bow` | Dwa pakunki i lekko kołysząca się kokarda. |
 | Candy cane staff | `candy_cane`, `cane_bow` | Zmieniaj nachylenie całej laski w jej grupie, nie osobne paski. |
 | Gingerbread friend | `cookie_arm_-1`, `cookie_arm_1` | Osobny ruch obu rąk i unoszenie całego towarzysza. |
+| Christmas wings | `branch_left/right_inner`, `middle`, `outer`, warstwy `color_N` | Pięciosekundowy ruch trzech zawiasów; domyślnie same gałązki i bombki, opcjonalnie kokarda i dzwonki. |
+
+Christmas wings zachowują przestrzenne gałęzie i dwanaście bombek z referencji.
+Igliwie uzupełniają przezroczyste płaszczyzny; automatyczny outline jest wyłączony.
+Nasady leżą na Y=18, poniżej szyi. Każdy materiał ma osobne UV i neutralny
+światłocień. Zmiana Needles nie przemalowuje bombek ani śniegu. W Blockbenchu
+wszystkie części są edytowalne; ukryj grupy `bow` i `bell_r` ikoną oka, aby
+odtworzyć podstawowy wariant strony. W `export/variants.json` są oba style.
+W lokalnym sklepie model należy do zestawu Christmas i ma znacznik Limited time.
 
 Świece krążą po promieniu 11,5 jednostki modelu. Płomień jest dzieckiem świecy,
 a nie orbitera: dzięki temu podąża za nią również przy niezależnym unoszeniu.

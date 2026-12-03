@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Needles",
+    "default": "#257b48"
+  },
+  {
+    "label": "Baubles & bow",
+    "default": "#cf3044"
+  },
+  {
+    "label": "Snow",
+    "default": "#f2f6ec"
+  },
+  {
+    "label": "Branches & fittings",
+    "default": "#c9b57e"
+  }
+]

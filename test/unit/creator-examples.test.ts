@@ -17,6 +17,25 @@ async function texture(bytes: Buffer): Promise<Texture> {
 const png = (result: { data: Uint8ClampedArray, width: number, height: number }) => sharp(Buffer.from(result.data), { raw: { width: result.width, height: result.height, channels: 4 } }).png().toBuffer()
 
 describe('editable creator examples', () => {
+  it('keeps the Christmas wing hinges and solid baubles together, with an optional centre ornament', async () => {
+    const directory = root + '/christmas_wings/export/'
+    const geometry = json(directory + 'geometry.json'), bones = geometry['minecraft:geometry'][0].bones
+    expect(bones[0].name).toBe('body')
+    for (const side of ['left', 'right']) {
+      expect(bones.find((bone: any) => bone.name === 'wing_' + side).pivot[1]).toBe(18)
+      expect(bones.find((bone: any) => bone.name === 'branch_' + side + '_middle').parent).toBe('branch_' + side + '_inner')
+      expect(bones.find((bone: any) => bone.name === 'branch_' + side + '_outer').parent).toBe('branch_' + side + '_middle')
+    }
+    const baubles = bones.flatMap((bone: any) => bone.cubes ?? []).filter((cube: any) => /^bauble_.*_0$/.test(cube.name))
+    expect(baubles).toHaveLength(12)
+    expect(baubles.every((cube: any) => cube.size.every((value: number) => value > 0))).toBe(true)
+    expect(manifest.models.find((model: any) => model.id === 'christmas_wings').allowOutline).toBe(false)
+    const animation = parseAnimation(json(directory + 'animations.json'), 'idle')!
+    expect(animation.length).toBe(5)
+    expect(poseBone(animation, 'wing_left', 0)!.rotation).not.toEqual(poseBone(animation, 'wing_left', 2)!.rotation)
+    const source = { slot: 'back', files: { 'geometry.json': geometry, 'variants.json': json(directory + 'variants.json') }, textures: { 'texture.png': await texture(readFileSync(directory + 'texture.png')) } }
+    expect(decorationRenderFaces(source, catalogPose('back')).length).toBeLessThan(decorationRenderFaces({ ...source, variant: 'festive' }, catalogPose('back')).length)
+  })
   it('retains painted highlights and shadows when recoloring the new solid models', async () => {
     for (const item of manifest.models.filter((model: any) => model.collections?.length && model.id !== 'runic_sigil')) {
       const directory = root + '/' + item.id + '/export/'
@@ -63,10 +82,10 @@ describe('editable creator examples', () => {
   it('finds Christmas and Arcana items by bundle in the order the bundle lists them, and by tag', () => {
     const items = manifest.models.map((model: any, i: number) => ({ id: 'project-' + i, projectId: 'project-' + i, slug: model.id, title: model.title, summary: '', slot: model.websiteSlot, priceMinor: 0, currency: 'USD', tags: model.collections?.includes('christmas') ? ['seasonal'] : [] })) as Decoration[]
     const bundle = (name: string) => ({ id: name, slug: name, title: name, summary: '', items: manifest.models.flatMap((model: any, i: number) => model.collections?.includes(name) ? ['project-' + i] : []).reverse() })
-    expect(filterDecorations(items, { bundle: bundle('christmas') })).toHaveLength(7)
+    expect(filterDecorations(items, { bundle: bundle('christmas') })).toHaveLength(8)
     expect(filterDecorations(items, { bundle: bundle('arcana') }).map(item => item.projectId)).toEqual(bundle('arcana').items)
     expect(filterDecorations(items, { category: 'aura', bundle: bundle('christmas') }).map(item => item.slug)).toEqual(['candle_aura'])
-    expect(filterDecorations(items, { tag: 'seasonal' })).toHaveLength(7)
+    expect(filterDecorations(items, { tag: 'seasonal' })).toHaveLength(8)
     expect(filterDecorations(items, { tag: 'limited' })).toHaveLength(0)
   })
   it('builds dragon wings with a volumetric skeleton and three articulated sections on each side', () => {
@@ -166,8 +185,8 @@ describe('editable creator examples', () => {
     expect(arm.reduce((n: number, bone: any) => n + (bone.cubes?.length || 0), 0)).toBe(12)
   })
   it('includes at least two distinct examples for every attachment category and a companion', () => {
-    expect(manifest.models).toHaveLength(29)
-    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(29)
+    expect(manifest.models).toHaveLength(30)
+    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(30)
     for (const category of ['head', 'back', 'arms', 'particles']) expect(manifest.models.filter((model: any) => model.category === category).length).toBeGreaterThanOrEqual(2)
     expect(manifest.models.filter((model: any) => model.category === 'companion').length).toBeGreaterThanOrEqual(6)
   })
