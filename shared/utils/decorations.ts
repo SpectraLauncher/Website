@@ -21,6 +21,8 @@ export interface Decoration {
   channels?: { label: string, default: string }[]
   allowOutline?: boolean
   cape?: CapeDesign
+  /** The side of the player an uploaded companion or arm decoration was made for. */
+  side?: 'left' | 'right'
   variants?: { id: string, label: string, hide?: string[] }[]
   version?: string
   status?: string

@@ -33,12 +33,13 @@ export const REACTION_RELEASE = 0.35
  * One entry per decoration slot. `side` is 1 for the character's left, -1 for its right.
  *   slot: side => ({ azimuth, elevation, zoom, reaction: { duration, rise, fall, pose: { head: [x, y, z] } } }),
  */
-const PRESENTATIONS: Record<string, (side: 1 | -1) => Presentation> = {
+const PRESENTATIONS: Record<string, (side?: 1 | -1) => Presentation> = {
   cape: () => ({ azimuth: 160, elevation: 8, zoom: 1, reaction: { duration: 2.8, rise: .6, fall: .8, pose: { head: [4, 55, 0], torso: [0, 10, 0] } } }),
   cloak: () => ({ azimuth: 160, elevation: 8, zoom: 1, reaction: { duration: 2.8, rise: .6, fall: .8, pose: { head: [4, 55, 0], torso: [0, 10, 0] } } }),
   pet: () => ({ azimuth: -22, elevation: 5, zoom: 1.1, reaction: { duration: 2.4, rise: .6, fall: .8, pose: { head: [18, -24, 0] } } }),
   aura: () => ({ azimuth: 20, elevation: 8, zoom: 1.12, reaction: { duration: 2.2, rise: .55, fall: .75, pose: { head: [-8, 0, 0], rightArm: [0, 0, -22], leftArm: [0, 0, 22] } } }),
-  arms: () => ({ azimuth: -30, elevation: 8, zoom: 1, reaction: { duration: 2.4, rise: .6, fall: .8, pose: { head: [18, -22, 0], rightArm: [-36, 0, -18] } } }),
+  // Looks down at the arm wearing it, from that side.
+  arms: (side = -1) => ({ azimuth: 30 * side, elevation: 8, zoom: 1, reaction: { duration: 2.4, rise: .6, fall: .8, pose: { head: [18, 22 * side, 0], [side > 0 ? 'leftArm' : 'rightArm']: [-36, 0, 18 * side] } } }),
   // Looks back over the left shoulder while the camera comes round behind.
   back: () => ({ azimuth: 150, elevation: 8, zoom: 1, reaction: { duration: 3.2, rise: 0.8, fall: 1, pose: { head: [6, 68, 0], torso: [0, 14, 0] } } }),
   // Glances down at the tail from a lower rear angle.
@@ -46,12 +47,13 @@ const PRESENTATIONS: Record<string, (side: 1 | -1) => Presentation> = {
   // Straightens the crown from a raised three-quarter view.
   head: () => ({ azimuth: 28, elevation: 20, zoom: 0.92, reaction: { duration: 1.9, rise: 0.45, fall: 0.6, pose: { head: [-6, 0, -8], rightArm: [-150, 0, 18] } } }),
   // Looks up at the companion on whichever shoulder it sits.
-  companion: side => ({ azimuth: 38 * side, elevation: 10, zoom: 1, reaction: { duration: 2.6, rise: 0.6, fall: 0.8, pose: { head: [-16, 42 * side, 0] } } }),
+  companion: (side = 1) => ({ azimuth: 38 * side, elevation: 10, zoom: 1, reaction: { duration: 2.6, rise: 0.6, fall: 0.8, pose: { head: [-16, 42 * side, 0] } } }),
   // Opens the arms to the effect from a slightly wider front view.
   particles: () => ({ azimuth: 0, elevation: 6, zoom: 1.12, reaction: { duration: 2.2, rise: 0.55, fall: 0.75, pose: { head: [-10, 0, 0], rightArm: [0, 0, -32], leftArm: [0, 0, 32] } } }),
 }
 
-export function presentationFor(slot: string, side: 1 | -1 = 1): Presentation | null {
+/** `side` is where it is worn; each slot has its own default when it has no side. */
+export function presentationFor(slot: string, side?: 1 | -1): Presentation | null {
   return PRESENTATIONS[slot]?.(side) ?? null
 }
 

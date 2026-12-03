@@ -62,7 +62,9 @@ export interface DecorationSettings {
   side?: DecorationSide
 }
 
-export const DECORATION_SIDE_LABELS: Record<DecorationSide, string> = { right: 'Right shoulder', left: 'Left shoulder' }
+export function decorationSideLabel(slot: string, side: DecorationSide) {
+  return `${side === 'right' ? 'Right' : 'Left'} ${slot === 'arms' ? 'arm' : 'side'}`
+}
 export const DECORATION_HEIGHT = { min: -4, max: 4, step: .25 } as const
 
 const OUTLINE: DecorationColorChannel = { id: 'outline', label: 'Outline', layer: 'outline', default: '#080a0c' }
@@ -99,7 +101,10 @@ const BUILTIN_CAPABILITIES: Record<string, DecorationCapabilities> = {
 const MODEL_CAPABILITIES: DecorationCapabilities = { colors: [OUTLINE], variants: [], outline: true, sides: [] }
 const FIXED: DecorationCapabilities = { colors: [], variants: [], outline: false, sides: [] }
 
-type Identified = Pick<Decoration, 'id' | 'builtinId' | 'channels' | 'allowOutline' | 'variants' | 'cape'> & { slot: string }
+type Identified = Pick<Decoration, 'id' | 'builtinId' | 'channels' | 'allowOutline' | 'variants' | 'side' | 'cape'> & { slot: string }
+
+/** Slots whose uploaded models can be worn on either side of the player. */
+export const SIDED_SLOTS = ['companion', 'arms']
 
 export function decorationCapabilities(item: Identified): DecorationCapabilities {
   if (item.slot === 'cloak') return FIXED
@@ -107,7 +112,8 @@ export function decorationCapabilities(item: Identified): DecorationCapabilities
   if (builtin) return { ...builtin, height: item.slot !== 'particles' }
   if (item.slot === 'particles') return FIXED
   const outline = item.allowOutline !== false
-  const model = { ...MODEL_CAPABILITIES, variants: item.variants ?? [], height: true, outline, colors: outline ? [OUTLINE] : [] }
+  const sides: DecorationSide[] = item.side && SIDED_SLOTS.includes(item.slot) ? [item.side, item.side === 'left' ? 'right' : 'left'] : []
+  const model = { ...MODEL_CAPABILITIES, variants: item.variants ?? [], height: true, outline, colors: outline ? [OUTLINE] : [], sides }
   if (!item.channels?.length) return model
   const tints = item.channels.map((channel, index): DecorationColorChannel => ({ id: `color_${index}`, label: channel.label, layer: 'tint', channel: index, default: channel.default }))
   return { ...model, colors: [...tints, ...(outline ? [OUTLINE] : [])] }

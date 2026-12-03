@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { Decoration } from '~~/shared/utils/decorations'
-import { DECORATION_HEIGHT, DECORATION_SIDE_LABELS, readDecorationSettings, resolveDecorationSettings, validateDecorationSettings, type DecorationSettings, type DecorationSide } from '~~/shared/utils/decoration-options'
+import { DECORATION_HEIGHT, decorationSideLabel, readDecorationSettings, resolveDecorationSettings, validateDecorationSettings, type DecorationSettings, type DecorationSide } from '~~/shared/utils/decoration-options'
 
-const props = defineProps<{ item: Pick<Decoration, 'id' | 'slot' | 'title' | 'builtinId' | 'channels' | 'variants' | 'allowOutline' | 'assetUrl' | 'cape'>, modelValue?: DecorationSettings }>()
+const props = defineProps<{ item: Pick<Decoration, 'id' | 'slot' | 'title' | 'builtinId' | 'channels' | 'variants' | 'allowOutline' | 'side' | 'assetUrl' | 'cape'>, modelValue?: DecorationSettings }>()
 const emit = defineEmits<{ 'update:modelValue': [value: DecorationSettings] }>()
 // Several changes can land before the parent passes the value back.
 const draft = shallowRef<DecorationSettings>(props.modelValue ?? {})
@@ -53,7 +53,7 @@ function update(value: DecorationSettings) {
       <fieldset v-if="state.caps.sides.length > 1">
         <legend>Position</legend>
         <div class="segmented">
-          <button v-for="side in state.caps.sides" :key="side" type="button" :aria-pressed="state.side === side" @click="change({ side })">{{ DECORATION_SIDE_LABELS[side] }}</button>
+          <button v-for="side in state.caps.sides" :key="side" type="button" :aria-pressed="state.side === side" @click="change({ side })">{{ decorationSideLabel(item.slot, side) }}</button>
         </div>
       </fieldset>
       <fieldset v-if="state.caps.height">

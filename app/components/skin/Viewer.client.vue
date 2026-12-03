@@ -133,7 +133,7 @@ function startPresentation() {
   if (!entry || !selection) return
   const item = typeof selection === 'string' ? COSMETICS.find(cosmetic => cosmetic.id === selection)! : selection
   const options = resolveDecorationSettings(item, typeof selection === 'string' ? undefined : selection.settings)
-  const side = options.side === 'right' ? -1 : 1
+  const side = options.side === 'right' ? -1 : options.side === 'left' ? 1 : undefined
   const plan = presentationFor(item.slot, side)
   if (!plan) return
   const target = fitted?.target.clone() ?? controls.target.clone()

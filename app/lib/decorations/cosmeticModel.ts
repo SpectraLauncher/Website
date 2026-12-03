@@ -3,7 +3,7 @@ import type { DecorationSlot } from '../../../shared/utils/decorations'
 import { colorShift, resolveDecorationSettings, type DecorationSettings } from '../../../shared/utils/decoration-options'
 import { loadParticlePreview, wearParticlePreview } from './particlePreview'
 import { createPetFollower } from './follower'
-import { bakeTints, channelMap, parseGeometry, parseAnimation, poseBone, PART_PIVOT, type BedrockBone, type BedrockAnimation } from './bedrock'
+import { bakeTints, channelMap, mirrorGeometry, parseGeometry, parseAnimation, poseBone, PART_PIVOT, type BedrockBone, type BedrockAnimation } from './bedrock'
 
 export const COSMETICS_VERSION = '0.5.2'
 
@@ -17,7 +17,7 @@ export const COSMETICS = [
 ] as const
 
 export type CosmeticId = typeof COSMETICS[number]['id']
-export type CosmeticSelection = CosmeticId | { id: string, slot: string, builtinId?: string, assetUrl?: string, assetFiles?: string[], channels?: { label: string, default: string }[], allowOutline?: boolean, variants?: { id: string, label: string, hide?: string[] }[], cape?: import('../../../shared/utils/cape-design').CapeDesign, settings?: DecorationSettings }
+export type CosmeticSelection = CosmeticId | { id: string, slot: string, builtinId?: string, assetUrl?: string, assetFiles?: string[], channels?: { label: string, default: string }[], allowOutline?: boolean, variants?: { id: string, label: string, hide?: string[] }[], side?: 'left' | 'right', cape?: import('../../../shared/utils/cape-design').CapeDesign, settings?: DecorationSettings }
 export type CosmeticSlot = DecorationSlot
 export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'back', 'arms', 'tail', 'companion', 'aura', 'cloak', 'cape', 'pet']
 
@@ -36,7 +36,7 @@ export interface WornCosmetic {
 /** Pixels each cube grows by to make its outline. */
 const OUTLINE_WIDTH = 0.2
 
-interface Files { bones: BedrockBone[], hulls: BedrockBone[], idle: BedrockAnimation | null, clips: Map<string, BedrockAnimation>, texture: Texture | null, emissive: Texture | null, particles: Awaited<ReturnType<typeof loadParticlePreview>> | null }
+interface Files { geometry: unknown, bones: BedrockBone[], hulls: BedrockBone[], idle: BedrockAnimation | null, clips: Map<string, BedrockAnimation>, texture: Texture | null, emissive: Texture | null, particles: Awaited<ReturnType<typeof loadParticlePreview>> | null }
 const files = new Map<string, Promise<Files>>()
 
 function load(selection: CosmeticSelection): Promise<Files> {
@@ -77,6 +77,7 @@ function load(selection: CosmeticSelection): Promise<Files> {
       if (clip) clips.set(name, clip)
     }
     return {
+      geometry,
       bones: geometry ? parseGeometry(geometry) : [],
       hulls: geometry ? parseGeometry(geometry, OUTLINE_WIDTH) : [],
       idle: animations ? parseAnimation(animations, 'idle') : null,
@@ -150,9 +151,14 @@ async function recolor(texture: Texture | null, emissive: Texture | null, base: 
 export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts, outline = false): Promise<WornCosmetic> {
   if (typeof selection !== 'string' && selection.slot === 'cloak') return { update() {}, play() { return false }, remove() {} }
   const three = await import('three')
-  const { bones, hulls, idle, clips, texture, emissive, particles } = await load(selection)
+  const loaded = await load(selection)
+  const { idle, clips, texture, emissive, particles } = loaded
   const item = typeof selection === 'string' ? COSMETICS.find(entry => entry.id === selection)! : selection
   const options = resolveDecorationSettings(item, typeof selection === 'string' ? undefined : selection.settings)
+  // Hung on the other side: reflected as a whole, an arm decoration moved to the other arm.
+  const flipped = options.mirrored && loaded.geometry ? mirrorGeometry(loaded.geometry) : null
+  const bones = flipped ? parseGeometry(flipped, 0, true) : loaded.bones
+  const hulls = flipped ? parseGeometry(flipped, OUTLINE_WIDTH, true) : loaded.hulls
   const shift = (layer: string) => {
     const channel = options.caps.colors.find(entry => entry.layer === layer)
     return channel ? colorShift(channel.default, options.colors[channel.id]!) : null
@@ -230,10 +236,10 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
       const at = bone.part ? [0, 0, 0] : bone.pivot
       const rest = bone.part ? [0, 0, 0] : bone.rotation
       const p = (playing && poseBone(playing.clip, bone.name, seconds - playing.start)) || (locomotion && poseBone(locomotion, bone.name, follower!.state.distance / 8)) || (idle && poseBone(idle, bone.name, seconds))
-      // ponytail: switching sides mirrors where free-hanging bones sit, not their meshes; fine for symmetric companions.
-      const flip = options.mirrored && !bone.parent && !bone.part ? -1 : 1
-      outer.position.set(flip * (at[0]! + (p?.position[0] ?? 0)), at[1]! - (p?.position[1] ?? 0), at[2]! + (p?.position[2] ?? 0))
-      outer.rotation.set(rest[0]! + (p?.rotation[0] ?? 0), flip * (rest[1]! + (p?.rotation[1] ?? 0)), flip * (rest[2]! + (p?.rotation[2] ?? 0)))
+      // The rest pose is reflected already; its animation moves reflect too.
+      const flip = flipped ? -1 : 1
+      outer.position.set(at[0]! + flip * (p?.position[0] ?? 0), at[1]! - (p?.position[1] ?? 0), at[2]! + (p?.position[2] ?? 0))
+      outer.rotation.set(rest[0]! + (p?.rotation[0] ?? 0), rest[1]! + flip * (p?.rotation[1] ?? 0), rest[2]! + flip * (p?.rotation[2] ?? 0))
       const scale = p?.scale ?? [1, 1, 1]
       outer.visible = !hidden.has(bone.name) && scale.some(s => s !== 0)
       outer.scale.set(scale[0]!, scale[1]!, scale[2]!)

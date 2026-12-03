@@ -22,6 +22,74 @@ const PART_NAMES: Record<string, BodyPart> = {
   rightleg: 'rightLeg', legright: 'rightLeg', leftleg: 'leftLeg', legleft: 'leftLeg',
 }
 
+/** Where an arm or leg goes when a decoration is hung on the player's other side. */
+const OTHER_SIDE: Partial<Record<BodyPart, BodyPart>> = { rightArm: 'leftArm', leftArm: 'rightArm', rightLeg: 'leftLeg', leftLeg: 'rightLeg' }
+const partOf = (name: string) => PART_NAMES[name.toLowerCase().replaceAll('_', '')] ?? null
+
+/** The part a bone follows: its own, or its nearest ancestor's; null when it hangs free. */
+function followedPart(name: string, parents: Map<string, string>) {
+  const seen = new Set<string>()
+  for (let at: string | undefined = name; at && !seen.has(at); at = parents.get(at)) {
+    seen.add(at)
+    const part = partOf(at)
+    if (part) return part
+  }
+  return null
+}
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const parentsOf = (bones: any[]) => new Map<string, string>(bones.filter(o => o.parent).map(o => [o.name, o.parent]))
+
+/**
+ * The side of the player a model was made for: the arm or leg it follows, or else
+ * where its cubes sit (the player's right is -x; the head and body turn about the
+ * middle). Undefined when it is in the middle, or follows both sides.
+ */
+export function authoredSide(file: any): 'left' | 'right' | undefined {
+  const bones = file?.['minecraft:geometry']?.[0]?.bones
+  if (!Array.isArray(bones)) return undefined
+  const parents = parentsOf(bones)
+  const sides = new Set<'left' | 'right'>()
+  let sum = 0, count = 0
+  for (const bone of bones) {
+    if (typeof bone?.name !== 'string' || bone.name.startsWith('ref_')) continue
+    const part = followedPart(bone.name, parents)
+    if (part === 'rightArm' || part === 'rightLeg') sides.add('right')
+    else if (part === 'leftArm' || part === 'leftLeg') sides.add('left')
+    else for (const cube of bone.cubes ?? []) {
+      if (!Array.isArray(cube?.origin)) continue
+      sum += cube.origin[0] + (cube.size?.[0] ?? 0) / 2
+      count++
+    }
+  }
+  if (sides.size) return sides.size === 1 ? [...sides][0] : undefined
+  if (!count || Math.abs(sum / count) < 1) return undefined
+  return sum < 0 ? 'right' : 'left'
+}
+
+/**
+ * The geometry hung on the player's other side, reflected across the player's middle
+ * as the mod's Look.geometry reflects free bones. Bedrock coordinates are absolute, so
+ * every bone reflects the same way; parse the result with `swapSides` so what follows
+ * an arm or leg moves to the other one. Animation moves have to be reflected too.
+ */
+export function mirrorGeometry(file: any) {
+  const copy = JSON.parse(JSON.stringify(file))
+  const negateX = (o: any, key: string) => { if (o[key]) o[key] = [-o[key][0], o[key][1], o[key][2]] }
+  const turnBack = (o: any) => { if (o.rotation) o.rotation = [o.rotation[0], -o.rotation[1], -o.rotation[2]] }
+  for (const bone of copy['minecraft:geometry'][0].bones as any[]) {
+    negateX(bone, 'pivot')
+    turnBack(bone)
+    for (const cube of bone.cubes ?? []) {
+      if (cube.origin) cube.origin = [-(cube.origin[0] + (cube.size?.[0] ?? 0)), cube.origin[1], cube.origin[2]]
+      negateX(cube, 'pivot')
+      turnBack(cube)
+      cube.mirror = !(cube.mirror ?? bone.mirror ?? false)
+    }
+  }
+  return copy
+}
+
 export interface BedrockBone {
   name: string
   /** The part it follows, or null when it follows its parent. */
@@ -40,7 +108,6 @@ export interface BedrockBone {
 /** `color_0`, `color_1_wing` … name a tint channel; everything inside it takes that color. */
 export const channelOf = (name: string) => { const match = /^color_(\d)(?:_|$)/.exec(name); return match ? Number(match[1]) : null }
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 const rad = (d: number) => d * Math.PI / 180
 const vec = (o: any, key: string): Vec3 => (o[key] ? [o[key][0], o[key][1], o[key][2]] : [0, 0, 0])
 
@@ -123,11 +190,14 @@ function addCube(bone: BedrockBone, o: any, boneMirror: boolean, tw: number, th:
   quad(uv.south, [e!, f!, g!, h!], [0, 0, 1])
 }
 
-/** `grow` inflates every cube by that many pixels on each side, as a closed hull for an outline. */
-export function parseGeometry(file: any, grow = 0): BedrockBone[] {
+/**
+ * `grow` inflates every cube by that many pixels on each side, as a closed hull for an
+ * outline. `swapSides` hangs what follows one arm or leg on the other.
+ */
+export function parseGeometry(file: any, grow = 0, swapSides = false): BedrockBone[] {
   const geometry = file['minecraft:geometry'][0]
   const { texture_width: tw, texture_height: th } = geometry.description
-  const parents = new Map<string, string>((geometry.bones as any[]).filter(o => o.parent).map(o => [o.name, o.parent]))
+  const parents = parentsOf(geometry.bones)
   const channel = (name: string) => {
     const seen = new Set<string>()
     for (let at: string | undefined = name; at && !seen.has(at); at = parents.get(at)) {
@@ -144,7 +214,7 @@ export function parseGeometry(file: any, grow = 0): BedrockBone[] {
       const pivot = vec(o, 'pivot')
       const bone: BedrockBone = {
         name: o.name,
-        part: PART_NAMES[o.name.toLowerCase().replaceAll('_', '')] ?? null,
+        part: swapSides ? (OTHER_SIDE[partOf(o.name)!] ?? partOf(o.name)) : partOf(o.name),
         parent: o.parent ?? null,
         pivot: [pivot[0], 24 - pivot[1], pivot[2]],
         rotation: vec(o, 'rotation').map(rad) as Vec3,
