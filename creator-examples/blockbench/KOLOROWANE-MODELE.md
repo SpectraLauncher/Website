@@ -190,7 +190,7 @@ kanał koloru są częścią tekstury, niezależną od automatycznego obrysu.
 
 ## Przygotowane projekty — 2026-12-02
 
-31 projektów ma neutralne kanały. Cztery Bluby zachowują oryginalną kolorową
+32 projekty mają neutralne kanały. Cztery Bluby zachowują oryginalną kolorową
 teksturę z paczki i biały domyślny tint. Zachowano poprawione rogi
 oraz enchantowaną rękę bez bransoletki. Barwione części są dziećmi istniejących
 kości animacji; ich nazwy i klatki pozostają bez zmian. `channels.json` nazywa
@@ -227,6 +227,7 @@ każdy kanał i nadaje mu domyślną barwę. Wzorzec MakotoPD pozostaje kolorowy
 | Christmas wings | Needles, Baubles & bow, Snow, Branches & fittings |
 | Cztery wersje Bluba | Tint (domyślnie biały, oryginalna kolorowa tekstura) |
 | Fire cloak overlay | Flames, Hot core |
+| Festive cape lights | Wire, Red lights, Green lights, Warm lights |
 
 Blub jest wyjątkiem zachowującym dokładną paletę dostarczonego texture packa.
 Jego kanał Tint mnoży źródłowe kolory; domyślne `#ffffff` zostawia je bez zmian.

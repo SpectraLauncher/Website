@@ -1,17 +1,17 @@
 # Sprawdzenie paczki — 2026-12-03
 
-- 35 projektów .bbmodel i dwa dodatkowe warianty rąk Classic.
+- 36 projektów .bbmodel i dwa dodatkowe warianty rąk Classic.
 - Kanały mają nazwy color_0–color_3, rozłączne UV oraz nazwy i kolory
-  w channels.json. 31 projektów ma neutralne tekstury; cztery Bluby zachowują
+  w channels.json. 32 projekty mają neutralne tekstury; cztery Bluby zachowują
   oryginalną kolorową teksturę z paczki i biały domyślny tint.
   Testy sprawdzają każdy używany piksel, czerwony i niebieski tint, zachowanie
   kolorowej skórki MakotoPD oraz brak wspólnego UV z bazą.
 - Zachowano poprawione rogi (8 brył) i enchantowaną rękę bez bransoletki
   (12 run). Oryginalne kości animacji i klatki pozostają bez zmian.
-- 35 modeli, warianty Classic i 2 emitery przechodzą rzeczywisty rdzeń Java
+- 36 modeli, warianty Classic i 2 emitery przechodzą rzeczywisty rdzeń Java
   Spectra Cosmetics z Gson 2.2.4: 100 klatek każdego modelu i 120 ticków emitera,
-  łącznie 1661832 skończonych, poprawnych wierzchołków.
-- W lokalnej bazie strony opublikowano 35 pozycji obok sześciu dotychczasowych.
+  łącznie 1722232 skończonych, poprawnych wierzchołków.
+- W lokalnej bazie strony opublikowano 36 pozycji obok sześciu dotychczasowych.
   Rzeczywiste endpointy potwierdziły wszystkie pliki, metadane kanałów, domyślną
   postać MakotoPD i poprawne rendery PNG. Ponowny import nie utworzył
   duplikatów. Zmiana paczki przy kolejnym imporcie dodaje wersję projektu.
@@ -66,10 +66,16 @@
 - Fire cloak overlay ma dokładnie jedną widoczną klatkę i jest przypięty
   do zawiasu peleryny. Wybór postaci przekazuje jej oficjalną pelerynę do
   podglądu; brak peleryny zastępuje neutralny materiał demonstracyjny.
-- Rzeczywiste endpointy zwróciły 41 unikalnych dekoracji. Wszystkie pięć plików
+- Rzeczywiste endpointy zwróciły 42 unikalne dekoracje. Wszystkie pięć plików
   każdego Bluba i overlayu porównano ze źródłem; pięć renderów zwraca PNG.
   Ponowny import czterech Blubów zwrócił unchanged bez dodawania wersji.
-- 1460 testów repozytorium przechodzi; 142 pominięte warunkowo i 1 TODO.
+- Festive cape lights zawiera 29 brył: siedem żarówek z oprawkami i przewód
+  na przezroczystej powierzchni. Zachowano gęstość tekstury 4×. Testy sprawdzają
+  małe krycie przewodu, emissive wyłącznie w trzech kanałach szkła, rozłączne
+  UV, ruch siedmiu lampek oraz przypięcie i sprzątanie obu overlayów peleryny.
+  HTTP potwierdził cztery kanały koloru, Limited time / Seasonal, dziewiątą
+  pozycję w Christmas, pięć zgodnych plików i PNG. Ponowny import to unchanged.
+- 1463 testy repozytorium przechodzą; 142 pominięte warunkowo i 1 TODO.
   Sześć istniejących testów instalatora linuksowego wyłączono na Windows
   (--exclude test/install-script.test.ts).
 

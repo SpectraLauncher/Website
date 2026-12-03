@@ -223,7 +223,7 @@ a cape overlay and a ground pet (nine slots). Runic sigil and Candlelight aura u
 they do not occupy the Snowstorm particle slot. The existing bundle validator,
 wardrobe validation and catalog gate apply to these models too.
 
-Creator examples now include 35 projects. Eight Christmas and three Arcana examples
+Creator examples now include 36 projects. Nine Christmas and three Arcana examples
 belong to administrator-editable bundles. New additions use catalog tags. The local
 importer preserves project IDs and immutable bundle versions, appending newly
 created examples to existing bundles without rebuilding manually edited membership.
@@ -246,6 +246,14 @@ discontinuous scale keyframes, with exactly one frame visible. Player selection
 loads the profile's official cape when available; the gallery and no-cape fallback
 use a plain preview cape. The exported bundle contains only the overlay. New
 `cape` bindings and pet-world behavior are currently website features.
+
+Festive cape lights adapts the supplied `cloak` model as a second cape overlay.
+It retains seven volumetric lamps and the transparent winding cord, with the
+original 4× texture density and isolated Wire/Red/Green/Warm tint channels.
+Only the glass is emissive. Native cape motion replaces the source engine's
+physics-name conventions, with a small independent lamp sway. The Christmas
+bundle includes it with Limited time and Seasonal tags; selecting either cape
+overlay replaces the other.
 
 New uploads belong to the website in this release. Distributing newly uploaded
 bundles to the Minecraft mod, and synchronizing which items are worn between the

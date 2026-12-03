@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Wire",
+    "default": "#8a968e"
+  },
+  {
+    "label": "Red lights",
+    "default": "#ff4c58"
+  },
+  {
+    "label": "Green lights",
+    "default": "#85e196"
+  },
+  {
+    "label": "Warm lights",
+    "default": "#ffe3a3"
+  }
+]

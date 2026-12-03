@@ -58,6 +58,7 @@ const summaries = {
   tiny_head_blub: 'A tiny Blub sitting on top of your head.',
   walking_blub: 'A ground companion that follows your character in the fitting room, walking when it moves and resting when it stops.',
   fire_cloak_overlay: 'Animated flames over your Minecraft cape. A plain preview cape is used when you have none; the overlay includes no cape of its own.',
+  christmas_cape_lights: 'Seven glowing Christmas lights and a winding cord wrapped around your Minecraft cape. A plain preview cape is used when you have none.',
 }
 const saved = []
 try {

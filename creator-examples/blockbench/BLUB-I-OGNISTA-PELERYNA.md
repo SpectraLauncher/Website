@@ -1,4 +1,4 @@
-# Blub i ognista peleryna
+# Blub i overlaye peleryny
 
 Otwieraj plik `.bbmodel` wewnątrz folderu wybranej dekoracji. Model, tekstura i
 animacje są osadzone. Wzorzec MakotoPD ma wyłączony eksport. Oryginały z folderów
@@ -69,6 +69,35 @@ W Blockbenchu wybierz `.idle` i Play. Dodatkowa `ref_preview_cape` jest tylko
 wzorcem i nie trafia do eksportu. W sklepie overlay pobiera oficjalną pelerynę
 wpisanego gracza; przy jej braku pokazuje neutralny materiał demonstracyjny.
 Statyczne miniatury katalogu używają tej neutralnej peleryny.
+
+## Festive cape lights
+
+`christmas_cape_lights` to drugi overlay w miejscu **Cape overlays**. Korzysta
+z geometrii i tekstury z przekazanego folderu `cloak`. Wybrano jeden komplet
+siedmiu lampek; pozostałe dwa zestawy w źródle powtarzały tę samą geometrię
+z nazwami określającymi sposób kolorowania w oryginalnym silniku.
+
+Przewód jest namalowany na przezroczystej powierzchni wokół peleryny.
+Nie zawiera jej tła — poniżej lampek nadal widać prawdziwy wzór peleryny.
+Powierzchnia jest odsunięta o 0,05, aby nie migotała. Oprawki i szkło są
+przestrzenne; emissive zawiera wyłącznie szkło żarówek.
+
+Cztery niezależne kanały to **Wire**, **Red lights**, **Green lights**
+i **Warm lights**. Tekstura pozostaje neutralna, a domyślne kolory nadaje
+`channels.json`. Źródłowa gęstość czterech pikseli na jednostkę UV została
+zachowana przy przenoszeniu do rozłącznych fragmentów atlasu.
+
+Lampki mają delikatny czterosekundowy ruch. Przewód porusza się wraz z zawiasem
+peleryny. Automatyczny outline jest wyłączony. Dekoracja jest darmowa i należy
+do Christmas, z tagami Limited time i Seasonal. Ponieważ oba overlaye zajmują
+to samo miejsce, wybór lampek zastępuje Fire cloak overlay.
+
+Odtworzenie eksportu z oryginalnego folderu:
+
+```powershell
+node tools/adapt-cape-lights.mjs 'C:\Users\Patryk\Desktop\cloak'
+node tools/generate-creator-examples.mjs
+```
 
 ## Publikacja i integracja
 

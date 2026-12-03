@@ -26,8 +26,8 @@ describe('worn decoration scene integration', () => {
     effect.remove()
     expect(anchor.head.children).toHaveLength(0)
   })
-  it('moves an overlay with the same cape joint and removes it cleanly', async () => {
-    const { anchor, effect } = await worn('fire_cloak_overlay', 'cape', 'a')
+  it.each(['fire_cloak_overlay', 'christmas_cape_lights'])('moves %s with the same cape joint and removes it cleanly', async (id) => {
+    const { anchor, effect } = await worn(id, 'cape', id === 'fire_cloak_overlay' ? 'a' : 'd')
     effect.update(.2)
     expect(anchor.cape.children).toHaveLength(1)
     const original = new Box3().setFromObject(anchor.cape).getCenter(new Group().position).clone()

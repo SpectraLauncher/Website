@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { Box3, BoxGeometry, Group, Mesh, Scene, Vector3 } from 'three'
 import { createPetFollower, followerState, stepFollower } from '../../app/lib/decorations/follower'
 import { capeAngles, isMinecraftCapeUrl, previewCapeTexture } from '../../app/lib/decorations/cape'
-import { parseAnimation, parseGeometry, poseBone } from '../../app/lib/decorations/bedrock'
+import { channelMap, parseAnimation, parseGeometry, poseBone } from '../../app/lib/decorations/bedrock'
 import { readFileSync } from 'node:fs'
 import { catalogPose, decorationRenderFaces, renderCatalogDecoration } from '../../app/lib/decorations/catalogRender'
 import sharp from 'sharp'
@@ -101,5 +101,40 @@ describe('ground companions and cape overlays', () => {
     expect(capeAngles(0, false)[0]).toBeCloseTo(9 * Math.PI / 180)
     expect(capeAngles(1, true)[0]).toBeGreaterThan(capeAngles(1, false)[0])
     expect(capeAngles(1, false, .4)[0]).toBeLessThan(capeAngles(1, false)[0])
+  })
+  it('wraps seven glowing lamps around the cape without covering its original design', async () => {
+    const folder = 'creator-examples/blockbench/christmas_cape_lights/export/'
+    const geometry = JSON.parse(readFileSync(folder + 'geometry.json', 'utf8'))
+    const source = geometry['minecraft:geometry'][0].bones
+    expect(source).toHaveLength(17)
+    expect(source.some((bone: any) => /physics_|color_rainbow/.test(bone.name))).toBe(false)
+    expect(source.find((bone: any) => bone.name === 'light_strand').rotation).toEqual([0, 180, 0])
+    expect(source.filter((bone: any) => /^lamp_\d$/.test(bone.name))).toHaveLength(7)
+    const cord = source.find((bone: any) => bone.name === 'color_0_cord').cubes[0]
+    expect(cord.size).toEqual([10, 16, 1])
+    expect(cord.inflate).toBe(.05)
+    expect(cord.uv.north.uv_size).toEqual([40, 64])
+    const bones = parseGeometry(geometry)
+    expect(bones[0]!.part).toBe('cape')
+    const ownership = channelMap(bones, 128, 128)
+    expect(ownership.shared).toBe(0)
+    const texture = await sharp(readFileSync(folder + 'texture.png')).ensureAlpha().raw().toBuffer()
+    const emissive = await sharp(readFileSync(folder + 'emissive.png')).ensureAlpha().raw().toBuffer()
+    let wirePixels = 0, wireArea = 0
+    const glowing = new Set<number>()
+    for (let pixel = 0; pixel < ownership.map.length; pixel++) {
+      const channel = ownership.map[pixel]!
+      if (channel === 0) { wireArea++; if (texture[pixel * 4 + 3]) wirePixels++ }
+      if (emissive[pixel * 4 + 3]) { expect(channel).toBeGreaterThan(0); glowing.add(channel) }
+    }
+    expect(wirePixels).toBeGreaterThan(20)
+    expect(wirePixels / wireArea).toBeLessThan(.2)
+    expect([...glowing].sort()).toEqual([1, 2, 3])
+    const animation = parseAnimation(JSON.parse(readFileSync(folder + 'animations.json', 'utf8')), 'idle')!
+    expect(animation.bones.size).toBe(7)
+    for (const name of animation.bones.keys()) {
+      expect(poseBone(animation, name, 0)!.rotation[2]).not.toBeCloseTo(poseBone(animation, name, 1)!.rotation[2], 4)
+      expect(Math.abs(poseBone(animation, name, 1)!.rotation[2])).toBeLessThan(.03)
+    }
   })
 })

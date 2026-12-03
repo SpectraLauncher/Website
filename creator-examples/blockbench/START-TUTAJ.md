@@ -1,8 +1,8 @@
 # Przykłady dekoracji Spectra do Blockbencha
 
-Trzydzieści pięć różnych projektów: czternaście na plecy, sześć na głowę,
+Trzydzieści sześć różnych projektów: czternaście na plecy, sześć na głowę,
 po dwa na rękę i efekt enchantu, siedmiu towarzyszy, dwie aury modelowe,
-chodzący zwierzak oraz overlay peleryny.
+chodzący zwierzak oraz dwa overlaye peleryny.
 Modele są celowo niewielkie, z nazwanymi częściami, aby dało się na nich uczyć.
 Wzorzec postaci to MakotoPD, domyślnie Slim. Zobacz `PREVIEW.png`.
 Kolory do wyboru na stronie (białe warstwy barwione kolorem gracza) opisuje
@@ -45,6 +45,7 @@ Kolory do wyboru na stronie (białe warstwy barwione kolorem gracza) opisuje
 | `tiny_head_blub` | Mały Blub na głowie | Osobna mała dekoracja z tym samym modelem i teksturą. |
 | `walking_blub` | Chodzący Blub | Oddzielne animacje idle/walk oraz podążanie w przestrzeni sceny strony. |
 | `fire_cloak_overlay` | Ognisty overlay peleryny | Osiem skokowo przełączanych klatek, mocowanie cape i przezroczyste maski płomieni. |
+| `christmas_cape_lights` | Świąteczne lampki na pelerynie | Dwa przezroczyste przewody i siedem przestrzennych żarówek, emissive tylko na szkle. |
 
 Szczegóły nowych modeli są w `BLUB-I-OGNISTA-PELERYNA.md`.
 

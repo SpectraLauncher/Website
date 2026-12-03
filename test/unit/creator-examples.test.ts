@@ -37,7 +37,7 @@ describe('editable creator examples', () => {
     expect(decorationRenderFaces(source, catalogPose('back')).length).toBeLessThan(decorationRenderFaces({ ...source, variant: 'festive' }, catalogPose('back')).length)
   })
   it('retains painted highlights and shadows when recoloring the new solid models', async () => {
-    for (const item of manifest.models.filter((model: any) => model.collections?.length && model.id !== 'runic_sigil')) {
+    for (const item of manifest.models.filter((model: any) => model.collections?.length && model.id !== 'runic_sigil' && model.category !== 'cape')) {
       const directory = root + '/' + item.id + '/export/'
       const image = await texture(readFileSync(directory + 'texture.png'))
       const ownership = channelMap(parseGeometry(json(directory + 'geometry.json')), image.width, image.height)
@@ -82,10 +82,10 @@ describe('editable creator examples', () => {
   it('finds Christmas and Arcana items by bundle in the order the bundle lists them, and by tag', () => {
     const items = manifest.models.map((model: any, i: number) => ({ id: 'project-' + i, projectId: 'project-' + i, slug: model.id, title: model.title, summary: '', slot: model.websiteSlot, priceMinor: 0, currency: 'USD', tags: model.collections?.includes('christmas') ? ['seasonal'] : [] })) as Decoration[]
     const bundle = (name: string) => ({ id: name, slug: name, title: name, summary: '', items: manifest.models.flatMap((model: any, i: number) => model.collections?.includes(name) ? ['project-' + i] : []).reverse() })
-    expect(filterDecorations(items, { bundle: bundle('christmas') })).toHaveLength(8)
+    expect(filterDecorations(items, { bundle: bundle('christmas') })).toHaveLength(9)
     expect(filterDecorations(items, { bundle: bundle('arcana') }).map(item => item.projectId)).toEqual(bundle('arcana').items)
     expect(filterDecorations(items, { category: 'aura', bundle: bundle('christmas') }).map(item => item.slug)).toEqual(['candle_aura'])
-    expect(filterDecorations(items, { tag: 'seasonal' })).toHaveLength(8)
+    expect(filterDecorations(items, { tag: 'seasonal' })).toHaveLength(9)
     expect(filterDecorations(items, { tag: 'limited' })).toHaveLength(0)
   })
   it('builds dragon wings with a volumetric skeleton and three articulated sections on each side', () => {
@@ -185,8 +185,8 @@ describe('editable creator examples', () => {
     expect(arm.reduce((n: number, bone: any) => n + (bone.cubes?.length || 0), 0)).toBe(12)
   })
   it('includes at least two distinct examples for every attachment category and a companion', () => {
-    expect(manifest.models).toHaveLength(35)
-    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(35)
+    expect(manifest.models).toHaveLength(36)
+    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(36)
     for (const category of ['head', 'back', 'arms', 'particles']) expect(manifest.models.filter((model: any) => model.category === category).length).toBeGreaterThanOrEqual(2)
     expect(manifest.models.filter((model: any) => model.category === 'companion').length).toBeGreaterThanOrEqual(6)
   })
