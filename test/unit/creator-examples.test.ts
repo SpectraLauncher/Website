@@ -185,8 +185,8 @@ describe('editable creator examples', () => {
     expect(arm.reduce((n: number, bone: any) => n + (bone.cubes?.length || 0), 0)).toBe(12)
   })
   it('includes at least two distinct examples for every attachment category and a companion', () => {
-    expect(manifest.models).toHaveLength(36)
-    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(36)
+    expect(manifest.models).toHaveLength(37)
+    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(37)
     for (const category of ['head', 'back', 'arms', 'particles']) expect(manifest.models.filter((model: any) => model.category === category).length).toBeGreaterThanOrEqual(2)
     expect(manifest.models.filter((model: any) => model.category === 'companion').length).toBeGreaterThanOrEqual(6)
   })
@@ -234,7 +234,8 @@ describe('editable creator examples', () => {
     }
     const textures = { 'texture.png': await texture(Buffer.from(files['texture.png'], 'base64')), 'emissive.png': await texture(Buffer.from(files['emissive.png'], 'base64')) }
     expect(files['channels.json']?.length).toBeGreaterThan(0)
-    const ownership = channelMap(parsed, 128, 128)
+    const { width, height } = textures['texture.png']
+    const ownership = channelMap(parsed, width, height)
     expect(ownership.shared).toBe(0)
     const seen = new Set<number>()
     for (const name of ['texture.png', 'emissive.png'] as const) for (let pixel = 0; pixel < ownership.map.length; pixel++) {
@@ -250,8 +251,9 @@ describe('editable creator examples', () => {
     bakeTints(red, ownership.map, files['channels.json'].map(() => '#ff0000'))
     bakeTints(blue, ownership.map, files['channels.json'].map(() => '#0000ff'))
     expect(red).not.toEqual(blue)
+    const [referenceX, referenceY] = item.id === 'breeze_aura' ? [384, 192] : [64, 0]
     for (let y = 0; y < 64; y++) {
-      const start = (y * 128 + 64) * 4
+      const start = ((y + referenceY) * width + referenceX) * 4
       expect(red.slice(start, start + 64 * 4)).toEqual(textures['texture.png'].data.slice(start, start + 64 * 4))
     }
     const skin = await texture(readFileSync('public/skins/makotopd-c99628852983.png'))

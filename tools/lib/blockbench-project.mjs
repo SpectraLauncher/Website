@@ -6,6 +6,7 @@ const rotation = ([x, y, z]) => [-x, -y, z]
 
 export function projectFromExport(name, geometry, animations, texture, previous) {
   const model = geometry['minecraft:geometry'][0], elements = [], groups = new Map()
+  const width = model.description.texture_width, height = model.description.texture_height
   for (const bone of model.bones) {
     const group = { name: bone.name, uuid: id(name + bone.name), origin: mirror(bone.pivot || [0, 24, 0]), rotation: rotation(bone.rotation || [0, 0, 0]), export: true, visibility: true, isOpen: !bone.name.startsWith('color_'), children: [] }
     groups.set(bone.name, group)
@@ -39,5 +40,5 @@ export function projectFromExport(name, geometry, animations, texture, previous)
     }
     return { uuid: id(name + clipName), name: clipName, loop: clip.loop ? 'loop' : 'once', length: clip.animation_length || 4, snapping: 24, animators }
   })
-  return { ...previous, meta: { format_version: '4.10', model_format: 'bedrock', box_uv: false }, groups: undefined, elements, outliner, animations: clips, textures: [{ ...previous.textures[0], source: 'data:image/png;base64,' + texture.toString('base64'), mode: 'bitmap', internal: true, width: 128, height: 128, uv_width: 128, uv_height: 128 }] }
+  return { ...previous, meta: { format_version: '4.10', model_format: 'bedrock', box_uv: false }, resolution: { width, height }, groups: undefined, elements, outliner, animations: clips, textures: [{ ...previous.textures[0], source: 'data:image/png;base64,' + texture.toString('base64'), mode: 'bitmap', internal: true, width, height, uv_width: width, uv_height: height }] }
 }

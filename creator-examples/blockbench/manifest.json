@@ -891,6 +891,36 @@
           "default": "#ffe3a3"
         }
       ]
+    },
+    {
+      "id": "breeze_aura",
+      "title": "Breeze aura",
+      "summary": "Counter-rotating currents of wind inspired by the Breeze. Customize the wind and gust colors.",
+      "category": "aura",
+      "websiteSlot": "aura",
+      "attachment": "root",
+      "cubes": 150,
+      "bones": 64,
+      "animationLength": 3,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Wind",
+          "default": "#e6f4ff"
+        },
+        {
+          "label": "Gusts",
+          "default": "#adc4d6"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "textureSize": [
+        512,
+        256
+      ]
     }
   ]
 }

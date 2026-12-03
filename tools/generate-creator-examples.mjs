@@ -8,6 +8,7 @@ import { designButterflies, designDragon, designAngel } from './lib/collection-w
 import { flyingBook, runicCircle, serpentDragon } from './lib/fantasy-models.mjs'
 import { christmasModels } from './lib/christmas-models.mjs'
 import { blubAndCloakModels } from './lib/blub-models.mjs'
+import { writeBreezeExample } from './lib/breeze-aura.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const output = resolve(root, 'creator-examples/blockbench')
@@ -416,7 +417,8 @@ for (const m of models) {
   const entry = { ...(m.allowOutline === undefined ? {} : { allowOutline: m.allowOutline }), id: m.id, title: m.title, ...(m.collections?.length ? { collections: m.collections } : {}), ...(m.tags?.length ? { tags: m.tags } : {}), category: m.category, websiteSlot: m.slot, attachment: m.attachment, cubes: m.bones.reduce((n, b) => n + b.cubes.length, 0), bones: m.bones.length, animationLength: m.length, variants, ...(m.category === 'particles' ? { note: 'The bbmodel teaches animated rune planes. The particle folder is a separate billboard emitter, not a Blockbench export.' } : {}) }
   manifest.models.push(entry)
 }
+manifest.models.push(await writeBreezeExample(root))
 await writeJson(resolve(output, 'manifest.json'), manifest)
 await writeFile(resolve(output, 'palette.json'), JSON.stringify(Object.fromEntries(colorNames.map(name => [name, { color: palette[name], ...colorUv(name), emissive: glowing.has(name) }])), null, 2) + '\n')
-console.log(`Created ${models.length} editable projects plus two Classic-arm variants in ${output}`)
+console.log(`Created ${manifest.models.length} editable projects plus two Classic-arm variants in ${output}`)
 await import('./prepare-cosmetic-channels.mjs')

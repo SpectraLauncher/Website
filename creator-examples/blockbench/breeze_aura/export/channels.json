@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Wind",
+    "default": "#e6f4ff"
+  },
+  {
+    "label": "Gusts",
+    "default": "#adc4d6"
+  }
+]
