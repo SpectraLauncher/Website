@@ -9,6 +9,7 @@ import { PIVOTS } from '~/utils/mc/skinPose'
 import { COSMETICS, wearCosmetic, type CosmeticSelection, type SkinParts, type WornCosmetic } from '~/lib/decorations/cosmeticModel'
 import { cameraProgress, presentationFor, reactionWeight, shortestTurn, type Reaction } from '~/lib/decorations/presentation'
 import { resolveDecorationSettings } from '~~/shared/utils/decoration-options'
+import { capeAngles, previewCapeTexture } from '~/lib/decorations/cape'
 
 const props = withDefaults(defineProps<{
   skin: HTMLCanvasElement | null
@@ -67,6 +68,7 @@ function clearCosmetics() {
 async function buildCosmetics() {
   clearCosmetics()
   if (!player) return
+  buildCape()
   building = true
   const generation = cosmeticGeneration
   const anchor = new THREE.Group() as SkinParts
@@ -74,6 +76,7 @@ async function buildCosmetics() {
   cosmeticAnchor = anchor
   player.add(anchor)
   for (const [part, group] of Object.entries(joints)) anchor[part as keyof Pick<SkinParts, 'head' | 'body' | 'rightArm' | 'leftArm' | 'rightLeg' | 'leftLeg'>] = group
+  anchor.cape = capeMesh!
   const selections = [...props.cosmetics]
   const effects = await Promise.allSettled(selections.map(id => wearCosmetic(id, anchor, props.outline)))
   effects.forEach((result, index) => {
@@ -103,6 +106,7 @@ function fitCamera() {
   if (!player || !camera || !controls) return
   player.updateWorldMatrix(true, true)
   const bounds = new THREE.Box3().setFromObject(player)
+  for (const { effect } of worn) for (const object of effect.objects ?? []) bounds.expandByObject(object)
   const size = bounds.getSize(new THREE.Vector3())
   const target = bounds.getCenter(new THREE.Vector3())
   // Sits the character a little above the controls laid over the bottom of the stage.
@@ -313,7 +317,6 @@ function buildPlayer() {
   player.rotation.y = props.yaw * Math.PI / 180
 
   scene.add(player)
-  buildCape()
   void buildCosmetics()
 }
 
@@ -325,20 +328,24 @@ function buildCape() {
   capeTexture?.dispose()
   capeTexture = undefined
 
-  if (!props.cape) return
-
-  capeTexture = pixelTexture(props.cape)
-
-  const geometry = new THREE.BoxGeometry(10, 16, 1)
-  applyUv(geometry, capeFaces(capeScale(props.cape.width, props.cape.height)), props.cape.width, props.cape.height)
-
   const pivot = new THREE.Group()
-  const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ map: capeTexture }))
-  mesh.position.set(0, -8, -0.5)
-  pivot.add(mesh)
-  pivot.position.set(0, 24, -2)
-  pivot.rotation.x = 0.18
-
+  const needsPreviewCape = props.cosmetics.some(item => typeof item !== 'string' && item.slot === 'cape')
+  if (props.cape || needsPreviewCape) {
+    let canvas = props.cape
+    if (!canvas) {
+      const cloth = previewCapeTexture()
+      canvas = document.createElement('canvas')
+      canvas.width = cloth.width; canvas.height = cloth.height
+      canvas.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(cloth.data), cloth.width, cloth.height), 0, 0)
+    }
+    capeTexture = pixelTexture(canvas)
+    const geometry = new THREE.BoxGeometry(10, 16, 1)
+    applyUv(geometry, capeFaces(capeScale(canvas.width, canvas.height)), canvas.width, canvas.height)
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ map: capeTexture }))
+    mesh.position.set(0, -8, -0.5)
+    pivot.add(mesh)
+  }
+  pivot.rotation.x = capeAngles(0, false)[0]
   capeMesh = pivot
   pivot.position.set(0, 24 - 12, -2)
   ;(torso ?? player).add(pivot)
@@ -441,6 +448,7 @@ function init(el: HTMLElement) {
     clock = seconds
     if (props.spin && player && !reducedMotion) player.rotation.y += 0.006
     animate(seconds)
+    if (capeMesh) capeMesh.rotation.set(...capeAngles(seconds, props.animation === 'walk', torso?.rotation.x ?? 0))
     for (const { effect } of worn) effect.update(seconds)
     stepPresentation()
     applyPunch()
@@ -490,7 +498,7 @@ watch(host, (el) => {
 }, { immediate: true, flush: 'post' })
 
 watch(() => [props.skin, props.model, props.parts, props.yaw], buildPlayer)
-watch(() => props.cape, buildCape)
+watch(() => props.cape, buildCosmetics)
 watch(() => [props.cosmetics, props.outline], buildCosmetics, { deep: true })
 watch(() => props.presentation?.key, () => {
   pendingPresentation = props.presentation?.id ?? null

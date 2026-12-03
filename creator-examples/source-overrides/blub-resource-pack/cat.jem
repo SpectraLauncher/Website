@@ -1,0 +1,376 @@
+{
+  "credit": "Made by SR400X - https://linktr.ee/sr400x",
+  "textureSize": [
+    64,
+    32
+  ],
+  "models": [
+    {
+      "part": "head",
+      "id": "head",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -9,
+        9
+      ],
+      "animations": [
+        {
+          "body.rx": "0",
+          "body.ty": "24",
+          "body.tz": "-6.25"
+        },
+        {
+          "leg1.rx": "sin(limb_swing*1)*limb_speed*1 + sin(var.air/2) + if(is_sitting,-1.5,0) + if(is_in_water,sin(age*0.1)*0.1,0)",
+          "leg1.ry": "if(is_sitting,-0.5,0)",
+          "leg2.rx": "-sin(limb_swing*1)*limb_speed*1 - sin(var.air/2) + if(is_sitting,-1.5,0) - if(is_in_water,sin(age*0.1)*0.1,0)",
+          "leg2.ry": "if(is_sitting,0.5,0)",
+          "leg3.rx": "sin(limb_swing*1)*limb_speed*1 + sin(var.air/2) + if(is_sitting,1.5,0) + if(is_in_water,sin(age*0.1)*0.1,0)",
+          "leg3.ry": "if(is_sitting,-0.5,0)",
+          "leg4.rx": "-sin(limb_swing*1)*limb_speed*1 - sin(var.air/2) + if(is_sitting,1.5,0) - if(is_in_water,sin(age*0.1)*0.1,0)",
+          "leg4.ry": "if(is_sitting,0.5,0)",
+          "leg1.ty": "2 - head_yaw/250",
+          "leg2.ty": "2 + head_yaw/250",
+          "body2.ry": "head_yaw/75",
+          "body2.rz": "sin(limb_swing*0.5)*limb_speed*0.2 + head_yaw/500 + swing_progress*0.2 + sin(age*0.1)*0.1*var.water",
+          "body2.ty": "-16 + sin(var.ground1*10) - var.hurt*2.5 + sin(age*0.1)*0.2 - abs(sin(limb_swing*0.5))*var.runhop*7 + if(is_sitting,1.2,0) - swing_progress*0.7 + cos(age*0.15)*0.25*var.water - min(0.5,var.water_jump)",
+          "body2.sx": "1 + sin(limb_swing*0.8)*limb_speed*0.2 + if(is_on_ground && var.gt < 0.3,sin(var.gt*10)*(0.05 + var.impact*var.impact*0.03),0) - var.hurt*0.20 - abs(sin(limb_swing*0.5))*var.runhop*0.1 + if(is_sitting,0.02,0) + sin(var.sit*3.14159)*0.2 - swing_progress*0.05 - min(0.15,var.water_jump)",
+          "body2.sy": "1 - sin(limb_swing*0.8)*limb_speed*0.2 - if(is_on_ground && var.gt < 0.3,sin(var.gt*10)*(0.03 + var.impact*var.impact*0.02),0) + var.hurt*0.35 + abs(sin(limb_swing*0.5))*var.runhop*0.2 - if(is_sitting,0.03,0) - sin(var.sit*3.14159)*0.2 + swing_progress*0.08 + min(0.15,var.water_jump)",
+          "body2.rx": "if(!is_on_ground && var.water_cd < 0.2,(var.air*var.air/10),0) - swing_progress*1 + cos(age*0.1)*0.1*var.water",
+          "right_ear.rz": "head_yaw/400",
+          "left_ear.rz": "head_yaw/400",
+          "right_ear.rx": "sin(var.air/5) + sin(age*0.1)*0.2 + if(is_sitting,0.5,0) - swing_progress*0.2 + sin(age*0.15)*0.15*var.water",
+          "left_ear.rx": "sin(var.air/5) + sin(age*0.1)*0.2 + if(is_sitting,0.5,0) - swing_progress*0.2 + sin(age*0.15)*0.15*var.water",
+          "var.ground1": "if(is_on_ground,min(0.32,var.ground1 + 0.1 * frame_time * 20),0)",
+          "var.gt": "if(is_on_ground,min(1,var.gt + 0.1 * frame_time * 20),max(0,var.gt - 0.1 * frame_time * 20))",
+          "var.water": "if(is_in_water,min(1,var.water + frame_time*10),max(0,var.water - frame_time*10))",
+          "var.water_cd": "if(is_in_water,min(1,var.water_cd + frame_time*10),max(0,var.water_cd - frame_time*1.5))",
+          "var.water_jump": "if(!is_in_water && var.water_cd > 0.7,max(0,var.water_jump + frame_time*12),max(0,var.water_jump - frame_time*8))",
+          "var.at": "if(!is_on_ground && var.water_cd < 0.2,min(3,var.at + 0.1 * frame_time * 20),0)",
+          "var.impact": "if(!is_on_ground && var.water_cd < 0.2,var.at,if(var.gt < 0.1,var.impact,max(0,var.impact - frame_time*2)))",
+          "var.air": "if(!is_on_ground && var.water_cd < 0.2,if(var.at < 1.7,sin(age/999),min(99999,var.air + 0.1 * frame_time * 20)),0)",
+          "var.hurt": "max(0,sin(hurt_time*0.5))",
+          "var.runhop": "max(0,limb_speed-0.6)",
+          "var.sit": "if(is_sitting,min(1,var.sit+frame_time*10),max(0,var.sit-frame_time*10))"
+        }
+      ]
+    },
+    {
+      "part": "body",
+      "id": "body",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -12,
+        10
+      ],
+      "rotate": [
+        -90,
+        0,
+        0
+      ],
+      "submodels": [
+        {
+          "id": "body2",
+          "invertAxis": "xy",
+          "translate": [
+            0,
+            16,
+            -5
+          ],
+          "boxes": [
+            {
+              "coordinates": [
+                -5,
+                -3,
+                -4,
+                10,
+                7,
+                10
+              ],
+              "textureOffset": [
+                0,
+                0
+              ],
+              "sizeAdd": 0.01
+            }
+          ],
+          "submodels": [
+            {
+              "id": "leg1",
+              "invertAxis": "xy",
+              "translate": [
+                -4,
+                -2,
+                -3
+              ],
+              "boxes": [
+                {
+                  "coordinates": [
+                    -1,
+                    -2,
+                    -1,
+                    2,
+                    2,
+                    2
+                  ],
+                  "textureOffset": [
+                    0,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "leg2",
+              "invertAxis": "xy",
+              "translate": [
+                4,
+                -2,
+                -3
+              ],
+              "boxes": [
+                {
+                  "coordinates": [
+                    -1,
+                    -2,
+                    -1,
+                    2,
+                    2,
+                    2
+                  ],
+                  "textureOffset": [
+                    0,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "leg3",
+              "invertAxis": "xy",
+              "translate": [
+                4,
+                -2,
+                5
+              ],
+              "boxes": [
+                {
+                  "coordinates": [
+                    -1,
+                    -2,
+                    -1,
+                    2,
+                    2,
+                    2
+                  ],
+                  "textureOffset": [
+                    0,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "leg4",
+              "invertAxis": "xy",
+              "translate": [
+                -4,
+                -2,
+                5
+              ],
+              "boxes": [
+                {
+                  "coordinates": [
+                    -1,
+                    -2,
+                    -1,
+                    2,
+                    2,
+                    2
+                  ],
+                  "textureOffset": [
+                    0,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "right_ear",
+              "invertAxis": "xy",
+              "translate": [
+                2.5,
+                4,
+                -1.5
+              ],
+              "boxes": [
+                {
+                  "coordinates": [
+                    -1.5,
+                    0,
+                    -0.5,
+                    3,
+                    4,
+                    1
+                  ],
+                  "textureOffset": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "submodels": [
+                {
+                  "id": "tag",
+                  "invertAxis": "xy",
+                  "translate": [
+                    1.5,
+                    1,
+                    0
+                  ],
+                  "rotate": [
+                    0,
+                    0,
+                    -22.5
+                  ],
+                  "boxes": [
+                    {
+                      "coordinates": [
+                        -1,
+                        0,
+                        -1,
+                        4,
+                        0,
+                        2
+                      ],
+                      "textureOffset": [
+                        28,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "left_ear",
+              "invertAxis": "xy",
+              "mirrorTexture": "u",
+              "translate": [
+                -2.5,
+                4,
+                -1.5
+              ],
+              "boxes": [
+                {
+                  "coordinates": [
+                    -1.5,
+                    0,
+                    -0.5,
+                    3,
+                    4,
+                    1
+                  ],
+                  "textureOffset": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "this.ty": 13.8,
+          "this.sx": 1.15,
+          "this.sy": 1.15,
+          "this.sz": 1.15,
+          "this.rx": 0
+        }
+      ]
+    },
+    {
+      "part": "front_left_leg",
+      "id": "front_left_leg",
+      "invertAxis": "xy",
+      "translate": [
+        1.1,
+        -9.9,
+        5
+      ]
+    },
+    {
+      "part": "front_right_leg",
+      "id": "front_right_leg",
+      "invertAxis": "xy",
+      "translate": [
+        -1.1,
+        -9.9,
+        5
+      ]
+    },
+    {
+      "part": "back_left_leg",
+      "id": "back_left_leg",
+      "invertAxis": "xy",
+      "translate": [
+        1.1,
+        -6,
+        -5
+      ]
+    },
+    {
+      "part": "back_right_leg",
+      "id": "back_right_leg",
+      "invertAxis": "xy",
+      "translate": [
+        -1.1,
+        -6,
+        -5
+      ]
+    },
+    {
+      "part": "tail",
+      "id": "tail",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -8.5,
+        -8
+      ],
+      "rotate": [
+        -90,
+        0,
+        0
+      ],
+      "animations": [
+        {
+          "this.rx": 0
+        }
+      ]
+    },
+    {
+      "part": "tail2",
+      "id": "tail2",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -8.5,
+        -16
+      ],
+      "rotate": [
+        -90,
+        0,
+        0
+      ],
+      "animations": [
+        {
+          "this.rx": 0
+        }
+      ]
+    }
+  ]
+}

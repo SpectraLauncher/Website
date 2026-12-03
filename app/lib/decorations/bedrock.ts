@@ -5,17 +5,19 @@ import { compileMolang, type MolangContext, type MolangExpr } from './molang'
  * space: pixels, y down, the neck at the origin. Kept in step with the mod's
  * Model.java, Keyframes.java and Animator.java.
  */
-export type BodyPart = 'root' | 'head' | 'body' | 'rightArm' | 'leftArm' | 'rightLeg' | 'leftLeg'
+export type BodyPart = 'root' | 'head' | 'body' | 'cape' | 'rightArm' | 'leftArm' | 'rightLeg' | 'leftLeg'
 type Vec3 = [number, number, number]
 
 /** Where each part turns on a player standing still. */
 export const PART_PIVOT: Record<BodyPart, Vec3> = {
   root: [0, 0, 0], head: [0, 0, 0], body: [0, 0, 0],
+  cape: [0, 0, 2],
   rightArm: [-5, 2, 0], leftArm: [5, 2, 0], rightLeg: [-1.9, 12, 0], leftLeg: [1.9, 12, 0],
 }
 
 const PART_NAMES: Record<string, BodyPart> = {
   root: 'root', head: 'head', body: 'body',
+  cape: 'cape',
   rightarm: 'rightArm', armright: 'rightArm', leftarm: 'leftArm', armleft: 'leftArm',
   rightleg: 'rightLeg', legright: 'rightLeg', leftleg: 'leftLeg', legleft: 'leftLeg',
 }

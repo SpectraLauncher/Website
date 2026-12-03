@@ -1,17 +1,33 @@
 <script setup lang="ts">
 import type { CosmeticSelection } from '~/lib/decorations/cosmeticModel'
 import type { SkinAnimation, SkinModel } from '~/utils/mc/skin'
-import { loadSkinCanvas } from '~/utils/mc/skinCanvas'
+import { loadPlainCanvas, loadSkinCanvas } from '~/utils/mc/skinCanvas'
+import { isMinecraftCapeUrl } from '~/lib/decorations/cape'
 import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
 
-const props = withDefaults(defineProps<{ cosmetics: CosmeticSelection[], yaw?: number, spin?: boolean, outline?: boolean, skinUrl?: string, model?: SkinModel, animation?: SkinAnimation, distance?: number, fit?: boolean, presentation?: { id: string, key: number } | null }>(), { yaw: -25, spin: false, outline: false, skinUrl: DEFAULT_DECORATION_PLAYER.skin, model: DEFAULT_DECORATION_PLAYER.model, animation: 'none', distance: 47, fit: false, presentation: null })
+const props = withDefaults(defineProps<{ cosmetics: CosmeticSelection[], yaw?: number, spin?: boolean, outline?: boolean, skinUrl?: string, playerName?: string, capeUrl?: string | null, model?: SkinModel, animation?: SkinAnimation, distance?: number, fit?: boolean, presentation?: { id: string, key: number } | null }>(), { yaw: -25, spin: false, outline: false, skinUrl: DEFAULT_DECORATION_PLAYER.skin, playerName: DEFAULT_DECORATION_PLAYER.name, model: DEFAULT_DECORATION_PLAYER.model, animation: 'none', distance: 47, fit: false, presentation: null })
 const skin = shallowRef<HTMLCanvasElement | null>(null)
+const cape = shallowRef<HTMLCanvasElement | null>(null)
 const error = ref('')
 const near = ref(false)
 const attempt = ref(0)
 const host = ref<HTMLElement>()
 let visibility: IntersectionObserver | undefined
 let generation = 0
+let capeGeneration = 0
+const hasCapeOverlay = computed(() => props.cosmetics.some(item => typeof item !== 'string' && item.slot === 'cape'))
+
+async function loadCape() {
+  const current = ++capeGeneration
+  cape.value = null
+  if (!hasCapeOverlay.value) return
+  try {
+    const url = props.capeUrl === undefined ? (await $fetch<{ cape: string | null }>('/api/mc-skin', { query: { q: props.playerName }, timeout: 8000 })).cape : props.capeUrl
+    if (!isMinecraftCapeUrl(url)) return
+    const canvas = await loadPlainCanvas(url)
+    if (current === capeGeneration) cape.value = canvas
+  } catch {}
+}
 
 async function loadSkin() {
   const current = ++generation
@@ -38,12 +54,13 @@ watch(host, el => {
   visibility.observe(el)
 }, { immediate: true, flush: 'post' })
 watch(() => props.skinUrl, loadSkin)
-onBeforeUnmount(() => { generation++; visibility?.disconnect() })
+watch([() => props.playerName, () => props.capeUrl, hasCapeOverlay], loadCape, { immediate: true })
+onBeforeUnmount(() => { generation++; capeGeneration++; visibility?.disconnect() })
 </script>
 
 <template>
   <div ref="host" class="decoration-preview" role="img" :aria-label="`Animated 3D preview${cosmetics.length ? ': ' + cosmetics.map(item => typeof item === 'string' ? item : item.id).join(', ').replaceAll('_', ' ') : ''}. Drag to rotate.`">
-    <SkinViewer v-if="skin && near" :key="attempt" :skin="skin" :model="model" :cosmetics="cosmetics" :yaw="yaw" :spin="spin" :outline="outline" :animation="animation" :travel="animation === 'walk'" :distance="distance" :fit="fit" :presentation="presentation" transparent class="size-full!" @preview-error="error = $event" />
+    <SkinViewer v-if="skin && near" :key="attempt" :skin="skin" :cape="cape" :model="model" :cosmetics="cosmetics" :yaw="yaw" :spin="spin" :outline="outline" :animation="animation" :travel="animation === 'walk'" :distance="distance" :fit="fit" :presentation="presentation" transparent class="size-full!" @preview-error="error = $event" />
     <div v-if="error" class="preview-message" role="status">{{ error }} <button type="button" class="underline" @click="loadSkin">Try again</button></div>
     <div v-else-if="!skin" class="preview-message" role="status">Loading 3D preview…</div>
   </div>

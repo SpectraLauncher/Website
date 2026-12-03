@@ -24,7 +24,7 @@ async function load() {
     const profile = await $fetch<SkinProfile>('/api/mc-skin', { query: { q: name.value.trim() }, timeout: 10_000 })
     if (!profile.skin) throw new Error('This Minecraft profile has no skin available.')
     await loadSkinCanvas(profile.skin)
-    if (current === generation) player.value = { name: profile.name, uuid: profile.uuid, model: profile.model, skin: profile.skin }
+    if (current === generation) player.value = { name: profile.name, uuid: profile.uuid, model: profile.model, skin: profile.skin, cape: profile.cape }
   } catch (problem: any) {
     if (current === generation) error.value = problem.statusCode === 404 ? 'Player not found. Check the Minecraft username.' : 'The skin could not load. Please try again.'
   } finally { if (current === generation) busy.value = false }

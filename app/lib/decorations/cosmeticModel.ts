@@ -2,6 +2,7 @@ import type { Group, Object3D, Texture } from 'three'
 import type { DecorationSlot } from '../../../shared/utils/decorations'
 import { colorShift, resolveDecorationSettings, type DecorationSettings } from '../../../shared/utils/decoration-options'
 import { loadParticlePreview, wearParticlePreview } from './particlePreview'
+import { createPetFollower } from './follower'
 import { bakeTints, channelMap, parseGeometry, parseAnimation, poseBone, PART_PIVOT, type BedrockBone, type BedrockAnimation } from './bedrock'
 
 export const COSMETICS_VERSION = '0.5.2'
@@ -18,12 +19,13 @@ export const COSMETICS = [
 export type CosmeticId = typeof COSMETICS[number]['id']
 export type CosmeticSelection = CosmeticId | { id: string, slot: string, builtinId?: string, assetUrl?: string, assetFiles?: string[], channels?: { label: string, default: string }[], allowOutline?: boolean, variants?: { id: string, label: string, hide?: string[] }[], settings?: DecorationSettings }
 export type CosmeticSlot = DecorationSlot
-export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'back', 'arms', 'tail', 'companion', 'aura']
+export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'back', 'arms', 'tail', 'companion', 'aura', 'cape', 'pet']
 
 /** The skin of a skinview3d player: a part per limb, y up. */
-export type SkinParts = Object3D & Record<'head' | 'body' | 'rightArm' | 'leftArm' | 'rightLeg' | 'leftLeg', Object3D>
+export type SkinParts = Object3D & Record<'head' | 'body' | 'cape' | 'rightArm' | 'leftArm' | 'rightLeg' | 'leftLeg', Object3D>
 
 export interface WornCosmetic {
+  objects?: Object3D[]
   /** Moves it to where it is `seconds` into its idle animation, or into a clip it was told to play. */
   update: (seconds: number) => void
   /** Plays one of its own clips once from `seconds`, then returns to idle. False when it has no such clip. */
@@ -167,6 +169,7 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
   const geometries: { dispose: () => void }[] = []
   const roots: Group[] = []
   const groups = new Map<string, { outer: Group, inner: Group, bone: BedrockBone }>()
+  const follower = item.slot === 'pet' && skin.parent ? createPetFollower(skin.parent, bones.find(bone => !bone.parent)!.pivot) : null
 
   const mesh = (source: BedrockBone) => {
     const geometry = new three.BufferGeometry()
@@ -212,18 +215,20 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
     root.position.y += options.height
     root.add(outer)
     roots.push(root)
-    const part = bone.part && bone.part !== 'root' ? skin[bone.part] : skin
+    const part = follower?.anchor ?? (bone.part && bone.part !== 'root' ? skin[bone.part] : skin)
     part.add(root)
   }
 
   let playing: { clip: BedrockAnimation, start: number } | null = null
   function update(seconds: number) {
     effect?.update(seconds)
+    follower?.update(seconds)
+    const locomotion = follower && follower.state.speed > .5 ? clips.get('walk') : null
     if (playing && (seconds < playing.start || seconds - playing.start >= playing.clip.length)) playing = null
     for (const { outer, bone } of groups.values()) {
       const at = bone.part ? [0, 0, 0] : bone.pivot
       const rest = bone.part ? [0, 0, 0] : bone.rotation
-      const p = (playing && poseBone(playing.clip, bone.name, seconds - playing.start)) || (idle && poseBone(idle, bone.name, seconds))
+      const p = (playing && poseBone(playing.clip, bone.name, seconds - playing.start)) || (locomotion && poseBone(locomotion, bone.name, follower!.state.distance / 8)) || (idle && poseBone(idle, bone.name, seconds))
       // ponytail: switching sides mirrors where free-hanging bones sit, not their meshes; fine for symmetric companions.
       const flip = options.mirrored && !bone.parent && !bone.part ? -1 : 1
       outer.position.set(flip * (at[0]! + (p?.position[0] ?? 0)), at[1]! - (p?.position[1] ?? 0), at[2]! + (p?.position[2] ?? 0))
@@ -232,10 +237,12 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
       outer.visible = !hidden.has(bone.name) && scale.some(s => s !== 0)
       outer.scale.set(scale[0]!, scale[1]!, scale[2]!)
     }
+    follower?.ground()
   }
   update(0)
 
   return {
+    objects: follower ? [follower.group] : [],
     update,
     play(name, seconds) {
       const clip = clips.get(name)
@@ -245,6 +252,7 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
     },
     remove() {
       effect?.remove()
+      follower?.remove()
       for (const root of roots) root.removeFromParent()
       for (const geometry of geometries) geometry.dispose()
       solid.dispose()

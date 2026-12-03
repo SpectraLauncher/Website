@@ -218,18 +218,34 @@ closed, only administrators get a session or looks.
 ## Current integration boundary
 
 The website also supports an `aura` slot for animated model effects. A player can
-wear one aura alongside wings/back, particles, headwear, arms, tail and a companion
-(seven slots). Runic sigil and Candlelight aura use geometry and bone animation;
+wear one aura alongside wings/back, particles, headwear, arms, tail, a companion,
+a cape overlay and a ground pet (nine slots). Runic sigil and Candlelight aura use geometry and bone animation;
 they do not occupy the Snowstorm particle slot. The existing bundle validator,
 wardrobe validation and catalog gate apply to these models too.
 
-Creator examples now include 29 projects. Project metadata can assign them to
-the Christmas and Arcana collections; filtering uses that membership as well as
-the existing builtin collection IDs. The local importer preserves project IDs
-and immutable bundle versions, and avoids a new version for membership-only edits.
-Seven Christmas and three Arcana examples use the pinned MakotoPD skin snapshot.
-Their configurable grayscale material textures retain painted highlights and
-shadows after tinting. These are original assets, not copies of Laby shop files.
+Creator examples now include 35 projects. Eight Christmas and three Arcana examples
+belong to administrator-editable bundles. New additions use catalog tags. The local
+importer preserves project IDs and immutable bundle versions, appending newly
+created examples to existing bundles without rebuilding manually edited membership.
+All examples use the pinned MakotoPD skin snapshot.
+Their configurable material textures retain painted highlights and shadows.
+Reference-derived models are documented in source-overrides.
+
+The four Blub examples include separate shoulder, large/small head and ground-pet
+items. They use the adult CEM model and original blue texture from the supplied
+Dungeons II Blub resource pack (SR400X & PolloComun). The 64×32 source texels are
+preserved exactly, including the painted face; the white-default Tint channel
+leaves their colors intact. Source ear, body and leg equations are baked into
+editable idle/walk clips. The walking example has a
+website world-space follower with bounded catch-up, stop, teleport and ground
+placement. Removing it also removes its scene rig. The detail page demonstrates
+movement; the wardrobe's Walk control drives the same behavior.
+
+Fire cloak overlay binds to the viewer's actual cape joint. Its eight frames use
+discontinuous scale keyframes, with exactly one frame visible. Player selection
+loads the profile's official cape when available; the gallery and no-cape fallback
+use a plain preview cape. The exported bundle contains only the overlay. New
+`cape` bindings and pet-world behavior are currently website features.
 
 New uploads belong to the website in this release. Distributing newly uploaded
 bundles to the Minecraft mod, and synchronizing which items are worn between the

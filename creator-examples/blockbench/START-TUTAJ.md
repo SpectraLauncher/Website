@@ -1,7 +1,8 @@
 # Przykłady dekoracji Spectra do Blockbencha
 
-Trzydzieści różnych projektów: czternaście na plecy, cztery na głowę,
-po dwa na rękę i efekt enchantu, sześciu towarzyszy oraz dwie aury modelowe.
+Trzydzieści pięć różnych projektów: czternaście na plecy, sześć na głowę,
+po dwa na rękę i efekt enchantu, siedmiu towarzyszy, dwie aury modelowe,
+chodzący zwierzak oraz overlay peleryny.
 Modele są celowo niewielkie, z nazwanymi częściami, aby dało się na nich uczyć.
 Wzorzec postaci to MakotoPD, domyślnie Slim. Zobacz `PREVIEW.png`.
 Kolory do wyboru na stronie (białe warstwy barwione kolorem gracza) opisuje
@@ -39,6 +40,13 @@ Kolory do wyboru na stronie (białe warstwy barwione kolorem gracza) opisuje
 | `candy_cane_staff` | Cukrowa laska | Ukośne mocowanie, paseczki cukierka i ruch kokardy. |
 | `gingerbread_companion` | Piernikowy towarzysz | Osobno animowane ręce, lukier i guziki. |
 | `christmas_wings` | Świąteczne skrzydła z gałązek i bombek | Trzy zawiasy na stronę, przestrzenne bombki, oddzielne barwy igliwia i śniegu oraz wariant z kokardą i dzwonkami. |
+| `shoulder_blub` | Blub na ramieniu | Model i oryginalna niebieska tekstura z paczki Dungeons II Blub, ruch uszu. |
+| `head_blub` | Duży Blub na głowie | Większy wariant modelu CEM, oczy namalowane na korpusie. |
+| `tiny_head_blub` | Mały Blub na głowie | Osobna mała dekoracja z tym samym modelem i teksturą. |
+| `walking_blub` | Chodzący Blub | Oddzielne animacje idle/walk oraz podążanie w przestrzeni sceny strony. |
+| `fire_cloak_overlay` | Ognisty overlay peleryny | Osiem skokowo przełączanych klatek, mocowanie cape i przezroczyste maski płomieni. |
+
+Szczegóły nowych modeli są w `BLUB-I-OGNISTA-PELERYNA.md`.
 
 `CHRISTMAS.png` oraz `ARCANA.png` pokazują nowe kolekcje. Szczegóły ich budowy,
 wariantów i malowania światłocienia są w `SWIETA-I-ARCANA.md`. **Auras** to

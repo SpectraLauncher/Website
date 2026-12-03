@@ -1,16 +1,17 @@
 # Sprawdzenie paczki — 2026-12-03
 
-- 30 projektów .bbmodel i dwa dodatkowe warianty rąk Classic.
-- Wszystkie kanały mają nazwy color_0–color_3, neutralne widoczne piksele
-  tekstury i emissive, rozłączne UV oraz nazwy i kolory w channels.json.
+- 35 projektów .bbmodel i dwa dodatkowe warianty rąk Classic.
+- Kanały mają nazwy color_0–color_3, rozłączne UV oraz nazwy i kolory
+  w channels.json. 31 projektów ma neutralne tekstury; cztery Bluby zachowują
+  oryginalną kolorową teksturę z paczki i biały domyślny tint.
   Testy sprawdzają każdy używany piksel, czerwony i niebieski tint, zachowanie
   kolorowej skórki MakotoPD oraz brak wspólnego UV z bazą.
 - Zachowano poprawione rogi (8 brył) i enchantowaną rękę bez bransoletki
   (12 run). Oryginalne kości animacji i klatki pozostają bez zmian.
-- 30 modeli, warianty Classic i 2 emitery przechodzą rzeczywisty rdzeń Java
+- 35 modeli, warianty Classic i 2 emitery przechodzą rzeczywisty rdzeń Java
   Spectra Cosmetics z Gson 2.2.4: 100 klatek każdego modelu i 120 ticków emitera,
-  łącznie 1592232 skończonych, poprawnych wierzchołków.
-- W lokalnej bazie strony opublikowano 30 pozycji obok sześciu dotychczasowych.
+  łącznie 1661832 skończonych, poprawnych wierzchołków.
+- W lokalnej bazie strony opublikowano 35 pozycji obok sześciu dotychczasowych.
   Rzeczywiste endpointy potwierdziły wszystkie pliki, metadane kanałów, domyślną
   postać MakotoPD i poprawne rendery PNG. Ponowny import nie utworzył
   duplikatów. Zmiana paczki przy kolejnym imporcie dodaje wersję projektu.
@@ -53,7 +54,22 @@
   nasady na Y=18, kanały koloru i wariant ukrywający kokardę z dzwonkami.
   Render PNG z rzeczywistego endpointu został obejrzany. Automatyczna kontrola
   przeglądarki była niedostępna z powodu przerwanych połączeń z kartą.
-- 1441 testów repozytorium przechodzi; 142 pominięte warunkowo i 1 TODO.
+- Cztery Bluby pochodzą z modelu CEM i niebieskiej tekstury `cat_jellie.png`
+  z Dungeons II Blub.zip. Test porównuje każdy z 2048 źródłowych pikseli
+  z każdym z czterech eksportów i potwierdza zachowanie kolorów po białym tincie.
+  Twarz jest namalowana na korpusie, bez przenikających płaszczyzn oczu.
+  Testy sprawdzają wymiary, hierarchię uszu, odbicie UV, źródłowy ruch uszu,
+  naprzemienny chód, ciągłość pętli oraz brak wykonywania kodu z paczki.
+- Walking Blub pozostaje poza hierarchią gracza, dogania go, obraca się,
+  włącza animację chodu i dopasowuje stopy do podłoża. Usunięcie dekoracji
+  usuwa jej rig. Test integracji sceny obejmuje także duży wariant na głowie.
+- Fire cloak overlay ma dokładnie jedną widoczną klatkę i jest przypięty
+  do zawiasu peleryny. Wybór postaci przekazuje jej oficjalną pelerynę do
+  podglądu; brak peleryny zastępuje neutralny materiał demonstracyjny.
+- Rzeczywiste endpointy zwróciły 41 unikalnych dekoracji. Wszystkie pięć plików
+  każdego Bluba i overlayu porównano ze źródłem; pięć renderów zwraca PNG.
+  Ponowny import czterech Blubów zwrócił unchanged bez dodawania wersji.
+- 1460 testów repozytorium przechodzi; 142 pominięte warunkowo i 1 TODO.
   Sześć istniejących testów instalatora linuksowego wyłączono na Windows
   (--exclude test/install-script.test.ts).
 

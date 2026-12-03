@@ -3,6 +3,7 @@ export interface DecorationPlayer {
   uuid: string
   model: 'classic' | 'slim'
   skin: string
+  cape?: string | null
 }
 
 export const DEFAULT_DECORATION_PLAYER: DecorationPlayer = {

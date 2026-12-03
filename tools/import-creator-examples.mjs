@@ -26,6 +26,9 @@ const { validateDecorationBundle } = await jiti.import(resolve(root, 'server/uti
 const { decorationPlayerSnapshot } = await jiti.import(resolve(root, 'server/utils/decoration-player.ts'))
 const { newId } = await jiti.import(resolve(root, 'server/utils/ids.ts'))
 const manifest = JSON.parse(await readFile(resolve(root, 'creator-examples/blockbench/manifest.json'), 'utf8'))
+const requested = process.argv.slice(3)
+if (requested.some(id => !manifest.models.some(item => item.id === id))) throw new Error('Unknown creator example: ' + requested.filter(id => !manifest.models.some(item => item.id === id)).join(', '))
+const models = requested.length ? manifest.models.filter(item => requested.includes(item.id)) : manifest.models
 const summaries = {
   miner_helmet: 'A miner’s helmet with a glowing headlamp.', devil_horns: 'Curved devil horns with colorable tips.',
   back_katana: 'A sheathed katana worn diagonally across your back.', skyfeather_wings: 'Feathered wings with luminous cyan tips.',
@@ -50,12 +53,17 @@ const summaries = {
   candy_cane_staff: 'A striped candy cane worn on your back with a festive green bow.',
   gingerbread_companion: 'A waving gingerbread companion with icing, little buttons and a cheerful smile.',
   christmas_wings: 'Snow-dusted fir wings with red baubles, little lights and an optional bow with bells.',
+  shoulder_blub: 'A little Blub on your shoulder, with curious moving ears and its original Dungeons II texture.',
+  head_blub: 'A full-size Blub perched on your head, with animated ears and its original Dungeons II texture.',
+  tiny_head_blub: 'A tiny Blub sitting on top of your head.',
+  walking_blub: 'A ground companion that follows your character in the fitting room, walking when it moves and resting when it stops.',
+  fire_cloak_overlay: 'Animated flames over your Minecraft cape. A plain preview cape is used when you have none; the overlay includes no cape of its own.',
 }
 const saved = []
 try {
   const owner = await one('SELECT id, role, banned FROM "user" WHERE username = $1', [ownerName])
   if (!owner || !['owner', 'admin'].includes(owner.role) || owner.banned) throw new Error('Choose an active administrator in the local preview database')
-  for (const item of manifest.models) {
+  for (const item of models) {
     const slug = item.id.replaceAll('_', '-'), directory = resolve(root, 'creator-examples/blockbench', item.id, item.category === 'particles' ? 'particle' : 'export')
     const files = {}
     const names = item.category === 'particles' ? ['particle.json', 'particle.png'] : ['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'channels.json']
@@ -65,7 +73,7 @@ try {
     if (!slot) throw new Error('Missing website slot: ' + item.id)
     const raw = { format: 1, slot, files, ...(item.allowOutline === undefined ? {} : { allowOutline: item.allowOutline }) }
     await validateDecorationBundle(raw)
-    const previous = await one('SELECT id, owner_id, meta FROM project WHERE slug = $1', [slug])
+    const previous = await one('SELECT id, owner_id, summary, meta FROM project WHERE slug = $1', [slug])
     if (previous && (previous.owner_id !== owner.id || previous.meta.creatorExample !== item.id)) throw new Error('The slug belongs to another project: ' + slug)
     if (!previous) {
       const created = await publishDecoration(owner.id, { title: item.title, slug, summary: summaries[item.id], authorship: true, publish: true, previewPlayerName: 'MakotoPD', bundle: raw }, true)
@@ -76,6 +84,7 @@ try {
     const parsed = await validateDecorationBundle({ ...raw, previewPlayer: await decorationPlayerSnapshot('MakotoPD') })
     const latest = await one('SELECT f.sha512 FROM version v JOIN version_file f ON f.version_id = v.id WHERE v.project_id = $1 AND f.is_primary ORDER BY v.created DESC LIMIT 1', [previous.id])
     if (latest?.sha512 === parsed.sha512) {
+      if (previous.summary !== summaries[item.id]) await usePool().query('UPDATE project SET summary = $2 WHERE id = $1', [previous.id, summaries[item.id]])
       if (JSON.stringify(previous.meta.collections ?? []) !== JSON.stringify(item.collections ?? [])) await usePool().query("UPDATE project SET meta = meta || jsonb_build_object('collections', $2::jsonb) WHERE id = $1", [previous.id, JSON.stringify(item.collections ?? [])])
       saved.push({ id: previous.id, slug, result: 'unchanged' }); continue
     }
@@ -95,8 +104,8 @@ try {
     } catch (error) { await client.query('ROLLBACK'); throw error }
     finally { client.release() }
   }
-  for (const collection of new Set(manifest.models.flatMap(item => item.collections ?? []))) {
-    const ids = manifest.models.filter(item => item.collections?.includes(collection)).map(item => saved.find(entry => entry.slug === item.id.replaceAll('_', '-'))).filter(entry => entry.result === 'created').map(entry => entry.id)
+  for (const collection of new Set(models.flatMap(item => item.collections ?? []))) {
+    const ids = models.filter(item => item.collections?.includes(collection)).map(item => saved.find(entry => entry.slug === item.id.replaceAll('_', '-'))).filter(entry => entry.result === 'created').map(entry => entry.id)
     if (!ids.length) continue
     await usePool().query(`UPDATE cosmetic_bundle SET items = items || ARRAY(SELECT id FROM unnest($2::text[]) AS id WHERE NOT id = ANY(items)), updated = $3 WHERE slug = $1 AND NOT items @> $2::text[]`, [collection, ids, Date.now()])
   }

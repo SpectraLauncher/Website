@@ -21,12 +21,13 @@ const saving = ref(false)
 const message = ref('')
 const failure = ref(false)
 const skinUrl = ref(DEFAULT_DECORATION_PLAYER.skin)
+const capeUrl = ref<string | null>()
 const skinModel = ref<'classic' | 'slim'>(DEFAULT_DECORATION_PLAYER.model)
 onMounted(async () => {
   if (!wardrobe.value?.mcUsername) return
   try {
-    const skin = await $fetch<{ skin: string | null, model: 'classic' | 'slim' }>('/api/mc-skin', { query: { q: wardrobe.value.mcUsername } })
-    if (skin.skin) { skinUrl.value = skin.skin; skinModel.value = skin.model }
+    const skin = await $fetch<{ skin: string | null, cape: string | null, model: 'classic' | 'slim' }>('/api/mc-skin', { query: { q: wardrobe.value.mcUsername } })
+    if (skin.skin) { skinUrl.value = skin.skin; skinModel.value = skin.model; capeUrl.value = skin.cape }
   } catch {}
 })
 const items = computed(() => catalog.value?.items || [])
@@ -101,7 +102,7 @@ async function reload() { await refresh(); discard(); failure.value = false }
     <template v-else>
       <div class="wardrobe-workspace">
         <div class="wardrobe-stage">
-          <ClientOnly><DecorationsPreview :cosmetics="worn" :skin-url="skinUrl" :model="skinModel" :spin="spin" :animation="animation" :distance="49" :presentation="presentation" fit /></ClientOnly>
+          <ClientOnly><DecorationsPreview :cosmetics="worn" :skin-url="skinUrl" :player-name="wardrobe?.mcUsername || DEFAULT_DECORATION_PLAYER.name" :cape-url="capeUrl" :model="skinModel" :spin="spin" :animation="animation" :distance="49" :presentation="presentation" fit /></ClientOnly>
           <div class="wardrobe-controls">
             <button type="button" :aria-pressed="spin" @click="spin = !spin"><UIcon name="i-pixelarticons-reload" /><span>Rotate</span></button>
             <button type="button" :aria-pressed="animation === 'walk'" @click="animation = animation === 'walk' ? 'none' : 'walk'"><UIcon name="i-pixelarticons-play" /><span>Walk</span></button>

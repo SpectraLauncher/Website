@@ -745,6 +745,115 @@
           "default": "#c9b57e"
         }
       ]
+    },
+    {
+      "allowOutline": false,
+      "id": "shoulder_blub",
+      "title": "Shoulder Blub",
+      "tags": [
+        "new"
+      ],
+      "category": "companion",
+      "websiteSlot": "companion",
+      "attachment": "body",
+      "cubes": 8,
+      "bones": 11,
+      "animationLength": 3.141593,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Tint",
+          "default": "#ffffff"
+        }
+      ]
+    },
+    {
+      "allowOutline": false,
+      "id": "head_blub",
+      "title": "Blub hat",
+      "tags": [
+        "new"
+      ],
+      "category": "head",
+      "websiteSlot": "head",
+      "attachment": "head",
+      "cubes": 8,
+      "bones": 11,
+      "animationLength": 3.141593,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Tint",
+          "default": "#ffffff"
+        }
+      ]
+    },
+    {
+      "allowOutline": false,
+      "id": "tiny_head_blub",
+      "title": "Tiny Blub hat",
+      "tags": [
+        "new"
+      ],
+      "category": "head",
+      "websiteSlot": "head",
+      "attachment": "head",
+      "cubes": 8,
+      "bones": 11,
+      "animationLength": 3.141593,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Tint",
+          "default": "#ffffff"
+        }
+      ]
+    },
+    {
+      "allowOutline": false,
+      "id": "walking_blub",
+      "title": "Walking Blub",
+      "tags": [
+        "new"
+      ],
+      "category": "pet",
+      "websiteSlot": "pet",
+      "attachment": "pet",
+      "cubes": 8,
+      "bones": 11,
+      "animationLength": 3.141593,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Tint",
+          "default": "#ffffff"
+        }
+      ]
+    },
+    {
+      "allowOutline": false,
+      "id": "fire_cloak_overlay",
+      "title": "Fire cloak overlay",
+      "tags": [
+        "new"
+      ],
+      "category": "cape",
+      "websiteSlot": "cape",
+      "attachment": "cape",
+      "cubes": 16,
+      "bones": 17,
+      "animationLength": 1,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Flames",
+          "default": "#ff601c"
+        },
+        {
+          "label": "Hot core",
+          "default": "#fff0a0"
+        }
+      ]
     }
   ]
 }

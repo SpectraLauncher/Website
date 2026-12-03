@@ -6,6 +6,8 @@ import { parseDecorationChannels, parseDecorationVariants } from '../../../share
 import { compileMolang, type MolangContext } from './molang'
 import type { SkinModel } from '../../utils/mc/skin'
 import { sphereParticleSpawn } from './particleSpawn'
+import { capeAttachment, torsoJoints } from '../../utils/mc/skinExtras'
+import { previewCapeTexture } from './cape'
 
 export interface CatalogRenderSource {
   slot: string
@@ -19,11 +21,11 @@ export interface CatalogRenderSource {
 }
 
 export function catalogPose(slot: string, alternate = false): Pose {
-  const pose = poseById(slot === 'particles' ? 'walking' : 'default')!
+  const pose = poseById(slot === 'particles' || slot === 'pet' ? 'walking' : 'default')!
   return {
     ...pose,
     parts: { ...pose.parts, ...(slot === 'companion' ? { head: [-5, -8, -4], rightArm: [-12, 0, -12], leftArm: [8, 0, 10] } : slot === 'head' ? { rightArm: [-8, 0, 8], leftArm: [6, 0, -8], rightLeg: [8, 0, 0], leftLeg: [-8, 0, 0] } : {}) },
-    camera: { ...pose.camera, yaw: slot === 'back' || slot === 'tail' ? (alternate ? 148 : 210) : (alternate ? -28 : 28), pitch: 10, zoom: 1 },
+    camera: { ...pose.camera, yaw: slot === 'back' || slot === 'tail' || slot === 'cape' ? (alternate ? 148 : 210) : (alternate ? -28 : 28), pitch: 10, zoom: 1 },
   }
 }
 
@@ -69,7 +71,7 @@ export function decorationRenderFaces(source: CatalogRenderSource, pose: Pose): 
     const matrix = transform(bone)
     if (isHidden(bone)) continue
     const part = attachment(bone)
-    const joints = part && part !== 'root' ? parts.find(item => item.id === part)?.joints : undefined
+    const joints = part === 'cape' ? capeAttachment(pose, 1, torsoJoints(pose)).joints : part && part !== 'root' ? parts.find(item => item.id === part)?.joints : undefined
     for (let offset = 0; offset < bone.positions.length; offset += 12) {
       const corners: PoseVec[] = [], uvs: Array<[number, number]> = []
       for (const index of [1, 0, 2, 3]) {
@@ -78,8 +80,12 @@ export function decorationRenderFaces(source: CatalogRenderSource, pose: Pose): 
         const uv = offset / 3 * 2 + index * 2
         uvs.push([bone.uvs[uv]! * texture.width, bone.uvs[uv + 1]! * texture.height])
       }
-      faces.push({ corners, uvs, texture, emissive, joints })
+      faces.push({ corners, uvs, texture, emissive, joints, unlit: source.files['geometry.json']['minecraft:geometry'][0].description.spectra_unlit === true })
     }
+  }
+  if (source.slot === 'pet' && faces.length) {
+    const floor = Math.min(...faces.flatMap(face => face.corners.map(point => point[1])))
+    for (const face of faces) for (const point of face.corners) point[1] -= floor
   }
   return faces
 }
@@ -128,7 +134,7 @@ function particleFaces(source: CatalogRenderSource, pose: Pose): RenderFace[] {
 
 export function renderCatalogDecoration(skin: Texture, source: CatalogRenderSource, size = 512, alternate = false): SkinRenderResult {
   const pose = catalogPose(source.slot, alternate)
-  return renderSkin({ skin, pose, crop: 'full', model: source.model ?? 'classic', size, light: 'studio', groundShadow: true, shadowLength: 0.18, margin: 0.84, faces: decorationRenderFaces(source, pose) })
+  return renderSkin({ skin, pose, crop: 'full', model: source.model ?? 'classic', size, light: 'studio', groundShadow: true, shadowLength: 0.18, margin: 0.84, cape: source.slot === 'cape' ? previewCapeTexture() : null, faces: decorationRenderFaces(source, pose) })
 }
 
 export function trimCatalogRender(result: SkinRenderResult): SkinRenderResult {

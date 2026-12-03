@@ -1,6 +1,6 @@
 import type { DecorationPlayer } from './decoration-player'
 
-export const DECORATION_SLOTS = ['head', 'back', 'arms', 'tail', 'companion', 'particles', 'aura'] as const
+export const DECORATION_SLOTS = ['head', 'back', 'arms', 'tail', 'companion', 'particles', 'aura', 'cape', 'pet'] as const
 export type DecorationSlot = typeof DECORATION_SLOTS[number]
 
 export interface Decoration {
@@ -34,6 +34,8 @@ export const DECORATION_CATEGORIES = [
   { id: 'companion', label: 'Companions', icon: 'i-pixelarticons-heart' },
   { id: 'particles', label: 'Particles', icon: 'i-pixelarticons-sparkles' },
   { id: 'aura', label: 'Auras', icon: 'i-pixelarticons-sparkles' },
+  { id: 'cape', label: 'Cape overlays', icon: 'i-pixelarticons-fire' },
+  { id: 'pet', label: 'Pets', icon: 'i-pixelarticons-heart' },
 ] as const
 
 /** Marks an administrator puts on a decoration, shown on its card and as a shelf of their own. */

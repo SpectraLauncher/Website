@@ -32,7 +32,7 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
     <NuxtLink :to="localePath('/decorations')" class="mb-6 inline-flex items-center gap-2 text-sm text-muted hover:text-primary"><UIcon name="i-pixelarticons-arrow-left" /> All decorations</NuxtLink>
     <div class="decoration-detail">
       <div class="detail-stage">
-        <ClientOnly><DecorationsPreview :cosmetics="cosmetics" :skin-url="previewPlayer.skin" :model="previewPlayer.model" :spin="spin" :distance="48" :presentation="presentation" fit /></ClientOnly>
+        <ClientOnly><DecorationsPreview :cosmetics="cosmetics" :skin-url="previewPlayer.skin" :player-name="previewPlayer.name" :cape-url="previewPlayer.cape" :model="previewPlayer.model" :spin="spin" :animation="item.slot === 'pet' ? 'walk' : 'none'" :distance="48" :presentation="presentation" fit /></ClientOnly>
         <div class="stage-controls"><button type="button" :aria-pressed="spin" @click="spin = !spin"><UIcon name="i-pixelarticons-reload" />Auto rotate</button><button type="button" @click="replay"><UIcon name="i-pixelarticons-play" />Replay</button></div>
       </div>
       <div class="detail-copy">

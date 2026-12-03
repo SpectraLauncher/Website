@@ -190,7 +190,8 @@ kanał koloru są częścią tekstury, niezależną od automatycznego obrysu.
 
 ## Przygotowane projekty — 2026-12-02
 
-Wszystkie 30 projektów mają teraz neutralne kanały. Zachowano poprawione rogi
+31 projektów ma neutralne kanały. Cztery Bluby zachowują oryginalną kolorową
+teksturę z paczki i biały domyślny tint. Zachowano poprawione rogi
 oraz enchantowaną rękę bez bransoletki. Barwione części są dziećmi istniejących
 kości animacji; ich nazwy i klatki pozostają bez zmian. `channels.json` nazywa
 każdy kanał i nadaje mu domyślną barwę. Wzorzec MakotoPD pozostaje kolorowy.
@@ -224,6 +225,12 @@ każdy kanał i nadaje mu domyślną barwę. Wzorzec MakotoPD pozostaje kolorowy
 | Candy cane staff | Candy stripes, Sugar, Bow |
 | Gingerbread friend | Cookie, Icing, Buttons |
 | Christmas wings | Needles, Baubles & bow, Snow, Branches & fittings |
+| Cztery wersje Bluba | Tint (domyślnie biały, oryginalna kolorowa tekstura) |
+| Fire cloak overlay | Flames, Hot core |
+
+Blub jest wyjątkiem zachowującym dokładną paletę dostarczonego texture packa.
+Jego kanał Tint mnoży źródłowe kolory; domyślne `#ffffff` zostawia je bez zmian.
+Oczy są częścią tekstury korpusu. Szczegóły są w `BLUB-I-OGNISTA-PELERYNA.md`.
 
 Nowe modele bryłowe mają malowany światłocień: drobne łuski, fałdy tkaniny,
 kępki futra, przełamania śniegu i zacieki wosku. Zagłębienia są ciemnoszare,

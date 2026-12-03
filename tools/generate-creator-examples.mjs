@@ -7,6 +7,7 @@ import { designDemon, designFairy, designBlossom } from './lib/reference-wings.m
 import { designButterflies, designDragon, designAngel } from './lib/collection-wings.mjs'
 import { flyingBook, runicCircle, serpentDragon } from './lib/fantasy-models.mjs'
 import { christmasModels } from './lib/christmas-models.mjs'
+import { blubAndCloakModels } from './lib/blub-models.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const output = resolve(root, 'creator-examples/blockbench')
@@ -64,8 +65,8 @@ class Model {
   cube(bone, name, origin, size, color, options = {}) { bone.cubes.push({ name, origin: vec(origin), size: vec(size), uv: faces(color), ...options }); return bone.cubes.at(-1) }
   glyph(bone, index, center, size = 1.8) { bone.cubes.push({ name: 'rune_' + (index + 1), origin: vec([center[0] - size / 2, center[1] - size / 2, center[2] - .015]), size: [size, size, .03], uv: { north: glyphUv(index % 16), south: glyphUv(index % 16) } }) }
   animate(bone, channel, points) { const track = this.tracks[bone.name] ??= {}; track[channel] = Object.fromEntries(points.map(([time, value]) => [String(round(time)), vec(value)])) }
-  animation() { return { format_version: '1.8.0', animations: { [`animation.spectra.${this.id}.idle`]: { loop: true, animation_length: this.length, bones: this.tracks } } } }
-  geometry() { return { format_version: '1.12.0', 'minecraft:geometry': [{ description: { identifier: `geometry.spectra.${this.id}`, texture_width: 128, texture_height: 128, visible_bounds_width: 6, visible_bounds_height: 5, visible_bounds_offset: [0, 1.25, 0] }, bones: this.bones }] } }
+  animation() { return { format_version: '1.8.0', animations: { ...this.clips, [`animation.spectra.${this.id}.idle`]: { loop: true, animation_length: this.length, bones: this.tracks } } } }
+  geometry() { return { format_version: '1.12.0', 'minecraft:geometry': [{ description: { identifier: `geometry.spectra.${this.id}`, texture_width: 128, texture_height: 128, visible_bounds_width: 6, visible_bounds_height: 5, visible_bounds_offset: [0, 1.25, 0], ...(this.renderUnlit ? { spectra_unlit: true } : {}) }, bones: this.bones }] } }
 }
 
 function minerHelmet() {
@@ -322,6 +323,10 @@ function reference(width) {
 }
 function project(m, width = 3) {
   const all = [...m.bones, reference(width)], byName = new Map(), elements = []
+  if (m.slot === 'cape') {
+    const ref = all.at(-1), uv = { uv: [84, 36], uv_size: [4, 8] }
+    ref.cubes.push({ name: 'ref_preview_cape', origin: [-5, 8, 2], size: [10, 16, 1], uv: Object.fromEntries(sides.map(side => [side, uv])) })
+  }
   const mirror = ([x, y, z]) => [-x, y, z], rotation = ([x, y, z]) => [-x, -y, z]
   for (const bone of all) {
     const isRef = bone.name.startsWith('ref_'), group = { name: bone.name, uuid: uuid(m.id + width + bone.name), origin: mirror(bone.pivot), rotation: rotation(bone.rotation || [0, 0, 0]), export: !isRef, visibility: true, isOpen: !isRef, children: [] }
@@ -359,16 +364,18 @@ function emitter(id, intense) {
 }
 async function writeJson(path, data) { await writeFile(path, JSON.stringify(data, null, 2) + '\n') }
 const wingApi = { Model, paintedTexture, paintPair, plane, flat, outward, wave }
-const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true), clockworkWings(), squareHalo(), lanternFamiliar(), demonWings(), fairyWings(), blossomWings(), ...designButterflies(wingApi), designDragon(wingApi), designAngel(wingApi), flyingBook(wingApi), runicCircle(wingApi), serpentDragon(wingApi), ...christmasModels(wingApi)]
+const models = [minerHelmet(), devilHorns(), katana(), wings(), bracelet(), enchantedArm(), enchant('enchant_pull'), enchant('arcane_convergence', true), clockworkWings(), squareHalo(), lanternFamiliar(), demonWings(), fairyWings(), blossomWings(), ...designButterflies(wingApi), designDragon(wingApi), designAngel(wingApi), flyingBook(wingApi), runicCircle(wingApi), serpentDragon(wingApi), ...christmasModels(wingApi), ...blubAndCloakModels(wingApi)]
 async function applySavedGeometry(model, classic = false) {
   try {
     const saved = JSON.parse(await readFile(resolve(root, 'creator-examples/source-overrides', model.id, classic ? 'classic.geometry.json' : 'geometry.json'), 'utf8'))
     model.bones = saved['minecraft:geometry'][0].bones.map(bone => ({ ...bone, cubes: bone.cubes || [] }))
+    model.renderUnlit = saved['minecraft:geometry'][0].description.spectra_unlit === true
   } catch (error) { if (error.code !== 'ENOENT') throw error }
   if (!classic) try {
     const saved = JSON.parse(await readFile(resolve(root, 'creator-examples/source-overrides', model.id, 'animations.json'), 'utf8'))
     const clip = Object.values(saved.animations)[0]
     model.tracks = clip.bones; model.length = clip.animation_length
+    model.clips = saved.animations
   } catch (error) { if (error.code !== 'ENOENT') throw error }
   if (!classic) try {
     const directory = resolve(root, 'creator-examples/source-overrides', model.id)

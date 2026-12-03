@@ -185,8 +185,8 @@ describe('editable creator examples', () => {
     expect(arm.reduce((n: number, bone: any) => n + (bone.cubes?.length || 0), 0)).toBe(12)
   })
   it('includes at least two distinct examples for every attachment category and a companion', () => {
-    expect(manifest.models).toHaveLength(30)
-    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(30)
+    expect(manifest.models).toHaveLength(35)
+    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(35)
     for (const category of ['head', 'back', 'arms', 'particles']) expect(manifest.models.filter((model: any) => model.category === category).length).toBeGreaterThanOrEqual(2)
     expect(manifest.models.filter((model: any) => model.category === 'companion').length).toBeGreaterThanOrEqual(6)
   })
@@ -213,12 +213,17 @@ describe('editable creator examples', () => {
     }
     const project = json(directory + '/' + item.id + '.bbmodel')
     const groups: any[] = []
-    const visit = (nodes: any[]) => nodes.forEach(node => { if (typeof node !== 'string') { groups.push(node); visit(node.children) } })
+    const visit = (nodes: any[]) => nodes.forEach(node => {
+      if (typeof node === 'string') return
+      const group = node.uuid ? project.groups?.find((value: any) => value.uuid === node.uuid) ?? node : node
+      groups.push(group)
+      visit(node.children ?? [])
+    })
     visit(project.outliner)
     expect(project.meta.model_format).toBe('bedrock')
     expect(project.textures[0].source.startsWith('data:image/png;base64,')).toBe(true)
     expect(project.elements.filter((element: any) => element.export !== false)).toHaveLength(item.cubes)
-    expect(project.elements.filter((element: any) => element.export === false)).toHaveLength(6)
+    expect(project.elements.filter((element: any) => element.export === false)).toHaveLength(item.category === 'cape' ? 7 : 6)
     expect(groups.find(group => group.name.startsWith('ref_')).export).toBe(false)
     for (const a of project.animations) for (const id of Object.keys(a.animators)) expect(groups.some(group => group.uuid === id)).toBe(true)
     for (const clip of project.animations) for (const animator of Object.values(clip.animators) as any[]) for (const frame of animator.keyframes) for (const point of frame.data_points) expect([point.x, point.y, point.z].every(value => Number.isFinite(Number(value)))).toBe(true)
@@ -236,7 +241,9 @@ describe('editable creator examples', () => {
       const channel = ownership.map[pixel]!, at = pixel * 4, data = textures[name].data
       if (channel < 0 || !data[at + 3]) continue
       seen.add(channel)
-      expect(data[at]).toBe(data[at + 1]); expect(data[at]).toBe(data[at + 2])
+      if (!item.id.endsWith('_blub')) {
+        expect(data[at]).toBe(data[at + 1]); expect(data[at]).toBe(data[at + 2])
+      }
     }
     expect(seen.size).toBe(files['channels.json'].length)
     const red = new Uint8ClampedArray(textures['texture.png'].data), blue = new Uint8ClampedArray(red)
@@ -263,19 +270,20 @@ describe('editable creator examples', () => {
     }
     if (process.env.SPECTRA_EXAMPLE_PREVIEWS) {
       writeFileSync(directory + '/preview.png', await png(preview))
-      if (item.category === 'arms' || item.category === 'particles' || item.collections?.length || item.category === 'back' && item.allowOutline === false) {
+      if (item.category === 'arms' || item.category === 'particles' || item.collections?.length || item.tags?.includes('new') || item.category === 'back' && item.allowOutline === false) {
         const frames: Buffer[] = []
+        const shown = item.category === 'pet' ? parseAnimation(files['animations.json'], 'walk')! : animation
         for (let frame = 0; frame < 24; frame++) {
-          const time = frame / 24 * item.animationLength
-          const snapshot = Object.fromEntries([...animation.bones.keys()].map(name => {
-            const value = poseBone(animation, name, time)!
+          const time = frame / 24 * shown.length
+          const snapshot = Object.fromEntries([...shown.bones.keys()].map(name => {
+            const value = poseBone(shown, name, time)!
             return [name, { position: value.position, rotation: value.rotation.map(r => r * 180 / Math.PI), scale: value.scale }]
           }))
           const still = { ...source, slot: item.category === 'particles' ? 'effect-model' : item.category, files: { ...files, 'animations.json': { animations: { idle: { loop: true, animation_length: 1, bones: snapshot } } } } }
           const result = renderCatalogDecoration(skin, still, 320)
           frames.push(Buffer.from(result.data))
         }
-        writeFileSync(directory + '/animation.gif', await sharp(Buffer.concat(frames), { raw: { width: 320, height: 320 * 24, channels: 4, pageHeight: 320 } }).gif({ loop: 0, delay: Math.round(item.animationLength / 24 * 1000) }).toBuffer())
+        writeFileSync(directory + '/animation.gif', await sharp(Buffer.concat(frames), { raw: { width: 320, height: 320 * 24, channels: 4, pageHeight: 320 } }).gif({ loop: 0, delay: Math.round(shown.length / 24 * 1000) }).toBuffer())
       }
     }
   })
