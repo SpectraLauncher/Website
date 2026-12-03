@@ -255,6 +255,21 @@ physics-name conventions, with a small independent lamp sway. The Christmas
 bundle includes it with Limited time and Seasonal tags; selecting either cape
 overlay replaces the other.
 
+Native capes occupy `cloak` (**Capes**), independently of `cape` overlays. Their
+immutable bundle contains `cape.json` (1–8 named PNG presets and a custom-image
+flag) and a default `texture.png`. Spectra cape retains the supplied HD artwork;
+Custom cape has seven source designs plus client-side 10:16 cropping. The native
+cape joint supplies movement, with no duplicate cosmetic mesh. Presets are served
+from the existing gated immutable-file route, and the catalog renderer draws the
+same cape texture on MakotoPD.
+
+Personal cropped images are uploaded only when saving the outfit, to R2 under
+`users/<encoded-user-id>/capes/<sha512>.png`. The original photo remains in the
+browser. The database holds only ownership, object key, dimensions and the hash;
+the wardrobe keeps the hash reference. Both account-deletion paths remove cape
+objects, with the shared stored-image registry, retrying orphan cleanup and an
+hourly cape-only sweep covering transient storage failures. See `creator-examples/capes`.
+
 New uploads belong to the website in this release. Distributing newly uploaded
 bundles to the Minecraft mod, and synchronizing which items are worn between the
 website and the launcher, still need a separate integration. Paid decorations and

@@ -1,6 +1,7 @@
 import type { DecorationPlayer } from './decoration-player'
+import type { CapeDesign } from './cape-design'
 
-export const DECORATION_SLOTS = ['head', 'back', 'arms', 'tail', 'companion', 'particles', 'aura', 'cape', 'pet'] as const
+export const DECORATION_SLOTS = ['head', 'back', 'arms', 'tail', 'companion', 'particles', 'aura', 'cloak', 'cape', 'pet'] as const
 export type DecorationSlot = typeof DECORATION_SLOTS[number]
 
 export interface Decoration {
@@ -19,6 +20,7 @@ export interface Decoration {
   /** Color channels of an uploaded model, from its channels.json. */
   channels?: { label: string, default: string }[]
   allowOutline?: boolean
+  cape?: CapeDesign
   variants?: { id: string, label: string, hide?: string[] }[]
   version?: string
   status?: string
@@ -35,6 +37,7 @@ export const DECORATION_CATEGORIES = [
   { id: 'particles', label: 'Particles', icon: 'i-pixelarticons-sparkles' },
   { id: 'aura', label: 'Auras', icon: 'i-pixelarticons-sparkles' },
   { id: 'cape', label: 'Cape overlays', icon: 'i-pixelarticons-fire' },
+  { id: 'cloak', label: 'Capes', icon: 'i-pixelarticons-image' },
   { id: 'pet', label: 'Pets', icon: 'i-pixelarticons-heart' },
 ] as const
 

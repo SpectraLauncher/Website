@@ -1,0 +1,22 @@
+[
+  {
+    "id": "spectra_cape",
+    "title": "Spectra cape",
+    "summary": "The Spectra emblem on a dark patterned cape.",
+    "slot": "cloak",
+    "files": [
+      "cape.json",
+      "texture.png"
+    ]
+  },
+  {
+    "id": "custom_cape",
+    "title": "Custom cape",
+    "summary": "Choose a cape design or crop your own HD image to make it yours.",
+    "slot": "cloak",
+    "files": [
+      "cape.json",
+      "texture.png"
+    ]
+  }
+]

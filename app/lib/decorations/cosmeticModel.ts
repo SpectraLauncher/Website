@@ -17,9 +17,9 @@ export const COSMETICS = [
 ] as const
 
 export type CosmeticId = typeof COSMETICS[number]['id']
-export type CosmeticSelection = CosmeticId | { id: string, slot: string, builtinId?: string, assetUrl?: string, assetFiles?: string[], channels?: { label: string, default: string }[], allowOutline?: boolean, variants?: { id: string, label: string, hide?: string[] }[], settings?: DecorationSettings }
+export type CosmeticSelection = CosmeticId | { id: string, slot: string, builtinId?: string, assetUrl?: string, assetFiles?: string[], channels?: { label: string, default: string }[], allowOutline?: boolean, variants?: { id: string, label: string, hide?: string[] }[], cape?: import('../../../shared/utils/cape-design').CapeDesign, settings?: DecorationSettings }
 export type CosmeticSlot = DecorationSlot
-export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'back', 'arms', 'tail', 'companion', 'aura', 'cape', 'pet']
+export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'back', 'arms', 'tail', 'companion', 'aura', 'cloak', 'cape', 'pet']
 
 /** The skin of a skinview3d player: a part per limb, y up. */
 export type SkinParts = Object3D & Record<'head' | 'body' | 'cape' | 'rightArm' | 'leftArm' | 'rightLeg' | 'leftLeg', Object3D>
@@ -148,6 +148,7 @@ async function recolor(texture: Texture | null, emissive: Texture | null, base: 
 
 /** Puts a cosmetic on a skinview3d player, hung on the parts the game hangs it on. */
 export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts, outline = false): Promise<WornCosmetic> {
+  if (typeof selection !== 'string' && selection.slot === 'cloak') return { update() {}, play() { return false }, remove() {} }
   const three = await import('three')
   const { bones, hulls, idle, clips, texture, emissive, particles } = await load(selection)
   const item = typeof selection === 'string' ? COSMETICS.find(entry => entry.id === selection)! : selection

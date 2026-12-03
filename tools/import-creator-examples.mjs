@@ -25,7 +25,11 @@ const { publishDecoration } = await jiti.import(resolve(root, 'server/utils/deco
 const { validateDecorationBundle } = await jiti.import(resolve(root, 'server/utils/decoration-bundle.ts'))
 const { decorationPlayerSnapshot } = await jiti.import(resolve(root, 'server/utils/decoration-player.ts'))
 const { newId } = await jiti.import(resolve(root, 'server/utils/ids.ts'))
+const { ensureDecorationsSchema } = await jiti.import(resolve(root, 'server/utils/schema-decorations.ts'))
+const { capeMetadata } = await jiti.import(resolve(root, 'server/utils/decoration-capes.ts'))
 const manifest = JSON.parse(await readFile(resolve(root, 'creator-examples/blockbench/manifest.json'), 'utf8'))
+const capes = JSON.parse(await readFile(resolve(root, 'creator-examples/capes/manifest.json'), 'utf8'))
+manifest.models.push(...capes.map(item => ({ ...item, category: 'cloak', websiteSlot: 'cloak', allowOutline: false, tags: ['new'] })))
 const requested = process.argv.slice(3)
 if (requested.some(id => !manifest.models.some(item => item.id === id))) throw new Error('Unknown creator example: ' + requested.filter(id => !manifest.models.some(item => item.id === id)).join(', '))
 const models = requested.length ? manifest.models.filter(item => requested.includes(item.id)) : manifest.models
@@ -62,13 +66,15 @@ const summaries = {
 }
 const saved = []
 try {
+  await ensureDecorationsSchema()
   const owner = await one('SELECT id, role, banned FROM "user" WHERE username = $1', [ownerName])
   if (!owner || !['owner', 'admin'].includes(owner.role) || owner.banned) throw new Error('Choose an active administrator in the local preview database')
   for (const item of models) {
-    const slug = item.id.replaceAll('_', '-'), directory = resolve(root, 'creator-examples/blockbench', item.id, item.category === 'particles' ? 'particle' : 'export')
+    const slug = item.id.replaceAll('_', '-'), directory = item.category === 'cloak' ? resolve(root, 'creator-examples/capes', item.id) : resolve(root, 'creator-examples/blockbench', item.id, item.category === 'particles' ? 'particle' : 'export')
+    const summary = summaries[item.id] ?? item.summary
     const files = {}
-    const names = item.category === 'particles' ? ['particle.json', 'particle.png'] : ['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'channels.json']
-    if (item.category !== 'particles') try { await readFile(resolve(directory, 'variants.json')); names.push('variants.json') } catch (error) { if (error.code !== 'ENOENT') throw error }
+    const names = item.category === 'cloak' ? ['cape.json', 'texture.png'] : item.category === 'particles' ? ['particle.json', 'particle.png'] : ['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'channels.json']
+    if (!['particles', 'cloak'].includes(item.category)) try { await readFile(resolve(directory, 'variants.json')); names.push('variants.json') } catch (error) { if (error.code !== 'ENOENT') throw error }
     for (const name of names) { const bytes = await readFile(resolve(directory, name)); files[name] = name.endsWith('.png') ? bytes.toString('base64') : JSON.parse(bytes.toString()) }
     const slot = item.websiteSlot
     if (!slot) throw new Error('Missing website slot: ' + item.id)
@@ -77,7 +83,7 @@ try {
     const previous = await one('SELECT id, owner_id, summary, meta FROM project WHERE slug = $1', [slug])
     if (previous && (previous.owner_id !== owner.id || previous.meta.creatorExample !== item.id)) throw new Error('The slug belongs to another project: ' + slug)
     if (!previous) {
-      const created = await publishDecoration(owner.id, { title: item.title, slug, summary: summaries[item.id], authorship: true, publish: true, previewPlayerName: 'MakotoPD', bundle: raw }, true)
+      const created = await publishDecoration(owner.id, { title: item.title, slug, summary, authorship: true, publish: true, previewPlayerName: 'MakotoPD', bundle: raw }, true)
       await usePool().query("UPDATE project SET meta = meta || jsonb_build_object('creatorExample', $2::text, 'collections', $3::jsonb, 'tags', $4::jsonb) WHERE id = $1", [created.id, item.id, JSON.stringify(item.collections ?? []), JSON.stringify(item.tags ?? (item.collections?.includes('christmas') ? ['seasonal'] : []))])
       saved.push({ id: created.id, slug, result: 'created' })
       continue
@@ -85,7 +91,7 @@ try {
     const parsed = await validateDecorationBundle({ ...raw, previewPlayer: await decorationPlayerSnapshot('MakotoPD') })
     const latest = await one('SELECT f.sha512 FROM version v JOIN version_file f ON f.version_id = v.id WHERE v.project_id = $1 AND f.is_primary ORDER BY v.created DESC LIMIT 1', [previous.id])
     if (latest?.sha512 === parsed.sha512) {
-      if (previous.summary !== summaries[item.id]) await usePool().query('UPDATE project SET summary = $2 WHERE id = $1', [previous.id, summaries[item.id]])
+      if (previous.summary !== summary) await usePool().query('UPDATE project SET summary = $2 WHERE id = $1', [previous.id, summary])
       if (JSON.stringify(previous.meta.collections ?? []) !== JSON.stringify(item.collections ?? [])) await usePool().query("UPDATE project SET meta = meta || jsonb_build_object('collections', $2::jsonb) WHERE id = $1", [previous.id, JSON.stringify(item.collections ?? [])])
       saved.push({ id: previous.id, slug, result: 'unchanged' }); continue
     }
@@ -98,8 +104,8 @@ try {
       await client.query("INSERT INTO version (id, project_id, number, name, channel, meta, created) VALUES ($1,$2,$3,$3,'release',$4,$5)", [version, previous.id, number, JSON.stringify({ format: 'spectra-cosmetic', slot }), now])
       await client.query('INSERT INTO cosmetic_blob (sha512, content, created) VALUES ($1,$2,$3) ON CONFLICT (sha512) DO NOTHING', [parsed.sha512, parsed.content, now])
       await client.query('INSERT INTO version_file (id, version_id, filename, size, sha1, sha512, is_primary, object_key, created) VALUES ($1,$2,$3,$4,$5,$6,TRUE,$7,$8)', [newId(), version, `${slug}-${number}.spectra-cosmetic`, parsed.content.length, parsed.sha1, parsed.sha512, 'cosmetics:' + parsed.sha512, now])
-      const meta = { ...previous.meta, collections: item.collections ?? [], variants: files['variants.json'] ?? [], allowOutline: parsed.bundle.allowOutline ?? true, slot, assetFiles: names, ...(files['channels.json'] ? { channels: files['channels.json'] } : {}) }
-      await client.query("UPDATE project SET title = $2, summary = $3, meta = $4, categories = $5, status = 'published', updated = $6 WHERE id = $1", [previous.id, item.title, summaries[item.id], JSON.stringify(meta), [slot], now])
+      const meta = { ...previous.meta, collections: item.collections ?? [], variants: files['variants.json'] ?? [], allowOutline: parsed.bundle.allowOutline ?? true, slot, assetFiles: names, ...(files['channels.json'] ? { channels: files['channels.json'] } : {}), ...(item.category === 'cloak' ? { cape: capeMetadata(parsed.bundle.files) } : {}) }
+      await client.query("UPDATE project SET title = $2, summary = $3, meta = $4, categories = $5, status = 'published', updated = $6 WHERE id = $1", [previous.id, item.title, summary, JSON.stringify(meta), [slot], now])
       await client.query('COMMIT')
       saved.push({ id: previous.id, slug, result: 'updated' })
     } catch (error) { await client.query('ROLLBACK'); throw error }

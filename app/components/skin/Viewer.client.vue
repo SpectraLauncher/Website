@@ -329,7 +329,7 @@ function buildCape() {
   capeTexture = undefined
 
   const pivot = new THREE.Group()
-  const needsPreviewCape = props.cosmetics.some(item => typeof item !== 'string' && item.slot === 'cape')
+  const needsPreviewCape = props.cosmetics.some(item => typeof item !== 'string' && ['cape', 'cloak'].includes(item.slot))
   if (props.cape || needsPreviewCape) {
     let canvas = props.cape
     if (!canvas) {

@@ -135,19 +135,21 @@ export async function sweepOrphans(limit = 200): Promise<number> {
   if (!r2) return 0
 
   const rows = await orphanedImages(limit)
-  let removed = 0
+  let removed = 0, failed = 0
 
   for (const row of rows) {
     try {
-      await r2Delete(r2, row.object_key)
+      if (!await r2Delete(r2, row.object_key)) { failed++; continue }
       await forgetImage(row.object_key)
       removed++
     }
     catch (e) {
+      failed++
       console.error('[images] sweep', row.object_key, e)
     }
   }
 
+  if (failed) throw new Error(`Could not remove ${failed} stored image(s); cleanup will retry`)
   return removed
 }
 

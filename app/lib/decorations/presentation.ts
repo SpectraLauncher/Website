@@ -35,6 +35,7 @@ export const REACTION_RELEASE = 0.35
  */
 const PRESENTATIONS: Record<string, (side: 1 | -1) => Presentation> = {
   cape: () => ({ azimuth: 160, elevation: 8, zoom: 1, reaction: { duration: 2.8, rise: .6, fall: .8, pose: { head: [4, 55, 0], torso: [0, 10, 0] } } }),
+  cloak: () => ({ azimuth: 160, elevation: 8, zoom: 1, reaction: { duration: 2.8, rise: .6, fall: .8, pose: { head: [4, 55, 0], torso: [0, 10, 0] } } }),
   pet: () => ({ azimuth: -22, elevation: 5, zoom: 1.1, reaction: { duration: 2.4, rise: .6, fall: .8, pose: { head: [18, -24, 0] } } }),
   aura: () => ({ azimuth: 20, elevation: 8, zoom: 1.12, reaction: { duration: 2.2, rise: .55, fall: .75, pose: { head: [-8, 0, 0], rightArm: [0, 0, -22], leftArm: [0, 0, 22] } } }),
   arms: () => ({ azimuth: -30, elevation: 8, zoom: 1, reaction: { duration: 2.4, rise: .6, fall: .8, pose: { head: [18, -22, 0], rightArm: [-36, 0, -18] } } }),

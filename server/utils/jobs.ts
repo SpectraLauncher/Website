@@ -5,6 +5,7 @@ import { deliverIssue } from './newsletter'
 import { deliverNotificationMail } from './notification-copy'
 import { registerJob } from './queue'
 import { scanFile } from './scan-queue'
+import { cleanupDeletedCapes } from './decoration-capes'
 
 // To add a kind: one entry here, one in JobKind, and enqueue it with a payload
 // that survives JSON.
@@ -44,4 +45,5 @@ export function registerJobHandlers() {
     if (removed) console.info(`[images] removed ${removed} orphaned object(s)`)
     await pruneViewSeen()
   })
+  registerJob('cape-cleanup', async () => { await cleanupDeletedCapes() })
 }

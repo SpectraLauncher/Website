@@ -6,7 +6,7 @@ import { DEFAULT_DECORATION_PLAYER } from '../../shared/utils/decoration-player'
 import { normaliseTexture } from './skinTexture'
 
 async function decodeTexture(bytes: Buffer): Promise<Texture> {
-  const { data, info } = await sharp(bytes, { limitInputPixels: 512 * 512 }).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  const { data, info } = await sharp(bytes, { limitInputPixels: 2048 * 2048 }).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   return { data: new Uint8ClampedArray(data), width: info.width, height: info.height }
 }
 

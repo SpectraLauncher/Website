@@ -1,5 +1,6 @@
 import { registerJobHandlers } from '../utils/jobs'
 import { pruneJobs, recoverStaleJobs, runJobs } from '../utils/queue'
+import { queueCapeCleanup } from '../utils/decoration-capes'
 
 // Polling, not a cron service. The interval is short enough that a queued mail
 // goes out while the person is still looking at the page, and the work itself
@@ -30,7 +31,7 @@ export default defineNitroPlugin(() => {
         const recovered = await recoverStaleJobs()
         if (recovered) console.warn(`[queue] returned ${recovered} stale job(s) to the queue`)
       }
-      if (ticks % PRUNE_EVERY === 0) await pruneJobs()
+      if (ticks % PRUNE_EVERY === 0) { await pruneJobs(); await queueCapeCleanup() }
 
       await runJobs()
     }

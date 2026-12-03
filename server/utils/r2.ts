@@ -28,11 +28,11 @@ export function r2ObjectUrl(cfg: R2Config, key: string) {
   return `https://${cfg.accountId}.r2.cloudflarestorage.com/${cfg.bucket}/${key}`
 }
 
-export async function r2Put(cfg: R2Config, key: string, body: BodyInit, contentType: string) {
+export async function r2Put(cfg: R2Config, key: string, body: BodyInit, contentType: string, cacheControl = 'public, max-age=31536000, immutable') {
   const res = await cfg.client.fetch(r2ObjectUrl(cfg, key), {
     method: 'PUT',
     body,
-    headers: { 'content-type': contentType, 'cache-control': 'public, max-age=31536000, immutable' },
+    headers: { 'content-type': contentType, 'cache-control': cacheControl },
   })
   if (!res.ok) throw new Error(`R2 rejected the upload (${res.status}): ${await res.text()}`)
 }

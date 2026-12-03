@@ -21,6 +21,7 @@ const saving = ref(false)
 const message = ref('')
 const failure = ref(false)
 const skinUrl = ref(DEFAULT_DECORATION_PLAYER.skin)
+const capeDrafts = useCapeDrafts()
 const capeUrl = ref<string | null>()
 const skinModel = ref<'classic' | 'slim'>(DEFAULT_DECORATION_PLAYER.model)
 onMounted(async () => {
@@ -81,6 +82,7 @@ function discard() {
 async function save() {
   saving.value = true; message.value = ''; failure.value = false
   try {
+    await capeDrafts.persist(worn.value)
     const result = await $fetch('/api/catalog/decorations/wardrobe', {
       method: 'PUT',
       body: { wear: wear.value, revision: wardrobe.value?.revision || 0, settings: Object.fromEntries(wear.value.filter(id => Object.keys(settings.value[id] || {}).length).map(id => [id, settings.value[id]])) },

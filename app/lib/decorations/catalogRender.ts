@@ -25,11 +25,12 @@ export function catalogPose(slot: string, alternate = false): Pose {
   return {
     ...pose,
     parts: { ...pose.parts, ...(slot === 'companion' ? { head: [-5, -8, -4], rightArm: [-12, 0, -12], leftArm: [8, 0, 10] } : slot === 'head' ? { rightArm: [-8, 0, 8], leftArm: [6, 0, -8], rightLeg: [8, 0, 0], leftLeg: [-8, 0, 0] } : {}) },
-    camera: { ...pose.camera, yaw: slot === 'back' || slot === 'tail' || slot === 'cape' ? (alternate ? 148 : 210) : (alternate ? -28 : 28), pitch: 10, zoom: 1 },
+    camera: { ...pose.camera, yaw: slot === 'back' || slot === 'tail' || slot === 'cape' || slot === 'cloak' ? (alternate ? 148 : 210) : (alternate ? -28 : 28), pitch: 10, zoom: 1 },
   }
 }
 
 export function decorationRenderFaces(source: CatalogRenderSource, pose: Pose): RenderFace[] {
+  if (source.slot === 'cloak') return []
   if (source.slot === 'particles') return particleFaces(source, pose)
   const bones = parseGeometry(source.files['geometry.json'])
   const styles = source.files['variants.json'] ? parseDecorationVariants(source.files['variants.json']) : []
@@ -134,7 +135,7 @@ function particleFaces(source: CatalogRenderSource, pose: Pose): RenderFace[] {
 
 export function renderCatalogDecoration(skin: Texture, source: CatalogRenderSource, size = 512, alternate = false): SkinRenderResult {
   const pose = catalogPose(source.slot, alternate)
-  return renderSkin({ skin, pose, crop: 'full', model: source.model ?? 'classic', size, light: 'studio', groundShadow: true, shadowLength: 0.18, margin: 0.84, cape: source.slot === 'cape' ? previewCapeTexture() : null, faces: decorationRenderFaces(source, pose) })
+  return renderSkin({ skin, pose, crop: 'full', model: source.model ?? 'classic', size, light: 'studio', groundShadow: true, shadowLength: 0.18, margin: 0.84, cape: source.slot === 'cloak' ? source.textures['texture.png'] : source.slot === 'cape' ? previewCapeTexture() : null, faces: decorationRenderFaces(source, pose) })
 }
 
 export function trimCatalogRender(result: SkinRenderResult): SkinRenderResult {

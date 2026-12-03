@@ -1,4 +1,5 @@
 import type { Decoration } from './decorations'
+import { CAPE_UPLOAD_HASH } from './cape-design'
 
 /**
  * `base` recolors texture pixels outside the emissive mask, `glow` recolors the
@@ -53,6 +54,7 @@ export interface DecorationCapabilities {
 }
 
 export interface DecorationSettings {
+  cape?: string
   height?: number
   colors?: Record<string, string>
   variant?: string
@@ -97,9 +99,10 @@ const BUILTIN_CAPABILITIES: Record<string, DecorationCapabilities> = {
 const MODEL_CAPABILITIES: DecorationCapabilities = { colors: [OUTLINE], variants: [], outline: true, sides: [] }
 const FIXED: DecorationCapabilities = { colors: [], variants: [], outline: false, sides: [] }
 
-type Identified = Pick<Decoration, 'id' | 'builtinId' | 'channels' | 'allowOutline' | 'variants'> & { slot: string }
+type Identified = Pick<Decoration, 'id' | 'builtinId' | 'channels' | 'allowOutline' | 'variants' | 'cape'> & { slot: string }
 
 export function decorationCapabilities(item: Identified): DecorationCapabilities {
+  if (item.slot === 'cloak') return FIXED
   const builtin = BUILTIN_CAPABILITIES[item.builtinId || item.id]
   if (builtin) return { ...builtin, height: item.slot !== 'particles' }
   if (item.slot === 'particles') return FIXED
@@ -111,6 +114,7 @@ export function decorationCapabilities(item: Identified): DecorationCapabilities
 }
 
 export function isConfigurable(item: Identified) {
+  if (item.slot === 'cloak') return Boolean(item.cape?.custom || (item.cape?.presets.length ?? 0) > 1)
   const caps = decorationCapabilities(item)
   return caps.colors.length > 0 || caps.variants.length > 1 || caps.outline || caps.sides.length > 1 || caps.height === true
 }
@@ -124,7 +128,13 @@ export function validateDecorationSettings(item: Identified, raw: unknown): Deco
   const caps = decorationCapabilities(item)
   const input = raw as Record<string, unknown>
   const result: DecorationSettings = {}
-  for (const key of Object.keys(input)) if (!['colors', 'variant', 'outline', 'side', 'height'].includes(key)) throw new Error(`Unknown option: ${key}`)
+  for (const key of Object.keys(input)) if (!['colors', 'variant', 'outline', 'side', 'height', 'cape'].includes(key)) throw new Error(`Unknown option: ${key}`)
+  if (input.cape !== undefined) {
+    if (item.slot !== 'cloak' || !item.cape || typeof input.cape !== 'string') throw new Error('This decoration has no cape design option')
+    const index = item.cape.presets.findIndex(preset => preset.id === input.cape)
+    if (index < 0 && !(item.cape.custom && CAPE_UPLOAD_HASH.test(input.cape))) throw new Error('Choose an available cape design')
+    if (index !== 0) result.cape = input.cape
+  }
   if (input.height !== undefined) {
     const height = input.height
     if (!caps.height || typeof height !== 'number' || !Number.isFinite(height) || height < DECORATION_HEIGHT.min || height > DECORATION_HEIGHT.max || !Number.isInteger(height / DECORATION_HEIGHT.step)) throw new Error('Choose a height from -4 to 4 pixels, in quarter-pixel steps')

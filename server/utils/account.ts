@@ -3,10 +3,12 @@ import { leaveAllChats } from './chat'
 import { exec, q } from './db'
 import { r2Delete, useR2 } from './r2'
 import { deleteLauncherCloudObjects } from './launcher-cloud-sync'
+import { deleteCapeUploadObjects, queueCapeCleanup } from './decoration-capes'
 
 const AVATAR_EXTENSIONS = ['webp', 'png', 'jpg']
 
 export async function deleteAccount(id: string): Promise<void> {
+  await deleteCapeUploadObjects(id)
   await deleteLauncherCloudObjects(id)
   await leaveAllChats(id)
   const r2 = useR2()
@@ -26,4 +28,5 @@ export async function deleteAccount(id: string): Promise<void> {
 
   await exec('DELETE FROM shares WHERE owner_id = $1', [id])
   await exec('DELETE FROM "user" WHERE id = $1', [id])
+  queueCapeCleanup()
 }

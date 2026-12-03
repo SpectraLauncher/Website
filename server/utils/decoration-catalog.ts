@@ -9,6 +9,7 @@ import { parseDecorationChannels, parseDecorationVariants } from '../../shared/u
 import { requireDecorationsRead } from './decorations-gate'
 import { DEFAULT_DECORATION_PLAYER } from '../../shared/utils/decoration-player'
 import { decorationPlayerSnapshot } from './decoration-player'
+import { capeMetadata } from './decoration-capes'
 
 export async function decorationCreator(user: { id: string, role?: string | null } | null) {
   return Boolean(user && (isAdmin(user) || await one('SELECT user_id FROM cosmetic_creator WHERE user_id = $1', [user.id])))
@@ -45,6 +46,7 @@ export async function listDecorations(ownerId?: string): Promise<Decoration[]> {
     assetFiles: Array.isArray(row.meta.assetFiles) ? row.meta.assetFiles : [],
     ...(Array.isArray(row.meta.channels) ? { channels: row.meta.channels } : {}),
     ...(Array.isArray(row.meta.variants) ? { variants: row.meta.variants } : {}),
+    ...(row.meta.cape ? { cape: row.meta.cape } : {}),
     ...(typeof row.meta.allowOutline === 'boolean' ? { allowOutline: row.meta.allowOutline } : {}),
     previewPlayer: row.meta.previewPlayer && row.sha512 ? { ...row.meta.previewPlayer, skin: `/api/catalog/decorations/files/${row.sha512}/preview-skin.png` } : { ...DEFAULT_DECORATION_PLAYER },
   } satisfies Decoration))
@@ -66,7 +68,7 @@ export async function publishDecoration(userId: string, input: Record<string, un
   if (!builtinId) parsed = await validateDecorationBundle({ ...parsed.bundle, previewPlayer: await decorationPlayerSnapshot(input.previewPlayerName) })
   const previewPlayer = parsed.bundle.previewPlayer
   const playerMeta = previewPlayer ? { name: previewPlayer.name, uuid: previewPlayer.uuid, model: previewPlayer.model } : undefined
-  const outlineMeta = { ...(parsed.bundle.allowOutline === undefined ? {} : { allowOutline: parsed.bundle.allowOutline }), ...(parsed.bundle.files['variants.json'] ? { variants: parseDecorationVariants(parsed.bundle.files['variants.json']) } : {}) }
+  const outlineMeta = { ...(parsed.bundle.allowOutline === undefined ? {} : { allowOutline: parsed.bundle.allowOutline }), ...(parsed.bundle.files['variants.json'] ? { variants: parseDecorationVariants(parsed.bundle.files['variants.json']) } : {}), ...(parsed.bundle.slot === 'cloak' ? { cape: capeMetadata(parsed.bundle.files) } : {}) }
   const id = newId(), version = newId(), fileId = newId(), now = Date.now()
   const status = input.publish === true ? 'published' : 'draft'
   const client = await usePool().connect()

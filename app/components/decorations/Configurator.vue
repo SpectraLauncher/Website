@@ -2,7 +2,7 @@
 import type { Decoration } from '~~/shared/utils/decorations'
 import { DECORATION_HEIGHT, DECORATION_SIDE_LABELS, readDecorationSettings, resolveDecorationSettings, validateDecorationSettings, type DecorationSettings, type DecorationSide } from '~~/shared/utils/decoration-options'
 
-const props = defineProps<{ item: Pick<Decoration, 'id' | 'slot' | 'title' | 'builtinId' | 'channels' | 'variants' | 'allowOutline'>, modelValue?: DecorationSettings }>()
+const props = defineProps<{ item: Pick<Decoration, 'id' | 'slot' | 'title' | 'builtinId' | 'channels' | 'variants' | 'allowOutline' | 'assetUrl' | 'cape'>, modelValue?: DecorationSettings }>()
 const emit = defineEmits<{ 'update:modelValue': [value: DecorationSettings] }>()
 // Several changes can land before the parent passes the value back.
 const draft = shallowRef<DecorationSettings>(props.modelValue ?? {})
@@ -11,7 +11,7 @@ const state = computed(() => resolveDecorationSettings(props.item, draft.value))
 const paints = computed(() => state.value.caps.colors.filter(channel => channel.layer !== 'outline'))
 const outlineColor = computed(() => state.value.caps.colors.find(channel => channel.layer === 'outline'))
 const customized = computed(() => Object.keys(readDecorationSettings(props.item, draft.value)).length > 0)
-const empty = computed(() => !paints.value.length && state.value.caps.variants.length < 2 && !state.value.caps.outline && state.value.caps.sides.length < 2 && !state.value.caps.height)
+const empty = computed(() => !props.item.cape && !paints.value.length && state.value.caps.variants.length < 2 && !state.value.caps.outline && state.value.caps.sides.length < 2 && !state.value.caps.height)
 
 function change(patch: { color?: [string, string], variant?: string, outline?: boolean, side?: DecorationSide, height?: number }) {
   const current = state.value
@@ -34,6 +34,7 @@ function update(value: DecorationSettings) {
   <div class="configurator">
     <p v-if="empty" class="configurator-empty">{{ item.title }} has no options to change.</p>
     <template v-else>
+      <DecorationsCapePicker v-if="item.slot === 'cloak' && item.cape" :item="item" :model-value="draft.cape" @update:model-value="update(validateDecorationSettings(item, { cape: $event }))" />
       <fieldset v-if="state.caps.variants.length > 1">
         <legend>Style</legend>
         <div class="segmented">

@@ -7,6 +7,9 @@ Bedrock exports, PNG textures, optional emissive textures, animation GIFs and tw
 Snowstorm particle emitters. `blockbench/PREVIEW.png` shows the examples on
 MakotoPD. These are authoring examples, not newly distributed launcher items.
 
+Two additional [native cape examples](capes/README.md) include Spectra's HD cape
+and a configurable cape with seven designs and client-side photo cropping.
+
 `blockbench/CHRISTMAS.png` and `blockbench/ARCANA.png` show the twelve collection
 models. Their construction, neutral material shading and variants are explained
 in [the Christmas and Arcana guide](blockbench/SWIETA-I-ARCANA.md).

@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 
 import { BANNER_HEIGHT, IMAGE_SPECS, specDimensions } from '../../shared/utils/image-specs'
 import { MOVING_IMAGE_TYPES, STILL_IMAGE_TYPES, acceptedLabel } from '../../shared/utils/image-uploads'
+import { CAPE_MAX_SCALE, CAPE_SOURCE_BYTES, CAPE_UPLOAD_BYTES } from '../../shared/utils/cape-design'
 
 const read = (file: string) => readFileSync(file, 'utf8')
 
@@ -13,6 +14,8 @@ const read = (file: string) => readFileSync(file, 'utf8')
 // checked against the endpoint it describes.
 const ENDPOINTS: Record<keyof typeof IMAGE_SPECS, string> = {
   cosmeticTexture: 'server/utils/decoration-bundle.ts',
+  capePhoto: 'shared/utils/cape-design.ts',
+  capeTexture: 'server/utils/decoration-capes.ts',
   avatar: 'server/api/me/avatar.post.ts',
   banner: 'server/api/me/banner.post.ts',
   projectBanner: 'server/api/catalog/project/[slug]/banner.post.ts',
@@ -27,6 +30,8 @@ describe('podpowiedzi zgadzaja sie z serwerem', () => {
   it.each(Object.keys(IMAGE_SPECS) as Array<keyof typeof IMAGE_SPECS>)('%s', (id) => {
     const spec = IMAGE_SPECS[id]
     const source = read(ENDPOINTS[id])
+    if (id === 'capePhoto') { expect(spec.size).toBe(CAPE_MAX_SCALE * 22); expect(spec.maxMb * 1024 * 1024).toBe(CAPE_SOURCE_BYTES); return }
+    if (id === 'capeTexture') { expect(source).toContain(`meta.width > ${spec.size}`); expect(spec.maxMb * 1024 * 1024).toBe(CAPE_UPLOAD_BYTES); return }
     if (id === 'cosmeticTexture') {
       expect(source).toContain(`TEXTURE_SIZE = ${spec.size}`)
       expect(source).toContain('TEXTURE_MAX_BYTES = 512 * 1024')
@@ -70,7 +75,7 @@ describe('podpowiedzi zgadzaja sie z serwerem', () => {
 
   it('animacja idzie w parze z przyjmowaniem gifow', () => {
     for (const [id, spec] of Object.entries(IMAGE_SPECS)) {
-      const expected = id === 'cosmeticTexture' ? ['image/png'] : spec.animated ? MOVING_IMAGE_TYPES : STILL_IMAGE_TYPES
+      const expected = id === 'cosmeticTexture' || id === 'capeTexture' ? ['image/png'] : spec.animated ? MOVING_IMAGE_TYPES : STILL_IMAGE_TYPES
       expect(spec.types, id).toEqual(expected)
     }
   })

@@ -1,5 +1,6 @@
 import { readWardrobeSettings, validateWardrobeSettings } from '../../../../shared/utils/decoration-options'
 import { DECORATION_SLOTS } from '../../../../shared/utils/decorations'
+import { validateCapeUploads } from '../../../utils/decoration-capes'
 
 export default defineEventHandler(async (event) => {
   await requireDecorationsRead(event)
@@ -17,6 +18,7 @@ export default defineEventHandler(async (event) => {
     catch (error) { throw createError({ statusCode: 400, statusMessage: (error as Error).message }) }
   }
   rateLimit(event, { key: `decoration-wardrobe:${user.id}`, limit: 30, windowMs: 60_000 })
+  await validateCapeUploads(user.id, settings)
   const row = await one<{ wear: string[], revision: number, settings: unknown }>(`INSERT INTO cosmetic_wardrobe (user_id, wear, revision, updated, settings)
     SELECT $1,$2,1,$4,COALESCE($5::jsonb, '{}'::jsonb) WHERE $3 = 0 OR EXISTS (SELECT 1 FROM cosmetic_wardrobe WHERE user_id = $1)
     ON CONFLICT (user_id) DO UPDATE SET wear = EXCLUDED.wear, revision = cosmetic_wardrobe.revision + 1, updated = EXCLUDED.updated,
