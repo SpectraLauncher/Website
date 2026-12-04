@@ -3,8 +3,23 @@
   "animations": {
     "animation.spectra.original_nerdy_glasses.idle": {
       "loop": true,
-      "animation_length": 5,
-      "bones": {}
+      "animation_length": 4,
+      "bones": {
+        "glasses": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "4": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
     }
   }
 }

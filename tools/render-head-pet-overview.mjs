@@ -9,7 +9,7 @@ const jiti=createJiti(import.meta.url,{fsCache:false,tryNative:false})
 const{catalogPose,decorationRenderFaces,trimCatalogRender}=await jiti.import(resolve('app/lib/decorations/catalogRender.ts'))
 const{renderSkin}=await jiti.import(resolve('app/utils/mc/skinRender.ts'))
 const manifest=JSON.parse(await readFile('creator-examples/blockbench/manifest.json','utf8'))
-const animated=process.argv.includes('--idle'),ears=process.argv.includes('--ears'),slot=ears?'ears':'headpet',ids=process.argv.slice(2).filter(arg=>!['--idle','--ears'].includes(arg))
+const animated=process.argv.includes('--idle'),ears=process.argv.includes('--ears'),face=process.argv.includes('--face'),slot=face?'face':ears?'ears':'headpet',ids=process.argv.slice(2).filter(arg=>!['--idle','--ears','--face'].includes(arg))
 const items=manifest.models.filter(item=>item.websiteSlot===slot&&!item.draft&&(!ids.length||ids.includes(item.id)))
 if(!items.length||ids.some(id=>!items.some(item=>item.id===id)))throw new Error('Pass ready '+slot+' IDs from the creator manifest')
 const texture=async file=>{const{data,info}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true});return{data:new Uint8ClampedArray(data),width:info.width,height:info.height}}
@@ -26,8 +26,8 @@ for(const[i,item]of items.entries()){
   layers.push({input:Buffer.from(`<svg width="280" height="50"><text x="14" y="20" fill="#e6edf2" font-family="Arial" font-size="14">${item.title}</text><text x="14" y="41" fill="#a8b1bf" font-family="Arial" font-size="12">${item.cubes} elements</text></svg>`),left,top:top+302})
   if(animated){
     const count=Math.round(item.animationLength*20),size=256
-    const lower=ears?[-4.25,24,-4.25]:[-6,24,-6],upper=ears?[4.25,32.25,4.25]:[6,42,6]
-    if(ears){
+    const accessory=ears||face,lower=accessory?[-4.25,24,-4.25]:[-6,24,-6],upper=accessory?[4.25,32.25,4.25]:[6,42,6]
+    if(accessory){
       for(let n=0;n<count;n++)for(const face of decorationRenderFaces({...source,time:n/20},pose))for(const point of face.corners)for(let axis=0;axis<3;axis++){
         lower[axis]=Math.min(lower[axis],point[axis]-.25);upper[axis]=Math.max(upper[axis],point[axis]+.25)
       }
@@ -49,7 +49,7 @@ for(const[i,item]of items.entries()){
     console.log(path)
   }
 }
-const path=resolve('creator-examples/original-previews/'+(ears?'ears':'head-pets')+'-closeup.png')
+const path=resolve('creator-examples/original-previews/'+(face?'face':ears?'ears':'head-pets')+'-closeup.png')
 await mkdir(resolve('creator-examples/original-previews'),{recursive:true})
 await sharp({create:{width:columns*width,height:Math.ceil(items.length/columns)*height,channels:4,background:'#202630'}}).composite(layers).png().toFile(path)
 console.log(path)

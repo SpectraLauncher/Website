@@ -1,7 +1,7 @@
 {
   "total": 97,
-  "rebuilt": 32,
-  "remaining": 65,
+  "rebuilt": 35,
+  "remaining": 62,
   "models": [
     {
       "id": "original_wheat_in_mouth",
@@ -11,7 +11,7 @@
       "referenceGeometry": "2d",
       "referenceSolids": 0,
       "referencePlanes": 1,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_gas_mask",
@@ -51,7 +51,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 1,
       "referencePlanes": 0,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_wide_glowing_eyes",
@@ -81,7 +81,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 1,
       "referencePlanes": 0,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_mixed_angel_wings",

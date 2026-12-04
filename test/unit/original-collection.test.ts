@@ -24,7 +24,7 @@ describe('original Spectra collection', () => {
     const original = manifest.models.filter((item: any) => item.original)
     expect(original).toHaveLength(97)
     expect(new Set(original.map((item: any) => item.id)).size).toBe(97)
-    const rebuilt=[...collection.wings,...collection.head_pet,...collection.ears]
+    const rebuilt=[...collection.wings,...collection.head_pet,...collection.ears,'Wheat in mouth','Summer shades','Nerdy glasses']
     for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !rebuilt.includes(title) })
     const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, existsSync(`${root}/${id}/export/channels.json`) ? json(id, 'export/channels.json') : []])).digest('hex') })
     expect(new Set(hashes).size).toBe(97)
@@ -371,10 +371,52 @@ describe('original Spectra collection', () => {
     expect(pixels[(41*128+3)*4+3]).toBe(255)
     expect(pixels[(75*128)*4+3]).toBe(255)
   })
-  it('uses original meshes rather than copying the downloaded Essential wheat', () => {
-    const wheat = geometry('Wheat in mouth')['minecraft:geometry'][0]
-    expect(wheat.description.identifier).toBe('geometry.spectra.original_wheat_in_mouth')
-    expect(wheat.bones.flatMap((bone: any) => bone.cubes ?? []).length).toBeGreaterThan(5)
+  it('keeps the wheat planar and its mouth anchor fixed throughout the quiet sway', async () => {
+    const id=originalId('Wheat in mouth'),file=geometry('Wheat in mouth'),model=file['minecraft:geometry'][0],cubes=model.bones.flatMap((bone:any)=>bone.cubes),animation=json(id,'export/animations.json')
+    expect(model.description.identifier).toBe('geometry.spectra.original_wheat_in_mouth')
+    expect(cubes).toHaveLength(2)
+    for(const cube of cubes){expect(cube.size).toEqual([0,2,5.4]);expect(Object.keys(cube.uv)).toEqual(['west']);expect(cube.uv.west.uv_size).toEqual([16,5])}
+    const pivot=model.bones.find((bone:any)=>bone.name==='wheat_sprig').pivot
+    expect(cubes[0].origin[2]+cubes[0].size[2]).toBeCloseTo(pivot[2],6)
+    expect(cubes[0].origin[1]+cubes[0].size[1]/2).toBeCloseTo(pivot[1],6)
+    expect(pivot[2]).toBeGreaterThanOrEqual(-4.05);expect(pivot[2]).toBeLessThan(-3.9)
+    const texture=await sharp(`${root}/${id}/export/texture.png`).ensureAlpha().raw().toBuffer(),clip=parseAnimation(animation,'idle')!
+    expect(clip.length).toBe(16)
+    expect(poseBone(clip,'wheat_sprig',16)).toEqual(poseBone(clip,'wheat_sprig',0))
+    const frames=[0,1.15,3.5,9.3,15.99].map(time=>decorationRenderFaces({slot:'face',time,files:{'geometry.json':file,'animations.json':animation},textures:{'texture.png':{width:128,height:128,data:new Uint8ClampedArray(texture)}}},catalogPose('face'))[0]!.corners)
+    const anchor=(corners:any[])=>[0,1,2].map(axis=>(corners[1][axis]+corners[3][axis])/2)
+    for(const frame of frames)for(let axis=0;axis<3;axis++)expect(anchor(frame)[axis]).toBeCloseTo(anchor(frames[0]!)[axis]!,6)
+    expect(frames[0]).not.toEqual(frames[2])
+  })
+  it('fits both pairs of glasses outside the hat layer and preserves the intended lens openings', async () => {
+    for(const title of['Summer shades','Nerdy glasses']){
+      const id=originalId(title),file=geometry(title),bones=file['minecraft:geometry'][0].bones,cubes=bones.flatMap((bone:any)=>bone.cubes),shell=cubes.find((cube:any)=>cube.name==='glasses_shell')
+      expect(cubes).toHaveLength(2)
+      expect(cubes.filter((cube:any)=>cube.size.every((n:number)=>n>0))).toHaveLength(1)
+      expect(shell.origin[0]).toBeLessThan(-4.5);expect(shell.origin[0]+shell.size[0]).toBeGreaterThan(4.5);expect(shell.origin[2]).toBeLessThan(-4.5)
+      expect(shell.uv.south).toBeUndefined()
+      const pixels=await sharp(`${root}/${id}/export/texture.png`).ensureAlpha().raw().toBuffer()
+      for(const x of[4,13]){
+        expect(pixels[(34*128+x)*4+3]).toBe(0)
+        expect(pixels[(34*128+x+24)*4+3]).toBe(title==='Summer shades'?255:0)
+      }
+      expect(pixels[(33*128)*4+3]).toBe(255)
+      expect(pixels[(49*128+24)*4+3]).toBe(255)
+      const clip=parseAnimation(json(id,'export/animations.json'),'idle')!
+      for(const time of[0,1.15,3.99])expect(poseBone(clip,'glasses',time)).toEqual({position:[0,0,0],rotation:[0,0,0],scale:[1,1,1]})
+    }
+  })
+  it('keeps the rebuilt face accessories on a four-shade palette with disjoint tint masks', async () => {
+    for(const[title,width,height,offset]of[['Wheat in mouth',16,5,24],['Summer shades',18,6,24],['Nerdy glasses',18,6,24]] as const){
+      const id=originalId(title),file=geometry(title),cubes=file['minecraft:geometry'][0].bones.flatMap((bone:any)=>bone.cubes),pixels=await sharp(`${root}/${id}/export/texture.png`).ensureAlpha().raw().toBuffer()
+      expect(parseGeometry(file).filter(bone=>bone.part).map(bone=>bone.name)).toEqual(['head'])
+      expect(manifest.models.find((item:any)=>item.id===id)).toMatchObject({draft:false,allowOutline:false})
+      for(let y=0;y<height;y++)for(let x=0;x<width;x++)expect(Boolean(pixels[((32+y)*128+x)*4+3]&&pixels[((32+y)*128+x+offset)*4+3]),title).toBe(false)
+      for(const cube of cubes)for(const face of Object.values(cube.uv) as any[]){
+        const[x,y]=face.uv,[w,h]=face.uv_size
+        for(let v=Math.min(y,y+h);v<Math.max(y,y+h);v++)for(let u=Math.min(x,x+w);u<Math.max(x,x+w);u++)if(pixels[(v*128+u)*4+3])expect([128,168,208,248],title).toContain(pixels[(v*128+u)*4])
+      }
+    }
   })
   it('binds head pets to the head, and limb effects to both appropriate limbs', () => {
     for (const title of collection.head_pet) expect(geometry(title)['minecraft:geometry'][0].bones[0].name).toBe('head')

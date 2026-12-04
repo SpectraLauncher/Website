@@ -1,0 +1,26 @@
+{
+  "asset": "Spectra Wheat in Mouth",
+  "authorship": "Original geometry, grayscale pixel art and animation by Spectra.",
+  "reference": "Essential WHEAT_IN_MOUTH was viewed for proportions and construction only. No reference asset data is redistributed.",
+  "modelSource": "tools/lib/face-accessories.mjs",
+  "construction": "A planar sprig split into disjoint straw and grain masks. The 16-second sway rotates around its mouth anchor, which does not translate.",
+  "elements": {
+    "solids": 0,
+    "planes": 2
+  },
+  "spriteGrid": [
+    16,
+    5
+  ],
+  "grayscalePalette": [
+    128,
+    168,
+    208,
+    248
+  ],
+  "colors": [
+    "Straw",
+    "Grains"
+  ],
+  "allowOutline": false
+}

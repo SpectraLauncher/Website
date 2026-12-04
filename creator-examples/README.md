@@ -50,7 +50,8 @@ while keeping attached accessories. They require Spectra Cosmetics **0.7.1**.
 Sprite wings, tails and flame effects disable the inverted-hull outline.
 
 The initial collection was rejected for visual quality. Eight wings, all twelve
-head pets and all twelve ear accessories have since been rebuilt; the other 65 originals remain `draft: true` and are skipped by the
+head pets, all twelve ear accessories and three face accessories have since been rebuilt;
+the other 62 originals remain `draft: true` and are skipped by the
 importer. `original-collection-progress.json` records every item's state and
 whether its reference uses solid geometry, planes or emitters.
 
@@ -163,6 +164,17 @@ with four grayscale shades, two tint channels and 16-second idle motion.
 hybrid-ear authoring helper. `original-previews/character-ears-closeup.png`
 shows these final three pairs. The ear GIF renderer measures the entire motion
 loop before drawing, keeping its camera fixed even for tall or wide accessories.
+
+Wheat in Mouth uses two disjoint cutout masks on a single planar profile, with a
+16×5 sprite grid and a 16-second sway around a fixed mouth anchor. Summer Shades
+and Nerdy Glasses each use one masked shell plus one front tint mask, with an
+18×6 front grid. Their temples sit outside the head's hat layer, and there is no
+back strap. Summer lenses are opaque blue with a coarse pixel glint; Nerdy Glasses
+leave the eye holes open and have a contrasting bridge. The four-shade grayscale
+art and construction are authored in `tools/lib/face-accessories.mjs`.
+All three disable the inverted-hull outline. Generate their close-up sheet and
+GIFs using `node tools/render-head-pet-overview.mjs --face --idle`.
+`original-previews/face-closeup.png` shows the rebuilt face accessories.
 
 The collection has passed bundle/UV/animation checks and CPU render review; it has
 not been play-tested as a complete 97-item outfit catalog in Minecraft.

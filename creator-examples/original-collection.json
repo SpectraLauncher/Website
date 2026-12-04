@@ -123,30 +123,30 @@
     {
       "id": "original_wheat_in_mouth",
       "title": "Wheat in mouth",
-      "summary": "An original Spectra wheat in mouth design with shaded textures and editable colors.",
+      "summary": "A small golden wheat sprig held at the corner of your mouth, with coarse grains and a quiet sway.",
       "category": "face",
       "websiteSlot": "face",
       "attachment": "head",
-      "cubes": 21,
+      "cubes": 2,
       "bones": 4,
-      "animationLength": 5,
+      "animationLength": 16,
       "variants": [],
       "channels": [
         {
-          "label": "Main color",
-          "default": "#b68746"
+          "label": "Straw",
+          "default": "#b4924c"
         },
         {
-          "label": "Accents",
-          "default": "#e4c274"
+          "label": "Grains",
+          "default": "#e2c76c"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_gas_mask",
@@ -235,30 +235,30 @@
     {
       "id": "original_summer_shades",
       "title": "Summer shades",
-      "summary": "An original Spectra summer shades design with shaded textures and editable colors.",
+      "summary": "Chunky summer shades with blue lenses, a small pixel glint and close-fitting temples.",
       "category": "face",
       "websiteSlot": "face",
       "attachment": "head",
-      "cubes": 19,
-      "bones": 3,
-      "animationLength": 5,
+      "cubes": 2,
+      "bones": 4,
+      "animationLength": 4,
       "variants": [],
       "channels": [
         {
-          "label": "Main color",
-          "default": "#c3a06b"
+          "label": "Frame",
+          "default": "#e5ddcb"
         },
         {
-          "label": "Accents",
-          "default": "#a6dbe0"
+          "label": "Lenses",
+          "default": "#47808f"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_wide_glowing_eyes",
@@ -319,30 +319,30 @@
     {
       "id": "original_nerdy_glasses",
       "title": "Nerdy glasses",
-      "summary": "An original Spectra nerdy glasses design with shaded textures and editable colors.",
+      "summary": "Square nerdy glasses with open eye holes, a small contrasting bridge and close-fitting temples.",
       "category": "face",
       "websiteSlot": "face",
       "attachment": "head",
-      "cubes": 11,
-      "bones": 3,
-      "animationLength": 5,
+      "cubes": 2,
+      "bones": 4,
+      "animationLength": 4,
       "variants": [],
       "channels": [
         {
-          "label": "Main color",
-          "default": "#34323a"
+          "label": "Frame",
+          "default": "#35323b"
         },
         {
-          "label": "Accents",
-          "default": "#a6dbe0"
+          "label": "Bridge",
+          "default": "#b99b77"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_mixed_angel_wings",

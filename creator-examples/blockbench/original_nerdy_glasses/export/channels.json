@@ -1,10 +1,10 @@
 [
   {
-    "label": "Main color",
-    "default": "#34323a"
+    "label": "Frame",
+    "default": "#35323b"
   },
   {
-    "label": "Accents",
-    "default": "#a6dbe0"
+    "label": "Bridge",
+    "default": "#b99b77"
   }
 ]

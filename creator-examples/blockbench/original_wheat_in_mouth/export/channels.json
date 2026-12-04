@@ -1,10 +1,10 @@
 [
   {
-    "label": "Main color",
-    "default": "#b68746"
+    "label": "Straw",
+    "default": "#b4924c"
   },
   {
-    "label": "Accents",
-    "default": "#e4c274"
+    "label": "Grains",
+    "default": "#e2c76c"
   }
 ]

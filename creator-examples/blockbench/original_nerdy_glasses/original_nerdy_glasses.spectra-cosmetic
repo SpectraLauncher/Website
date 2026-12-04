@@ -1,7 +1,7 @@
 {
   "format": 1,
   "slot": "face",
-  "allowOutline": true,
+  "allowOutline": false,
   "files": {
     "geometry.json": {
       "format_version": "1.12.0",
@@ -30,610 +30,85 @@
               "cubes": []
             },
             {
-              "name": "color_0_head",
+              "name": "glasses",
               "parent": "head",
               "pivot": [
                 0,
-                24,
-                0
+                27.5,
+                -4.65
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_0_glasses",
+              "parent": "glasses",
+              "pivot": [
+                0,
+                27.5,
+                -4.65
               ],
               "cubes": [
                 {
-                  "name": "frame_h_-1_-1",
+                  "name": "glasses_shell",
                   "origin": [
-                    -3.5,
-                    26.95,
-                    -4.6
+                    -4.6,
+                    26,
+                    -4.65
                   ],
                   "size": [
-                    2.8,
-                    0.25,
-                    0.3
+                    9.2,
+                    3,
+                    7.6
                   ],
                   "uv": {
                     "north": {
                       "uv": [
                         0,
-                        0
+                        32
                       ],
                       "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
+                        18,
+                        6
                       ]
                     },
                     "east": {
                       "uv": [
-                        0,
-                        0
+                        16,
+                        48
                       ],
                       "uv_size": [
-                        8,
-                        8
+                        -16,
+                        6
                       ]
                     },
                     "west": {
                       "uv": [
-                        0,
-                        0
+                        24,
+                        48
                       ],
                       "uv_size": [
-                        8,
-                        8
+                        16,
+                        6
                       ]
                     },
                     "up": {
                       "uv": [
                         0,
-                        0
+                        64
                       ],
                       "uv_size": [
-                        8,
-                        4
+                        18,
+                        16
                       ]
                     },
                     "down": {
                       "uv": [
-                        0,
-                        4
+                        24,
+                        64
                       ],
                       "uv_size": [
-                        8,
-                        4
-                      ]
-                    }
-                  }
-                },
-                {
-                  "name": "frame_h_-1_1",
-                  "origin": [
-                    -3.5,
-                    29.05,
-                    -4.6
-                  ],
-                  "size": [
-                    2.8,
-                    0.25,
-                    0.3
-                  ],
-                  "uv": {
-                    "north": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "up": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        0,
-                        4
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    }
-                  }
-                },
-                {
-                  "name": "frame_v_-1_-1",
-                  "origin": [
-                    -3.62,
-                    26.95,
-                    -4.6
-                  ],
-                  "size": [
-                    0.25,
-                    2.3000000000000003,
-                    0.3
-                  ],
-                  "uv": {
-                    "north": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "up": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        0,
-                        4
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    }
-                  }
-                },
-                {
-                  "name": "frame_v_-1_1",
-                  "origin": [
-                    -0.8200000000000002,
-                    26.95,
-                    -4.6
-                  ],
-                  "size": [
-                    0.25,
-                    2.3000000000000003,
-                    0.3
-                  ],
-                  "uv": {
-                    "north": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "up": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        0,
-                        4
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    }
-                  }
-                },
-                {
-                  "name": "frame_h_1_-1",
-                  "origin": [
-                    0.7000000000000002,
-                    26.95,
-                    -4.6
-                  ],
-                  "size": [
-                    2.8,
-                    0.25,
-                    0.3
-                  ],
-                  "uv": {
-                    "north": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "up": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        0,
-                        4
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    }
-                  }
-                },
-                {
-                  "name": "frame_h_1_1",
-                  "origin": [
-                    0.7000000000000002,
-                    29.05,
-                    -4.6
-                  ],
-                  "size": [
-                    2.8,
-                    0.25,
-                    0.3
-                  ],
-                  "uv": {
-                    "north": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "up": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        0,
-                        4
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    }
-                  }
-                },
-                {
-                  "name": "frame_v_1_-1",
-                  "origin": [
-                    0.5800000000000002,
-                    26.95,
-                    -4.6
-                  ],
-                  "size": [
-                    0.25,
-                    2.3000000000000003,
-                    0.3
-                  ],
-                  "uv": {
-                    "north": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "up": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        0,
-                        4
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    }
-                  }
-                },
-                {
-                  "name": "frame_v_1_1",
-                  "origin": [
-                    3.38,
-                    26.95,
-                    -4.6
-                  ],
-                  "size": [
-                    0.25,
-                    2.3000000000000003,
-                    0.3
-                  ],
-                  "uv": {
-                    "north": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "up": {
-                      "uv": [
-                        0,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        0,
-                        4
-                      ],
-                      "uv_size": [
-                        8,
-                        4
+                        18,
+                        16
                       ]
                     }
                   }
@@ -641,235 +116,35 @@
               ]
             },
             {
-              "name": "color_1_head",
-              "parent": "head",
+              "name": "color_1_bridge",
+              "parent": "glasses",
               "pivot": [
                 0,
-                24,
-                0
+                27.5,
+                -4.65
               ],
               "cubes": [
                 {
-                  "name": "temple_-1",
+                  "name": "bridge_patch",
                   "origin": [
-                    -4.15,
-                    28.5,
-                    -4.4
+                    -4.6,
+                    26,
+                    -4.65
                   ],
                   "size": [
-                    0.3,
-                    0.3,
-                    5
+                    9.2,
+                    3,
+                    0
                   ],
                   "uv": {
                     "north": {
                       "uv": [
-                        32,
-                        0
+                        24,
+                        32
                       ],
                       "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "up": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        32,
-                        4
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    }
-                  }
-                },
-                {
-                  "name": "temple_1",
-                  "origin": [
-                    3.85,
-                    28.5,
-                    -4.4
-                  ],
-                  "size": [
-                    0.3,
-                    0.3,
-                    5
-                  ],
-                  "uv": {
-                    "north": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "up": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        32,
-                        4
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    }
-                  }
-                },
-                {
-                  "name": "bridge",
-                  "origin": [
-                    -0.65,
-                    28.1,
-                    -4.55
-                  ],
-                  "size": [
-                    1.3,
-                    0.3,
-                    0.3
-                  ],
-                  "uv": {
-                    "north": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "up": {
-                      "uv": [
-                        32,
-                        0
-                      ],
-                      "uv_size": [
-                        8,
-                        4
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        32,
-                        4
-                      ],
-                      "uv_size": [
-                        8,
-                        4
+                        18,
+                        6
                       ]
                     }
                   }
@@ -885,22 +160,37 @@
       "animations": {
         "animation.spectra.original_nerdy_glasses.idle": {
           "loop": true,
-          "animation_length": 5,
-          "bones": {}
+          "animation_length": 4,
+          "bones": {
+            "glasses": {
+              "rotation": {
+                "0": [
+                  0,
+                  0,
+                  0
+                ],
+                "4": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
         }
       }
     },
+    "texture.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAJNElEQVR4nO2cb4wU5R3Hpy83F6SCd54n9CxqUtocvlimJG3ViZ7SagWBitxGrMQDzpbaiK2csdaDM3JtSmn1BT2Lp4kVz6PJXagBWhqPM8UeKdorBWtDjtoGGpvCvaAJuZImT/N73N/m2WHm98zu7O7N7n4/yTf7zDPzPLvZ73eeZ/7tOiomx44dC103NTVV9vY25s+/Ud1ww6JALVjwOeVYGDn5PyUplUrl1NDQoGXWOWVCKRVZIhcvXlSSbBw6dEhNTk7mmUVlqiNzbf3HbW+jpWWBam39jDbbNJ7q5s+/MXIA/jGl8hQUgCA5SQ/A+fPnlSQbQ0NDWmQWmcbGkbFUb+s/bnsbzc2tWmQ2mc7GUzCam1sjBcBvvhmCqg/AmTNnlCQb/f392igyjIxj86ieZOs/bnsbTU3ztNFkOBnP5lN9U9M8q0Fh5rP8Q75/SnDKSEkCcOrUKSUpSgBME3nP5Xpb/3HbRwmAGQLe80sdgEcyX8tTUgPw3GMb1e5nu7Wo7Bw/flxJstHX16fFJrJ5XG/rP257G3PnXqPFIWDzud6JEICwA0BaR0a/vfeVQNG6y77wGearN39erbj9S1pUdo4ePaok2diyZYsW77FsHtfb+o/b3saVVzZq8R7P5nO9E3ME2P/zHaEBoHUn//CO6urbokVlJ2mMjY0pSTY2bNigRWbxXktlrrf1H7e9jSuumKNFZvNeT2Wud0oQgLGhATEA3bt/oJXIAEx9dFpJam7+tKi92+9U779xf6DGB1aoXQ90qT3rN6v9jz6tjnRv16Iy1dG6v62S9a+frRD10YkuUZtGt4sa8Q3ppZDt2oGpTftOk3J++JcLoai+/vnh+0rS1VdfJ+ql73nq18/frc02jac6Codp/omtz2uZIfjLvZ2i/v7CMlEfvtspquvgNlEjWeN3jv4nLwRUXuK8qpUzd+jwx8ou83p/O+rLDIIUlGV7TuSFwL9ciPnUdtmeE4HLoUx+8J6S1NTUKmrnY1/QIrPJdDaegkH1ZLQ/AFxHAfjjPetE/XXH3aI+OLJOVOe+74vamTWejTPLrDADzW2kPsIuJNE6Msg03b9cqPkk/7LIyYnfK0mNjZ8S1bN+sTaaDCfj2XyqJ/mHf/8UMH7XWlF/6vuyqIm31opat/dJUZv2nc4z0lTWhDxTTXPN9bb2cdcHjTKl6N95d3xUSWpsnCeKjeYQ8J7P9eYxAAfBDMDhpR2ixnvvlLW/Q9TaX3xHVENDg5o9e7Z+nTVrVq7MryTzVM48pfvEnOtzcloWflxOzdYy20v9h+yXut5sT31Sne7feN9cHy0LizvA/N3oASXpqquuFbU5s0iLQ8Dmc33fqgcvOxCkMtWTDravFnX46dtFjQ6vFtUx8G1RqVRKG8MG0ZfPR/C0jszmU7k3X/yxFp/S0ToygU8Fs8Zps8wrhGb/ZgBsl4q5H9r2snUUuuw2Thx+e2BYSZo7t0VU5/KFWrzHs/lc/+Rdq3IhMOd+qqN1I7etFHWw2xN14PWVou7b9U1RqewVO34lkwZeevGyANBpHJ/e8SmdGQBqw3u/PwD+/s26IE+or0J9LKaN5s3hQSVpzpxrRK1uv16LzOa9nspc/w3vK7kQkPGm+bRu8NblokYev1nU8CvLRa38yQZRqZDbuWQqSzrPZ5nmk8LuDVTqdnFkNu6eVJL2PjMuyqkx0um0ymQyWlQ+d+5cTnTzqdD2hS7b+je3DWrX09Oj+NXzPLs/D+86qSS99tSYKKfGyGQyqre3V4vKhQbA377QZVv/ZDZvS+WpPx/Ja8em0yuHQeShn76nJL38xG9EOTVGpsoDwHt+5BHggR+9oyT1b/6VKKfGSGeHVnfxEtXWdlPRU8D09H+1OSQqV2oKMM2PNAJ0PPeWkvTCt34pyqly0iGGcAD8ijqnX7p0KRcAKhd7TBBUH6Vt5C/gvq37laQdj7wmyqly3MVLlCnPa8+VgwJgDtm0TdiQTqabChvy7/36o6pj2xtq/baB3DKVqY7KQe2iTCeRv4AVTw0rSds7B0Q5VY5rmL9mzYNadIoXFgCS2SZuAJZ29qhPPvPvnOEcCKqjdWUPwLInXleStj60S5RT5bjZvZ6Mpws7fI5PdVECIE0BpsKG7c8ufVg5W5U2nMokKlMdlcs+BdQ7rjH0mwGgcikC8MPrFqr+xptCTVt0yz3q1q6dem+nMonKVEdlBGAGpoDdz3br17hTwBc3tqvH227RIQgbtumxNprzSTwF8DKtK/sUUO+4AQeBZH7UKUAKwB3332E9BiDR081kNj/pzGXeFgGoYABc40ygEscAvOwPQMVOA+sdNyAA0mlguQIwY9cB6h03ZgDingbaljEFlBnPa1dhCguGuU2Ygf69EwFIKJ7P9Nu89rxr/0Hi9bR9lEvJPFIkegqYnp5WfhWzTbWT9t2QKfRmUNUxMTGhSGHrgspR21cjGd/eU/MBIOIGIM57J20kySAAlQ1A0khn51FexghQ4wFIhxxIRW3r1Ao8l5sqZptapBfX2+uDNdmbQZV+X337N0IdqCCe1x5qAJ3Xl/TNss8D8CI/D1DS9wClwy11AEB9TwEgYayxhIDvCVTis+BmUJlxA272FNKm3J8PzFAAXMHcSgag1DeDlFLfLfdnrnrcBO3dmAIS/jyAI1CKp3MQgIQ/D+CA2iWdTquzZ8+qCxcu5BSljTkvx21f9mf86FZs0DX+Ul3vL3f/5SSTyRRsoP8RsWLbs/n049IZv+k0ODio/Kqm/oslgwDUL5kih3D/M4CJnwJAMNK5trld2GPjxT4Eajvf57qQjw0KJVPE7+nMOd72u4EgRf1dgFQHpxNCWxEBMH94ggBU+ZXCtpgBwBSQQFzLZeCoAZCuJiIACcY1/i8g6Gpf1ABwe0wBdTgCeF67/qcRKQSlOAbAMcQM0xYSAP6zKf67GUwBNYRrGQHMP5yicjmPAXAQWSY8469ipO2kKaASxwCYAmLiWu73x31ewNYeAZhhzlju9wepkOcFbO3rZgiPcscvqXcFAQAAAAAAAAAAAAAAAAAAAACgisHfxQMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgV4f/5ZjGrdztAHgAAAABJRU5ErkJggg==",
+    "emissive.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAhElEQVR4nO3QwQnAMADEsOy/dDtCoJ/6QJrA+JyL5+L8rN43rz643jevPrjeN68+uN43rz643jevPrjeN68+uN43rz643gcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJzPXhqc/hDCyRcxAAAAAElFTkSuQmCC",
     "channels.json": [
       {
-        "label": "Main color",
-        "default": "#34323a"
+        "label": "Frame",
+        "default": "#35323b"
       },
       {
-        "label": "Accents",
-        "default": "#a6dbe0"
+        "label": "Bridge",
+        "default": "#b99b77"
       }
-    ],
-    "texture.png": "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",
-    "emissive.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAhElEQVR4nO3QwQnAMADEsOy/dDtCoJ/6QJrA+JyL5+L8rN43rz643jevPrjeN68+uN43rz643jevPrjeN68+uN43rz643gcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJzPXhqc/hDCyRcxAAAAAElFTkSuQmCC"
+    ]
   }
 }
