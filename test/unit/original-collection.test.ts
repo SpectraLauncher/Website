@@ -1,5 +1,6 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 import { Group, Mesh } from 'three'
 import { collection, originalId } from '../../tools/lib/original-collection.mjs'
@@ -22,8 +23,8 @@ describe('original Spectra collection', () => {
     const original = manifest.models.filter((item: any) => item.original)
     expect(original).toHaveLength(97)
     expect(new Set(original.map((item: any) => item.id)).size).toBe(97)
-    for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !collection.wings.includes(title) })
-    const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, json(id, 'export/channels.json')])).digest('hex') })
+    for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !collection.wings.includes(title)&&title!=='Baby chicken' })
+    const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, existsSync(`${root}/${id}/export/channels.json`) ? json(id, 'export/channels.json') : []])).digest('hex') })
     expect(new Set(hashes).size).toBe(97)
   })
   it('has independent slots for accessories that can be worn together', () => {
@@ -31,6 +32,23 @@ describe('original Spectra collection', () => {
     const ids = ['Crown', 'Gas mask', 'Fox ears', 'Baby chicken', 'Fire feet'].map(originalId)
     const items = ids.map(id => { const m = manifest.models.find((m: any) => m.id === id); return { id, slot: m.websiteSlot, priceMinor: 0 } })
     expect(wearableIds(ids, items as any, [])).toHaveLength(5)
+  })
+  it('keeps the vanilla chick at eight elements and preserves every source texture pixel', async () => {
+    const id=originalId('Baby chicken'),model=geometry('Baby chicken')['minecraft:geometry'][0]
+    const bones=model.bones,cubes=bones.flatMap((bone:any)=>bone.cubes)
+    expect(bones.map((bone:any)=>bone.name)).toEqual(['head','chick_body','chick_left_leg','chick_right_leg','chick_right_wing','chick_left_wing'])
+    expect(cubes).toHaveLength(8)
+    expect(cubes.filter((cube:any)=>cube.size.every((n:number)=>n>0)).map((cube:any)=>cube.size)).toEqual([[4,4,4],[2,1,1]])
+    expect(Math.min(...cubes.map((cube:any)=>cube.origin[1]))).toBeCloseTo(32.2)
+    expect(Math.max(...cubes.map((cube:any)=>cube.origin[1]+cube.size[1]))).toBeCloseTo(38.2)
+    for(const cube of cubes.filter((cube:any)=>cube.size.includes(0)))expect(Object.keys(cube.uv)).toHaveLength(1)
+    const source=readFileSync('creator-examples/source-overrides/original_baby_chicken/minecraft-26.2.png')
+    expect(createHash('sha256').update(source).digest('hex')).toBe('2f894da0b092763cc80327dc1c437c304de183a537fbed14f3f3710af7382bf9')
+    const pixels=await sharp(source).ensureAlpha().raw().toBuffer()
+    const exported=await sharp(`${root}/${id}/export/texture.png`).extract({left:0,top:64,width:16,height:16}).ensureAlpha().raw().toBuffer()
+    expect(exported).toEqual(pixels)
+    expect(manifest.models.find((item:any)=>item.id===id)).toMatchObject({fixedTexture:true,channels:[],allowOutline:false})
+    expect(existsSync(`${root}/${id}/export/channels.json`)).toBe(false)
   })
   it('uses the painted compact angel-wing silhouette on flat articulated panels without overlapping faces', () => {
     const bones = geometry('Mixed angel wings')['minecraft:geometry'][0].bones

@@ -27,8 +27,8 @@ Its 15-frame flipbook fits the existing cosmetic format without engine changes.
 
 ## Original accessory collection
 
-The additional 97 projects in `blockbench/original_*/` are original Spectra
-interpretations of the requested motifs. Their silhouettes, attachments and
+The additional 97 projects in `blockbench/original_*/` are Spectra
+interpretations of the requested motifs and documented vanilla Minecraft adaptations. Their silhouettes, attachments and
 effect behavior were reviewed against the locally downloaded Essential catalog;
 Essential geometry, texture and animation files are not included in the exports.
 
@@ -49,8 +49,8 @@ independently. Headless and Enderman Takeover hide both vanilla head skin layers
 while keeping attached accessories. They require Spectra Cosmetics **0.7.1**.
 Sprite wings, tails and flame effects disable the inverted-hull outline.
 
-The initial collection was rejected for visual quality. Eight wings have since
-been rebuilt; the other 89 originals remain `draft: true` and are skipped by the
+The initial collection was rejected for visual quality. Eight wings and the baby
+chicken have since been rebuilt; the other 88 originals remain `draft: true` and are skipped by the
 importer. `original-collection-progress.json` records every item's state and
 whether its reference uses solid geometry, planes or emitters.
 
@@ -66,6 +66,13 @@ and eight powered fingers. Its **2D** style is an additional painted variant.
 In Blockbench, `mech_3d` is visible initially and `mech_2d` is hidden; the launcher
 and website select them through `variants.json`. Models whose references are 3D
 must keep a 3D default rather than being replaced by billboards.
+
+Baby Chicken adapts Minecraft 26.2's vanilla temperate chick: the exact 16×16
+texture, one four-pixel body cube, a beak, flat wings and thin legs. Its eight
+elements keep the Minecraft silhouette; there are no extra eye meshes or bevels.
+It uses fixed texture colors, with no tint channels. The original texture and
+model provenance are in `source-overrides/original_baby_chicken/`.
+
 The collection has passed bundle/UV/animation checks and CPU render review; it has
 not been play-tested as a complete 97-item outfit catalog in Minecraft.
 

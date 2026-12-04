@@ -14,7 +14,9 @@ if(!item||item.category==='particles')throw new Error('Pass a model ID from the 
 const root=resolve('creator-examples/blockbench',item.id)
 const json=async name=>JSON.parse(await readFile(resolve(root,'export',name),'utf8'))
 const texture=async file=>{const{data,info}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true});return{data:new Uint8ClampedArray(data),width:info.width,height:info.height}}
-const source={slot:item.websiteSlot,model:'slim',files:{'geometry.json':await json('geometry.json'),'animations.json':await json('animations.json'),'channels.json':await json('channels.json')},textures:{'texture.png':await texture(resolve(root,'export/texture.png')),'emissive.png':await texture(resolve(root,'export/emissive.png'))}}
+const files={'geometry.json':await json('geometry.json'),'animations.json':await json('animations.json')}
+for(const name of['channels.json','variants.json'])try{files[name]=await json(name)}catch(error){if(error.code!=='ENOENT')throw error}
+const source={slot:item.websiteSlot,model:'slim',files,textures:{'texture.png':await texture(resolve(root,'export/texture.png')),'emissive.png':await texture(resolve(root,'export/emissive.png'))}}
 const skin=await texture('public/skins/makotopd-c99628852983.png'),layers=[]
 for(const[i,[label,yaw]]of[['Back',180],['Three-quarter',210],['Side',270],['Front',0]].entries()){
   const p=catalogPose(source.slot),pose={...p,camera:{...p.camera,yaw,pitch:7}}

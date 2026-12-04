@@ -233,7 +233,9 @@ describe('editable creator examples', () => {
       await expect(validateDecorationBundle({ format: 1, slot: 'arms', files: { ...files, 'geometry.json': classic } })).resolves.toHaveProperty('sha512')
     }
     const textures = { 'texture.png': await texture(Buffer.from(files['texture.png'], 'base64')), 'emissive.png': await texture(Buffer.from(files['emissive.png'], 'base64')) }
-    expect(files['channels.json']?.length).toBeGreaterThan(0)
+    const channels=files['channels.json']??[]
+    if(item.fixedTexture)expect(channels).toHaveLength(0)
+    else expect(channels.length).toBeGreaterThan(0)
     const { width, height } = textures['texture.png']
     const ownership = channelMap(parsed, width, height)
     expect(ownership.shared).toBe(0)
@@ -246,11 +248,12 @@ describe('editable creator examples', () => {
         expect(data[at]).toBe(data[at + 1]); expect(data[at]).toBe(data[at + 2])
       }
     }
-    expect(seen.size).toBe(files['channels.json'].length)
+    expect(seen.size).toBe(channels.length)
     const red = new Uint8ClampedArray(textures['texture.png'].data), blue = new Uint8ClampedArray(red)
-    bakeTints(red, ownership.map, files['channels.json'].map(() => '#ff0000'))
-    bakeTints(blue, ownership.map, files['channels.json'].map(() => '#0000ff'))
-    expect(red).not.toEqual(blue)
+    bakeTints(red, ownership.map, channels.map(() => '#ff0000'))
+    bakeTints(blue, ownership.map, channels.map(() => '#0000ff'))
+    if(channels.length)expect(red).not.toEqual(blue)
+    else expect(red).toEqual(blue)
     const [referenceX, referenceY] = item.id === 'breeze_aura' ? [384, 192] : [64, 0]
     for (let y = 0; y < 64; y++) {
       const start = ((y + referenceY) * width + referenceX) * 4

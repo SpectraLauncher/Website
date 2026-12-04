@@ -123,13 +123,12 @@ function headEffect(api,title,index){
   return k.finish()
 }
 
-export function originalModels(api) {
+export function originalModels(api,ids=[]) {
+  const build=(name,factory)=>collection[name].flatMap((title,i)=>ids.length&&!ids.includes(originalId(title))?[]:[factory(api,title,i)])
   return [
-    ...collection.face.map((title,i)=>face(api,title,i)), ...collection.wings.map((title,i)=>wing(api,title,i)),
-    ...collection.head_pet.map((title,i)=>pet(api,title,i)), ...collection.head.map((title,i)=>headEffect(api,title,i)),
-    ...collection.back.map((title,i)=>back(api,title,i)), ...collection.arms.map((title,i)=>limbs(api,title,i)),
-    ...collection.shoes.map((title,i)=>limbs(api,title,i,true)), ...collection.hat.map((title,i)=>hat(api,title,i)),
-    ...collection.ears.map((title,i)=>ear(api,title,i)),
+    ...build('face',face),...build('wings',wing),...build('head_pet',pet),...build('head',headEffect),
+    ...build('back',back),...build('arms',limbs),...build('shoes',(api,title,i)=>limbs(api,title,i,true)),
+    ...build('hat',hat),...build('ears',ear),
   ]
 }
 
@@ -162,8 +161,9 @@ function glyph(shape,x,y) {
   return r<4&&((x+y)%3!==0||r<2)
 }
 
-export function originalParticles(api) {
-  return collection.particles.map((title,index)=>{
+export function originalParticles(api,ids=[]) {
+  return collection.particles.flatMap((title,index)=>{
+    if(ids.length&&!ids.includes(originalId(title)))return[]
     if(index===16)return beeAura(kit(api,title,'aura','root'))
     const [shape,color,height,radius,rate,lifetime,speed,acceleration]=particleStyles[index]
     const k=kit(api,title,'particles','root',[color,'#f1e7d4']),{root,group,sheet,cycle,paintings}=k

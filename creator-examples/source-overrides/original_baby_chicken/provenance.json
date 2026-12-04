@@ -1,0 +1,11 @@
+{
+  "asset": "Minecraft temperate baby chicken",
+  "source": "Minecraft Java Edition 26.2, Mojang",
+  "jarSha256": "40896ee9f1e2bec3c934daac7e93d41e9e3d9c2f8ae0ca366d52ffbfd1afa290",
+  "classMember": "net/minecraft/client/model/animal/chicken/BabyChickenModel.class",
+  "classSha256": "f508404d85073e53784674cb88ae6a3df15fa87c7b15be4f3b89f2071441dc87",
+  "textureMember": "assets/minecraft/textures/entity/chicken/chicken_temperate_baby.png",
+  "textureSha256": "2f894da0b092763cc80327dc1c437c304de183a537fbed14f3f3710af7382bf9",
+  "method": "BabyChickenModel.createBodyLayer bytecode inspected with javap -c -p; box origins, dimensions, UV offsets and part offsets transcribed without geometric changes.",
+  "adaptation": "Java Y-down converted to Bedrock Y-up; standing plane placed on player head. Duplicate coplanar faces omitted for zero-thickness parts."
+}

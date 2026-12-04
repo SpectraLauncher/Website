@@ -1,7 +1,7 @@
 {
   "total": 97,
-  "rebuilt": 8,
-  "remaining": 89,
+  "rebuilt": 9,
+  "remaining": 88,
   "models": [
     {
       "id": "original_wheat_in_mouth",
@@ -345,7 +345,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 2,
       "referencePlanes": 6,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_axolotl",

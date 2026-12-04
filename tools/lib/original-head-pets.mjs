@@ -1,3 +1,5 @@
+import {vanillaBabyChicken} from './vanilla-baby-chicken.mjs'
+
 function rounded(k,parent,name,origin,size,material,bevel=.35){
   const [x,y,z]=origin,[w,h,d]=size
   bevel=Math.min(bevel,w*.24,h*.24,d*.24)
@@ -21,6 +23,7 @@ function coat(k,index){
 }
 
 export function referenceBasedPet(k,index){
+  if(index===0)return vanillaBabyChicken(k)
   const {m,root,group,box,cycle}=k
   const palette=[['#f5d365','#e5a84b'],['#b28ad6','#f2ad78'],['#383640','#ede6d7'],['#282537','#bf6b9c'],['#38323d','#a5404f'],['#e3e3db','#a9b5b9'],['#84c668','#caed9a'],['#393945','#757b98'],['#a38d72','#d7c6a9'],['#a8a6a2','#e1d8c8'],['#6d9d70','#997254'],['#dbd596','#f2e7af']]
   m.channels[0].default=palette[index][0];m.channels[1].default=palette[index][1]
@@ -43,16 +46,7 @@ export function referenceBasedPet(k,index){
     box(head,'nose',[-.27,y+.55,z-.15],[.54,.4,.3],'eyes')
     box(head,'mouth',[-.09,y+.2,z-.18],[.18,.4,.1],'dark')
   }
-  if(index===0){
-    rounded(k,animal,'downy_body',[-1.8,32.9,-1],[3.6,2.7,3.8],'main')
-    rounded(k,head,'chick_head',[-1.85,35,-2.4],[3.7,2.8,3],'main')
-    for(const sign of[-1,1]){eye(head,sign*1.12,36,-2.49,.47,.6);box(animal,'orange_toes_'+sign,[sign*.9-.45,32.15,-1.2],[.9,.45,1.8],'gold')
-      const wing=group('fluffy_wing_'+sign,animal,[sign*1.7,34.4,1])
-      rounded(k,wing,'wing_'+sign,[sign*1.85-.4,33.2,-.25],[.8,1.8,2.5],'soft',.2)
-      cycle(wing,'rotation',t=>[0,0,sign*4*Math.sin(t*Math.PI*2)])}
-    box(head,'upper_beak',[-.7,35.35,-3.15],[1.4,.55,.9],'gold');box(head,'lower_beak',[-.5,35.12,-2.95],[1,.25,.65],'accent')
-    box(animal,'tail_feather',[-.7,34.1,2.5],[1.4,1.2,1.4],'soft',{rotation:[-25,0,0]})
-  }else if(index===1){
+  if(index===1){
     rounded(k,animal,'long_body',[-2,32.7,-.9],[4,2.7,5],'main')
     rounded(k,head,'axolotl_head',[-2.65,33.4,-3],[5.3,3.1,3.2],'main')
     box(head,'chin',[-2.3,33.3,-3.1],[4.6,.65,2.7],'soft')

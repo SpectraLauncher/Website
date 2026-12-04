@@ -1,5 +1,5 @@
 {
-  "authorship": "Original Spectra exports authored after visual review of Essential references; no Essential asset data redistributed.",
+  "authorship": "Spectra designs and documented vanilla Minecraft adaptations; no Essential asset data redistributed.",
   "requested": {
     "face": [
       "Wheat in mouth",
@@ -571,30 +571,22 @@
     {
       "id": "original_baby_chicken",
       "title": "Baby chicken",
-      "summary": "An original Spectra baby chicken design with shaded textures and editable colors.",
+      "summary": "The original Minecraft 26.2 temperate chick, perched on your head with its vanilla low-poly model and 16×16 texture.",
       "category": "headpet",
       "websiteSlot": "headpet",
       "attachment": "head",
-      "cubes": 17,
-      "bones": 11,
+      "cubes": 8,
+      "bones": 6,
       "animationLength": 5,
       "variants": [],
-      "channels": [
-        {
-          "label": "Coat",
-          "default": "#f5d365"
-        },
-        {
-          "label": "Markings",
-          "default": "#e5a84b"
-        }
-      ],
-      "allowOutline": true,
+      "channels": [],
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false,
+      "fixedTexture": true
     },
     {
       "id": "original_axolotl",

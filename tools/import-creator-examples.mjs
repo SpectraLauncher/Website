@@ -74,7 +74,8 @@ try {
     const slug = item.id.replaceAll('_', '-'), directory = item.category === 'cloak' ? resolve(root, 'creator-examples/capes', item.id) : resolve(root, 'creator-examples/blockbench', item.id, item.category === 'particles' ? 'particle' : 'export')
     const summary = summaries[item.id] ?? item.summary
     const files = {}
-    const names = item.category === 'cloak' ? ['cape.json', 'texture.png'] : item.category === 'particles' ? ['particle.json', 'particle.png'] : ['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'channels.json']
+    const names = item.category === 'cloak' ? ['cape.json', 'texture.png'] : item.category === 'particles' ? ['particle.json', 'particle.png'] : ['geometry.json', 'animations.json', 'texture.png', 'emissive.png']
+    if (!['particles', 'cloak'].includes(item.category)) try { await readFile(resolve(directory, 'channels.json')); names.push('channels.json') } catch (error) { if (error.code !== 'ENOENT') throw error }
     if (!['particles', 'cloak'].includes(item.category)) try { await readFile(resolve(directory, 'variants.json')); names.push('variants.json') } catch (error) { if (error.code !== 'ENOENT') throw error }
     for (const name of names) { const bytes = await readFile(resolve(directory, name)); files[name] = name.endsWith('.png') ? bytes.toString('base64') : JSON.parse(bytes.toString()) }
     const slot = item.websiteSlot
@@ -105,7 +106,7 @@ try {
       await client.query("INSERT INTO version (id, project_id, number, name, channel, meta, created) VALUES ($1,$2,$3,$3,'release',$4,$5)", [version, previous.id, number, JSON.stringify({ format: 'spectra-cosmetic', slot }), now])
       await client.query('INSERT INTO cosmetic_blob (sha512, content, created) VALUES ($1,$2,$3) ON CONFLICT (sha512) DO NOTHING', [parsed.sha512, parsed.content, now])
       await client.query('INSERT INTO version_file (id, version_id, filename, size, sha1, sha512, is_primary, object_key, created) VALUES ($1,$2,$3,$4,$5,$6,TRUE,$7,$8)', [newId(), version, `${slug}-${number}.spectra-cosmetic`, parsed.content.length, parsed.sha1, parsed.sha512, 'cosmetics:' + parsed.sha512, now])
-      const meta = { ...previous.meta, collections: item.collections ?? [], variants: files['variants.json'] ?? [], allowOutline: parsed.bundle.allowOutline ?? true, slot, assetFiles: names, ...(files['channels.json'] ? { channels: files['channels.json'] } : {}), ...(item.category === 'cloak' ? { cape: capeMetadata(parsed.bundle.files) } : {}) }
+      const meta = { ...previous.meta, collections: item.collections ?? [], variants: files['variants.json'] ?? [], allowOutline: parsed.bundle.allowOutline ?? true, slot, assetFiles: names, channels: files['channels.json'] ?? [], ...(item.category === 'cloak' ? { cape: capeMetadata(parsed.bundle.files) } : {}) }
       await client.query("UPDATE project SET title = $2, summary = $3, meta = $4, categories = $5, status = 'published', updated = $6 WHERE id = $1", [previous.id, item.title, summary, JSON.stringify(meta), [slot], now])
       await client.query('COMMIT')
       saved.push({ id: previous.id, slug, result: 'updated' })
