@@ -1,7 +1,7 @@
 {
   "total": 97,
-  "rebuilt": 9,
-  "remaining": 88,
+  "rebuilt": 13,
+  "remaining": 84,
   "models": [
     {
       "id": "original_wheat_in_mouth",
@@ -355,7 +355,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 2,
       "referencePlanes": 9,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_cat",
@@ -365,7 +365,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 10,
       "referencePlanes": 0,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_little_endy",
@@ -395,7 +395,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 12,
       "referencePlanes": 4,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_baby_slime",
@@ -435,7 +435,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 14,
       "referencePlanes": 0,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_duck",

@@ -1,4 +1,5 @@
 import {vanillaBabyChicken} from './vanilla-baby-chicken.mjs'
+import {vanillaHeadPet} from './vanilla-head-pet.mjs'
 
 function rounded(k,parent,name,origin,size,material,bevel=.35){
   const [x,y,z]=origin,[w,h,d]=size
@@ -24,6 +25,7 @@ function coat(k,index){
 
 export function referenceBasedPet(k,index){
   if(index===0)return vanillaBabyChicken(k)
+  if([1,2,5,9].includes(index))return vanillaHeadPet(k)
   const {m,root,group,box,cycle}=k
   const palette=[['#f5d365','#e5a84b'],['#b28ad6','#f2ad78'],['#383640','#ede6d7'],['#282537','#bf6b9c'],['#38323d','#a5404f'],['#e3e3db','#a9b5b9'],['#84c668','#caed9a'],['#393945','#757b98'],['#a38d72','#d7c6a9'],['#a8a6a2','#e1d8c8'],['#6d9d70','#997254'],['#dbd596','#f2e7af']]
   m.channels[0].default=palette[index][0];m.channels[1].default=palette[index][1]

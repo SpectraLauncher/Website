@@ -49,8 +49,8 @@ independently. Headless and Enderman Takeover hide both vanilla head skin layers
 while keeping attached accessories. They require Spectra Cosmetics **0.7.1**.
 Sprite wings, tails and flame effects disable the inverted-hull outline.
 
-The initial collection was rejected for visual quality. Eight wings and the baby
-chicken have since been rebuilt; the other 88 originals remain `draft: true` and are skipped by the
+The initial collection was rejected for visual quality. Eight wings and five
+head pets have since been rebuilt; the other 84 originals remain `draft: true` and are skipped by the
 importer. `original-collection-progress.json` records every item's state and
 whether its reference uses solid geometry, planes or emitters.
 
@@ -72,6 +72,12 @@ texture, one four-pixel body cube, a beak, flat wings and thin legs. Its eight
 elements keep the Minecraft silhouette; there are no extra eye meshes or bevels.
 It uses fixed texture colors, with no tint channels. The original texture and
 model provenance are in `source-overrides/original_baby_chicken/`.
+
+Axolotl, Cat, Baby Fox and Baby Wolf also use Minecraft 26.2's compact baby
+models and original 32×32 atlases. Each has only 10–11 elements, fixed pixel
+colors and a gentle idle. Their per-project provenance records the source model
+class and texture hashes. The exported rest pose is checked against the nested
+vanilla transforms, including rotated leg and tail joints.
 
 The collection has passed bundle/UV/animation checks and CPU render review; it has
 not been play-tested as a complete 97-item outfit catalog in Minecraft.

@@ -1,0 +1,10 @@
+{
+  "source": "Minecraft Java Edition 26.2",
+  "jarSha256": "40896ee9f1e2bec3c934daac7e93d41e9e3d9c2f8ae0ca366d52ffbfd1afa290",
+  "modelClass": "net/minecraft/client/model/animal/fox/BabyFoxModel.class",
+  "classSha256": "0a2065cbec8bc25e917127a1fa4a094ffd0d3ed59791b8e58610602ce86202d7",
+  "observed": "Part offsets, rotations, cubes, texture coordinates and atlas dimensions from createBodyLayer().",
+  "adaptation": "Scaled vanilla baby model, converted from Java Y-down coordinates to Bedrock Y-up and perched on the player head. Idle motion is a Spectra adaptation.",
+  "texture": "assets/minecraft/textures/entity/fox/fox_snow_baby.png",
+  "textureSha256": "f8b1ee1fb26d694c67d8aef1cf1f16e10d03e990f65e8a308335684dde232588"
+}

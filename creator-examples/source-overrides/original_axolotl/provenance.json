@@ -1,0 +1,10 @@
+{
+  "source": "Minecraft Java Edition 26.2",
+  "jarSha256": "40896ee9f1e2bec3c934daac7e93d41e9e3d9c2f8ae0ca366d52ffbfd1afa290",
+  "modelClass": "net/minecraft/client/model/animal/axolotl/BabyAxolotlModel.class",
+  "classSha256": "2a3afd1e35a32ccc6d945f4c7772d6e203370f167901c259ce73948dea6851d2",
+  "observed": "Part offsets, rotations, cubes, texture coordinates and atlas dimensions from createBodyLayer().",
+  "adaptation": "Scaled vanilla baby model, converted from Java Y-down coordinates to Bedrock Y-up and perched on the player head. Idle motion is a Spectra adaptation.",
+  "texture": "assets/minecraft/textures/entity/axolotl/axolotl_blue_baby.png",
+  "textureSha256": "ec93c53e5ef8c23915d2bc49930cede4dcde41bbdf010529d77bca100465d2ee"
+}

@@ -1393,58 +1393,42 @@
     {
       "id": "original_axolotl",
       "title": "Axolotl",
-      "summary": "An original Spectra axolotl design with shaded textures and editable colors.",
+      "summary": "A low-poly Minecraft axolotl perched on your head, with its vanilla pixel texture and gentle idle motion.",
       "category": "headpet",
       "websiteSlot": "headpet",
       "attachment": "head",
-      "cubes": 32,
-      "bones": 22,
+      "cubes": 11,
+      "bones": 13,
       "animationLength": 5,
       "variants": [],
-      "channels": [
-        {
-          "label": "Coat",
-          "default": "#b28ad6"
-        },
-        {
-          "label": "Markings",
-          "default": "#f2ad78"
-        }
-      ],
-      "allowOutline": true,
+      "channels": [],
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false,
+      "fixedTexture": true
     },
     {
       "id": "original_cat",
       "title": "Cat",
-      "summary": "An original Spectra cat design with shaded textures and editable colors.",
+      "summary": "A low-poly Minecraft cat perched on your head, with its vanilla pixel texture and gentle idle motion.",
       "category": "headpet",
       "websiteSlot": "headpet",
       "attachment": "head",
-      "cubes": 35,
-      "bones": 18,
+      "cubes": 10,
+      "bones": 9,
       "animationLength": 5,
       "variants": [],
-      "channels": [
-        {
-          "label": "Coat",
-          "default": "#383640"
-        },
-        {
-          "label": "Markings",
-          "default": "#ede6d7"
-        }
-      ],
-      "allowOutline": true,
+      "channels": [],
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false,
+      "fixedTexture": true
     },
     {
       "id": "original_little_endy",
@@ -1505,30 +1489,22 @@
     {
       "id": "original_baby_fox",
       "title": "Baby fox",
-      "summary": "An original Spectra baby fox design with shaded textures and editable colors.",
+      "summary": "A low-poly Minecraft baby fox perched on your head, with its vanilla pixel texture and gentle idle motion.",
       "category": "headpet",
       "websiteSlot": "headpet",
       "attachment": "head",
-      "cubes": 40,
-      "bones": 10,
+      "cubes": 10,
+      "bones": 8,
       "animationLength": 5,
       "variants": [],
-      "channels": [
-        {
-          "label": "Coat",
-          "default": "#e3e3db"
-        },
-        {
-          "label": "Markings",
-          "default": "#a9b5b9"
-        }
-      ],
-      "allowOutline": true,
+      "channels": [],
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false,
+      "fixedTexture": true
     },
     {
       "id": "original_baby_slime",
@@ -1617,30 +1593,22 @@
     {
       "id": "original_baby_wolf",
       "title": "Baby wolf",
-      "summary": "An original Spectra baby wolf design with shaded textures and editable colors.",
+      "summary": "A low-poly Minecraft baby wolf perched on your head, with its vanilla pixel texture and gentle idle motion.",
       "category": "headpet",
       "websiteSlot": "headpet",
       "attachment": "head",
-      "cubes": 40,
-      "bones": 10,
+      "cubes": 10,
+      "bones": 11,
       "animationLength": 5,
       "variants": [],
-      "channels": [
-        {
-          "label": "Coat",
-          "default": "#a8a6a2"
-        },
-        {
-          "label": "Markings",
-          "default": "#e1d8c8"
-        }
-      ],
-      "allowOutline": true,
+      "channels": [],
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false,
+      "fixedTexture": true
     },
     {
       "id": "original_duck",

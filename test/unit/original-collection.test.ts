@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
-import { Group, Mesh } from 'three'
+import { Euler, Group, Matrix4, Mesh, Quaternion, Vector3 } from 'three'
 import { collection, originalId } from '../../tools/lib/original-collection.mjs'
 import { DECORATION_SLOTS, wearableIds } from '../../shared/utils/decorations'
 import { decorationHiddenParts } from '../../shared/utils/decoration-visibility'
@@ -23,7 +23,7 @@ describe('original Spectra collection', () => {
     const original = manifest.models.filter((item: any) => item.original)
     expect(original).toHaveLength(97)
     expect(new Set(original.map((item: any) => item.id)).size).toBe(97)
-    for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !collection.wings.includes(title)&&title!=='Baby chicken' })
+    for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !collection.wings.includes(title)&&!['Baby chicken','Axolotl','Cat','Baby fox','Baby wolf'].includes(title) })
     const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, existsSync(`${root}/${id}/export/channels.json`) ? json(id, 'export/channels.json') : []])).digest('hex') })
     expect(new Set(hashes).size).toBe(97)
   })
@@ -49,6 +49,37 @@ describe('original Spectra collection', () => {
     expect(exported).toEqual(pixels)
     expect(manifest.models.find((item:any)=>item.id===id)).toMatchObject({fixedTexture:true,channels:[],allowOutline:false})
     expect(existsSync(`${root}/${id}/export/channels.json`)).toBe(false)
+  })
+  it('keeps vanilla baby pets compact and preserves their UV pixels and nested rest poses', async () => {
+    for(const[title,count]of[['Axolotl',11],['Cat',10],['Baby fox',10],['Baby wolf',10]] as const){
+      const id=originalId(title),directory=`creator-examples/source-overrides/${id}`
+      const fixture=JSON.parse(readFileSync(`${directory}/vanilla-model.json`,'utf8'))
+      const provenance=JSON.parse(readFileSync(`${directory}/provenance.json`,'utf8'))
+      const source=readFileSync(`${directory}/minecraft-26.2.png`)
+      expect(createHash('sha256').update(source).digest('hex')).toBe(provenance.textureSha256)
+      const pixels=await sharp(source).ensureAlpha().raw().toBuffer(),[width,height]=fixture.textureSize
+      const exported=await sharp(`${root}/${id}/export/texture.png`).extract({left:0,top:64,width,height}).ensureAlpha().raw().toBuffer()
+      expect(exported,title).toEqual(pixels)
+      const file=geometry(title),bones=file['minecraft:geometry'][0].bones
+      expect(bones.flatMap((bone:any)=>bone.cubes)).toHaveLength(count)
+      expect(bones[0].name).toBe('head')
+      expect(manifest.models.find((item:any)=>item.id===id)).toMatchObject({fixedTexture:true,channels:[],draft:false})
+      const transforms=new Map<string,Matrix4>(),expected:Vector3[]=[]
+      for(const part of fixture.parts){
+        const rotation=part.rotation??[0,0,0]
+        const matrix=new Matrix4().compose(new Vector3(...part.offset),new Quaternion().setFromEuler(new Euler(...rotation as [number,number,number],'ZYX')),new Vector3(1,1,1))
+        if(part.parent)matrix.premultiply(transforms.get(part.parent)!)
+        transforms.set(part.name,matrix)
+        for(const cube of part.cubes)for(const x of[0,1])for(const y of[0,1])for(const z of[0,1]){
+          const expand=cube.inflate??0
+          const v=new Vector3(...[x,y,z].map((n,i)=>cube.origin[i]+n*cube.size[i]+(n?expand:-expand)) as [number,number,number]).applyMatrix4(matrix)
+          expected.push(new Vector3(v.x*fixture.scale,32.2+(24-v.y)*fixture.scale,-v.z*fixture.scale))
+        }
+      }
+      const actual=decorationRenderFaces({slot:'headpet',time:0,files:{'geometry.json':file,'animations.json':json(id,'export/animations.json')},textures:{'texture.png':{width:128,height:128,data:new Uint8ClampedArray(128*128*4)}}},catalogPose('headpet')).flatMap(face=>face.corners.map(point=>new Vector3(...point)))
+      for(const point of actual)expect(Math.min(...expected.map(other=>other.distanceTo(point))),title).toBeLessThan(.00002)
+      for(const point of expected)expect(Math.min(...actual.map(other=>other.distanceTo(point))),title).toBeLessThan(.00002)
+    }
   })
   it('uses the painted compact angel-wing silhouette on flat articulated panels without overlapping faces', () => {
     const bones = geometry('Mixed angel wings')['minecraft:geometry'][0].bones

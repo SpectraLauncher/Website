@@ -1,0 +1,10 @@
+{
+  "source": "Minecraft Java Edition 26.2",
+  "jarSha256": "40896ee9f1e2bec3c934daac7e93d41e9e3d9c2f8ae0ca366d52ffbfd1afa290",
+  "modelClass": "net/minecraft/client/model/animal/wolf/BabyWolfModel.class",
+  "classSha256": "3a5dbca21cdc83313659dfd83c11fb9c6892c4e8afc82517954861ed737374f4",
+  "observed": "Part offsets, rotations, cubes, texture coordinates and atlas dimensions from createBodyLayer().",
+  "adaptation": "Scaled vanilla baby model, converted from Java Y-down coordinates to Bedrock Y-up and perched on the player head. Idle motion is a Spectra adaptation.",
+  "texture": "assets/minecraft/textures/entity/wolf/wolf_baby.png",
+  "textureSha256": "95f64d9a566eb9c072473e55c3ec749f3f661281a52da93422c9b661ec729b7d"
+}
