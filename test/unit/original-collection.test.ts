@@ -22,7 +22,7 @@ describe('original Spectra collection', () => {
     const original = manifest.models.filter((item: any) => item.original)
     expect(original).toHaveLength(97)
     expect(new Set(original.map((item: any) => item.id)).size).toBe(97)
-    for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: true })
+    for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: title !== 'Mixed angel wings' })
     const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, json(id, 'export/channels.json')])).digest('hex') })
     expect(new Set(hashes).size).toBe(97)
   })
@@ -31,6 +31,20 @@ describe('original Spectra collection', () => {
     const ids = ['Crown', 'Gas mask', 'Fox ears', 'Baby chicken', 'Fire feet'].map(originalId)
     const items = ids.map(id => { const m = manifest.models.find((m: any) => m.id === id); return { id, slot: m.websiteSlot, priceMinor: 0 } })
     expect(wearableIds(ids, items as any, [])).toHaveLength(5)
+  })
+  it('uses the painted compact angel-wing silhouette on flat articulated panels without overlapping faces', () => {
+    const bones = geometry('Mixed angel wings')['minecraft:geometry'][0].bones
+    expect(bones[0].name).toBe('body')
+    const cubes = bones.flatMap((bone: any) => bone.cubes)
+    expect(cubes.length).toBe(8)
+    for (const cube of cubes) {
+      expect(cube.size[2]).toBe(0)
+      expect(Object.keys(cube.uv)).toEqual(['south'])
+      expect(cube.origin[1]).toBeGreaterThanOrEqual(1)
+      expect(cube.origin[1] + cube.size[1]).toBeLessThanOrEqual(32)
+    }
+    const item = manifest.models.find((item: any) => item.id === originalId('Mixed angel wings'))
+    expect(item.allowOutline).toBe(false)
   })
   it('uses original meshes rather than copying the downloaded Essential wheat', () => {
     const wheat = geometry('Wheat in mouth')['minecraft:geometry'][0]

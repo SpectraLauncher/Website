@@ -1,3 +1,5 @@
+import { paintedAngelWings } from './original-angel-wings.mjs'
+
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value))
 
 function canvas() {
@@ -34,12 +36,7 @@ function canvas() {
 
 function paintWing(index) {
   const c=canvas(),{pixels,set,polygon,line,feather}=c
-  if(index===0){
-    const quills=[[[34,13],[61,9],3.7],[[31,17],[61,23],4.7],[[28,21],[56,36],4.5],[[24,24],[48,48],4.6],[[20,27],[38,57],4.4],[[15,30],[28,59],4],[[10,31],[18,54],3.8],[[6,31],[9,44],3.2]]
-    for(const[a,b,w]of quills)feather(a,b,w,241)
-    for(let row=0;row<3;row++)for(let i=0;i<7-row;i++)feather([6+i*4.5,29-i*2.7+row*2.7],[14+i*4.7,31-i*2.5+row*3.4],2.7,248-row*7)
-    line([5,31],[17,17],2,238);line([17,17],[36,9],2,245)
-  }else if(index===1){
+  if(index===1){
     const lobes=[[[6,32],[42,3],5.5],[[7,32],[59,13],6],[[8,33],[60,31],5.6],[[8,34],[44,47],5.1],[[7,35],[23,58],4.5]]
     for(const[a,b,w]of lobes)feather(a,b,w,245)
     for(let i=0;i<7;i++)feather([5+i*2.6,31-i*.9],[16+i*3.5,29-i*2.1],2.6,225+i*3)
@@ -128,4 +125,4 @@ function mech(k) {
   return k.finish()
 }
 
-export function referenceBasedWing(k,index) {return index===5?mech(k):artPanels(k,index)}
+export function referenceBasedWing(k,index) {return index===0?paintedAngelWings(k):index===5?mech(k):artPanels(k,index)}

@@ -49,8 +49,12 @@ independently. Headless and Enderman Takeover hide both vanilla head skin layers
 while keeping attached accessories. They require Spectra Cosmetics **0.7.1**.
 Sprite wings, tails and flame effects disable the inverted-hull outline.
 
-These originals remain `draft: true` in the manifest and are deliberately skipped
-by the local catalog importer. They are reviewable assets, not published products.
+The initial collection was rejected for visual quality. Those 96 originals remain
+`draft: true` and are skipped by the importer. Mixed Angel Wings was rebuilt
+separately using the approved painted texture on flat, articulated panels. Its
+source image, grayscale 64×128 UV texture and exact built-in imagegen prompt are in
+`source-overrides/original_mixed_angel_wings/`. It is the only original currently
+enabled for local catalog import; the other rejected drafts are not published.
 The collection has passed bundle/UV/animation checks and CPU render review; it has
 not been play-tested as a complete 97-item outfit catalog in Minecraft.
 

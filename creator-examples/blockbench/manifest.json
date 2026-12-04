@@ -1149,7 +1149,7 @@
     {
       "id": "original_mixed_angel_wings",
       "title": "Mixed angel wings",
-      "summary": "An original Spectra mixed angel wings design with shaded textures and editable colors.",
+      "summary": "Compact, rounded angel wings with layered painted feathers, long falling tips and a gentle articulated idle.",
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
@@ -1159,12 +1159,12 @@
       "variants": [],
       "channels": [
         {
-          "label": "Upper wings",
-          "default": "#f0d5da"
+          "label": "Coverts",
+          "default": "#ffffff"
         },
         {
-          "label": "Wing tips",
-          "default": "#a7dce9"
+          "label": "Flight feathers",
+          "default": "#ffffff"
         }
       ],
       "allowOutline": false,
@@ -1172,7 +1172,7 @@
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_pixie_wings",
