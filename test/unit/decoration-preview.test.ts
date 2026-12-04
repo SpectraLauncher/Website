@@ -62,6 +62,19 @@ function assets() {
   }))
 }
 describe('live decoration preview', () => {
+  it('blends translucent cube pets while keeping ordinary decorations in the cutout pass', async () => {
+    vi.spyOn(THREE.TextureLoader.prototype, 'loadAsync').mockImplementation(async () => new THREE.Texture())
+    for (const [id,hash,transparent] of [['original_baby_slime','1',true],['original_baby_sulfur_cube','2',true],['original_little_spider','3',false]] as const) {
+      vi.stubGlobal('fetch', vi.fn(async (url: string) => ({ ok: true, json: async () => JSON.parse(readFileSync(`creator-examples/blockbench/${id}/export/${url.split('/').at(-1)}`, 'utf8')) })))
+      const {root}=skin()
+      const worn=await wearCosmetic({id,slot:'headpet',assetUrl:`/api/catalog/decorations/files/${hash.repeat(128)}/bundle.spectra-cosmetic`,assetFiles:['geometry.json','animations.json','texture.png','emissive.png'],allowOutline:false},root)
+      const materials:THREE.MeshBasicMaterial[]=[]
+      root.traverse(node=>{if(node instanceof THREE.Mesh){const material=node.material as THREE.MeshBasicMaterial;if(material.blending!==THREE.AdditiveBlending)materials.push(material)}})
+      expect(materials.length).toBeGreaterThan(0)
+      for(const material of materials){expect(material.transparent,id).toBe(transparent);expect(material.depthWrite,id).toBe(!transparent);expect(material.alphaTest,id).toBe(transparent?.001:.1)}
+      worn.remove()
+    }
+  })
   it('Wisp has no implicit particle emitter; removal releases its model', async () => {
     assets()
     const { scene, root } = skin()

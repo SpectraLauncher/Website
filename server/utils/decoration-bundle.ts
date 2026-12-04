@@ -33,6 +33,7 @@ function validateGeometry(file: unknown) {
   if (!object(model.description) || !Number.isInteger(model.description.texture_width) || !Number.isInteger(model.description.texture_height)
     || model.description.texture_width < 1 || model.description.texture_width > 512 || model.description.texture_height < 1 || model.description.texture_height > 512) invalid('Model texture dimensions must be between 1 and 512')
   if (!Array.isArray(model.bones) || !model.bones.length || model.bones.length > 64) invalid('A model may contain 1–64 bones')
+  if (model.description.spectra_translucent !== undefined && typeof model.description.spectra_translucent !== 'boolean') invalid('Model translucency must be a boolean')
   const names = new Set<string>()
   let cubes = 0
   for (const bone of model.bones) {

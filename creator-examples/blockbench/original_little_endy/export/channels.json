@@ -1,10 +1,14 @@
 [
   {
-    "label": "Coat",
-    "default": "#282537"
+    "label": "Shadow",
+    "default": "#34313e"
   },
   {
-    "label": "Markings",
-    "default": "#bf6b9c"
+    "label": "Beanie",
+    "default": "#b4384a"
+  },
+  {
+    "label": "Eyes",
+    "default": "#d391ff"
   }
 ]

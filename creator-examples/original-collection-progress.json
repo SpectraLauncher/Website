@@ -1,7 +1,7 @@
 {
   "total": 97,
-  "rebuilt": 13,
-  "remaining": 84,
+  "rebuilt": 20,
+  "remaining": 77,
   "models": [
     {
       "id": "original_wheat_in_mouth",
@@ -375,7 +375,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 21,
       "referencePlanes": 4,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_little_spider",
@@ -385,7 +385,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 10,
       "referencePlanes": 15,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_baby_fox",
@@ -405,7 +405,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 3,
       "referencePlanes": 0,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_raven",
@@ -415,7 +415,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 7,
       "referencePlanes": 3,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_raccoon",
@@ -425,7 +425,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 10,
       "referencePlanes": 2,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_baby_wolf",
@@ -445,7 +445,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 7,
       "referencePlanes": 0,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_baby_sulfur_cube",
@@ -455,7 +455,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 3,
       "referencePlanes": 0,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_headless",

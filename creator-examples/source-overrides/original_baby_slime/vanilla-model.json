@@ -1,0 +1,157 @@
+{
+  "minecraft": "26.2",
+  "textureSize": [
+    64,
+    32
+  ],
+  "standingY": 24,
+  "scale": 0.6,
+  "translucent": true,
+  "idle": "slime",
+  "parts": [
+    {
+      "name": "slime_anchor",
+      "offset": [
+        0,
+        24,
+        0
+      ],
+      "cubes": []
+    },
+    {
+      "name": "core",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "origin": [
+            -3,
+            -7,
+            -3
+          ],
+          "size": [
+            6,
+            6,
+            6
+          ],
+          "uv": [
+            0,
+            16
+          ]
+        }
+      ],
+      "parent": "slime_anchor"
+    },
+    {
+      "name": "right_eye",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "origin": [
+            -3.25,
+            -6,
+            -3.5
+          ],
+          "size": [
+            2,
+            2,
+            2
+          ],
+          "uv": [
+            32,
+            0
+          ]
+        }
+      ],
+      "parent": "slime_anchor"
+    },
+    {
+      "name": "left_eye",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "origin": [
+            1.25,
+            -6,
+            -3.5
+          ],
+          "size": [
+            2,
+            2,
+            2
+          ],
+          "uv": [
+            32,
+            4
+          ]
+        }
+      ],
+      "parent": "slime_anchor"
+    },
+    {
+      "name": "mouth",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "origin": [
+            0,
+            -3,
+            -3.5
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "uv": [
+            32,
+            8
+          ]
+        }
+      ],
+      "parent": "slime_anchor"
+    },
+    {
+      "name": "shell",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "origin": [
+            -4,
+            -8,
+            -4
+          ],
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "uv": [
+            0,
+            0
+          ]
+        }
+      ],
+      "parent": "slime_anchor"
+    }
+  ]
+}

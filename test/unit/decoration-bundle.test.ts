@@ -45,6 +45,19 @@ describe('decoration bundles', () => {
     remote.files['animations.json'].source = 'https://example.com/asset'
     await expect(validateDecorationBundle(remote)).rejects.toMatchObject({ statusCode: 400 })
   })
+  it('preserves explicit translucent materials and rejects non-boolean modes', async () => {
+    for(const mode of[true,false]){
+      const file=bundle('wisp','companion')
+      file.files['geometry.json']['minecraft:geometry'][0].description.spectra_translucent=mode
+      const result=await validateDecorationBundle(file)
+      expect((result.bundle.files['geometry.json'] as any)['minecraft:geometry'][0].description.spectra_translucent).toBe(mode)
+    }
+    for(const mode of['true',1,null,[]]){
+      const file=bundle('wisp','companion')
+      file.files['geometry.json']['minecraft:geometry'][0].description.spectra_translucent=mode
+      await expect(validateDecorationBundle(file)).rejects.toMatchObject({statusCode:400})
+    }
+  })
   it('rejects mixed particle/model effects and corrupted PNGs', async () => {
     const mixed = bundle('wisp', 'companion')
     mixed.files['particle.json'] = bundle('stardust_aura', 'particles').files['particle.json']

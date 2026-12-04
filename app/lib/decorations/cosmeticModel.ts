@@ -6,7 +6,7 @@ import { createPetFollower } from './follower'
 import { holdPlayerVisibility } from './playerVisibility'
 import { bakeTints, channelMap, mirrorGeometry, parseGeometry, parseAnimation, poseBone, PART_PIVOT, type BedrockBone, type BedrockAnimation } from './bedrock'
 
-export const COSMETICS_VERSION = '0.7.1'
+export const COSMETICS_VERSION = '0.7.2'
 
 export const COSMETICS = [
   { id: 'crystal_crown', slot: 'head' },
@@ -170,7 +170,8 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
   const painted = await recolor(texture, emissive, shift('base'), shift('glow'), channels.length ? { bones, colors: channels.map(entry => options.colors[entry.id]!) } : null)
   const hidden = new Set(options.variant?.hide ?? [])
 
-  const solid = new three.MeshBasicMaterial({ map: painted?.texture ?? texture, side: three.DoubleSide, alphaTest: 0.1 })
+  const translucent = (loaded.geometry as any)?.['minecraft:geometry']?.[0]?.description?.spectra_translucent === true
+  const solid = new three.MeshBasicMaterial({ map: painted?.texture ?? texture, side: three.DoubleSide, alphaTest: translucent ? .001 : .1, transparent: translucent, depthWrite: !translucent })
   const ink = new three.MeshBasicMaterial({ color: options.colors.outline ?? 0x080a0c, side: three.BackSide })
   const glow = emissive && options.variant?.glow !== false && new three.MeshBasicMaterial({
     map: painted?.emissive ?? emissive, side: three.DoubleSide, transparent: true, depthWrite: false, blending: three.AdditiveBlending,

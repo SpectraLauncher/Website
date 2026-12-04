@@ -1,10 +1,10 @@
 [
   {
-    "label": "Coat",
-    "default": "#6d9d70"
+    "label": "Head",
+    "default": "#27705c"
   },
   {
-    "label": "Markings",
-    "default": "#997254"
+    "label": "Feathers",
+    "default": "#997250"
   }
 ]

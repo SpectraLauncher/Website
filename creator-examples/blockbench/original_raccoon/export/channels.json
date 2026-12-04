@@ -1,10 +1,10 @@
 [
   {
-    "label": "Coat",
-    "default": "#a38d72"
+    "label": "Fur",
+    "default": "#a59480"
   },
   {
-    "label": "Markings",
-    "default": "#d7c6a9"
+    "label": "Face & paws",
+    "default": "#e5dfd1"
   }
 ]

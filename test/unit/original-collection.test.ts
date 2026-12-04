@@ -23,7 +23,7 @@ describe('original Spectra collection', () => {
     const original = manifest.models.filter((item: any) => item.original)
     expect(original).toHaveLength(97)
     expect(new Set(original.map((item: any) => item.id)).size).toBe(97)
-    for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !collection.wings.includes(title)&&!['Baby chicken','Axolotl','Cat','Baby fox','Baby wolf'].includes(title) })
+    for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !collection.wings.includes(title)&&!collection.head_pet.includes(title) })
     const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, existsSync(`${root}/${id}/export/channels.json`) ? json(id, 'export/channels.json') : []])).digest('hex') })
     expect(new Set(hashes).size).toBe(97)
   })
@@ -94,6 +94,50 @@ describe('original Spectra collection', () => {
     }
     const item = manifest.models.find((item: any) => item.id === originalId('Mixed angel wings'))
     expect(item.allowOutline).toBe(false)
+  })
+  it('keeps the cube pets low-poly with lossless translucent atlases and a fixed foot plane', async () => {
+    for(const[title,count]of[['Baby slime',5],['Baby sulfur cube',2]] as const){
+      const id=originalId(title),directory=`creator-examples/source-overrides/${id}`
+      const fixture=JSON.parse(readFileSync(`${directory}/vanilla-model.json`,'utf8'))
+      const provenance=JSON.parse(readFileSync(`${directory}/provenance.json`,'utf8'))
+      const file=geometry(title)
+      expect(file['minecraft:geometry'][0].description.spectra_translucent).toBe(true)
+      expect(file['minecraft:geometry'][0].bones.flatMap((bone:any)=>bone.cubes)).toHaveLength(count)
+      let partial=0
+      for(const source of provenance.textures){
+        const bytes=readFileSync(`${directory}/${source.file}`)
+        expect(createHash('sha256').update(bytes).digest('hex')).toBe(source.sha256)
+        const pixels=await sharp(bytes).ensureAlpha().raw().toBuffer(),[width,height]=fixture.textureSize,[left,top]=source.offset
+        const atlas=await sharp(`${root}/${id}/export/texture.png`).extract({left,top,width,height}).ensureAlpha().raw().toBuffer()
+        expect(atlas).toEqual(pixels)
+        for(let i=3;i<atlas.length;i+=4)if(atlas[i]!>0&&atlas[i]!<255)partial++
+      }
+      expect(partial).toBeGreaterThan(300)
+      for(const time of[0,1.25,2.5,3.75,5]){
+        const faces=decorationRenderFaces({slot:'headpet',time,files:{'geometry.json':file,'animations.json':json(id,'export/animations.json')},textures:{'texture.png':{width:128,height:128,data:new Uint8ClampedArray(128*128*4)}}},catalogPose('headpet'))
+        expect(Math.min(...faces.flatMap(face=>face.corners.map(point=>point[1])))).toBeCloseTo(32.2,4)
+      }
+    }
+  })
+  it('gives the vanilla spider eight solid legs and one emissive eye mask without duplicate eye geometry', async () => {
+    const id=originalId('Little spider'),file=geometry('Little spider'),bones=file['minecraft:geometry'][0].bones
+    expect(bones.flatMap((bone:any)=>bone.cubes)).toHaveLength(11)
+    expect(bones.filter((bone:any)=>bone.name.endsWith('_leg'))).toHaveLength(8)
+    expect(bones.some((bone:any)=>bone.name.includes('eye'))).toBe(false)
+    const source=await sharp(`creator-examples/source-overrides/${id}/minecraft-eyes-26.2.png`).ensureAlpha().raw().toBuffer()
+    const exported=await sharp(`${root}/${id}/export/emissive.png`).extract({left:0,top:64,width:64,height:32}).ensureAlpha().raw().toBuffer()
+    let eyes=0
+    for(let i=0;i<source.length;i+=4)if(source[i+3]){expect(exported.subarray(i,i+4)).toEqual(source.subarray(i,i+4));eyes++}else expect(exported[i+3]).toBe(0)
+    expect(eyes).toBe(20)
+  })
+  it('keeps the original head pets within twelve elements and binds only the player head', () => {
+    for(const title of['Little endy','Raven','Raccoon','Duck']){
+      const file=geometry(title),bones=file['minecraft:geometry'][0].bones,cubes=bones.flatMap((bone:any)=>bone.cubes)
+      expect(cubes.length,title).toBeLessThanOrEqual(12)
+      expect(cubes.filter((cube:any)=>cube.size.every((n:number)=>n>0)).length,title).toBeGreaterThanOrEqual(8)
+      expect(parseGeometry(file).filter(bone=>bone.part).map(bone=>bone.name)).toEqual(['head'])
+      expect(cubes.some((cube:any)=>/_center$|_edge$/.test(cube.name))).toBe(false)
+    }
   })
   it('keeps Mech Wings volumetric by default and offers the painted sprite as an alternate style', () => {
     const id=originalId('Mech wings'),variants=json(id,'export/variants.json')

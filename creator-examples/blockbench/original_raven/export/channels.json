@@ -1,10 +1,10 @@
 [
   {
-    "label": "Coat",
-    "default": "#393945"
+    "label": "Feathers",
+    "default": "#414857"
   },
   {
-    "label": "Markings",
-    "default": "#757b98"
+    "label": "Wing markings",
+    "default": "#697284"
   }
 ]

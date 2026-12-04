@@ -49,8 +49,8 @@ independently. Headless and Enderman Takeover hide both vanilla head skin layers
 while keeping attached accessories. They require Spectra Cosmetics **0.7.1**.
 Sprite wings, tails and flame effects disable the inverted-hull outline.
 
-The initial collection was rejected for visual quality. Eight wings and five
-head pets have since been rebuilt; the other 84 originals remain `draft: true` and are skipped by the
+The initial collection was rejected for visual quality. Eight wings and all twelve
+head pets have since been rebuilt; the other 77 originals remain `draft: true` and are skipped by the
 importer. `original-collection-progress.json` records every item's state and
 whether its reference uses solid geometry, planes or emitters.
 
@@ -78,6 +78,20 @@ models and original 32×32 atlases. Each has only 10–11 elements, fixed pixel
 colors and a gentle idle. Their per-project provenance records the source model
 class and texture hashes. The exported rest pose is checked against the nested
 vanilla transforms, including rotated leg and tail joints.
+
+Little Spider uses eleven vanilla elements and the original emissive eye mask.
+Baby Slime has five elements; Baby Sulfur Cube has two. Both retain every source
+alpha level, including the sulfur cube's separate inner and outer atlases.
+Their geometry description sets `spectra_translucent: true`, which requires
+Spectra Cosmetics **0.7.2**. The live website and launcher previews use the same
+blended material mode; ordinary models keep the existing cutout mode.
+
+Little Endy, Raven, Raccoon and Duck are original low-poly designs with 10–12
+elements each. Details use dedicated pixel UVs, grayscale tint regions and fixed
+colors for beaks or feet. Raccoon's tail has three connected joints, Endy's eyes
+are emissive, and all four have restrained looping idle motion. There are no
+beveled duplicate cubes. `head-turnaround.png` shows attachment close-ups;
+regenerate one with `node tools/render-decoration-turnaround.mjs <id> --head`.
 
 The collection has passed bundle/UV/animation checks and CPU render review; it has
 not been play-tested as a complete 97-item outfit catalog in Minecraft.

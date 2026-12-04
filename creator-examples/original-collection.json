@@ -631,58 +631,54 @@
     {
       "id": "original_little_endy",
       "title": "Little endy",
-      "summary": "An original Spectra little endy design with shaded textures and editable colors.",
+      "summary": "An original low-poly little endy perched on your head, with pixel-painted details and gentle idle motion.",
       "category": "headpet",
       "websiteSlot": "headpet",
       "attachment": "head",
-      "cubes": 15,
-      "bones": 6,
+      "cubes": 10,
+      "bones": 7,
       "animationLength": 5,
       "variants": [],
       "channels": [
         {
-          "label": "Coat",
-          "default": "#282537"
+          "label": "Shadow",
+          "default": "#34313e"
         },
         {
-          "label": "Markings",
-          "default": "#bf6b9c"
+          "label": "Beanie",
+          "default": "#b4384a"
+        },
+        {
+          "label": "Eyes",
+          "default": "#d391ff"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_little_spider",
       "title": "Little spider",
-      "summary": "An original Spectra little spider design with shaded textures and editable colors.",
+      "summary": "A low-poly Minecraft little spider perched on your head, with its vanilla pixel texture and gentle idle motion.",
       "category": "headpet",
       "websiteSlot": "headpet",
       "attachment": "head",
-      "cubes": 26,
-      "bones": 22,
+      "cubes": 11,
+      "bones": 12,
       "animationLength": 5,
       "variants": [],
-      "channels": [
-        {
-          "label": "Coat",
-          "default": "#38323d"
-        },
-        {
-          "label": "Markings",
-          "default": "#a5404f"
-        }
-      ],
-      "allowOutline": true,
+      "channels": [],
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false,
+      "fixedTexture": true
     },
     {
       "id": "original_baby_fox",
@@ -707,86 +703,78 @@
     {
       "id": "original_baby_slime",
       "title": "Baby slime",
-      "summary": "An original Spectra baby slime design with shaded textures and editable colors.",
+      "summary": "A low-poly Minecraft baby slime perched on your head, with its vanilla pixel texture and gentle idle motion.",
       "category": "headpet",
       "websiteSlot": "headpet",
       "attachment": "head",
-      "cubes": 13,
-      "bones": 5,
+      "cubes": 5,
+      "bones": 7,
       "animationLength": 5,
       "variants": [],
-      "channels": [
-        {
-          "label": "Coat",
-          "default": "#84c668"
-        },
-        {
-          "label": "Markings",
-          "default": "#caed9a"
-        }
-      ],
-      "allowOutline": true,
+      "channels": [],
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false,
+      "fixedTexture": true
     },
     {
       "id": "original_raven",
       "title": "Raven",
-      "summary": "An original Spectra raven design with shaded textures and editable colors.",
+      "summary": "An original low-poly raven perched on your head, with pixel-painted details and gentle idle motion.",
       "category": "headpet",
       "websiteSlot": "headpet",
       "attachment": "head",
-      "cubes": 20,
-      "bones": 11,
+      "cubes": 12,
+      "bones": 12,
       "animationLength": 5,
       "variants": [],
       "channels": [
         {
-          "label": "Coat",
-          "default": "#393945"
+          "label": "Feathers",
+          "default": "#414857"
         },
         {
-          "label": "Markings",
-          "default": "#757b98"
+          "label": "Wing markings",
+          "default": "#697284"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_raccoon",
       "title": "Raccoon",
-      "summary": "An original Spectra raccoon design with shaded textures and editable colors.",
+      "summary": "An original low-poly raccoon perched on your head, with pixel-painted details and gentle idle motion.",
       "category": "headpet",
       "websiteSlot": "headpet",
       "attachment": "head",
-      "cubes": 41,
-      "bones": 9,
+      "cubes": 12,
+      "bones": 13,
       "animationLength": 5,
       "variants": [],
       "channels": [
         {
-          "label": "Coat",
-          "default": "#a38d72"
+          "label": "Fur",
+          "default": "#a59480"
         },
         {
-          "label": "Markings",
-          "default": "#d7c6a9"
+          "label": "Face & paws",
+          "default": "#e5dfd1"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_baby_wolf",
@@ -811,58 +799,50 @@
     {
       "id": "original_duck",
       "title": "Duck",
-      "summary": "An original Spectra duck design with shaded textures and editable colors.",
-      "category": "headpet",
-      "websiteSlot": "headpet",
-      "attachment": "head",
-      "cubes": 22,
-      "bones": 12,
-      "animationLength": 5,
-      "variants": [],
-      "channels": [
-        {
-          "label": "Coat",
-          "default": "#6d9d70"
-        },
-        {
-          "label": "Markings",
-          "default": "#997254"
-        }
-      ],
-      "allowOutline": true,
-      "tags": [
-        "new"
-      ],
-      "original": true,
-      "draft": true
-    },
-    {
-      "id": "original_baby_sulfur_cube",
-      "title": "Baby sulfur cube",
-      "summary": "An original Spectra baby sulfur cube design with shaded textures and editable colors.",
+      "summary": "An original low-poly duck perched on your head, with pixel-painted details and gentle idle motion.",
       "category": "headpet",
       "websiteSlot": "headpet",
       "attachment": "head",
       "cubes": 11,
-      "bones": 5,
+      "bones": 11,
       "animationLength": 5,
       "variants": [],
       "channels": [
         {
-          "label": "Coat",
-          "default": "#dbd596"
+          "label": "Head",
+          "default": "#27705c"
         },
         {
-          "label": "Markings",
-          "default": "#f2e7af"
+          "label": "Feathers",
+          "default": "#997250"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
+    },
+    {
+      "id": "original_baby_sulfur_cube",
+      "title": "Baby sulfur cube",
+      "summary": "A low-poly Minecraft baby sulfur cube perched on your head, with its vanilla pixel texture and gentle idle motion.",
+      "category": "headpet",
+      "websiteSlot": "headpet",
+      "attachment": "head",
+      "cubes": 2,
+      "bones": 4,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": false,
+      "fixedTexture": true
     },
     {
       "id": "original_headless",

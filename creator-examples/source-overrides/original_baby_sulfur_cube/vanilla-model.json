@@ -1,0 +1,96 @@
+{
+  "minecraft": "26.2",
+  "textureSize": [
+    64,
+    64
+  ],
+  "standingY": 5,
+  "scale": 0.52,
+  "translucent": true,
+  "idle": "slime",
+  "textures": [
+    {
+      "file": "minecraft-26.2.png",
+      "offset": [
+        0,
+        64
+      ]
+    },
+    {
+      "file": "minecraft-shell-26.2.png",
+      "offset": [
+        64,
+        64
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "slime_anchor",
+      "offset": [
+        0,
+        5,
+        0
+      ],
+      "cubes": []
+    },
+    {
+      "name": "core",
+      "offset": [
+        0,
+        -5,
+        0
+      ],
+      "cubes": [
+        {
+          "origin": [
+            -4,
+            -4,
+            -4
+          ],
+          "size": [
+            8,
+            8,
+            8
+          ],
+          "uv": [
+            0,
+            20
+          ]
+        }
+      ],
+      "parent": "slime_anchor"
+    },
+    {
+      "name": "shell",
+      "offset": [
+        0,
+        -5,
+        0
+      ],
+      "cubes": [
+        {
+          "origin": [
+            -5,
+            -5,
+            -5
+          ],
+          "size": [
+            10,
+            10,
+            10
+          ],
+          "uv": [
+            0,
+            0
+          ],
+          "textureOffset": [
+            64,
+            64
+          ]
+        }
+      ],
+      "parent": "slime_anchor"
+    }
+  ]
+}

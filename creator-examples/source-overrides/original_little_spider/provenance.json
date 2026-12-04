@@ -1,0 +1,28 @@
+{
+  "source": "Minecraft Java Edition 26.2",
+  "jarSha256": "40896ee9f1e2bec3c934daac7e93d41e9e3d9c2f8ae0ca366d52ffbfd1afa290",
+  "modelClass": "net/minecraft/client/model/monster/spider/SpiderModel.class",
+  "classSha256": "7346f34913b08f8c8bee11a86316123037776d69bee8a67e78da3e9ce17cfcba",
+  "textures": [
+    {
+      "file": "minecraft-26.2.png",
+      "member": "assets/minecraft/textures/entity/spider/spider.png",
+      "sha256": "12771d3524ad137812b2a94d52b6943401c5e0a942baa6946e783e822c46c554",
+      "offset": [
+        0,
+        64
+      ]
+    },
+    {
+      "file": "minecraft-eyes-26.2.png",
+      "member": "assets/minecraft/textures/entity/spider/spider_eyes.png",
+      "sha256": "45bc67083660ea8257b65c849dc1bb457be7ec56ad8fe8951adc9cb221f52ecd",
+      "offset": [
+        0,
+        64
+      ]
+    }
+  ],
+  "observed": "Part offsets, rotations, cubes, texture coordinates and atlas dimensions from the vanilla layer factories.",
+  "adaptation": "Scaled and mounted on the player head. Prefixed bones avoid binding pet limbs to player limbs. Gentle idle is authored by Spectra."
+}
