@@ -3041,86 +3041,86 @@
     {
       "id": "original_elf_ears",
       "title": "Elf ears",
-      "summary": "An original Spectra elf ears design with shaded textures and editable colors.",
-      "category": "ears",
-      "websiteSlot": "ears",
-      "attachment": "head",
-      "cubes": 10,
-      "bones": 9,
-      "animationLength": 5,
-      "variants": [],
-      "channels": [
-        {
-          "label": "Outer fur",
-          "default": "#ac8c7c"
-        },
-        {
-          "label": "Inner ears",
-          "default": "#dbb8aa"
-        }
-      ],
-      "allowOutline": true,
-      "tags": [
-        "new"
-      ],
-      "original": true,
-      "draft": true
-    },
-    {
-      "id": "original_dog_ears",
-      "title": "Dog ears",
-      "summary": "An original Spectra dog ears design with shaded textures and editable colors.",
-      "category": "ears",
-      "websiteSlot": "ears",
-      "attachment": "head",
-      "cubes": 10,
-      "bones": 9,
-      "animationLength": 5,
-      "variants": [],
-      "channels": [
-        {
-          "label": "Outer fur",
-          "default": "#ad835d"
-        },
-        {
-          "label": "Inner ears",
-          "default": "#d6b7a0"
-        }
-      ],
-      "allowOutline": true,
-      "tags": [
-        "new"
-      ],
-      "original": true,
-      "draft": true
-    },
-    {
-      "id": "original_panda_ears",
-      "title": "Panda ears",
-      "summary": "An original Spectra panda ears design with shaded textures and editable colors.",
+      "summary": "Short pointed elf ears with a broad attached base, a small lobe and a pink inner fold.",
       "category": "ears",
       "websiteSlot": "ears",
       "attachment": "head",
       "cubes": 6,
-      "bones": 7,
-      "animationLength": 5,
+      "bones": 9,
+      "animationLength": 16,
       "variants": [],
       "channels": [
         {
-          "label": "Outer fur",
-          "default": "#34323a"
+          "label": "Skin",
+          "default": "#e6c6b0"
         },
         {
-          "label": "Inner ears",
-          "default": "#aaa7a0"
+          "label": "Inner ear",
+          "default": "#cf9b91"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
+    },
+    {
+      "id": "original_dog_ears",
+      "title": "Dog ears",
+      "summary": "Small folded puppy ears with warm fur, pink centers and a gentle, independent flick.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 8,
+      "bones": 13,
+      "animationLength": 16,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fur",
+          "default": "#ac815a"
+        },
+        {
+          "label": "Inner ears",
+          "default": "#d99f9d"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": false
+    },
+    {
+      "id": "original_panda_ears",
+      "title": "Panda ears",
+      "summary": "Rounded panda ears made from two-sided cutout profiles, with charcoal fur, dark centers and a quiet twitch.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 6,
+      "bones": 9,
+      "animationLength": 16,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fur",
+          "default": "#514b59"
+        },
+        {
+          "label": "Inner ears",
+          "default": "#28242f"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": false
     },
     {
       "id": "original_rising_souls",

@@ -25,12 +25,19 @@ for(const[i,item]of items.entries()){
   layers.push({input:png,left:left+14,top:top+10})
   layers.push({input:Buffer.from(`<svg width="280" height="50"><text x="14" y="20" fill="#e6edf2" font-family="Arial" font-size="14">${item.title}</text><text x="14" y="41" fill="#a8b1bf" font-family="Arial" font-size="12">${item.cubes} elements</text></svg>`),left,top:top+302})
   if(animated){
+    const count=Math.round(item.animationLength*20),size=256
+    const lower=ears?[-4.25,24,-4.25]:[-6,24,-6],upper=ears?[4.25,32.25,4.25]:[6,42,6]
+    if(ears){
+      for(let n=0;n<count;n++)for(const face of decorationRenderFaces({...source,time:n/20},pose))for(const point of face.corners)for(let axis=0;axis<3;axis++){
+        lower[axis]=Math.min(lower[axis],point[axis]-.25);upper[axis]=Math.max(upper[axis],point[axis]+.25)
+      }
+    }
     const empty={width:1,height:1,data:new Uint8ClampedArray(4)},uvs=[[0,0],[1,0],[0,1],[1,1]]
     const frame=[
-      [[-6,24,-6],[6,24,-6],[-6,ears?37.5:42,-6],[6,ears?37.5:42,-6]],
-      [[-6,24,6],[6,24,6],[-6,ears?37.5:42,6],[6,ears?37.5:42,6]],
+      [[lower[0],lower[1],lower[2]],[upper[0],lower[1],lower[2]],[lower[0],upper[1],lower[2]],[upper[0],upper[1],lower[2]]],
+      [[lower[0],lower[1],upper[2]],[upper[0],lower[1],upper[2]],[lower[0],upper[1],upper[2]],[upper[0],upper[1],upper[2]]],
     ].map(corners=>({corners,uvs,texture:empty,unlit:true,castsShadow:false}))
-    const frames=[],count=Math.round(item.animationLength*20),size=256
+    const frames=[]
     for(let n=0;n<count;n++){
       const picture=renderSkin({skin,pose,model:'slim',size,crop:'head',light:'studio',groundShadow:false,margin:.88,faces:[...decorationRenderFaces({...source,time:n/20},pose),...frame]})
       frames.push(Buffer.from(picture.data))

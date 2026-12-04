@@ -1,10 +1,10 @@
 [
   {
-    "label": "Outer fur",
-    "default": "#34323a"
+    "label": "Fur",
+    "default": "#514b59"
   },
   {
     "label": "Inner ears",
-    "default": "#aaa7a0"
+    "default": "#28242f"
   }
 ]

@@ -5,9 +5,18 @@ const profiles={
   6:{kind:'wolf',fur:'#827b79',inner:'#ddc8b7',anchor:2.2,base:31.35,tilt:5,back:3,yaw:10,pixel:.5,columns:7,z:.3,coarse:true,volumes:[[1,6,5,10,.75],[1,5,1,6,.6]],rows:[[2,4],[1,5],[1,6],[0,6],[0,6],[0,6],[0,6],[0,6],[1,6],[1,5]]},
   7:{kind:'bunny',fur:'#eee6df',inner:'#da9eae',anchor:2,base:30.35,tilt:5,back:2,yaw:8,pixel:.5,columns:5,z:.35,coarse:true,twitch:3.5,volumes:[[0,5,1,16,.55]],rows:[[1,4],[0,5],[0,5],[0,5],[0,5],[0,5],[0,5],[0,5],[0,5],[0,5],[0,5],[0,5],[0,5],[1,5],[1,4],[1,4]]},
   8:{kind:'deer',fur:'#b88b60',inner:'#e8cdb5',anchor:3.4,base:29.4,pin:[0,3],tilt:-2,back:3,yaw:7,pixel:.5,columns:9,z:.1,coarse:true,twitch:4,backPlane:true,volumes:[],rows:[[4,7],[2,8],[0,9],[0,9],[1,8],[3,6]]},
+  11:{kind:'panda',fur:'#514b59',inner:'#28242f',anchor:2.5,base:31.15,tilt:6,back:3,yaw:6,pixel:.5,columns:7,z:.4,coarse:true,twitch:2.5,backPlane:true,volumes:[],rows:[[2,5],[1,6],[0,7],[0,7],[0,7],[1,6],[2,5]]},
 }
 const pulse=(time,at,width)=>Math.abs(time-at)<width/2?(1+Math.cos((time-at)*Math.PI*2/width))/2:0
 const gray=value=>'#'+Math.round(value).toString(16).padStart(2,'0').repeat(3)
+
+export function animalEarIdle(model,ear,side,amplitude=5.5){
+  const sign=side==='right'?-1:1,at=sign<0?4.4:10.1,times=Array.from({length:321},(_,i)=>i/20)
+  model.animate(ear,'rotation',times.map(time=>{
+    const twitch=amplitude*pulse(time,at,.8)-amplitude/2.2*pulse(time,at+.55,.65),listen=1.6*pulse(time,at+2,2.4),quiet=.15*Math.sin(time*Math.PI/4)
+    return[time,[.7*twitch,sign*listen,sign*(twitch+quiet)]]
+  }))
+}
 
 export function hybridAnimalEars(k,index){
   const profile=profiles[index]
@@ -16,7 +25,7 @@ export function hybridAnimalEars(k,index){
   const color=value=>gray(profile.coarse?[128,168,208,248].reduce((nearest,shade)=>Math.abs(shade-value)<Math.abs(nearest-value)?shade:nearest):value)
   m.channels=[{label:'Fur',default:profile.fur},{label:profile.kind==='kitsune'?'Inner ears & markings':'Inner ears',default:profile.inner}]
   m.allowOutline=false;m.draft=false;m.length=16
-  m.summary={kitsune:'Tall fox-spirit ears with a tapered silhouette, rose inner fur and small ritual markings.',fox:'Wide fox ears with dark tips, creamy inner fur and occasional curious ear flicks.',cat:'Small pointed cat ears with shaded fur, inset pink centers and a gentle, independent twitch.',wolf:'Upright rounded wolf ears with coarse gray fur, pale centers and independent curious twitches.',bunny:'Long rabbit ears with ivory fur, pink centers and a slow, gentle twitch.',deer:'Wide fawn ears made from two-sided cutout profiles, with warm fur, cream centers and a subtle flick.'}[profile.kind]
+  m.summary={kitsune:'Tall fox-spirit ears with a tapered silhouette, rose inner fur and small ritual markings.',fox:'Wide fox ears with dark tips, creamy inner fur and occasional curious ear flicks.',cat:'Small pointed cat ears with shaded fur, inset pink centers and a gentle, independent twitch.',wolf:'Upright rounded wolf ears with coarse gray fur, pale centers and independent curious twitches.',bunny:'Long rabbit ears with ivory fur, pink centers and a slow, gentle twitch.',deer:'Wide fawn ears made from two-sided cutout profiles, with warm fur, cream centers and a subtle flick.',panda:'Rounded panda ears made from two-sided cutout profiles, with charcoal fur, dark centers and a quiet twitch.'}[profile.kind]
   const accent=(x,y)=>{
     const[left,right]=rows[y]
     if(profile.coarse)return y>1&&y<height-1&&x>=left+1&&x<right-1
@@ -74,11 +83,7 @@ export function hybridAnimalEars(k,index){
       const back=group('color_0_'+side+'_back',ear,[x,base,0])
       back.cubes.push({name:side+'_back_fur',origin:[leftEdge,bottom,z+.045],size:[columns*pixel,height*pixel,0],uv:{south:{uv:[40+(sign<0?0:columns),32],uv_size:[-sign*columns,height]}}})
     }
-    const at=sign<0?4.4:10.1,times=Array.from({length:321},(_,i)=>i/20)
-    m.animate(ear,'rotation',times.map(time=>{
-      const amplitude=profile.twitch??5.5,twitch=amplitude*pulse(time,at,.8)-amplitude/2.2*pulse(time,at+.55,.65),listen=1.6*pulse(time,at+2,2.4),quiet=.15*Math.sin(time*Math.PI/4)
-      return[time,[.7*twitch,sign*listen,sign*(twitch+quiet)]]
-    }))
+    animalEarIdle(m,ear,side,profile.twitch??5.5)
   }
   return k.finish()
 }

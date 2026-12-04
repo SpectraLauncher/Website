@@ -24,7 +24,7 @@ describe('original Spectra collection', () => {
     const original = manifest.models.filter((item: any) => item.original)
     expect(original).toHaveLength(97)
     expect(new Set(original.map((item: any) => item.id)).size).toBe(97)
-    const rebuilt=[...collection.wings,...collection.head_pet,'Kitsune ears','Fox ears','Cat ears','Demon horns','Gothic horns','Deer antlers','Wolf ears','Bunny ears','Deer ears']
+    const rebuilt=[...collection.wings,...collection.head_pet,...collection.ears]
     for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !rebuilt.includes(title) })
     const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, existsSync(`${root}/${id}/export/channels.json`) ? json(id, 'export/channels.json') : []])).digest('hex') })
     expect(new Set(hashes).size).toBe(97)
@@ -254,6 +254,46 @@ describe('original Spectra collection', () => {
     expect(progress.rebuilt).toBe(ready.length)
     expect(progress.remaining).toBe(97-ready.length)
     for(const item of progress.models)expect(item.status).toBe(ready.some((entry:any)=>entry.id===item.id)?'rebuilt':'rejected-draft')
+  })
+  it('uses pointed side volumes, hinged cutout folds and round cutout profiles for the final three ear pairs', async () => {
+    for(const[title,solids,planes]of[['Elf ears',2,4],['Dog ears',0,8],['Panda ears',0,6]] as const){
+      const id=originalId(title),file=geometry(title),bones=file['minecraft:geometry'][0].bones,cubes=bones.flatMap((bone:any)=>bone.cubes)
+      expect(cubes.filter((cube:any)=>cube.size.every((n:number)=>n>0)),title).toHaveLength(solids)
+      expect(cubes.filter((cube:any)=>cube.size.includes(0)),title).toHaveLength(planes)
+      expect(parseGeometry(file).filter(bone=>bone.part).map(bone=>bone.name)).toEqual(['head'])
+      expect(manifest.models.find((item:any)=>item.id===id)).toMatchObject({draft:false,allowOutline:false,animationLength:16})
+      const pixels=await sharp(`${root}/${id}/export/texture.png`).ensureAlpha().raw().toBuffer(),clip=parseAnimation(json(id,'export/animations.json'),'idle')!
+      for(const cube of cubes)for(const face of Object.values(cube.uv) as any[]){
+        const[x,y]=face.uv,[width,height]=face.uv_size
+        for(let v=Math.min(y,y+height);v<Math.max(y,y+height);v++)for(let u=Math.min(x,x+width);u<Math.max(x,x+width);u++)if(pixels[(v*128+u)*4+3])expect([128,168,208,248],title).toContain(pixels[(v*128+u)*4])
+      }
+      for(const side of['left','right']){
+        const name='ear_'+side,bone=bones.find((bone:any)=>bone.name===name),first=poseBone(clip,name,0)!,peak=poseBone(clip,name,side==='left'?10.1:4.4)!
+        expect(bone.parent).toBe('head');expect(Math.abs(bone.pivot[0])).toBeLessThan(4);expect(bone.pivot[1]).toBeLessThan(32)
+        expect(poseBone(clip,name,16)).toEqual(first)
+        expect(Math.abs(peak.rotation[2]!)).toBeGreaterThan(.015)
+        expect(peak.position).toEqual([0,0,0]);expect(peak.scale).toEqual([1,1,1])
+        if(title==='Elf ears'){
+          expect(bone.pivot[1]).toBeLessThan(29)
+          const profile=cubes.find((cube:any)=>cube.name===side+'_outer_0')
+          expect(profile.uv.north.uv_size.map(Math.abs)).toEqual([8,10])
+          expect(profile.size[1]).toBeLessThan(5)
+        }
+        if(title==='Dog ears'){
+          const hinge=bones.find((bone:any)=>bone.name===name+'_fold'),front=cubes.find((cube:any)=>cube.name===side+'_fur_profile'),fold=cubes.find((cube:any)=>cube.name===side+'_fold')
+          expect(hinge.parent).toBe(name)
+          expect(hinge.rotation[0]).toBeGreaterThan(90)
+          expect(hinge.pivot[1]).toBeCloseTo(front.origin[1]+front.size[1],6)
+          expect(fold.origin[1]).toBe(hinge.pivot[1]);expect(fold.origin[2]).toBe(front.origin[2])
+          const justFold={...file,'minecraft:geometry':[{...file['minecraft:geometry'][0],bones:bones.map((bone:any)=>({...bone,cubes:bone.cubes.filter((cube:any)=>cube.name===side+'_fold')}))}]}
+          const face=decorationRenderFaces({slot:'ears',time:0,files:{'geometry.json':justFold},textures:{'texture.png':{width:128,height:128,data:new Uint8ClampedArray(pixels)}}},catalogPose('ears'))[0]!
+          const tipZ=(face.corners[0]![2]+face.corners[1]![2])/2,rootZ=(face.corners[2]![2]+face.corners[3]![2])/2
+          expect(tipZ-rootZ).toBeGreaterThan(.9)
+        }
+      }
+      if(title==='Dog ears'){expect(pixels[(32*128+3)*4+3]).toBe(255);expect(pixels[(66*128+3)*4+3]).toBe(255)}
+      if(title==='Panda ears')expect(cubes.find((cube:any)=>cube.name==='left_fur_profile').uv.north.uv_size).toEqual([7,7])
+    }
   })
   it('keeps the next animal ears coarse and nests their animated roots inside the head', async () => {
     for(const[title,solids,planes,grid]of[['Wolf ears',4,4,[7,10]],['Bunny ears',2,4,[5,16]],['Deer ears',0,6,[9,6]]] as const){

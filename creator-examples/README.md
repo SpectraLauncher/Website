@@ -50,7 +50,7 @@ while keeping attached accessories. They require Spectra Cosmetics **0.7.1**.
 Sprite wings, tails and flame effects disable the inverted-hull outline.
 
 The initial collection was rejected for visual quality. Eight wings, all twelve
-head pets and nine ear accessories have since been rebuilt; the other 68 originals remain `draft: true` and are skipped by the
+head pets and all twelve ear accessories have since been rebuilt; the other 65 originals remain `draft: true` and are skipped by the
 importer. `original-collection-progress.json` records every item's state and
 whether its reference uses solid geometry, planes or emitters.
 
@@ -151,6 +151,18 @@ set inside the head and their splay is restrained; Bunny Ears sit an additional
 one model unit lower after attachment review. They are authored alongside the
 earlier pairs in `tools/lib/hybrid-animal-ears.mjs`.
 `original-previews/woodland-ears-closeup.png` shows the three pairs.
+
+Elf Ears use short triangular cutout profiles over two small root volumes,
+with a broad attached base, a lower lobe and independently tinted inner folds.
+Dog Ears use folded cutout panels whose hinges sit exactly on the upright
+panels' top edges and fold forward toward the face. Panda Ears use rounded
+front/back cutouts without solid geometry. Their sprite grids are 8×10,
+6×5 plus 6×3, and 7×7 respectively,
+with four grayscale shades, two tint channels and 16-second idle motion.
+`tools/lib/character-ears.mjs` authors Elf and Dog Ears; Panda Ears share the
+hybrid-ear authoring helper. `original-previews/character-ears-closeup.png`
+shows these final three pairs. The ear GIF renderer measures the entire motion
+loop before drawing, keeping its camera fixed even for tall or wide accessories.
 
 The collection has passed bundle/UV/animation checks and CPU render review; it has
 not been play-tested as a complete 97-item outfit catalog in Minecraft.
