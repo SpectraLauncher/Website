@@ -9,16 +9,16 @@ const jiti=createJiti(import.meta.url,{fsCache:false,tryNative:false})
 const{catalogPose,decorationRenderFaces,trimCatalogRender}=await jiti.import(resolve('app/lib/decorations/catalogRender.ts'))
 const{renderSkin}=await jiti.import(resolve('app/utils/mc/skinRender.ts'))
 const manifest=JSON.parse(await readFile('creator-examples/blockbench/manifest.json','utf8'))
-const animated=process.argv.includes('--idle'),ids=process.argv.slice(2).filter(arg=>arg!=='--idle')
-const items=manifest.models.filter(item=>item.websiteSlot==='headpet'&&!item.draft&&(!ids.length||ids.includes(item.id)))
-if(!items.length||ids.some(id=>!items.some(item=>item.id===id)))throw new Error('Pass ready head-pet IDs from the creator manifest')
+const animated=process.argv.includes('--idle'),ears=process.argv.includes('--ears'),slot=ears?'ears':'headpet',ids=process.argv.slice(2).filter(arg=>!['--idle','--ears'].includes(arg))
+const items=manifest.models.filter(item=>item.websiteSlot===slot&&!item.draft&&(!ids.length||ids.includes(item.id)))
+if(!items.length||ids.some(id=>!items.some(item=>item.id===id)))throw new Error('Pass ready '+slot+' IDs from the creator manifest')
 const texture=async file=>{const{data,info}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true});return{data:new Uint8ClampedArray(data),width:info.width,height:info.height}}
 const skin=await texture('public/skins/makotopd-c99628852983.png'),layers=[],width=280,height=360,columns=Math.min(4,items.length)
 for(const[i,item]of items.entries()){
   const root=resolve('creator-examples/blockbench',item.id,'export'),files={}
   for(const name of['geometry.json','animations.json','channels.json'])try{files[name]=JSON.parse(await readFile(resolve(root,name),'utf8'))}catch(error){if(error.code!=='ENOENT')throw error}
-  const source={slot:'headpet',model:'slim',files,textures:{'texture.png':await texture(resolve(root,'texture.png')),'emissive.png':await texture(resolve(root,'emissive.png'))}}
-  const p=catalogPose('headpet'),pose={...p,camera:{...p.camera,yaw:25,pitch:9}}
+  const source={slot,model:'slim',files,textures:{'texture.png':await texture(resolve(root,'texture.png')),'emissive.png':await texture(resolve(root,'emissive.png'))}}
+  const p=catalogPose(slot),pose={...p,camera:{...p.camera,yaw:25,pitch:9}}
   const render=trimCatalogRender(renderSkin({skin,pose,model:'slim',size:600,crop:'head',light:'studio',groundShadow:false,margin:.84,faces:decorationRenderFaces(source,pose)}))
   const png=await sharp(Buffer.from(render.data),{raw:{width:render.width,height:render.height,channels:4}}).resize(252,290,{fit:'contain',background:'#00000000'}).png().toBuffer()
   const left=i%columns*width,top=Math.floor(i/columns)*height
@@ -27,8 +27,8 @@ for(const[i,item]of items.entries()){
   if(animated){
     const empty={width:1,height:1,data:new Uint8ClampedArray(4)},uvs=[[0,0],[1,0],[0,1],[1,1]]
     const frame=[
-      [[-6,24,-6],[6,24,-6],[-6,42,-6],[6,42,-6]],
-      [[-6,24,6],[6,24,6],[-6,42,6],[6,42,6]],
+      [[-6,24,-6],[6,24,-6],[-6,ears?37.5:42,-6],[6,ears?37.5:42,-6]],
+      [[-6,24,6],[6,24,6],[-6,ears?37.5:42,6],[6,ears?37.5:42,6]],
     ].map(corners=>({corners,uvs,texture:empty,unlit:true,castsShadow:false}))
     const frames=[],count=Math.round(item.animationLength*20),size=256
     for(let n=0;n<count;n++){
@@ -42,7 +42,7 @@ for(const[i,item]of items.entries()){
     console.log(path)
   }
 }
-const path=resolve('creator-examples/original-previews/head-pets-closeup.png')
+const path=resolve('creator-examples/original-previews/'+(ears?'ears':'head-pets')+'-closeup.png')
 await mkdir(resolve('creator-examples/original-previews'),{recursive:true})
 await sharp({create:{width:columns*width,height:Math.ceil(items.length/columns)*height,channels:4,background:'#202630'}}).composite(layers).png().toFile(path)
 console.log(path)

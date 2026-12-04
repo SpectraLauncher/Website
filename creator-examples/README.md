@@ -49,8 +49,8 @@ independently. Headless and Enderman Takeover hide both vanilla head skin layers
 while keeping attached accessories. They require Spectra Cosmetics **0.7.1**.
 Sprite wings, tails and flame effects disable the inverted-hull outline.
 
-The initial collection was rejected for visual quality. Eight wings and all twelve
-head pets have since been rebuilt; the other 77 originals remain `draft: true` and are skipped by the
+The initial collection was rejected for visual quality. Eight wings, all twelve
+head pets and three ear accessories have since been rebuilt; the other 74 originals remain `draft: true` and are skipped by the
 importer. `original-collection-progress.json` records every item's state and
 whether its reference uses solid geometry, planes or emitters.
 
@@ -66,6 +66,9 @@ and eight powered fingers. Its **2D** style is an additional painted variant.
 In Blockbench, `mech_3d` is visible initially and `mech_2d` is hidden; the launcher
 and website select them through `variants.json`. Models whose references are 3D
 must keep a 3D default rather than being replaced by billboards.
+For hybrid references, retain the hybrid approach: flat fur, feather or other
+cutout details can sit on a few simple backing volumes. Do not force their
+silhouettes into stacks of progressively smaller cubes.
 
 Baby Chicken adapts Minecraft 26.2's vanilla temperate chick: the exact 16×16
 texture, one four-pixel body cube, a beak, flat wings and thin legs. Its eight
@@ -111,6 +114,17 @@ continuous and their contact with the head is checked at gesture extrema.
 Generate smooth 20-fps close-up GIFs with a fixed camera using
 `node tools/render-head-pet-overview.mjs --idle`. The motion is authored by
 Spectra; Essential's downloaded clips were studied for behavior, not copied.
+
+Kitsune Ears, Fox Ears and Cat Ears use hybrid construction: a hand-authored
+cutout front profile and two simple backing volumes per ear. The front fur and
+inner-ear masks are disjoint, with separate tint channels. Each complete pair
+has four solid cubes and four flat elements, rather than a stack of tapered
+blocks. The inverted-hull outline is disabled for these cutout profiles.
+`tools/lib/hybrid-animal-ears.mjs` contains the original pixel silhouettes,
+backing dimensions and quiet 16-second twitch animations. The three species
+differ in size, splay, palette and markings. Regenerate their close-up sheet and
+smooth GIFs with `node tools/render-head-pet-overview.mjs --ears --idle`.
+`original-previews/ears-closeup.png` shows only the rebuilt ears.
 
 The collection has passed bundle/UV/animation checks and CPU render review; it has
 not been play-tested as a complete 97-item outfit catalog in Minecraft.

@@ -1,9 +1,12 @@
+import {hybridAnimalEars} from './hybrid-animal-ears.mjs'
+
 function beam(k,parent,name,a,b,width,depth,material){
   const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy),center=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2]
   k.box(parent,name,[center[0]-width/2,center[1]-(length+.12)/2,center[2]-depth/2],[width,length+.12,depth],material,{pivot:center,rotation:[0,0,Math.atan2(dx,dy)*180/Math.PI]})
 }
 
 export function referenceBasedEars(k,index){
+  if([0,2,4].includes(index))return hybridAnimalEars(k,index)
   const {m,root,group,box,cycle}=k
   const palette=[['#e6e1d5','#c996a0'],['#953e46','#c47971'],['#cb8a4c','#e4c1a8'],['#463248','#9164ad'],['#be8555','#d8b7a5'],['#956d46','#c69b6b'],['#a28b77','#d6bdad'],['#53515a','#b997a4'],['#a4845f','#c6a188'],['#ac8c7c','#dbb8aa'],['#ad835d','#d6b7a0'],['#34323a','#aaa7a0']]
   m.channels[0].default=palette[index][0];m.channels[1].default=palette[index][1]

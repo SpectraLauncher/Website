@@ -24,7 +24,8 @@ describe('original Spectra collection', () => {
     const original = manifest.models.filter((item: any) => item.original)
     expect(original).toHaveLength(97)
     expect(new Set(original.map((item: any) => item.id)).size).toBe(97)
-    for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !collection.wings.includes(title)&&!collection.head_pet.includes(title) })
+    const rebuilt=[...collection.wings,...collection.head_pet,'Kitsune ears','Fox ears','Cat ears']
+    for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !rebuilt.includes(title) })
     const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, existsSync(`${root}/${id}/export/channels.json`) ? json(id, 'export/channels.json') : []])).digest('hex') })
     expect(new Set(hashes).size).toBe(97)
   })
@@ -209,6 +210,50 @@ describe('original Spectra collection', () => {
     const poses=json(id,'export/animations.json').animations
     const tracks=Object.values(poses)[0] as any
     expect(Object.keys(tracks.bones).filter(name=>/^mech_(left|right)_finger_\d$/.test(name))).toHaveLength(8)
+  })
+  it('uses a hybrid of thin profiles and simple backing volumes for the rebuilt animal ears', async () => {
+    for(const title of['Kitsune ears','Fox ears','Cat ears']){
+      const id=originalId(title),file=geometry(title),bones=file['minecraft:geometry'][0].bones,cubes=bones.flatMap((bone:any)=>bone.cubes)
+      expect(cubes.filter((cube:any)=>cube.size.every((n:number)=>n>0)),title).toHaveLength(4)
+      const planes=cubes.filter((cube:any)=>cube.size[2]===0)
+      expect(planes,title).toHaveLength(4)
+      for(const plane of planes)expect(Object.keys(plane.uv)).toEqual(['north'])
+      expect(parseGeometry(file).filter(bone=>bone.part).map(bone=>bone.name)).toEqual(['head'])
+      expect(manifest.models.find((item:any)=>item.id===id)).toMatchObject({draft:false,allowOutline:false,animationLength:16})
+      const texture=await sharp(`${root}/${id}/export/texture.png`).ensureAlpha().raw().toBuffer(),front=planes.find((cube:any)=>cube.name==='left_fur_profile')
+      const[width,height]=front.uv.north.uv_size,innerRows:number[]=[]
+      let silhouette=0
+      for(let y=0;y<height;y++){
+        let inner=0
+        for(let x=0;x<width;x++){
+          const fur=texture[((32+y)*128+x)*4+3]!,accent=texture[((32+y)*128+20+x)*4+3]!
+          expect(Boolean(fur&&accent),`${title} overlapping masks`).toBe(false)
+          if(fur||accent)silhouette++
+          if(accent)inner++
+        }
+        if(inner)innerRows.push(y)
+      }
+      expect(silhouette).toBeGreaterThan(width*height*.3)
+      expect(silhouette).toBeLessThan(width*height*.8)
+      expect(innerRows.length).toBeGreaterThan(5)
+      expect(innerRows.at(-1)!-innerRows[0]!+1).toBe(innerRows.length)
+      const clip=parseAnimation(json(id,'export/animations.json'),'idle')!
+      for(const[side,time]of[['right',4.4],['left',10.1]] as const){
+        const name='ear_'+side,first=poseBone(clip,name,0)!,end=poseBone(clip,name,16)!,peak=poseBone(clip,name,time)!
+        expect(end).toEqual(first)
+        expect(Math.abs(peak.rotation[2]!)).toBeGreaterThan(.07)
+        expect(first.position).toEqual([0,0,0])
+        const before=poseBone(clip,name,15.99)!,after=poseBone(clip,name,.01)!
+        for(let axis=0;axis<3;axis++)expect(Math.abs(first.rotation[axis]!-before.rotation[axis]!-(after.rotation[axis]!-first.rotation[axis]!))).toBeLessThan(.0005)
+      }
+    }
+  })
+  it('keeps the original collection progress consistent with the ready manifest entries', () => {
+    const progress=JSON.parse(readFileSync('creator-examples/original-collection-progress.json','utf8'))
+    const ready=manifest.models.filter((item:any)=>item.original&&!item.draft)
+    expect(progress.rebuilt).toBe(ready.length)
+    expect(progress.remaining).toBe(97-ready.length)
+    for(const item of progress.models)expect(item.status).toBe(ready.some((entry:any)=>entry.id===item.id)?'rebuilt':'rejected-draft')
   })
   it('uses original meshes rather than copying the downloaded Essential wheat', () => {
     const wheat = geometry('Wheat in mouth')['minecraft:geometry'][0]

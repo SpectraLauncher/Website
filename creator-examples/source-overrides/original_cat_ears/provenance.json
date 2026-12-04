@@ -1,0 +1,15 @@
+{
+  "asset": "Spectra Cat Ears",
+  "authorship": "Original geometry, grayscale pixel masks and animation by Spectra.",
+  "reference": "Essential CAT_EARS was viewed for proportions and hybrid construction only. No reference geometry, texture pixels or animation keys are redistributed.",
+  "modelSource": "tools/lib/hybrid-animal-ears.mjs",
+  "construction": {
+    "solidBackingCubes": 4,
+    "flatProfileMasks": 4
+  },
+  "colors": [
+    "Fur",
+    "Inner ears"
+  ],
+  "allowOutline": false
+}

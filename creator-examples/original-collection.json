@@ -1987,30 +1987,30 @@
     {
       "id": "original_kitsune_ears",
       "title": "Kitsune ears",
-      "summary": "An original Spectra kitsune ears design with shaded textures and editable colors.",
+      "summary": "Tall fox-spirit ears with a tapered silhouette, rose inner fur and small ritual markings.",
       "category": "ears",
       "websiteSlot": "ears",
       "attachment": "head",
-      "cubes": 12,
+      "cubes": 8,
       "bones": 9,
-      "animationLength": 5,
+      "animationLength": 16,
       "variants": [],
       "channels": [
         {
-          "label": "Outer fur",
-          "default": "#e6e1d5"
+          "label": "Fur",
+          "default": "#e6dfd0"
         },
         {
-          "label": "Inner ears",
-          "default": "#c996a0"
+          "label": "Inner ears & markings",
+          "default": "#cb6172"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_demon_horns",
@@ -2043,30 +2043,30 @@
     {
       "id": "original_fox_ears",
       "title": "Fox ears",
-      "summary": "An original Spectra fox ears design with shaded textures and editable colors.",
+      "summary": "Wide fox ears with dark tips, creamy inner fur and occasional curious ear flicks.",
       "category": "ears",
       "websiteSlot": "ears",
       "attachment": "head",
-      "cubes": 12,
+      "cubes": 8,
       "bones": 9,
-      "animationLength": 5,
+      "animationLength": 16,
       "variants": [],
       "channels": [
         {
-          "label": "Outer fur",
-          "default": "#cb8a4c"
+          "label": "Fur",
+          "default": "#d58b4a"
         },
         {
           "label": "Inner ears",
-          "default": "#e4c1a8"
+          "default": "#f0cbb0"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_gothic_horns",
@@ -2099,30 +2099,30 @@
     {
       "id": "original_cat_ears",
       "title": "Cat ears",
-      "summary": "An original Spectra cat ears design with shaded textures and editable colors.",
+      "summary": "Small pointed cat ears with shaded fur, inset pink centers and a gentle, independent twitch.",
       "category": "ears",
       "websiteSlot": "ears",
       "attachment": "head",
-      "cubes": 10,
+      "cubes": 8,
       "bones": 9,
-      "animationLength": 5,
+      "animationLength": 16,
       "variants": [],
       "channels": [
         {
-          "label": "Outer fur",
-          "default": "#be8555"
+          "label": "Fur",
+          "default": "#aaa0af"
         },
         {
           "label": "Inner ears",
-          "default": "#d8b7a5"
+          "default": "#dda0b3"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_deer_antlers",
