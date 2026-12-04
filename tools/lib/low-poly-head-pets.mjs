@@ -2,7 +2,7 @@ const light={up:255,north:240,south:222,east:202,west:218,down:162}
 const furPixels=['eedccdde','fedbbcef','ffedccdf','edccbbde','dccbbccd','ccbddccb','bbccddcb','aacbbcab']
 const gray=n=>'#'+Math.round(Math.max(0,Math.min(255,n))).toString(16).padStart(2,'0').repeat(3)
 
-function pixelKit(k){
+export function pixelKit(k){
   let x=0,y=64,row=0
   const block=(parent,name,origin,size,material,paint=()=>null,options={})=>{
     k.box(parent,name,origin,size,material,options)

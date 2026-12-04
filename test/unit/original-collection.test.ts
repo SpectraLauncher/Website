@@ -120,16 +120,26 @@ describe('original Spectra collection', () => {
       }
     }
   })
-  it('gives the vanilla spider eight solid legs and one emissive eye mask without duplicate eye geometry', async () => {
+  it('gives the chibi tarantula six bent legs, two palps and separate fur and eye tint regions', async () => {
     const id=originalId('Little spider'),file=geometry('Little spider'),bones=file['minecraft:geometry'][0].bones
-    expect(bones.flatMap((bone:any)=>bone.cubes)).toHaveLength(11)
-    expect(bones.filter((bone:any)=>bone.name.endsWith('_leg'))).toHaveLength(8)
-    expect(bones.some((bone:any)=>bone.name.includes('eye'))).toBe(false)
-    const source=await sharp(`creator-examples/source-overrides/${id}/minecraft-eyes-26.2.png`).ensureAlpha().raw().toBuffer()
-    const exported=await sharp(`${root}/${id}/export/emissive.png`).extract({left:0,top:64,width:64,height:32}).ensureAlpha().raw().toBuffer()
-    let eyes=0
-    for(let i=0;i<source.length;i+=4)if(source[i+3]){expect(exported.subarray(i,i+4)).toEqual(source.subarray(i,i+4));eyes++}else expect(exported[i+3]).toBe(0)
-    expect(eyes).toBe(20)
+    const cubes=bones.flatMap((bone:any)=>bone.cubes)
+    expect(cubes).toHaveLength(23)
+    expect(cubes.filter((cube:any)=>cube.size.every((n:number)=>n>0))).toHaveLength(16)
+    expect(bones.filter((bone:any)=>/^pet_(left|right)_(front|middle|hind)_leg$/.test(bone.name))).toHaveLength(6)
+    expect(bones.filter((bone:any)=>/^spider_(left|right)_(front|middle|hind)_knee$/.test(bone.name))).toHaveLength(6)
+    expect(cubes.filter((cube:any)=>cube.name.startsWith('front_palp_'))).toHaveLength(2)
+    expect(cubes.filter((cube:any)=>cube.name.includes('eye_'))).toHaveLength(4)
+    expect(cubes.find((cube:any)=>cube.name==='abdomen').size).toEqual([4.6,3,3.8])
+    expect(json(id,'export/channels.json').map((channel:any)=>channel.label)).toEqual(['Fur','Legs & palps','Eyes'])
+    expect(manifest.models.find((item:any)=>item.id===id)).toMatchObject({allowOutline:false})
+    const emissive=await sharp(`${root}/${id}/export/emissive.png`).ensureAlpha().raw().toBuffer()
+    let glow=0
+    for(let y=48;y<54;y++)for(let x=0;x<8;x++)if(emissive[(y*128+x)*4+3])glow++
+    expect(glow).toBe(44)
+    for(const cube of cubes.filter((cube:any)=>!cube.name.includes('eye_')))for(const face of Object.values(cube.uv) as any[]){
+      const[x,y]=face.uv,[width,height]=face.uv_size
+      for(let v=y;v<y+height;v++)for(let u=x;u<x+width;u++)expect(emissive[(v*128+u)*4+3],cube.name).toBe(0)
+    }
   })
   it('keeps the original head pets within twelve elements and binds only the player head', () => {
     for(const title of['Little endy','Raven','Raccoon','Duck']){

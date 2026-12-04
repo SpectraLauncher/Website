@@ -52,14 +52,17 @@ export function headPetIdle(model){
   }
   track('pet_top_gills','rotation',t=>[1.8*wave(t,4),0,0])
   track('pet_body1','scale',t=>[1+.006*wave(t),1+.01*wave(t),1+.006*wave(t)],.2)
-  if(kind==='little_spider')for(const[side,sign]of[['left',1],['right',-1]])track('pet_'+side+'_front_leg','rotation',t=>[0,sign*1.8*pulse(t,side==='left'?7.2:11.2,1.4),0])
+  if(kind==='little_spider')for(const[side,sign]of[['left',1],['right',-1]]){
+    track('pet_'+side+'_front_leg','rotation',t=>[0,sign*1.8*pulse(t,side==='left'?7.2:11.2,1.4),0])
+    track('spider_palp_'+side,'rotation',t=>[.3*wave(t),sign*1.6*pulse(t,7.8,1.6),0])
+  }
   track('pet_slime_anchor','scale',t=>{
     const breath=.012*wave(t),settle=.045*pulse(t,7.6,1.8)
     return[1+breath+settle,1-breath-settle,1+breath+settle]
   },.1)
   if(kind==='baby_sulfur_cube')track('pet_core','rotation',t=>[0,2.5*wave(t,8),0])
   const blinks=[3.35,11.1],blinkTimes=[0,duration,...blinks.flatMap(t=>[t-.13,t-.04,t,t+.04,t+.13])]
-  for(const name of['color_1_eyes','raven_eyes','pet_left_eye','pet_right_eye']){
+  for(const name of['color_1_eyes','raven_eyes','pet_left_eye','pet_right_eye','color_2_spider_eyes','color_2_spider_upper_eyes']){
     const bone=find(name)
     if(!bone)continue
     if(name.startsWith('pet_')){const cube=bone.cubes[0];bone.pivot=cube.origin.map((n,i)=>n+cube.size[i]/2)}

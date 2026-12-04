@@ -82,7 +82,12 @@ with folded hind legs and planted front paws; the raw vanilla models remain
 unchanged in the source folders. Their exports are checked against the nested
 posed transforms, including rotated leg and tail joints.
 
-Little Spider uses eleven vanilla elements and the original emissive eye mask.
+Little Spider is an original chibi tarantula, inspired by the compact silhouette
+of Essential's pet. Its 23 elements include a plump abdomen, six articulated bent
+legs, two front palps, four luminous eyes and three cutout fur tufts. The three
+color channels control fur, limbs and eyes. Its geometry and pixel textures are
+authored in `tools/lib/original-tarantula.mjs`; it no longer uses the vanilla
+Minecraft spider model or texture. See its project README for editing notes.
 Baby Slime has five elements; Baby Sulfur Cube has two. Both retain every source
 alpha level, including the sulfur cube's separate inner and outer atlases.
 Their geometry description sets `spectra_translucent: true`, which requires

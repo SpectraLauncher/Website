@@ -30,256 +30,124 @@
               "cubes": []
             },
             {
-              "name": "pet_head",
+              "name": "spider",
               "parent": "head",
               "pivot": [
                 0,
-                34.202635,
-                -0.69
-              ],
-              "cubes": [
-                {
-                  "name": "pet_head_0",
-                  "origin": [
-                    -0.92,
-                    33.282635,
-                    -2.53
-                  ],
-                  "size": [
-                    1.84,
-                    1.84,
-                    1.84
-                  ],
-                  "uv": {
-                    "up": {
-                      "uv": [
-                        40,
-                        68
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        48,
-                        76
-                      ],
-                      "uv_size": [
-                        8,
-                        -8
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        32,
-                        76
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "north": {
-                      "uv": [
-                        40,
-                        76
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        48,
-                        76
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        56,
-                        76
-                      ],
-                      "uv_size": [
-                        8,
-                        8
-                      ]
-                    }
-                  }
-                }
-              ]
-            },
-            {
-              "name": "pet_body0",
-              "parent": "head",
-              "pivot": [
-                0,
-                34.202635,
+                32.2,
                 0
               ],
-              "cubes": [
-                {
-                  "name": "pet_body0_0",
-                  "origin": [
-                    -0.69,
-                    33.512635,
-                    -0.69
-                  ],
-                  "size": [
-                    1.38,
-                    1.38,
-                    1.38
-                  ],
-                  "uv": {
-                    "up": {
-                      "uv": [
-                        6,
-                        64
-                      ],
-                      "uv_size": [
-                        6,
-                        6
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        12,
-                        70
-                      ],
-                      "uv_size": [
-                        6,
-                        -6
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        0,
-                        70
-                      ],
-                      "uv_size": [
-                        6,
-                        6
-                      ]
-                    },
-                    "north": {
-                      "uv": [
-                        6,
-                        70
-                      ],
-                      "uv_size": [
-                        6,
-                        6
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        12,
-                        70
-                      ],
-                      "uv_size": [
-                        6,
-                        6
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        18,
-                        70
-                      ],
-                      "uv_size": [
-                        6,
-                        6
-                      ]
-                    }
-                  }
-                }
-              ]
+              "cubes": []
+            },
+            {
+              "name": "spider_body",
+              "parent": "spider",
+              "pivot": [
+                0,
+                33.1,
+                0.5
+              ],
+              "cubes": []
             },
             {
               "name": "pet_body1",
-              "parent": "head",
+              "parent": "spider_body",
               "pivot": [
                 0,
-                34.202635,
-                2.07
+                34.3,
+                1.7
+              ],
+              "cubes": []
+            },
+            {
+              "name": "pet_head",
+              "parent": "spider_body",
+              "pivot": [
+                0,
+                34.1,
+                -1.1
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_0_pet_body1",
+              "parent": "pet_body1",
+              "pivot": [
+                0,
+                34.3,
+                1.7
               ],
               "cubes": [
                 {
-                  "name": "pet_body1_0",
+                  "name": "abdomen",
                   "origin": [
-                    -1.15,
-                    33.282635,
-                    0.69
+                    -2.3,
+                    32.9,
+                    -0.1
                   ],
                   "size": [
-                    2.3,
-                    1.84,
-                    2.76
+                    4.6,
+                    3,
+                    3.8
                   ],
                   "uv": {
-                    "up": {
-                      "uv": [
-                        12,
-                        76
-                      ],
-                      "uv_size": [
-                        10,
-                        12
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        22,
-                        88
-                      ],
-                      "uv_size": [
-                        10,
-                        -12
-                      ]
-                    },
-                    "east": {
+                    "north": {
                       "uv": [
                         0,
-                        88
+                        64
                       ],
                       "uv_size": [
-                        12,
-                        8
+                        9,
+                        6
                       ]
                     },
-                    "north": {
+                    "south": {
                       "uv": [
-                        12,
-                        88
+                        9,
+                        64
                       ],
                       "uv_size": [
-                        10,
-                        8
+                        9,
+                        6
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        18,
+                        64
+                      ],
+                      "uv_size": [
+                        8,
+                        6
                       ]
                     },
                     "west": {
                       "uv": [
-                        22,
-                        88
+                        26,
+                        64
                       ],
                       "uv_size": [
-                        12,
-                        8
+                        8,
+                        6
                       ]
                     },
-                    "south": {
+                    "up": {
                       "uv": [
                         34,
-                        88
+                        64
                       ],
                       "uv_size": [
-                        10,
+                        9,
+                        8
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        43,
+                        64
+                      ],
+                      "uv_size": [
+                        9,
                         8
                       ]
                     }
@@ -288,90 +156,85 @@
               ]
             },
             {
-              "name": "pet_right_hind_leg",
-              "parent": "head",
+              "name": "color_0_pet_head",
+              "parent": "pet_head",
               "pivot": [
-                -0.92,
-                34.202635,
-                0.46
-              ],
-              "rotation": [
                 0,
-                45,
-                -45
+                34.1,
+                -1.1
               ],
               "cubes": [
                 {
-                  "name": "pet_right_hind_leg_0",
+                  "name": "tarantula_face",
                   "origin": [
-                    -4.37,
-                    33.972635,
-                    0.23
+                    -2.1,
+                    32.85,
+                    -2.5
                   ],
                   "size": [
-                    3.68,
-                    0.46,
-                    0.46
+                    4.2,
+                    2.6,
+                    2.5
                   ],
                   "uv": {
-                    "up": {
+                    "north": {
                       "uv": [
-                        20,
+                        52,
                         64
                       ],
                       "uv_size": [
-                        16,
-                        2
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        36,
-                        66
-                      ],
-                      "uv_size": [
-                        16,
-                        -2
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        18,
-                        66
-                      ],
-                      "uv_size": [
-                        2,
-                        2
-                      ]
-                    },
-                    "north": {
-                      "uv": [
-                        20,
-                        66
-                      ],
-                      "uv_size": [
-                        16,
-                        2
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        36,
-                        66
-                      ],
-                      "uv_size": [
-                        2,
-                        2
+                        8,
+                        5
                       ]
                     },
                     "south": {
                       "uv": [
-                        38,
-                        66
+                        60,
+                        64
                       ],
                       "uv_size": [
-                        16,
-                        2
+                        8,
+                        5
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        68,
+                        64
+                      ],
+                      "uv_size": [
+                        5,
+                        5
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        73,
+                        64
+                      ],
+                      "uv_size": [
+                        5,
+                        5
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        78,
+                        64
+                      ],
+                      "uv_size": [
+                        8,
+                        5
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        86,
+                        64
+                      ],
+                      "uv_size": [
+                        8,
+                        5
                       ]
                     }
                   }
@@ -379,181 +242,100 @@
               ]
             },
             {
-              "name": "pet_right_middle_hind_leg",
-              "parent": "head",
+              "name": "spider_palp_right",
+              "parent": "pet_head",
               "pivot": [
-                -0.92,
-                34.202635,
-                0.23
+                -1.25,
+                33.5,
+                -2.2
               ],
               "rotation": [
                 0,
-                22.5,
-                -33.3
+                -7,
+                -3
               ],
-              "cubes": [
-                {
-                  "name": "pet_right_middle_hind_leg_0",
-                  "origin": [
-                    -4.37,
-                    33.972635,
-                    0
-                  ],
-                  "size": [
-                    3.68,
-                    0.46,
-                    0.46
-                  ],
-                  "uv": {
-                    "up": {
-                      "uv": [
-                        20,
-                        64
-                      ],
-                      "uv_size": [
-                        16,
-                        2
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        36,
-                        66
-                      ],
-                      "uv_size": [
-                        16,
-                        -2
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        18,
-                        66
-                      ],
-                      "uv_size": [
-                        2,
-                        2
-                      ]
-                    },
-                    "north": {
-                      "uv": [
-                        20,
-                        66
-                      ],
-                      "uv_size": [
-                        16,
-                        2
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        36,
-                        66
-                      ],
-                      "uv_size": [
-                        2,
-                        2
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        38,
-                        66
-                      ],
-                      "uv_size": [
-                        16,
-                        2
-                      ]
-                    }
-                  }
-                }
-              ]
+              "cubes": []
             },
             {
-              "name": "pet_right_middle_front_leg",
-              "parent": "head",
+              "name": "color_1_spider_palp_right",
+              "parent": "spider_palp_right",
               "pivot": [
-                -0.92,
-                34.202635,
-                0
-              ],
-              "rotation": [
-                0,
-                -22.5,
-                -33.3
+                -1.25,
+                33.5,
+                -2.2
               ],
               "cubes": [
                 {
-                  "name": "pet_right_middle_front_leg_0",
+                  "name": "front_palp_right",
                   "origin": [
-                    -4.37,
-                    33.972635,
-                    -0.23
+                    -1.85,
+                    32.45,
+                    -3.6
                   ],
                   "size": [
-                    3.68,
-                    0.46,
-                    0.46
+                    1.2,
+                    1.35,
+                    1.5
                   ],
                   "uv": {
-                    "up": {
+                    "north": {
                       "uv": [
-                        20,
+                        94,
                         64
                       ],
                       "uv_size": [
-                        16,
-                        2
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        36,
-                        66
-                      ],
-                      "uv_size": [
-                        16,
-                        -2
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        18,
-                        66
-                      ],
-                      "uv_size": [
                         2,
-                        2
-                      ]
-                    },
-                    "north": {
-                      "uv": [
-                        20,
-                        66
-                      ],
-                      "uv_size": [
-                        16,
-                        2
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        36,
-                        66
-                      ],
-                      "uv_size": [
-                        2,
-                        2
+                        3
                       ]
                     },
                     "south": {
                       "uv": [
-                        38,
-                        66
+                        96,
+                        64
                       ],
                       "uv_size": [
-                        16,
-                        2
+                        2,
+                        3
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        98,
+                        64
+                      ],
+                      "uv_size": [
+                        3,
+                        3
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        101,
+                        64
+                      ],
+                      "uv_size": [
+                        3,
+                        3
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        104,
+                        64
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        106,
+                        64
+                      ],
+                      "uv_size": [
+                        2,
+                        3
                       ]
                     }
                   }
@@ -562,75 +344,146 @@
             },
             {
               "name": "pet_right_front_leg",
-              "parent": "head",
+              "parent": "spider",
               "pivot": [
-                -0.92,
-                34.202635,
-                -0.23
+                -1.8,
+                33.6,
+                -1.35
               ],
-              "rotation": [
-                0,
-                -45,
-                -45
+              "cubes": []
+            },
+            {
+              "name": "spider_right_front_knee",
+              "parent": "pet_right_front_leg",
+              "pivot": [
+                -3,
+                33.3,
+                -2
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_1_pet_right_front_leg",
+              "parent": "pet_right_front_leg",
+              "pivot": [
+                -1.8,
+                33.6,
+                -1.35
               ],
               "cubes": [
                 {
-                  "name": "pet_right_front_leg_0",
+                  "name": "right_front_upper",
                   "origin": [
-                    -4.37,
-                    33.972635,
-                    -0.46
+                    -2.925,
+                    32.691340569375896,
+                    -2.225
                   ],
                   "size": [
-                    3.68,
-                    0.46,
-                    0.46
+                    1.05,
+                    1.5173188612482127,
+                    1.1
                   ],
                   "uv": {
-                    "up": {
+                    "north": {
                       "uv": [
-                        20,
+                        108,
                         64
                       ],
                       "uv_size": [
-                        16,
-                        2
+                        2,
+                        3
                       ]
                     },
-                    "down": {
+                    "south": {
                       "uv": [
-                        36,
-                        66
+                        110,
+                        64
                       ],
                       "uv_size": [
-                        16,
-                        -2
+                        2,
+                        3
                       ]
                     },
                     "east": {
                       "uv": [
-                        18,
-                        66
+                        112,
+                        64
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        114,
+                        64
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        116,
+                        64
                       ],
                       "uv_size": [
                         2,
                         2
                       ]
                     },
-                    "north": {
+                    "down": {
                       "uv": [
-                        20,
-                        66
+                        118,
+                        64
                       ],
                       "uv_size": [
-                        16,
+                        2,
                         2
                       ]
-                    },
-                    "west": {
+                    }
+                  },
+                  "pivot": [
+                    -2.4,
+                    33.45,
+                    -1.675
+                  ],
+                  "rotation": [
+                    -27.72165018192063,
+                    0,
+                    75.96375653207335
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "color_1_spider_right_front_knee",
+              "parent": "spider_right_front_knee",
+              "pivot": [
+                -3,
+                33.3,
+                -2
+              ],
+              "cubes": [
+                {
+                  "name": "right_front_lower",
+                  "origin": [
+                    -3.6750000000000003,
+                    32.462345071171306,
+                    -2.61375
+                  ],
+                  "size": [
+                    0.9,
+                    0.9793930624707444,
+                    1
+                  ],
+                  "uv": {
+                    "north": {
                       "uv": [
-                        36,
-                        66
+                        120,
+                        64
                       ],
                       "uv_size": [
                         2,
@@ -639,12 +492,587 @@
                     },
                     "south": {
                       "uv": [
-                        38,
-                        66
+                        122,
+                        64
                       ],
                       "uv_size": [
-                        16,
+                        2,
                         2
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        124,
+                        64
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        126,
+                        64
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        0,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        2,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    -3.225,
+                    32.95204160240668,
+                    -2.11375
+                  ],
+                  "rotation": [
+                    -15.350417348166703,
+                    0,
+                    32.88788151823841
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "pet_right_middle_leg",
+              "parent": "spider",
+              "pivot": [
+                -1.8,
+                33.6,
+                0.25
+              ],
+              "cubes": []
+            },
+            {
+              "name": "spider_right_middle_knee",
+              "parent": "pet_right_middle_leg",
+              "pivot": [
+                -3,
+                33.3,
+                0.25
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_1_pet_right_middle_leg",
+              "parent": "pet_right_middle_leg",
+              "pivot": [
+                -1.8,
+                33.6,
+                0.25
+              ],
+              "cubes": [
+                {
+                  "name": "right_middle_upper",
+                  "origin": [
+                    -2.925,
+                    32.77153415615735,
+                    -0.30000000000000004
+                  ],
+                  "size": [
+                    1.05,
+                    1.3569316876852993,
+                    1.1
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        4,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        6,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        8,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        10,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        12,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        14,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    -2.4,
+                    33.45,
+                    0.25
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    75.96375653207335
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "color_1_spider_right_middle_knee",
+              "parent": "spider_right_middle_knee",
+              "pivot": [
+                -3,
+                33.3,
+                0.25
+              ],
+              "cubes": [
+                {
+                  "name": "right_middle_lower",
+                  "origin": [
+                    -3.6750000000000003,
+                    32.34973381558308,
+                    -0.25
+                  ],
+                  "size": [
+                    0.9,
+                    1.067131199494577,
+                    1
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        16,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        18,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        20,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        22,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        24,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        26,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    -3.225,
+                    32.88329941533037,
+                    0.25
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    28.36709643745193
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "pet_right_hind_leg",
+              "parent": "spider",
+              "pivot": [
+                -1.8,
+                33.6,
+                1.85
+              ],
+              "cubes": []
+            },
+            {
+              "name": "spider_right_hind_knee",
+              "parent": "pet_right_hind_leg",
+              "pivot": [
+                -3,
+                33.3,
+                2.4000000000000004
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_1_pet_right_hind_leg",
+              "parent": "pet_right_hind_leg",
+              "pivot": [
+                -1.8,
+                33.6,
+                1.85
+              ],
+              "cubes": [
+                {
+                  "name": "right_hind_upper",
+                  "origin": [
+                    -2.925,
+                    32.71315068146596,
+                    1.575
+                  ],
+                  "size": [
+                    1.05,
+                    1.4736986370680896,
+                    1.1
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        28,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        30,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        32,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        34,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        36,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        38,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    -2.4,
+                    33.45,
+                    2.125
+                  ],
+                  "rotation": [
+                    23.97225823830711,
+                    0,
+                    75.96375653207335
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "color_1_spider_right_hind_knee",
+              "parent": "spider_right_hind_knee",
+              "pivot": [
+                -3,
+                33.3,
+                2.4000000000000004
+              ],
+              "cubes": [
+                {
+                  "name": "right_hind_lower",
+                  "origin": [
+                    -3.6750000000000003,
+                    32.44703439736396,
+                    1.9962500000000003
+                  ],
+                  "size": [
+                    0.9,
+                    0.9884910255559127,
+                    1
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        40,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        42,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        44,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        46,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        48,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        50,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    -3.225,
+                    32.941279910141915,
+                    2.4962500000000003
+                  ],
+                  "rotation": [
+                    12.805893856955013,
+                    0,
+                    32.09717016569572
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "spider_palp_left",
+              "parent": "pet_head",
+              "pivot": [
+                1.25,
+                33.5,
+                -2.2
+              ],
+              "rotation": [
+                0,
+                7,
+                3
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_1_spider_palp_left",
+              "parent": "spider_palp_left",
+              "pivot": [
+                1.25,
+                33.5,
+                -2.2
+              ],
+              "cubes": [
+                {
+                  "name": "front_palp_left",
+                  "origin": [
+                    0.65,
+                    32.45,
+                    -3.6
+                  ],
+                  "size": [
+                    1.2,
+                    1.35,
+                    1.5
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        52,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        54,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        56,
+                        72
+                      ],
+                      "uv_size": [
+                        3,
+                        3
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        59,
+                        72
+                      ],
+                      "uv_size": [
+                        3,
+                        3
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        62,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        64,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
                       ]
                     }
                   }
@@ -652,76 +1080,147 @@
               ]
             },
             {
-              "name": "pet_left_hind_leg",
-              "parent": "head",
+              "name": "pet_left_front_leg",
+              "parent": "spider",
               "pivot": [
-                0.92,
-                34.202635,
-                0.46
+                1.8,
+                33.6,
+                -1.35
               ],
-              "rotation": [
-                0,
-                -45,
-                45
+              "cubes": []
+            },
+            {
+              "name": "spider_left_front_knee",
+              "parent": "pet_left_front_leg",
+              "pivot": [
+                3,
+                33.3,
+                -2
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_1_pet_left_front_leg",
+              "parent": "pet_left_front_leg",
+              "pivot": [
+                1.8,
+                33.6,
+                -1.35
               ],
               "cubes": [
                 {
-                  "name": "pet_left_hind_leg_0",
+                  "name": "left_front_upper",
                   "origin": [
-                    0.69,
-                    33.972635,
-                    0.23
+                    1.875,
+                    32.691340569375896,
+                    -2.225
                   ],
                   "size": [
-                    3.68,
-                    0.46,
-                    0.46
+                    1.05,
+                    1.5173188612482127,
+                    1.1
                   ],
                   "uv": {
-                    "up": {
+                    "north": {
                       "uv": [
-                        20,
-                        64
+                        66,
+                        72
                       ],
                       "uv_size": [
-                        16,
-                        2
+                        2,
+                        3
                       ]
                     },
-                    "down": {
+                    "south": {
                       "uv": [
-                        36,
-                        66
+                        68,
+                        72
                       ],
                       "uv_size": [
-                        16,
-                        -2
+                        2,
+                        3
                       ]
                     },
                     "east": {
                       "uv": [
-                        18,
-                        66
+                        70,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        72,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        74,
+                        72
                       ],
                       "uv_size": [
                         2,
                         2
                       ]
                     },
-                    "north": {
+                    "down": {
                       "uv": [
-                        20,
-                        66
+                        76,
+                        72
                       ],
                       "uv_size": [
-                        16,
+                        2,
                         2
                       ]
-                    },
-                    "west": {
+                    }
+                  },
+                  "pivot": [
+                    2.4,
+                    33.45,
+                    -1.675
+                  ],
+                  "rotation": [
+                    -27.72165018192063,
+                    0,
+                    -75.96375653207335
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "color_1_spider_left_front_knee",
+              "parent": "spider_left_front_knee",
+              "pivot": [
+                3,
+                33.3,
+                -2
+              ],
+              "cubes": [
+                {
+                  "name": "left_front_lower",
+                  "origin": [
+                    2.775,
+                    32.462345071171306,
+                    -2.61375
+                  ],
+                  "size": [
+                    0.9,
+                    0.9793930624707444,
+                    1
+                  ],
+                  "uv": {
+                    "north": {
                       "uv": [
-                        36,
-                        66
+                        78,
+                        72
                       ],
                       "uv_size": [
                         2,
@@ -730,292 +1229,708 @@
                     },
                     "south": {
                       "uv": [
-                        38,
-                        66
+                        80,
+                        72
                       ],
                       "uv_size": [
-                        16,
+                        2,
+                        2
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        82,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        84,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        86,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        88,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
                         2
                       ]
                     }
                   },
-                  "mirror": true
+                  "pivot": [
+                    3.225,
+                    32.95204160240668,
+                    -2.11375
+                  ],
+                  "rotation": [
+                    -15.350417348166703,
+                    0,
+                    -32.88788151823841
+                  ]
                 }
               ]
             },
             {
-              "name": "pet_left_middle_hind_leg",
-              "parent": "head",
+              "name": "pet_left_middle_leg",
+              "parent": "spider",
               "pivot": [
-                0.92,
-                34.202635,
-                0.23
+                1.8,
+                33.6,
+                0.25
               ],
-              "rotation": [
-                0,
-                -22.5,
-                33.3
+              "cubes": []
+            },
+            {
+              "name": "spider_left_middle_knee",
+              "parent": "pet_left_middle_leg",
+              "pivot": [
+                3,
+                33.3,
+                0.25
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_1_pet_left_middle_leg",
+              "parent": "pet_left_middle_leg",
+              "pivot": [
+                1.8,
+                33.6,
+                0.25
               ],
               "cubes": [
                 {
-                  "name": "pet_left_middle_hind_leg_0",
+                  "name": "left_middle_upper",
                   "origin": [
-                    0.69,
-                    33.972635,
+                    1.875,
+                    32.77153415615735,
+                    -0.30000000000000004
+                  ],
+                  "size": [
+                    1.05,
+                    1.3569316876852993,
+                    1.1
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        90,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        92,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        94,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        96,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        98,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        100,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    2.4,
+                    33.45,
+                    0.25
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    -75.96375653207335
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "color_1_spider_left_middle_knee",
+              "parent": "spider_left_middle_knee",
+              "pivot": [
+                3,
+                33.3,
+                0.25
+              ],
+              "cubes": [
+                {
+                  "name": "left_middle_lower",
+                  "origin": [
+                    2.775,
+                    32.34973381558308,
+                    -0.25
+                  ],
+                  "size": [
+                    0.9,
+                    1.067131199494577,
+                    1
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        102,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        104,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        106,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        108,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        110,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        112,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    3.225,
+                    32.88329941533037,
+                    0.25
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    -28.36709643745193
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "pet_left_hind_leg",
+              "parent": "spider",
+              "pivot": [
+                1.8,
+                33.6,
+                1.85
+              ],
+              "cubes": []
+            },
+            {
+              "name": "spider_left_hind_knee",
+              "parent": "pet_left_hind_leg",
+              "pivot": [
+                3,
+                33.3,
+                2.4000000000000004
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_1_pet_left_hind_leg",
+              "parent": "pet_left_hind_leg",
+              "pivot": [
+                1.8,
+                33.6,
+                1.85
+              ],
+              "cubes": [
+                {
+                  "name": "left_hind_upper",
+                  "origin": [
+                    1.875,
+                    32.71315068146596,
+                    1.575
+                  ],
+                  "size": [
+                    1.05,
+                    1.4736986370680896,
+                    1.1
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        114,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        116,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        118,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        120,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        3
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        122,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        124,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    2.4,
+                    33.45,
+                    2.125
+                  ],
+                  "rotation": [
+                    23.97225823830711,
+                    0,
+                    -75.96375653207335
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "color_1_spider_left_hind_knee",
+              "parent": "spider_left_hind_knee",
+              "pivot": [
+                3,
+                33.3,
+                2.4000000000000004
+              ],
+              "cubes": [
+                {
+                  "name": "left_hind_lower",
+                  "origin": [
+                    2.775,
+                    32.44703439736396,
+                    1.9962500000000003
+                  ],
+                  "size": [
+                    0.9,
+                    0.9884910255559127,
+                    1
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        126,
+                        72
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        75
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        2,
+                        75
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        4,
+                        75
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        6,
+                        75
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        8,
+                        75
+                      ],
+                      "uv_size": [
+                        2,
+                        2
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    3.225,
+                    32.941279910141915,
+                    2.4962500000000003
+                  ],
+                  "rotation": [
+                    12.805893856955013,
+                    0,
+                    -32.09717016569572
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "color_0_back_tufts",
+              "parent": "pet_body1",
+              "pivot": [
+                0,
+                35.9,
+                1.7
+              ],
+              "cubes": [
+                {
+                  "name": "back_fuzz_-1",
+                  "origin": [
+                    -1.2,
+                    35.8,
+                    0.4
+                  ],
+                  "size": [
+                    0,
+                    0.55,
+                    2.8
+                  ],
+                  "uv": {
+                    "east": {
+                      "uv": [
+                        0,
+                        40
+                      ],
+                      "uv_size": [
+                        8,
+                        3
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "back_fuzz_1",
+                  "origin": [
+                    1.2,
+                    35.8,
+                    0.4
+                  ],
+                  "size": [
+                    0,
+                    0.55,
+                    2.8
+                  ],
+                  "uv": {
+                    "east": {
+                      "uv": [
+                        0,
+                        40
+                      ],
+                      "uv_size": [
+                        8,
+                        3
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "color_0_head_tufts",
+              "parent": "pet_head",
+              "pivot": [
+                0,
+                35.45,
+                -1.7
+              ],
+              "cubes": [
+                {
+                  "name": "head_fuzz",
+                  "origin": [
+                    -1.95,
+                    35.35,
+                    -1.7
+                  ],
+                  "size": [
+                    3.9,
+                    0.45,
                     0
                   ],
-                  "size": [
-                    3.68,
-                    0.46,
-                    0.46
-                  ],
                   "uv": {
-                    "up": {
-                      "uv": [
-                        20,
-                        64
-                      ],
-                      "uv_size": [
-                        16,
-                        2
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        36,
-                        66
-                      ],
-                      "uv_size": [
-                        16,
-                        -2
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        18,
-                        66
-                      ],
-                      "uv_size": [
-                        2,
-                        2
-                      ]
-                    },
                     "north": {
                       "uv": [
-                        20,
-                        66
+                        8,
+                        40
                       ],
                       "uv_size": [
-                        16,
-                        2
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        36,
-                        66
-                      ],
-                      "uv_size": [
-                        2,
-                        2
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        38,
-                        66
-                      ],
-                      "uv_size": [
-                        16,
-                        2
+                        10,
+                        3
                       ]
                     }
-                  },
-                  "mirror": true
+                  }
                 }
               ]
             },
             {
-              "name": "pet_left_middle_front_leg",
-              "parent": "head",
+              "name": "color_2_spider_eyes",
+              "parent": "pet_head",
               "pivot": [
-                0.92,
-                34.202635,
-                0
-              ],
-              "rotation": [
                 0,
-                22.5,
-                33.3
+                34.55,
+                -2.53
               ],
               "cubes": [
                 {
-                  "name": "pet_left_middle_front_leg_0",
+                  "name": "large_eye_-1",
                   "origin": [
-                    0.69,
-                    33.972635,
-                    -0.23
+                    -1.37,
+                    34.15,
+                    -2.53
                   ],
                   "size": [
-                    3.68,
-                    0.46,
-                    0.46
+                    1.1,
+                    0.8,
+                    0
                   ],
                   "uv": {
-                    "up": {
-                      "uv": [
-                        20,
-                        64
-                      ],
-                      "uv_size": [
-                        16,
-                        2
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        36,
-                        66
-                      ],
-                      "uv_size": [
-                        16,
-                        -2
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        18,
-                        66
-                      ],
-                      "uv_size": [
-                        2,
-                        2
-                      ]
-                    },
                     "north": {
                       "uv": [
-                        20,
-                        66
+                        0,
+                        48
                       ],
                       "uv_size": [
-                        16,
-                        2
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        36,
-                        66
-                      ],
-                      "uv_size": [
-                        2,
-                        2
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        38,
-                        66
-                      ],
-                      "uv_size": [
-                        16,
-                        2
+                        8,
+                        6
                       ]
                     }
-                  },
-                  "mirror": true
+                  }
+                },
+                {
+                  "name": "large_eye_1",
+                  "origin": [
+                    0.2699999999999999,
+                    34.15,
+                    -2.53
+                  ],
+                  "size": [
+                    1.1,
+                    0.8,
+                    0
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        48
+                      ],
+                      "uv_size": [
+                        8,
+                        6
+                      ]
+                    }
+                  }
                 }
               ]
             },
             {
-              "name": "pet_left_front_leg",
-              "parent": "head",
+              "name": "color_2_spider_upper_eyes",
+              "parent": "pet_head",
               "pivot": [
-                0.92,
-                34.202635,
-                -0.23
-              ],
-              "rotation": [
                 0,
-                45,
-                45
+                35.12,
+                -2.53
               ],
               "cubes": [
                 {
-                  "name": "pet_left_front_leg_0",
+                  "name": "small_eye_-1",
                   "origin": [
-                    0.69,
-                    33.972635,
-                    -0.46
+                    -1.8599999999999999,
+                    34.94,
+                    -2.53
                   ],
                   "size": [
-                    3.68,
-                    0.46,
-                    0.46
+                    0.36,
+                    0.36,
+                    0
                   ],
                   "uv": {
-                    "up": {
-                      "uv": [
-                        20,
-                        64
-                      ],
-                      "uv_size": [
-                        16,
-                        2
-                      ]
-                    },
-                    "down": {
-                      "uv": [
-                        36,
-                        66
-                      ],
-                      "uv_size": [
-                        16,
-                        -2
-                      ]
-                    },
-                    "east": {
-                      "uv": [
-                        18,
-                        66
-                      ],
-                      "uv_size": [
-                        2,
-                        2
-                      ]
-                    },
                     "north": {
                       "uv": [
-                        20,
-                        66
+                        0,
+                        48
                       ],
                       "uv_size": [
-                        16,
-                        2
-                      ]
-                    },
-                    "west": {
-                      "uv": [
-                        36,
-                        66
-                      ],
-                      "uv_size": [
-                        2,
-                        2
-                      ]
-                    },
-                    "south": {
-                      "uv": [
-                        38,
-                        66
-                      ],
-                      "uv_size": [
-                        16,
-                        2
+                        8,
+                        6
                       ]
                     }
-                  },
-                  "mirror": true
+                  }
+                },
+                {
+                  "name": "small_eye_1",
+                  "origin": [
+                    1.5,
+                    34.94,
+                    -2.53
+                  ],
+                  "size": [
+                    0.36,
+                    0.36,
+                    0
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        48
+                      ],
+                      "uv_size": [
+                        8,
+                        6
+                      ]
+                    }
+                  }
                 }
               ]
             }
@@ -3057,6 +3972,815 @@
                 ]
               }
             },
+            "spider_palp_left": {
+              "rotation": {
+                "0": [
+                  0,
+                  0,
+                  0
+                ],
+                "1": [
+                  0.3,
+                  0,
+                  0
+                ],
+                "2": [
+                  0,
+                  0,
+                  0
+                ],
+                "3": [
+                  -0.3,
+                  0,
+                  0
+                ],
+                "4": [
+                  0,
+                  0,
+                  0
+                ],
+                "5": [
+                  0.3,
+                  0,
+                  0
+                ],
+                "6": [
+                  0,
+                  0,
+                  0
+                ],
+                "7": [
+                  -0.3,
+                  0,
+                  0
+                ],
+                "8": [
+                  0,
+                  1.3657,
+                  0
+                ],
+                "9": [
+                  0.3,
+                  0,
+                  0
+                ],
+                "10": [
+                  0,
+                  0,
+                  0
+                ],
+                "11": [
+                  -0.3,
+                  0,
+                  0
+                ],
+                "12": [
+                  0,
+                  0,
+                  0
+                ],
+                "13": [
+                  0.3,
+                  0,
+                  0
+                ],
+                "14": [
+                  0,
+                  0,
+                  0
+                ],
+                "15": [
+                  -0.3,
+                  0,
+                  0
+                ],
+                "16": [
+                  0,
+                  0,
+                  0
+                ],
+                "0.1": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "0.2": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "0.3": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "0.4": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "0.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "0.6": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "0.7": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "0.8": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "0.9": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "1.1": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "1.2": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "1.3": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "1.4": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "1.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "1.6": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "1.7": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "1.8": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "1.9": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "2.1": [
+                  -0.0469,
+                  0,
+                  0
+                ],
+                "2.2": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "2.3": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "2.4": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "2.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "2.6": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "2.7": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "2.8": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "2.9": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "3.1": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "3.2": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "3.3": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "3.4": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "3.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "3.6": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "3.7": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "3.8": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "3.9": [
+                  -0.0469,
+                  0,
+                  0
+                ],
+                "4.1": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "4.2": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "4.3": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "4.4": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "4.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "4.6": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "4.7": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "4.8": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "4.9": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "5.1": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "5.2": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "5.3": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "5.4": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "5.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "5.6": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "5.7": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "5.8": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "5.9": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "6.1": [
+                  -0.0469,
+                  0,
+                  0
+                ],
+                "6.2": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "6.3": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "6.4": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "6.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "6.6": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "6.7": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "6.8": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "6.9": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "7.1": [
+                  -0.2963,
+                  0.0609,
+                  0
+                ],
+                "7.2": [
+                  -0.2853,
+                  0.2343,
+                  0
+                ],
+                "7.3": [
+                  -0.2673,
+                  0.4939,
+                  0
+                ],
+                "7.4": [
+                  -0.2427,
+                  0.8,
+                  0
+                ],
+                "7.5": [
+                  -0.2121,
+                  1.1061,
+                  0
+                ],
+                "7.6": [
+                  -0.1763,
+                  1.3657,
+                  0
+                ],
+                "7.7": [
+                  -0.1362,
+                  1.5391,
+                  0
+                ],
+                "7.8": [
+                  -0.0927,
+                  1.6,
+                  0
+                ],
+                "7.9": [
+                  -0.0469,
+                  1.5391,
+                  0
+                ],
+                "8.1": [
+                  0.0469,
+                  1.1061,
+                  0
+                ],
+                "8.2": [
+                  0.0927,
+                  0.8,
+                  0
+                ],
+                "8.3": [
+                  0.1362,
+                  0.4939,
+                  0
+                ],
+                "8.4": [
+                  0.1763,
+                  0.2343,
+                  0
+                ],
+                "8.5": [
+                  0.2121,
+                  0.0609,
+                  0
+                ],
+                "8.6": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "8.7": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "8.8": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "8.9": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "9.1": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "9.2": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "9.3": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "9.4": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "9.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "9.6": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "9.7": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "9.8": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "9.9": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "10.1": [
+                  -0.0469,
+                  0,
+                  0
+                ],
+                "10.2": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "10.3": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "10.4": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "10.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "10.6": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "10.7": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "10.8": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "10.9": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "11.1": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "11.2": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "11.3": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "11.4": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "11.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "11.6": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "11.7": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "11.8": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "11.9": [
+                  -0.0469,
+                  0,
+                  0
+                ],
+                "12.1": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "12.2": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "12.3": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "12.4": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "12.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "12.6": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "12.7": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "12.8": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "12.9": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "13.1": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "13.2": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "13.3": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "13.4": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "13.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "13.6": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "13.7": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "13.8": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "13.9": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "14.1": [
+                  -0.0469,
+                  0,
+                  0
+                ],
+                "14.2": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "14.3": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "14.4": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "14.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "14.6": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "14.7": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "14.8": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "14.9": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "15.1": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "15.2": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "15.3": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "15.4": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "15.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "15.6": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "15.7": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "15.8": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "15.9": [
+                  -0.0469,
+                  0,
+                  0
+                ]
+              }
+            },
             "pet_right_front_leg": {
               "rotation": {
                 "0": [
@@ -3865,12 +5589,963 @@
                   0
                 ]
               }
+            },
+            "spider_palp_right": {
+              "rotation": {
+                "0": [
+                  0,
+                  0,
+                  0
+                ],
+                "1": [
+                  0.3,
+                  0,
+                  0
+                ],
+                "2": [
+                  0,
+                  0,
+                  0
+                ],
+                "3": [
+                  -0.3,
+                  0,
+                  0
+                ],
+                "4": [
+                  0,
+                  0,
+                  0
+                ],
+                "5": [
+                  0.3,
+                  0,
+                  0
+                ],
+                "6": [
+                  0,
+                  0,
+                  0
+                ],
+                "7": [
+                  -0.3,
+                  0,
+                  0
+                ],
+                "8": [
+                  0,
+                  -1.3657,
+                  0
+                ],
+                "9": [
+                  0.3,
+                  0,
+                  0
+                ],
+                "10": [
+                  0,
+                  0,
+                  0
+                ],
+                "11": [
+                  -0.3,
+                  0,
+                  0
+                ],
+                "12": [
+                  0,
+                  0,
+                  0
+                ],
+                "13": [
+                  0.3,
+                  0,
+                  0
+                ],
+                "14": [
+                  0,
+                  0,
+                  0
+                ],
+                "15": [
+                  -0.3,
+                  0,
+                  0
+                ],
+                "16": [
+                  0,
+                  0,
+                  0
+                ],
+                "0.1": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "0.2": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "0.3": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "0.4": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "0.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "0.6": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "0.7": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "0.8": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "0.9": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "1.1": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "1.2": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "1.3": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "1.4": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "1.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "1.6": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "1.7": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "1.8": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "1.9": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "2.1": [
+                  -0.0469,
+                  0,
+                  0
+                ],
+                "2.2": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "2.3": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "2.4": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "2.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "2.6": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "2.7": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "2.8": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "2.9": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "3.1": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "3.2": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "3.3": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "3.4": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "3.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "3.6": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "3.7": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "3.8": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "3.9": [
+                  -0.0469,
+                  0,
+                  0
+                ],
+                "4.1": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "4.2": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "4.3": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "4.4": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "4.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "4.6": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "4.7": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "4.8": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "4.9": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "5.1": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "5.2": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "5.3": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "5.4": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "5.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "5.6": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "5.7": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "5.8": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "5.9": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "6.1": [
+                  -0.0469,
+                  0,
+                  0
+                ],
+                "6.2": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "6.3": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "6.4": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "6.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "6.6": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "6.7": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "6.8": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "6.9": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "7.1": [
+                  -0.2963,
+                  -0.0609,
+                  0
+                ],
+                "7.2": [
+                  -0.2853,
+                  -0.2343,
+                  0
+                ],
+                "7.3": [
+                  -0.2673,
+                  -0.4939,
+                  0
+                ],
+                "7.4": [
+                  -0.2427,
+                  -0.8,
+                  0
+                ],
+                "7.5": [
+                  -0.2121,
+                  -1.1061,
+                  0
+                ],
+                "7.6": [
+                  -0.1763,
+                  -1.3657,
+                  0
+                ],
+                "7.7": [
+                  -0.1362,
+                  -1.5391,
+                  0
+                ],
+                "7.8": [
+                  -0.0927,
+                  -1.6,
+                  0
+                ],
+                "7.9": [
+                  -0.0469,
+                  -1.5391,
+                  0
+                ],
+                "8.1": [
+                  0.0469,
+                  -1.1061,
+                  0
+                ],
+                "8.2": [
+                  0.0927,
+                  -0.8,
+                  0
+                ],
+                "8.3": [
+                  0.1362,
+                  -0.4939,
+                  0
+                ],
+                "8.4": [
+                  0.1763,
+                  -0.2343,
+                  0
+                ],
+                "8.5": [
+                  0.2121,
+                  -0.0609,
+                  0
+                ],
+                "8.6": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "8.7": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "8.8": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "8.9": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "9.1": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "9.2": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "9.3": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "9.4": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "9.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "9.6": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "9.7": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "9.8": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "9.9": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "10.1": [
+                  -0.0469,
+                  0,
+                  0
+                ],
+                "10.2": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "10.3": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "10.4": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "10.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "10.6": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "10.7": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "10.8": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "10.9": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "11.1": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "11.2": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "11.3": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "11.4": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "11.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "11.6": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "11.7": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "11.8": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "11.9": [
+                  -0.0469,
+                  0,
+                  0
+                ],
+                "12.1": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "12.2": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "12.3": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "12.4": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "12.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "12.6": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "12.7": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "12.8": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "12.9": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "13.1": [
+                  0.2963,
+                  0,
+                  0
+                ],
+                "13.2": [
+                  0.2853,
+                  0,
+                  0
+                ],
+                "13.3": [
+                  0.2673,
+                  0,
+                  0
+                ],
+                "13.4": [
+                  0.2427,
+                  0,
+                  0
+                ],
+                "13.5": [
+                  0.2121,
+                  0,
+                  0
+                ],
+                "13.6": [
+                  0.1763,
+                  0,
+                  0
+                ],
+                "13.7": [
+                  0.1362,
+                  0,
+                  0
+                ],
+                "13.8": [
+                  0.0927,
+                  0,
+                  0
+                ],
+                "13.9": [
+                  0.0469,
+                  0,
+                  0
+                ],
+                "14.1": [
+                  -0.0469,
+                  0,
+                  0
+                ],
+                "14.2": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "14.3": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "14.4": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "14.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "14.6": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "14.7": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "14.8": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "14.9": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "15.1": [
+                  -0.2963,
+                  0,
+                  0
+                ],
+                "15.2": [
+                  -0.2853,
+                  0,
+                  0
+                ],
+                "15.3": [
+                  -0.2673,
+                  0,
+                  0
+                ],
+                "15.4": [
+                  -0.2427,
+                  0,
+                  0
+                ],
+                "15.5": [
+                  -0.2121,
+                  0,
+                  0
+                ],
+                "15.6": [
+                  -0.1763,
+                  0,
+                  0
+                ],
+                "15.7": [
+                  -0.1362,
+                  0,
+                  0
+                ],
+                "15.8": [
+                  -0.0927,
+                  0,
+                  0
+                ],
+                "15.9": [
+                  -0.0469,
+                  0,
+                  0
+                ]
+              }
+            },
+            "color_2_spider_eyes": {
+              "scale": {
+                "0": [
+                  1,
+                  1,
+                  1
+                ],
+                "16": [
+                  1,
+                  1,
+                  1
+                ],
+                "3.22": [
+                  1,
+                  1,
+                  1
+                ],
+                "3.31": [
+                  1,
+                  0.263,
+                  1
+                ],
+                "3.35": [
+                  1,
+                  0.06,
+                  1
+                ],
+                "3.39": [
+                  1,
+                  0.263,
+                  1
+                ],
+                "3.48": [
+                  1,
+                  1,
+                  1
+                ],
+                "10.97": [
+                  1,
+                  1,
+                  1
+                ],
+                "11.06": [
+                  1,
+                  0.263,
+                  1
+                ],
+                "11.1": [
+                  1,
+                  0.06,
+                  1
+                ],
+                "11.14": [
+                  1,
+                  0.263,
+                  1
+                ],
+                "11.23": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            "color_2_spider_upper_eyes": {
+              "scale": {
+                "0": [
+                  1,
+                  1,
+                  1
+                ],
+                "16": [
+                  1,
+                  1,
+                  1
+                ],
+                "3.22": [
+                  1,
+                  1,
+                  1
+                ],
+                "3.31": [
+                  1,
+                  0.263,
+                  1
+                ],
+                "3.35": [
+                  1,
+                  0.06,
+                  1
+                ],
+                "3.39": [
+                  1,
+                  0.263,
+                  1
+                ],
+                "3.48": [
+                  1,
+                  1,
+                  1
+                ],
+                "10.97": [
+                  1,
+                  1,
+                  1
+                ],
+                "11.06": [
+                  1,
+                  0.263,
+                  1
+                ],
+                "11.1": [
+                  1,
+                  0.06,
+                  1
+                ],
+                "11.14": [
+                  1,
+                  0.263,
+                  1
+                ],
+                "11.23": [
+                  1,
+                  1,
+                  1
+                ]
+              }
             }
           }
         }
       }
     },
-    "texture.png": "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",
-    "emissive.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAuUlEQVR4nO3TsQ3DIBQEUOQBPGSG85pEKZCQE4XS99F7JTSnO2htoS+0h6XnKy+94PR85aUXnJ6vvPSC0/OVl15wer7y0gtOz1deesHp+cpLLzg9HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMBjruPo97NXa19nbGwe/NeDYEP9PPu/sVf3FPcZd/z8MfY8+nzP5sbYRgcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYANvLDEfZ5BKz+0AAAAASUVORK5CYII="
+    "texture.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAPoAAAD6AG1e1JrAAALiklEQVR4nO1ce4xVxR0+/XOzQSq460qhWNSk2Cz+cbklaave6CqtVhCoCDdiJS4PW2ojtoKxVh5Gtk2BVv+gCG4NL+WR7ELN7rYUea48ipTXupTHIg2UJYWFQAKWNEzzjfd3Mns45zfn7n3f+/uSLzvnN2fmzJnvm5nz2uuoFLF3797AvK6uroyXt2HAgHvU3XcP8eWgQd9SjgWNbf9THMvKylyWl5drmjEnQ1BKhSaLq1evKo42bNy4UZ04caKbWEgjBnFt9ada3oZ+/QapgQO/qcU2hUdswIB7QhvgX12qG/0M4Ecn3w1w4cIFxdGGNWvWaEIsiEbCQVjEbfWnWt6GqqqBmhAbopPwMEZV1cBQBvCKb5qg4A1w+vRpxdGGxYsXa6EgGIQj8RAHbfWnWt6Gysr+WmgIDuFJfMQrK/tbBQoSn+id8r1LgpNBpMUAx44dUxzDGMAUkUYuxW31p1o+jAFME9DIT7cBXoj/qBvz1QBvvTRFLX1zpibSzsGDBxVHG+rq6jRJRBKP4rb6Uy1vQ9++d2iSCUh8ijshDBB0AYg8CL1t7fu+RN5NHZ5j/PD+b6tRD39PE2ln9+7diqMNM2bM0KQRS+JR3FZ/quVtuPXWCk0a8SQ+xZ0UZ4CmJfMDDYC8tr9/oqbWzdBE2sk3bN26VXG0YfLkyZoQi0Yt0hS31Z9qeRtuuaWPJsSmUY80xZ00GGDrmnrWADOX/kYzLw3Q1dmhOFZVfYPl2nmPqs9WP+3LXfWj1KJnpqpVk6arphdfV60z52kijRjyTo7hee6Po1h2Hp7KctrmeSwbPVN6Omh7dmBy2oYO0NXDu50MelTXvz//THG8/fY7Wb73q5j6y9uPa7FN4RGDOUzxD89+W9M0QfuTtSxPvTOC5eef1rKc2jKHZWNC+IWbr3QzAdLDnOWarrhrtnzJxDble8uhLtMInFFGrDrczQTe7WTER9kRqw77bgfixJF9imNl5UCWC1/6jibEhugkPIyBOIT2GoBiMMA/npjI8p/zH2d5pHUiy9oNv2a5MCE8CWemiUECmvtwdQQ9SEIeBDJF924nKz7o3WbRtn+n4lhR8XWWsyYN1UJDcAhP4iMOeqd/7xKw67EJLA/UfZ/l/o8nsJy49lWW0zZ0dBPSZEKEbqKa4pr5tvKp5vvNMumo3/l012bFsaKiP0sSmkxAI5/i5jUAGcE0wJbh41numvsoz6bxLCes+AXL8vJy1bt3b/23V69ebpr+guatnHlL95U+d7l0+g3+Ml3WW9Msz9UfMC513CyPOhHT9RvHdevoN7hnF5g7Njcrjrfd9jWW0+NDNMkEJD7F68Y8e9OFINKIgy01Y1luef1hlpsbxrIcX/9zlmVlZVoYEgidT1fwyIPYdCv30bsLNOmWDnkQgW4FE8JpscwnhGb9pgFsj4qpHux7Ux5Ml9jHSQV/a25QHPv27ceyduRgTRrxJD7FX31sjGsCc+1HDHmND41m2TIzxrL5g9Esn1r0U5ZliSd29Bci1b/37k0GwG0c3d7RLZ1pAJSh0e81gLd+M+anCepKVseelNH4qOFDxbFPnztYjq25SxNi06hHmuI/if3ANQGEN8VH3ocPjmTZ+PL9LBveH8ly9O8nsywLeJ0LUYncfT7RFB8MejeQrdfFoTFl6QnFce0bu1g6RYZIJKLi8bgm0ufPn3eJl0/Jlk9221a/ua9fuVmzZin6G4vF7Po8v6hNcVz52laWTpEhHo+ruXPnaiKdrAG85ZPdttUPsWlfpLsOtXYrR6LjL5mBxXN/2Kc4/umVv7J0igzxAjcAjfzQM8Azv/tEcVw8/c8snSJDJDG1RocOU9XV9/V4Cfjii/9qcUCks7UEmOKHmgHGv/Wx4vjOz9axdAockQBByABehl3Tr1+/7hoA6Z5eE/jFw5QN3QFPzW5SHOe/sJKlU+CIDh2mTMZiNW7azwDmlI19gqZ0iG4yaMp/8scvqvFzVqtJc+rdbaQRQ9qvXJjlJHQHjHqtQXGcV1vP0ilwRA3xx417VhO3eEEGAM0yqRpgeO0s9dU3/uMKToZADHkZN8CIVz5QHGc/t4ilU+CIJkY9hMeDHbrHRyyMAbglwGTQtH3v8OeVM1tpwZEGkUYM6YwvAaWOqDH1mwZAOh0G+O2dg9XiivsCRRvywBPqwakL9WhHGkQaMaTFADlYApa+OVP/TXUJ+O6UGvVy9QPaBEHTNj5rw5oP0hJA28jL+BJQ6oj6XARC/LBLAGeAR55+xHoNAOLrZohNXzpTmvYVA2TRAFHjTiAb1wC07TVA1m4DSx1RHwNwt4GZMkDOngOUOqIpGiDV20DbtiwBGUYsVqOCGGQMc58gAb2jUwyQp4h5RH8oVtPt2b8fKR/7h3mUTDOFLAEFgIjnhUyyL4MEBY645wJKDFBiiIsBShuRxBpO2zIDFDkiARdxYctmvoWCnGOuPG8vDYxLvAzK9nH1698QMUEWEYvVBAqA+/q0HizxPQBt0vcATrZw9uxZlc7tYkc03QbINVpbWxXol7blU7oYMC5HS0BOsXz5cpUOOkWEcRYT0DuBbLRFXgZlGFGflz3JlMl0+wQ5MkCUETebBkj39wBKqV9mus0Fj2gejW5ZAvL8ewCHQTq+zhED5Pn3AE4xgH5UsbOzU/PUqVPq6NGjxXFyKSASiagzZ86oy5cvuwxTxlyXUy2f8W/8zF/VPH78uGZbW5vat2+f2rlzZ0mbIB6PJy2g9xOxnpYn8fHPpRl96YRf5962bZv+FHn//v2aSCOGPKeEES8FAzQ0NKimpia1adMmtWPHDk2kEUOeU6KI93AK934DmPdLAJ7i4Sfa169fr1paWjSRRqzYnvAlgzhzr23uF/TZeE8/ArXd71MsrSdbX1+vVq5cqdatW6eJNGJOCSDeg/+nM6d42/8N+DHs/wVwscz2iiA0emIA8x9PxAAF/qSwOkUD5MUSIOgO22PgsAbgniaKAfIYUeP3Avye9oU1AJWXJaAEZ4BYrEb/0ghngnRcA8g1RI5RHWAA+rEp+rkZWQKKCFHLDGD+4BTSmbwGkIvIDCFm/FQMtx+3BGTjGkCWgBQRtbzvT/V7AVt5MUCOcdryvt+PyXwvYCuf8yn85MmTKh9I3yJwzHUbTybR3nQfJ1P7u98D3LhxQ127dk2tWLFC89KlSzoGXLlyRROuxdst2qejo0PHkIfKjhw5og4cOKC2b9/u7oMY8i5evOh+bHLo0CE3HzHKI+JFlLdDEWtubtZsbGxUq1evdutYtmyZjiHPPJdz5865+5jnQufR3t7u5nvPA+dA50HtQ7up7bb2mu1csmSJexyznehjHBP9SMfds2ePezx8lGPWh/P0K0dlzP0XLFgQitoAZieh43AAkAyBg5kdhc7DwUEyBBpC+8AEaBSINBmA8umLIxBpOuEg4c1OMDsSnYtOAckQOAfTxDABiHNBHtpvGri9vV0T54E8iED5MADaj2NTDAZAm23tRftMg8IEINqJvLACUZ2hBU0W6BhTdHPUkAnQOabo5sghE5iim6OHDGGKbo4kMgQnPBEd5xWe6qCO9Z6LeT50LuZ5tBvnYp4HnQPS1HZqtznSgtprtpHEN9vq5Auos8xO8nYidZjZUd6OJPH9ZgF0JInvNwugU23TP3WqOfVTx5qzQNiRkio7Le1N+0jNFLLVYTbapn+ahs1R5WeIXPenoIcIcxFII947ndJ0KwYoYIS5CMzIRVCpI9P3mfm2f762qzNH+7sGoBGU7vvMfKg/F/fXnXlw3mHqv2lGyPQUm+v6s3Z/7UHe1h92yki1gYI8RdgpJtftFAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoGgwPF/4ZesIZzZEw4AAAAASUVORK5CYII=",
+    "emissive.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAPoAAAD6AG1e1JrAAABHElEQVR4nO3csYrCQBAGYN//IdKITRDEJgghjQhiI2lsxMYubzHHBg6ukys0s3ffBwPDbLE/w9a7Wr0QL6wWlj1f9bIvOHu+6mVfcPZ81cu+4Oz5qpd9wdnzVS/7grPnq172BWfPV73sC86eDwAAAAAAAAAAAAAAAAAAAAAAAADgV74/VZymaa7n8xn3+90ni//Bz181H4/HXLfbLa7Xa5zPZ4/gr+v7Po7HY1wulxjHca7Sl1k5Wzofb7bb7aLruhiGIU6n01ylL7Ny9u77Wdh6vY62bWO/38fhcJir9GVWzpbOxwc0TRObzSa22+1cpS+zT9wNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkN8X7V+PsZs6JtAAAAAASUVORK5CYII=",
+    "channels.json": [
+      {
+        "label": "Fur",
+        "default": "#46384f"
+      },
+      {
+        "label": "Legs & palps",
+        "default": "#5b4865"
+      },
+      {
+        "label": "Eyes",
+        "default": "#da202b"
+      }
+    ]
   }
 }

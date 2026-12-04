@@ -659,22 +659,34 @@
     {
       "id": "original_little_spider",
       "title": "Little spider",
-      "summary": "A low-poly Minecraft little spider resting on your head, with its vanilla pixel texture and a seated idle animation.",
+      "summary": "A chunky little tarantula resting on your head, with tufted fur, six bent legs, two front palps and four luminous eyes.",
       "category": "headpet",
       "websiteSlot": "headpet",
       "attachment": "head",
-      "cubes": 11,
-      "bones": 12,
+      "cubes": 23,
+      "bones": 39,
       "animationLength": 16,
       "variants": [],
-      "channels": [],
+      "channels": [
+        {
+          "label": "Fur",
+          "default": "#46384f"
+        },
+        {
+          "label": "Legs & palps",
+          "default": "#5b4865"
+        },
+        {
+          "label": "Eyes",
+          "default": "#da202b"
+        }
+      ],
       "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": false,
-      "fixedTexture": true
+      "draft": false
     },
     {
       "id": "original_baby_fox",
