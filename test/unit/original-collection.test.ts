@@ -4,11 +4,12 @@ import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 import { Euler, Group, Matrix4, Mesh, Quaternion, Vector3 } from 'three'
 import { collection, originalId } from '../../tools/lib/original-collection.mjs'
+import { seatedNativePet } from '../../tools/lib/head-pet-poses.mjs'
 import { DECORATION_SLOTS, wearableIds } from '../../shared/utils/decorations'
 import { decorationHiddenParts } from '../../shared/utils/decoration-visibility'
 import { holdPlayerVisibility } from '../../app/lib/decorations/playerVisibility'
 import { validateDecorationBundle } from '../../server/utils/decoration-bundle'
-import { parseGeometry } from '../../app/lib/decorations/bedrock'
+import { parseAnimation, parseGeometry, poseBone } from '../../app/lib/decorations/bedrock'
 import { catalogPose, decorationRenderFaces } from '../../app/lib/decorations/catalogRender'
 
 const root = 'creator-examples/blockbench'
@@ -40,7 +41,7 @@ describe('original Spectra collection', () => {
     expect(cubes).toHaveLength(8)
     expect(cubes.filter((cube:any)=>cube.size.every((n:number)=>n>0)).map((cube:any)=>cube.size)).toEqual([[4,4,4],[2,1,1]])
     expect(Math.min(...cubes.map((cube:any)=>cube.origin[1]))).toBeCloseTo(32.2)
-    expect(Math.max(...cubes.map((cube:any)=>cube.origin[1]+cube.size[1]))).toBeCloseTo(38.2)
+    expect(Math.max(...cubes.map((cube:any)=>cube.origin[1]+cube.size[1]))).toBeCloseTo(36.4)
     for(const cube of cubes.filter((cube:any)=>cube.size.includes(0)))expect(Object.keys(cube.uv)).toHaveLength(1)
     const source=readFileSync('creator-examples/source-overrides/original_baby_chicken/minecraft-26.2.png')
     expect(createHash('sha256').update(source).digest('hex')).toBe('2f894da0b092763cc80327dc1c437c304de183a537fbed14f3f3710af7382bf9')
@@ -53,7 +54,7 @@ describe('original Spectra collection', () => {
   it('keeps vanilla baby pets compact and preserves their UV pixels and nested rest poses', async () => {
     for(const[title,count]of[['Axolotl',11],['Cat',10],['Baby fox',10],['Baby wolf',10]] as const){
       const id=originalId(title),directory=`creator-examples/source-overrides/${id}`
-      const fixture=JSON.parse(readFileSync(`${directory}/vanilla-model.json`,'utf8'))
+      const fixture=seatedNativePet(JSON.parse(readFileSync(`${directory}/vanilla-model.json`,'utf8')),id)
       const provenance=JSON.parse(readFileSync(`${directory}/provenance.json`,'utf8'))
       const source=readFileSync(`${directory}/minecraft-26.2.png`)
       expect(createHash('sha256').update(source).digest('hex')).toBe(provenance.textureSha256)
@@ -73,7 +74,7 @@ describe('original Spectra collection', () => {
         for(const cube of part.cubes)for(const x of[0,1])for(const y of[0,1])for(const z of[0,1]){
           const expand=cube.inflate??0
           const v=new Vector3(...[x,y,z].map((n,i)=>cube.origin[i]+n*cube.size[i]+(n?expand:-expand)) as [number,number,number]).applyMatrix4(matrix)
-          expected.push(new Vector3(v.x*fixture.scale,32.2+(24-v.y)*fixture.scale,-v.z*fixture.scale))
+          expected.push(new Vector3(v.x*fixture.scale,32.2+(fixture.standingY-v.y)*fixture.scale,-v.z*fixture.scale))
         }
       }
       const actual=decorationRenderFaces({slot:'headpet',time:0,files:{'geometry.json':file,'animations.json':json(id,'export/animations.json')},textures:{'texture.png':{width:128,height:128,data:new Uint8ClampedArray(128*128*4)}}},catalogPose('headpet')).flatMap(face=>face.corners.map(point=>new Vector3(...point)))
@@ -137,6 +138,51 @@ describe('original Spectra collection', () => {
       expect(cubes.filter((cube:any)=>cube.size.every((n:number)=>n>0)).length,title).toBeGreaterThanOrEqual(title==='Little endy'?6:8)
       expect(parseGeometry(file).filter(bone=>bone.part).map(bone=>bone.name)).toEqual(['head'])
       expect(cubes.some((cube:any)=>/_center$|_edge$/.test(cube.name))).toBe(false)
+    }
+  })
+  it('rests pets on the head with folded hind legs and tucked bird feet', () => {
+    for(const title of['Cat','Baby fox','Baby wolf']){
+      const bones=geometry(title)['minecraft:geometry'][0].bones
+      expect(bones.find((bone:any)=>bone.name==='pet_body').rotation[0],title).toBeLessThan(-45)
+      for(const side of['left','right'])expect(bones.find((bone:any)=>bone.name===`pet_${side}_hind_leg`).rotation[0],title).toBe(-90)
+    }
+    const endy=geometry('Little endy')['minecraft:geometry'][0].bones.flatMap((bone:any)=>bone.cubes)
+    for(const cube of endy.filter((cube:any)=>cube.name.startsWith('leg_'))){expect(cube.size[2]).toBeGreaterThan(cube.size[1]*3);expect(cube.origin[1]).toBe(32.2)}
+    for(const title of['Raven','Duck']){
+      const cubes=geometry(title)['minecraft:geometry'][0].bones.flatMap((bone:any)=>bone.cubes)
+      expect(cubes.find((cube:any)=>cube.name==='body').origin[1]).toBeLessThan(32.5)
+      for(const cube of cubes.filter((cube:any)=>cube.name.startsWith('leg_')))expect(cube.size[1]).toBeLessThan(.6)
+    }
+  })
+  it('loops authored idle gestures smoothly while the pets stay in contact with the head', () => {
+    for(const title of collection.head_pet){
+      const id=originalId(title),file=geometry(title),definition=json(id,'export/animations.json'),animation=parseAnimation(definition,'idle')!
+      expect(animation.loop,title).toBe(true)
+      expect(animation.length,title).toBe(16)
+      const authored=Object.values(definition.animations)[0] as any
+      let moving=false
+      for(const name of animation.bones.keys()){
+        const first=poseBone(animation,name,0)!,before=poseBone(animation,name,15.99)!,after=poseBone(animation,name,.01)!,later=poseBone(animation,name,3.8)!
+        for(const channel of['position','rotation','scale'] as const){
+          const frames=authored.bones[name][channel]
+          if(frames)expect(frames['16'],`${title}/${name}/${channel} seam`).toEqual(frames['0'])
+          for(let axis=0;axis<3;axis++)expect(Math.abs((first[channel][axis]!-before[channel][axis]!)-(after[channel][axis]!-first[channel][axis]!)),`${title}/${name}/${channel} velocity`).toBeLessThan(.0005)
+          if(first[channel].some((n,i)=>Math.abs(n-later[channel][i]!)>.001))moving=true
+        }
+      }
+      expect(moving,title).toBe(true)
+      for(const time of[0,1.15,3.35,6.1,7.6,10.6,11.1,15.99]){
+        const faces=decorationRenderFaces({slot:'headpet',time,files:{'geometry.json':file,'animations.json':definition},textures:{'texture.png':{width:128,height:128,data:new Uint8ClampedArray(128*128*4)}}},catalogPose('headpet'))
+        const floor=Math.min(...faces.flatMap(face=>face.corners.filter(point=>Math.abs(point[0])<=4&&Math.abs(point[2])<=4).map(point=>point[1])))
+        expect(floor,`${title}@${time}`).toBeGreaterThan(32.15)
+        expect(floor,`${title}@${time}`).toBeLessThan(32.26)
+      }
+    }
+    for(const title of['Little endy','Raven']){
+      const clip=parseAnimation(json(originalId(title),'export/animations.json'),'idle')!
+      const name=title==='Raven'?'raven_eyes':'color_1_eyes'
+      expect(poseBone(clip,name,3.35)!.scale[1]).toBeLessThan(.1)
+      expect(poseBone(clip,name,3.6)!.scale[1]).toBe(1)
     }
   })
   it('keeps Mech Wings volumetric by default and offers the painted sprite as an alternate style', () => {

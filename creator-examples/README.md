@@ -70,14 +70,17 @@ must keep a 3D default rather than being replaced by billboards.
 Baby Chicken adapts Minecraft 26.2's vanilla temperate chick: the exact 16×16
 texture, one four-pixel body cube, a beak, flat wings and thin legs. Its eight
 elements keep the Minecraft silhouette; there are no extra eye meshes or bevels.
+Its resting pose lowers the body and tucks the legs beneath it.
 It uses fixed texture colors, with no tint channels. The original texture and
 model provenance are in `source-overrides/original_baby_chicken/`.
 
 Axolotl, Cat, Baby Fox and Baby Wolf also use Minecraft 26.2's compact baby
 models and original 32×32 atlases. Each has only 10–11 elements, fixed pixel
 colors and a gentle idle. Their per-project provenance records the source model
-class and texture hashes. The exported rest pose is checked against the nested
-vanilla transforms, including rotated leg and tail joints.
+class and texture hashes. Cat, Baby Fox and Baby Wolf use authored sitting poses
+with folded hind legs and planted front paws; the raw vanilla models remain
+unchanged in the source folders. Their exports are checked against the nested
+posed transforms, including rotated leg and tail joints.
 
 Little Spider uses eleven vanilla elements and the original emissive eye mask.
 Baby Slime has five elements; Baby Sulfur Cube has two. Both retain every source
@@ -92,6 +95,17 @@ colors for beaks or feet. Raccoon's tail has three connected joints, Endy's eyes
 are emissive, and all four have restrained looping idle motion. There are no
 beveled duplicate cubes. `head-turnaround.png` shows attachment close-ups;
 regenerate one with `node tools/render-decoration-turnaround.mjs <id> --head`.
+
+All twelve head pets rest on the player's head. Little Endy sits with its legs
+forward, birds tuck their feet beneath their bodies, and Raccoon sits on its
+haunches with a curled tail. `tools/lib/head-pet-poses.mjs` contains the authored
+vanilla-pet pose adjustments; `head-pet-idle.mjs` supplies 16-second idle loops.
+The loops combine quiet breathing, held glances, occasional ear/wing movements,
+tail motion and eye blinks where the model has separate eyes. Their seams are
+continuous and their contact with the head is checked at gesture extrema.
+Generate smooth 20-fps close-up GIFs with a fixed camera using
+`node tools/render-head-pet-overview.mjs --idle`. The motion is authored by
+Spectra; Essential's downloaded clips were studied for behavior, not copied.
 
 The collection has passed bundle/UV/animation checks and CPU render review; it has
 not been play-tested as a complete 97-item outfit catalog in Minecraft.

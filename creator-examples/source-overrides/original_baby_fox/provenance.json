@@ -6,5 +6,6 @@
   "observed": "Part offsets, rotations, cubes, texture coordinates and atlas dimensions from createBodyLayer().",
   "adaptation": "Scaled vanilla baby model, converted from Java Y-down coordinates to Bedrock Y-up and perched on the player head. Idle motion is a Spectra adaptation.",
   "texture": "assets/minecraft/textures/entity/fox/fox_snow_baby.png",
-  "textureSha256": "f8b1ee1fb26d694c67d8aef1cf1f16e10d03e990f65e8a308335684dde232588"
+  "textureSha256": "f8b1ee1fb26d694c67d8aef1cf1f16e10d03e990f65e8a308335684dde232588",
+  "poseAdaptation": "Authored resting/sitting pose in tools/lib/head-pet-poses.mjs; raw source geometry and texture are retained unchanged. Idle motion is authored in head-pet-idle.mjs."
 }

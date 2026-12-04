@@ -125,9 +125,9 @@
           "name": "pet_right_eye",
           "parent": "pet_slime_anchor",
           "pivot": [
-            0,
-            32.2,
-            0
+            -1.35,
+            35.2,
+            -1.5
           ],
           "cubes": [
             {
@@ -211,9 +211,9 @@
           "name": "pet_left_eye",
           "parent": "pet_slime_anchor",
           "pivot": [
-            0,
-            32.2,
-            0
+            1.35,
+            35.2,
+            -1.5
           ],
           "cubes": [
             {

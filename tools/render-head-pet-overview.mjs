@@ -9,7 +9,7 @@ const jiti=createJiti(import.meta.url,{fsCache:false,tryNative:false})
 const{catalogPose,decorationRenderFaces,trimCatalogRender}=await jiti.import(resolve('app/lib/decorations/catalogRender.ts'))
 const{renderSkin}=await jiti.import(resolve('app/utils/mc/skinRender.ts'))
 const manifest=JSON.parse(await readFile('creator-examples/blockbench/manifest.json','utf8'))
-const ids=process.argv.slice(2)
+const animated=process.argv.includes('--idle'),ids=process.argv.slice(2).filter(arg=>arg!=='--idle')
 const items=manifest.models.filter(item=>item.websiteSlot==='headpet'&&!item.draft&&(!ids.length||ids.includes(item.id)))
 if(!items.length||ids.some(id=>!items.some(item=>item.id===id)))throw new Error('Pass ready head-pet IDs from the creator manifest')
 const texture=async file=>{const{data,info}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true});return{data:new Uint8ClampedArray(data),width:info.width,height:info.height}}
@@ -24,6 +24,23 @@ for(const[i,item]of items.entries()){
   const left=i%columns*width,top=Math.floor(i/columns)*height
   layers.push({input:png,left:left+14,top:top+10})
   layers.push({input:Buffer.from(`<svg width="280" height="50"><text x="14" y="20" fill="#e6edf2" font-family="Arial" font-size="14">${item.title}</text><text x="14" y="41" fill="#a8b1bf" font-family="Arial" font-size="12">${item.cubes} elements</text></svg>`),left,top:top+302})
+  if(animated){
+    const empty={width:1,height:1,data:new Uint8ClampedArray(4)},uvs=[[0,0],[1,0],[0,1],[1,1]]
+    const frame=[
+      [[-6,24,-6],[6,24,-6],[-6,42,-6],[6,42,-6]],
+      [[-6,24,6],[6,24,6],[-6,42,6],[6,42,6]],
+    ].map(corners=>({corners,uvs,texture:empty,unlit:true,castsShadow:false}))
+    const frames=[],count=Math.round(item.animationLength*20),size=256
+    for(let n=0;n<count;n++){
+      const picture=renderSkin({skin,pose,model:'slim',size,crop:'head',light:'studio',groundShadow:false,margin:.88,faces:[...decorationRenderFaces({...source,time:n/20},pose),...frame]})
+      frames.push(Buffer.from(picture.data))
+    }
+    const path=resolve(root,'../animation.gif')
+    await sharp(Buffer.concat(frames),{raw:{width:size,height:size*count,channels:4,pageHeight:size}}).gif({loop:0,delay:Array(count).fill(50)}).toFile(path)
+    const metadata=await sharp(path,{animated:true}).metadata()
+    if(metadata.delay.reduce((sum,time)=>sum+time,0)!==item.animationLength*1000)throw new Error('Incorrect GIF timing: '+item.id)
+    console.log(path)
+  }
 }
 const path=resolve('creator-examples/original-previews/head-pets-closeup.png')
 await mkdir(resolve('creator-examples/original-previews'),{recursive:true})
