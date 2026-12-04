@@ -29,7 +29,7 @@ function pixelKit(k){
 
 function littleEndy(k){
   const{m,root,group,cycle}=k,{block}=pixelKit(k)
-  m.channels=[{label:'Shadow',default:'#34313e'},{label:'Beanie',default:'#b4384a'},{label:'Eyes',default:'#d391ff'}]
+  m.channels=[{label:'Shadow',default:'#34313e'},{label:'Eyes',default:'#d391ff'}]
   const body=group('endy',root,[0,32.2,0]),head=group('endy_head',body,[0,34.4,0])
   block(body,'body',[-.9,33,-.55],[1.8,1.8,1.1],'main')
   for(const s of[-1,1]){
@@ -37,10 +37,7 @@ function littleEndy(k){
     block(body,'arm_'+s,[s*1.35-.25,32.4,-.4],[.5,2,.7],'main')
   }
   block(head,'head',[-2.2,34.2,-2.2],[4.4,4.4,4.4],'main',(face,u,v,w,h)=>face==='up'&&u>1&&u<w-2&&v>1&&v<h-2?224:null)
-  const knit=(face,u,v,w,h)=>face==='up'?232:(u%3===0?173:230)-(v===h-1?22:0)
-  block(head,'beanie_crown',[-2.3,38.5,-2.3],[4.6,.85,4.6],'soft',knit)
-  block(head,'beanie_cuff',[-2.4,38.35,-2.4],[4.8,.45,4.8],'soft',knit)
-  const eyes=group('color_2_eyes',head,[0,36.3,-2.22])
+  const eyes=group('color_1_eyes',head,[0,36.3,-2.22])
   for(const s of[-1,1])eyes.cubes.push({name:'eye_'+s,origin:[s*1.15-.62,36,-2.225],size:[1.24,.8,0],uv:{north:{uv:[0,48],uv_size:[5,3]}}})
   k.paintings.push(put=>{for(let v=0;v<3;v++)for(let u=0;u<5;u++)put(u,48+v,gray(u===2||u===3?255:174),true)})
   cycle(head,'rotation',t=>[.5*Math.sin(t*Math.PI*2),3*Math.sin(t*Math.PI*2),0])

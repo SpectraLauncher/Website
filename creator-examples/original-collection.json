@@ -635,18 +635,14 @@
       "category": "headpet",
       "websiteSlot": "headpet",
       "attachment": "head",
-      "cubes": 10,
-      "bones": 7,
+      "cubes": 8,
+      "bones": 6,
       "animationLength": 5,
       "variants": [],
       "channels": [
         {
           "label": "Shadow",
           "default": "#34313e"
-        },
-        {
-          "label": "Beanie",
-          "default": "#b4384a"
         },
         {
           "label": "Eyes",

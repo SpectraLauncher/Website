@@ -134,7 +134,7 @@ describe('original Spectra collection', () => {
     for(const title of['Little endy','Raven','Raccoon','Duck']){
       const file=geometry(title),bones=file['minecraft:geometry'][0].bones,cubes=bones.flatMap((bone:any)=>bone.cubes)
       expect(cubes.length,title).toBeLessThanOrEqual(12)
-      expect(cubes.filter((cube:any)=>cube.size.every((n:number)=>n>0)).length,title).toBeGreaterThanOrEqual(8)
+      expect(cubes.filter((cube:any)=>cube.size.every((n:number)=>n>0)).length,title).toBeGreaterThanOrEqual(title==='Little endy'?6:8)
       expect(parseGeometry(file).filter(bone=>bone.part).map(bone=>bone.name)).toEqual(['head'])
       expect(cubes.some((cube:any)=>/_center$|_edge$/.test(cube.name))).toBe(false)
     }

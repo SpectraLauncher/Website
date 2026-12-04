@@ -86,7 +86,7 @@ Their geometry description sets `spectra_translucent: true`, which requires
 Spectra Cosmetics **0.7.2**. The live website and launcher previews use the same
 blended material mode; ordinary models keep the existing cutout mode.
 
-Little Endy, Raven, Raccoon and Duck are original low-poly designs with 10–12
+Little Endy, Raven, Raccoon and Duck are original low-poly designs with 8–12
 elements each. Details use dedicated pixel UVs, grayscale tint regions and fixed
 colors for beaks or feet. Raccoon's tail has three connected joints, Endy's eyes
 are emissive, and all four have restrained looping idle motion. There are no
