@@ -120,7 +120,7 @@ export default defineNuxtConfig({
     ],
   },
 
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/main.css', '~/assets/css/aero.css'],
   modules: [
     '@nuxt/ui',
     '@nuxtjs/i18n',

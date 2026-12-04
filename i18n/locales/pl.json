@@ -4674,5 +4674,11 @@
     "useful": "Dowiedziałem się czegoś",
     "hype": "Nie mogę się doczekać",
     "signIn": "Zaloguj się, żeby zareagować"
+  },
+  "aero": {
+    "rail": {
+      "back": "Przewiń wstecz",
+      "forward": "Przewiń dalej"
+    }
   }
 }

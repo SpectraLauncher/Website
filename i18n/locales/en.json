@@ -4674,5 +4674,11 @@
     "useful": "Learned something",
     "hype": "Excited",
     "signIn": "Sign in to react"
+  },
+  "aero": {
+    "rail": {
+      "back": "Scroll back",
+      "forward": "Scroll forward"
+    }
   }
 }
