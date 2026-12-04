@@ -1,10 +1,10 @@
 [
   {
     "label": "Frame",
-    "default": "#454750"
+    "default": "#62616a"
   },
   {
     "label": "Energy",
-    "default": "#cc8bf0"
+    "default": "#cf83ed"
   }
 ]

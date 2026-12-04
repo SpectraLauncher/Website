@@ -1,10 +1,10 @@
 [
   {
-    "label": "Upper wings",
-    "default": "#efd68c"
+    "label": "Feathers",
+    "default": "#ba9553"
   },
   {
-    "label": "Wing tips",
-    "default": "#c89f4b"
+    "label": "Engraved edges",
+    "default": "#f1db9a"
   }
 ]

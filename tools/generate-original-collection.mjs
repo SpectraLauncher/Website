@@ -18,10 +18,13 @@ export async function generateOriginalCollection(ids=[]) {
     const folder=resolve(output,m.id),exported=resolve(folder,'export');await mkdir(exported,{recursive:true})
     const texture=await m.texture,geometry=m.geometry(),animations=m.animation()
     const files={'geometry.json':geometry,'animations.json':animations,'channels.json':m.channels,'texture.png':texture.png.toString('base64'),'emissive.png':texture.emissive.toString('base64')}
+    if(m.styles)files['variants.json']=m.styles
     for(const [name,value] of Object.entries(files))if(name.endsWith('.json'))await json(resolve(exported,name),value);else await writeFile(resolve(exported,name),Buffer.from(value,'base64'))
     const project=projectFromExport(m.title,geometry,animations,texture.png,previous)
     Object.assign(project,{name:m.title,model_identifier:'spectra.'+m.id,visible_box:[6,5,1]})
     for (const cube of project.elements) if (cube.export === false && m.hiddenParts?.includes(cube.name.replace('ref_', ''))) cube.visibility = false
+    const hideInEditor=nodes=>{for(const node of nodes)if(typeof node==='object'){if(m.styles?.[0]?.hide?.includes(node.name))node.visibility=false;hideInEditor(node.children??[])}}
+    hideInEditor(project.outliner)
     await json(resolve(folder,m.id+'.bbmodel'),project)
     const variants=[]
     if(m.category==='arms'){

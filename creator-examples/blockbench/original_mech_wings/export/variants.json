@@ -1,0 +1,16 @@
+[
+  {
+    "id": "sculpted",
+    "label": "3D",
+    "hide": [
+      "mech_2d"
+    ]
+  },
+  {
+    "id": "painted",
+    "label": "2D",
+    "hide": [
+      "mech_3d"
+    ]
+  }
+]

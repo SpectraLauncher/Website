@@ -22,7 +22,7 @@ describe('original Spectra collection', () => {
     const original = manifest.models.filter((item: any) => item.original)
     expect(original).toHaveLength(97)
     expect(new Set(original.map((item: any) => item.id)).size).toBe(97)
-    for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: title !== 'Mixed angel wings' })
+    for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !collection.wings.includes(title) })
     const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, json(id, 'export/channels.json')])).digest('hex') })
     expect(new Set(hashes).size).toBe(97)
   })
@@ -45,6 +45,21 @@ describe('original Spectra collection', () => {
     }
     const item = manifest.models.find((item: any) => item.id === originalId('Mixed angel wings'))
     expect(item.allowOutline).toBe(false)
+  })
+  it('keeps Mech Wings volumetric by default and offers the painted sprite as an alternate style', () => {
+    const id=originalId('Mech wings'),variants=json(id,'export/variants.json')
+    expect(variants).toEqual([{id:'sculpted',label:'3D',hide:['mech_2d']},{id:'painted',label:'2D',hide:['mech_3d']}])
+    const file=geometry('Mech wings'),bones=file['minecraft:geometry'][0].bones
+    const branch=(name:string,root:string):boolean=>name===root||Boolean(bones.find((bone:any)=>bone.name===name)?.parent&&branch(bones.find((bone:any)=>bone.name===name).parent,root))
+    const solid=bones.filter((bone:any)=>branch(bone.name,'mech_3d')).flatMap((bone:any)=>bone.cubes)
+    const flat=bones.filter((bone:any)=>branch(bone.name,'mech_2d')).flatMap((bone:any)=>bone.cubes)
+    expect(solid.length).toBeGreaterThan(70)
+    expect(solid.every((cube:any)=>cube.size.every((n:number)=>n>0))).toBe(true)
+    expect(flat).toHaveLength(8)
+    expect(flat.every((cube:any)=>cube.size[2]===0)).toBe(true)
+    const poses=json(id,'export/animations.json').animations
+    const tracks=Object.values(poses)[0] as any
+    expect(Object.keys(tracks.bones).filter(name=>/^mech_(left|right)_finger_\d$/.test(name))).toHaveLength(8)
   })
   it('uses original meshes rather than copying the downloaded Essential wheat', () => {
     const wheat = geometry('Wheat in mouth')['minecraft:geometry'][0]

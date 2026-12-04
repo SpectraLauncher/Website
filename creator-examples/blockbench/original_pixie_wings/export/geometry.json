@@ -5,7 +5,7 @@
       "description": {
         "identifier": "geometry.spectra.original_pixie_wings",
         "texture_width": 128,
-        "texture_height": 128,
+        "texture_height": 256,
         "visible_bounds_width": 6,
         "visible_bounds_height": 5,
         "visible_bounds_offset": [
@@ -25,57 +25,57 @@
           "cubes": []
         },
         {
-          "name": "wing_-1",
+          "name": "wing_right",
           "parent": "body",
           "pivot": [
-            -2,
+            -2.2,
             20.5,
-            3.8
+            4.2
+          ],
+          "rotation": [
+            0,
+            -7,
+            0
           ],
           "cubes": []
         },
         {
-          "name": "outer_wing_-1",
-          "parent": "wing_-1",
+          "name": "wing_right_fold",
+          "parent": "wing_right",
           "pivot": [
-            -10.5,
+            -11.2,
             20.5,
-            3.8
+            4.2
+          ],
+          "rotation": [
+            0,
+            -9,
+            0
           ],
           "cubes": []
         },
         {
-          "name": "color_0_wing_-1_0",
-          "parent": "wing_-1",
+          "name": "color_0_wing_right",
+          "parent": "wing_right",
           "pivot": [
-            -2,
+            -2.2,
             20.5,
-            3.8
+            4.2
           ],
           "cubes": [
             {
-              "name": "wing_panel_-1_0_0",
+              "name": "panel_right_0_0",
               "origin": [
-                -10.5,
-                20.5,
-                3.8
+                -11.2,
+                9.5,
+                4.2
               ],
               "size": [
-                8.5,
-                13,
+                9,
+                28,
                 0
               ],
               "uv": {
-                "north": {
-                  "uv": [
-                    32,
-                    64
-                  ],
-                  "uv_size": [
-                    -32,
-                    32
-                  ]
-                },
                 "south": {
                   "uv": [
                     0,
@@ -83,7 +83,7 @@
                   ],
                   "uv_size": [
                     32,
-                    32
+                    128
                   ]
                 }
               }
@@ -91,83 +91,63 @@
           ]
         },
         {
-          "name": "color_1_wing_-1_1",
-          "parent": "wing_-1",
+          "name": "color_1_wing_right",
+          "parent": "wing_right",
           "pivot": [
-            -2,
+            -2.2,
             20.5,
-            3.8
+            4.2
           ],
           "cubes": [
             {
-              "name": "wing_panel_-1_0_1",
+              "name": "panel_right_0_1",
               "origin": [
-                -10.5,
-                7.5,
-                3.8
+                -11.2,
+                9.5,
+                4.2
               ],
               "size": [
-                8.5,
-                13,
+                9,
+                28,
                 0
               ],
               "uv": {
-                "north": {
-                  "uv": [
-                    32,
-                    96
-                  ],
-                  "uv_size": [
-                    -32,
-                    32
-                  ]
-                },
                 "south": {
-                  "uv": [
-                    0,
-                    96
-                  ],
-                  "uv_size": [
-                    32,
-                    32
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "color_0_outer_wing_-1_0",
-          "parent": "outer_wing_-1",
-          "pivot": [
-            -10.5,
-            20.5,
-            3.8
-          ],
-          "cubes": [
-            {
-              "name": "wing_panel_-1_1_0",
-              "origin": [
-                -19,
-                20.5,
-                3.8
-              ],
-              "size": [
-                8.5,
-                13,
-                0
-              ],
-              "uv": {
-                "north": {
                   "uv": [
                     64,
                     64
                   ],
                   "uv_size": [
-                    -32,
-                    32
+                    32,
+                    128
                   ]
-                },
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_0_wing_right_fold",
+          "parent": "wing_right_fold",
+          "pivot": [
+            -11.2,
+            20.5,
+            4.2
+          ],
+          "cubes": [
+            {
+              "name": "panel_right_1_0",
+              "origin": [
+                -20.2,
+                9.5,
+                4.2
+              ],
+              "size": [
+                9,
+                28,
+                0
+              ],
+              "uv": {
                 "south": {
                   "uv": [
                     32,
@@ -175,7 +155,7 @@
                   ],
                   "uv_size": [
                     32,
-                    32
+                    128
                   ]
                 }
               }
@@ -183,45 +163,35 @@
           ]
         },
         {
-          "name": "color_1_outer_wing_-1_1",
-          "parent": "outer_wing_-1",
+          "name": "color_1_wing_right_fold",
+          "parent": "wing_right_fold",
           "pivot": [
-            -10.5,
+            -11.2,
             20.5,
-            3.8
+            4.2
           ],
           "cubes": [
             {
-              "name": "wing_panel_-1_1_1",
+              "name": "panel_right_1_1",
               "origin": [
-                -19,
-                7.5,
-                3.8
+                -20.2,
+                9.5,
+                4.2
               ],
               "size": [
-                8.5,
-                13,
+                9,
+                28,
                 0
               ],
               "uv": {
-                "north": {
-                  "uv": [
-                    64,
-                    96
-                  ],
-                  "uv_size": [
-                    -32,
-                    32
-                  ]
-                },
                 "south": {
                   "uv": [
-                    32,
-                    96
+                    96,
+                    64
                   ],
                   "uv_size": [
                     32,
-                    32
+                    128
                   ]
                 }
               }
@@ -229,57 +199,57 @@
           ]
         },
         {
-          "name": "wing_1",
+          "name": "wing_left",
           "parent": "body",
           "pivot": [
-            2,
+            2.2,
             20.5,
-            3.8
+            4.2
+          ],
+          "rotation": [
+            0,
+            7,
+            0
           ],
           "cubes": []
         },
         {
-          "name": "outer_wing_1",
-          "parent": "wing_1",
+          "name": "wing_left_fold",
+          "parent": "wing_left",
           "pivot": [
-            10.5,
+            11.2,
             20.5,
-            3.8
+            4.2
+          ],
+          "rotation": [
+            0,
+            9,
+            0
           ],
           "cubes": []
         },
         {
-          "name": "color_0_wing_1_0",
-          "parent": "wing_1",
+          "name": "color_0_wing_left",
+          "parent": "wing_left",
           "pivot": [
-            2,
+            2.2,
             20.5,
-            3.8
+            4.2
           ],
           "cubes": [
             {
-              "name": "wing_panel_1_0_0",
+              "name": "panel_left_0_0",
               "origin": [
-                2,
-                20.5,
-                3.8
+                2.2,
+                9.5,
+                4.2
               ],
               "size": [
-                8.5,
-                13,
+                9,
+                28,
                 0
               ],
               "uv": {
-                "north": {
-                  "uv": [
-                    0,
-                    64
-                  ],
-                  "uv_size": [
-                    32,
-                    32
-                  ]
-                },
                 "south": {
                   "uv": [
                     32,
@@ -287,7 +257,7 @@
                   ],
                   "uv_size": [
                     -32,
-                    32
+                    128
                   ]
                 }
               }
@@ -295,83 +265,63 @@
           ]
         },
         {
-          "name": "color_1_wing_1_1",
-          "parent": "wing_1",
+          "name": "color_1_wing_left",
+          "parent": "wing_left",
           "pivot": [
-            2,
+            2.2,
             20.5,
-            3.8
+            4.2
           ],
           "cubes": [
             {
-              "name": "wing_panel_1_0_1",
+              "name": "panel_left_0_1",
               "origin": [
-                2,
-                7.5,
-                3.8
+                2.2,
+                9.5,
+                4.2
               ],
               "size": [
-                8.5,
-                13,
+                9,
+                28,
                 0
               ],
               "uv": {
-                "north": {
-                  "uv": [
-                    0,
-                    96
-                  ],
-                  "uv_size": [
-                    32,
-                    32
-                  ]
-                },
                 "south": {
                   "uv": [
-                    32,
-                    96
-                  ],
-                  "uv_size": [
-                    -32,
-                    32
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "color_0_outer_wing_1_0",
-          "parent": "outer_wing_1",
-          "pivot": [
-            10.5,
-            20.5,
-            3.8
-          ],
-          "cubes": [
-            {
-              "name": "wing_panel_1_1_0",
-              "origin": [
-                10.5,
-                20.5,
-                3.8
-              ],
-              "size": [
-                8.5,
-                13,
-                0
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    32,
+                    96,
                     64
                   ],
                   "uv_size": [
-                    32,
-                    32
+                    -32,
+                    128
                   ]
-                },
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_0_wing_left_fold",
+          "parent": "wing_left_fold",
+          "pivot": [
+            11.2,
+            20.5,
+            4.2
+          ],
+          "cubes": [
+            {
+              "name": "panel_left_1_0",
+              "origin": [
+                11.2,
+                9.5,
+                4.2
+              ],
+              "size": [
+                9,
+                28,
+                0
+              ],
+              "uv": {
                 "south": {
                   "uv": [
                     64,
@@ -379,7 +329,7 @@
                   ],
                   "uv_size": [
                     -32,
-                    32
+                    128
                   ]
                 }
               }
@@ -387,45 +337,35 @@
           ]
         },
         {
-          "name": "color_1_outer_wing_1_1",
-          "parent": "outer_wing_1",
+          "name": "color_1_wing_left_fold",
+          "parent": "wing_left_fold",
           "pivot": [
-            10.5,
+            11.2,
             20.5,
-            3.8
+            4.2
           ],
           "cubes": [
             {
-              "name": "wing_panel_1_1_1",
+              "name": "panel_left_1_1",
               "origin": [
-                10.5,
-                7.5,
-                3.8
+                11.2,
+                9.5,
+                4.2
               ],
               "size": [
-                8.5,
-                13,
+                9,
+                28,
                 0
               ],
               "uv": {
-                "north": {
-                  "uv": [
-                    32,
-                    96
-                  ],
-                  "uv_size": [
-                    32,
-                    32
-                  ]
-                },
                 "south": {
                   "uv": [
-                    64,
-                    96
+                    128,
+                    64
                   ],
                   "uv_size": [
                     -32,
-                    32
+                    128
                   ]
                 }
               }

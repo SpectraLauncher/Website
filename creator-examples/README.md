@@ -49,12 +49,23 @@ independently. Headless and Enderman Takeover hide both vanilla head skin layers
 while keeping attached accessories. They require Spectra Cosmetics **0.7.1**.
 Sprite wings, tails and flame effects disable the inverted-hull outline.
 
-The initial collection was rejected for visual quality. Those 96 originals remain
-`draft: true` and are skipped by the importer. Mixed Angel Wings was rebuilt
-separately using the approved painted texture on flat, articulated panels. Its
-source image, grayscale 64×128 UV texture and exact built-in imagegen prompt are in
-`source-overrides/original_mixed_angel_wings/`. It is the only original currently
-enabled for local catalog import; the other rejected drafts are not published.
+The initial collection was rejected for visual quality. Eight wings have since
+been rebuilt; the other 89 originals remain `draft: true` and are skipped by the
+importer. `original-collection-progress.json` records every item's state and
+whether its reference uses solid geometry, planes or emitters.
+
+Mixed Angel Wings uses the approved painted texture on flat, articulated panels.
+The remaining wings use separate painted material masks, retaining their shading
+when recolored. Source images and exact built-in imagegen prompts are under each
+`source-overrides/original_*_wings/` directory. Normalize these images with
+`node tools/prepare-painted-wings.mjs`; the original source images are preserved.
+The material atlas has crisp alpha-tested boundaries and separate tint regions.
+
+Mech Wings defaults to a volumetric 3D structure with motors, articulated knuckles
+and eight powered fingers. Its **2D** style is an additional painted variant.
+In Blockbench, `mech_3d` is visible initially and `mech_2d` is hidden; the launcher
+and website select them through `variants.json`. Models whose references are 3D
+must keep a 3D default rather than being replaced by billboards.
 The collection has passed bundle/UV/animation checks and CPU render review; it has
 not been play-tested as a complete 97-item outfit catalog in Minecraft.
 

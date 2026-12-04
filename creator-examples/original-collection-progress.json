@@ -1,0 +1,981 @@
+{
+  "total": 97,
+  "rebuilt": 8,
+  "remaining": 89,
+  "models": [
+    {
+      "id": "original_wheat_in_mouth",
+      "title": "Wheat in mouth",
+      "group": "face",
+      "referenceId": "WHEAT_IN_MOUTH",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 1,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_gas_mask",
+      "title": "Gas mask",
+      "group": "face",
+      "referenceId": "GAS_MASK",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_fire_eyes",
+      "title": "Fire eyes",
+      "group": "face",
+      "referenceId": "FIRE_EYES_REMASTER",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 2,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_big_glowing_eyes",
+      "title": "Big glowing eyes",
+      "group": "face",
+      "referenceId": "BIG_GLOWING_EYES",
+      "referenceGeometry": "3d",
+      "referenceSolids": 1,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_summer_shades",
+      "title": "Summer shades",
+      "group": "face",
+      "referenceId": "SUMMER_SHADES",
+      "referenceGeometry": "3d",
+      "referenceSolids": 1,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_wide_glowing_eyes",
+      "title": "Wide glowing eyes",
+      "group": "face",
+      "referenceId": "WIDE_GLOWING_EYES",
+      "referenceGeometry": "3d",
+      "referenceSolids": 1,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_tall_glowing_eyes",
+      "title": "Tall glowing eyes",
+      "group": "face",
+      "referenceId": "TALL_GLOWING_EYES",
+      "referenceGeometry": "3d",
+      "referenceSolids": 1,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_nerdy_glasses",
+      "title": "Nerdy glasses",
+      "group": "face",
+      "referenceId": "NERDY_GLASSES",
+      "referenceGeometry": "3d",
+      "referenceSolids": 1,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_mixed_angel_wings",
+      "title": "Mixed angel wings",
+      "group": "wings",
+      "referenceId": "TWOTONE_ANGEL_WINGS",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 4,
+      "status": "rebuilt"
+    },
+    {
+      "id": "original_pixie_wings",
+      "title": "Pixie wings",
+      "group": "wings",
+      "referenceId": "PASTEL_WINGS",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 4,
+      "status": "rebuilt"
+    },
+    {
+      "id": "original_undead_wings",
+      "title": "Undead wings",
+      "group": "wings",
+      "referenceId": "UNDEAD_WINGS",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 8,
+      "status": "rebuilt"
+    },
+    {
+      "id": "original_wilderness_wings",
+      "title": "Wilderness wings",
+      "group": "wings",
+      "referenceId": "LEAF_WINGS2",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 4,
+      "status": "rebuilt"
+    },
+    {
+      "id": "original_valkyrie_wings",
+      "title": "Valkyrie wings",
+      "group": "wings",
+      "referenceId": "VALKYRIE_WINGS",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 8,
+      "status": "rebuilt"
+    },
+    {
+      "id": "original_mech_wings",
+      "title": "Mech wings",
+      "group": "wings",
+      "referenceId": "MECH_WINGS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 18,
+      "referencePlanes": 54,
+      "status": "rebuilt",
+      "styles": [
+        "3d",
+        "2d"
+      ]
+    },
+    {
+      "id": "original_warden_wings",
+      "title": "Warden wings",
+      "group": "wings",
+      "referenceId": "WARDEN_WINGS",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 8,
+      "status": "rebuilt"
+    },
+    {
+      "id": "original_gothic_moth_wings",
+      "title": "Gothic moth wings",
+      "group": "wings",
+      "referenceId": "GOTHIC_WINGS",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 8,
+      "status": "rebuilt"
+    },
+    {
+      "id": "original_rising_souls",
+      "title": "Rising souls",
+      "group": "particles",
+      "referenceId": "RISING_SOULS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 6,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_snow_particles",
+      "title": "Snow particles",
+      "group": "particles",
+      "referenceId": "SNOW_PARTICLES",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_fireflies",
+      "title": "Fireflies",
+      "group": "particles",
+      "referenceId": "FIREFLIES",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_ender_glow",
+      "title": "Ender glow",
+      "group": "particles",
+      "referenceId": "ENDERMAN",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_falling_flowers",
+      "title": "Falling flowers",
+      "group": "particles",
+      "referenceId": "FALLING_FLOWERS",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_mage_magic",
+      "title": "Mage magic",
+      "group": "particles",
+      "referenceId": "MAGE_MAGIC",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_glitter_aura",
+      "title": "Glitter aura",
+      "group": "particles",
+      "referenceId": "SPARKLE_TRAIL",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_cherry_blossoms",
+      "title": "Cherry blossoms",
+      "group": "particles",
+      "referenceId": "CHERRY_BLOSSOM_PARTICLES",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_void_matter",
+      "title": "Void matter",
+      "group": "particles",
+      "referenceId": "SOUL_VOID",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_lightning_energy",
+      "title": "Lightning energy",
+      "group": "particles",
+      "referenceId": "LIGHTNING_CHARGED",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_demonic_energy",
+      "title": "Demonic energy",
+      "group": "particles",
+      "referenceId": "DEMONIC_AURA",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_dripping_sludge",
+      "title": "Dripping sludge",
+      "group": "particles",
+      "referenceId": "DRIPPING_SLUDGE",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_astral_aura",
+      "title": "Astral aura",
+      "group": "particles",
+      "referenceId": "ASTRAL_MAGIC",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_ender_glyphs",
+      "title": "Ender glyphs",
+      "group": "particles",
+      "referenceId": "ENDER_GLIMMER",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_fire_footsteps",
+      "title": "Fire footsteps",
+      "group": "particles",
+      "referenceId": "BURNING_BLAZE",
+      "referenceGeometry": "emitter",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_ocean_aura",
+      "title": "Ocean aura",
+      "group": "particles",
+      "referenceId": "OCEAN_AURA",
+      "referenceGeometry": "3d",
+      "referenceSolids": 3,
+      "referencePlanes": 13,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_bee_friends",
+      "title": "Bee friends",
+      "group": "particles",
+      "referenceId": "BEE_PARTICLES",
+      "referenceGeometry": "3d",
+      "referenceSolids": 3,
+      "referencePlanes": 21,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_baby_chicken",
+      "title": "Baby chicken",
+      "group": "head_pet",
+      "referenceId": "BABY_CHICKEN",
+      "referenceGeometry": "3d",
+      "referenceSolids": 2,
+      "referencePlanes": 6,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_axolotl",
+      "title": "Axolotl",
+      "group": "head_pet",
+      "referenceId": "AXOLOTL",
+      "referenceGeometry": "3d",
+      "referenceSolids": 2,
+      "referencePlanes": 9,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_cat",
+      "title": "Cat",
+      "group": "head_pet",
+      "referenceId": "HELLCASTLE_BLANCA_HAT",
+      "referenceGeometry": "3d",
+      "referenceSolids": 10,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_little_endy",
+      "title": "Little endy",
+      "group": "head_pet",
+      "referenceId": "ENDERLING_PET",
+      "referenceGeometry": "3d",
+      "referenceSolids": 21,
+      "referencePlanes": 4,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_little_spider",
+      "title": "Little spider",
+      "group": "head_pet",
+      "referenceId": "BABY_TARANTULA",
+      "referenceGeometry": "3d",
+      "referenceSolids": 10,
+      "referencePlanes": 15,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_baby_fox",
+      "title": "Baby fox",
+      "group": "head_pet",
+      "referenceId": "FOX",
+      "referenceGeometry": "3d",
+      "referenceSolids": 12,
+      "referencePlanes": 4,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_baby_slime",
+      "title": "Baby slime",
+      "group": "head_pet",
+      "referenceId": "SLIME_PET",
+      "referenceGeometry": "3d",
+      "referenceSolids": 3,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_raven",
+      "title": "Raven",
+      "group": "head_pet",
+      "referenceId": "RAVEN",
+      "referenceGeometry": "3d",
+      "referenceSolids": 7,
+      "referencePlanes": 3,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_raccoon",
+      "title": "Raccoon",
+      "group": "head_pet",
+      "referenceId": "RACCOON",
+      "referenceGeometry": "3d",
+      "referenceSolids": 10,
+      "referencePlanes": 2,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_baby_wolf",
+      "title": "Baby wolf",
+      "group": "head_pet",
+      "referenceId": "BABY_WOLF",
+      "referenceGeometry": "3d",
+      "referenceSolids": 14,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_duck",
+      "title": "Duck",
+      "group": "head_pet",
+      "referenceId": "DUCK",
+      "referenceGeometry": "3d",
+      "referenceSolids": 7,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_baby_sulfur_cube",
+      "title": "Baby sulfur cube",
+      "group": "head_pet",
+      "referenceId": "BABY_SULFUR_CUBE",
+      "referenceGeometry": "3d",
+      "referenceSolids": 3,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_headless",
+      "title": "Headless",
+      "group": "head",
+      "referenceId": "HEADLESS",
+      "referenceGeometry": "visibility",
+      "referenceSolids": 0,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_enderman_takeover",
+      "title": "Enderman takeover",
+      "group": "head",
+      "referenceId": "ENDERMAN_TAKEOVER",
+      "referenceGeometry": "3d",
+      "referenceSolids": 6,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_wolf_tail",
+      "title": "Wolf tail",
+      "group": "back",
+      "referenceId": "WOLF_TAIL",
+      "referenceGeometry": "3d",
+      "referenceSolids": 2,
+      "referencePlanes": 2,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_fox_tail",
+      "title": "Fox tail",
+      "group": "back",
+      "referenceId": "FOX_TAIL",
+      "referenceGeometry": "3d",
+      "referenceSolids": 1,
+      "referencePlanes": 3,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_cat_tail",
+      "title": "Cat tail",
+      "group": "back",
+      "referenceId": "CAT_TAIL",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 1,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_cutie_fruits",
+      "title": "Cutie fruits",
+      "group": "back",
+      "referenceId": "CUTIE_FRUITS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 13,
+      "referencePlanes": 5,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_gothic_blade",
+      "title": "Gothic blade",
+      "group": "back",
+      "referenceId": "GOTHIC_KNIGHT_BLADE_1",
+      "referenceGeometry": "3d",
+      "referenceSolids": 6,
+      "referencePlanes": 4,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_ender_tentacles",
+      "title": "Ender tentacles",
+      "group": "back",
+      "referenceId": "ENDER_ARMS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 4,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_kitsune_tails",
+      "title": "Kitsune tails",
+      "group": "back",
+      "referenceId": "KITSUNE_TAILS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 27,
+      "referencePlanes": 72,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_mimic_backpack",
+      "title": "Mimic backpack",
+      "group": "back",
+      "referenceId": "MIMIC_BACKPACK",
+      "referenceGeometry": "3d",
+      "referenceSolids": 9,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_holy_sword",
+      "title": "Holy sword",
+      "group": "back",
+      "referenceId": "HOLYSWORD",
+      "referenceGeometry": "3d",
+      "referenceSolids": 6,
+      "referencePlanes": 4,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_warden_crawlers",
+      "title": "Warden crawlers",
+      "group": "back",
+      "referenceId": "WARDEN_FEELERS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 6,
+      "referencePlanes": 18,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_lightning_blade",
+      "title": "Lightning blade",
+      "group": "back",
+      "referenceId": "THUNDERBOLT_BLADE",
+      "referenceGeometry": "3d",
+      "referenceSolids": 8,
+      "referencePlanes": 14,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_hollow_blade",
+      "title": "Hollow blade",
+      "group": "back",
+      "referenceId": "GOTHIC_KNIGHT_BLADE_2",
+      "referenceGeometry": "3d",
+      "referenceSolids": 6,
+      "referencePlanes": 4,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_ender_excalibur",
+      "title": "Ender excalibur",
+      "group": "back",
+      "referenceId": "ENDER_EXCALIBUR",
+      "referenceGeometry": "3d",
+      "referenceSolids": 12,
+      "referencePlanes": 2,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_rabbit_tail",
+      "title": "Rabbit tail",
+      "group": "back",
+      "referenceId": "BUNNY_TAIL",
+      "referenceGeometry": "3d",
+      "referenceSolids": 1,
+      "referencePlanes": 1,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_mega_blade",
+      "title": "Mega blade",
+      "group": "back",
+      "referenceId": "MEGA_BLADE",
+      "referenceGeometry": "3d",
+      "referenceSolids": 8,
+      "referencePlanes": 4,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_double_katanas",
+      "title": "Double katanas",
+      "group": "back",
+      "referenceId": "DOUBLE_KATANA",
+      "referenceGeometry": "3d",
+      "referenceSolids": 8,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_outdoor_rucksack",
+      "title": "Outdoor rucksack",
+      "group": "back",
+      "referenceId": "OUTDOOR_RUCKSACK",
+      "referenceGeometry": "3d",
+      "referenceSolids": 5,
+      "referencePlanes": 1,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_fire_fists",
+      "title": "Fire fists",
+      "group": "arms",
+      "referenceId": "FIRE_FISTS_REMASTER",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 8,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_dark_magic_fists",
+      "title": "Dark magic fists",
+      "group": "arms",
+      "referenceId": "DARK_MAGIC_FISTS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_water_and_fire_fists",
+      "title": "Water & fire fists",
+      "group": "arms",
+      "referenceId": "WATER_FIRE_FISTS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 8,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_lightning_arms",
+      "title": "Lightning arms",
+      "group": "arms",
+      "referenceId": "LIGHTNING_HANDS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 2,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_spirit_flame_fists",
+      "title": "Spirit flame fists",
+      "group": "arms",
+      "referenceId": "WHITE_FLAME_FISTS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_pride_bracelet",
+      "title": "Pride bracelet",
+      "group": "arms",
+      "referenceId": "PRIDE_BRACELET",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_fire_feet",
+      "title": "Fire feet",
+      "group": "shoes",
+      "referenceId": "FIRE_FEET_REMASTER",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 8,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_dark_magic_feet",
+      "title": "Dark magic feet",
+      "group": "shoes",
+      "referenceId": "DARK_MAGIC_FEET",
+      "referenceGeometry": "3d",
+      "referenceSolids": 6,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_spirit_flame_feet",
+      "title": "Spirit flame feet",
+      "group": "shoes",
+      "referenceId": "WHITE_FLAME_FEET",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_lightning_legs",
+      "title": "Lightning legs",
+      "group": "shoes",
+      "referenceId": "LIGHTNING_SHOES",
+      "referenceGeometry": "3d",
+      "referenceSolids": 2,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_cutie_bow",
+      "title": "Cutie bow",
+      "group": "hat",
+      "referenceId": "PASTEL_HEAD_BOW",
+      "referenceGeometry": "3d",
+      "referenceSolids": 6,
+      "referencePlanes": 7,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_ushanka_hat",
+      "title": "Ushanka hat",
+      "group": "hat",
+      "referenceId": "USHANKA_HAT",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_gat",
+      "title": "Gat",
+      "group": "hat",
+      "referenceId": "GAT_HAT",
+      "referenceGeometry": "3d",
+      "referenceSolids": 2,
+      "referencePlanes": 1,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_jasper_hat",
+      "title": "Jester hat",
+      "group": "hat",
+      "referenceId": "JESTER_HAT",
+      "referenceGeometry": "3d",
+      "referenceSolids": 16,
+      "referencePlanes": 22,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_sorcerer_cone",
+      "title": "Sorcerer cone",
+      "group": "hat",
+      "referenceId": "SORCERER_CONE",
+      "referenceGeometry": "3d",
+      "referenceSolids": 2,
+      "referencePlanes": 4,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_crown",
+      "title": "Crown",
+      "group": "hat",
+      "referenceId": "QUEEN_CROWN",
+      "referenceGeometry": "3d",
+      "referenceSolids": 1,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_straw_hat",
+      "title": "Straw hat",
+      "group": "hat",
+      "referenceId": "ANIME_HAT",
+      "referenceGeometry": "3d",
+      "referenceSolids": 2,
+      "referencePlanes": 6,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_headset",
+      "title": "Headset",
+      "group": "hat",
+      "referenceId": "HEADSET",
+      "referenceGeometry": "3d",
+      "referenceSolids": 6,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_cowboy_hat",
+      "title": "Cowboy hat",
+      "group": "hat",
+      "referenceId": "COWBOY_HAT",
+      "referenceGeometry": "3d",
+      "referenceSolids": 2,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_fedora",
+      "title": "Fedora",
+      "group": "hat",
+      "referenceId": "FEDORA",
+      "referenceGeometry": "3d",
+      "referenceSolids": 2,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_fancy_top_hat",
+      "title": "Fancy top hat",
+      "group": "hat",
+      "referenceId": "TOP_HAT",
+      "referenceGeometry": "3d",
+      "referenceSolids": 3,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_kitsune_ears",
+      "title": "Kitsune ears",
+      "group": "ears",
+      "referenceId": "KITSUNE_EARS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 6,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_demon_horns",
+      "title": "Demon horns",
+      "group": "ears",
+      "referenceId": "DEMON_HORNS",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 2,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_fox_ears",
+      "title": "Fox ears",
+      "group": "ears",
+      "referenceId": "FOX_EARS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 2,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_gothic_horns",
+      "title": "Gothic horns",
+      "group": "ears",
+      "referenceId": "GOTHIC_HORNS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 6,
+      "referencePlanes": 8,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_cat_ears",
+      "title": "Cat ears",
+      "group": "ears",
+      "referenceId": "CAT_EARS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 2,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_deer_antlers",
+      "title": "Deer antlers",
+      "group": "ears",
+      "referenceId": "DEER_ANTLERS",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 4,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_wolf_ears",
+      "title": "Wolf ears",
+      "group": "ears",
+      "referenceId": "WOLF_EARS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 4,
+      "referencePlanes": 2,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_bunny_ears",
+      "title": "Bunny ears",
+      "group": "ears",
+      "referenceId": "BUNNY_EARS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 2,
+      "referencePlanes": 2,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_deer_ears",
+      "title": "Deer ears",
+      "group": "ears",
+      "referenceId": "DEER_EARS",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 4,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_elf_ears",
+      "title": "Elf ears",
+      "group": "ears",
+      "referenceId": "ELF_EARS",
+      "referenceGeometry": "3d",
+      "referenceSolids": 2,
+      "referencePlanes": 0,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_dog_ears",
+      "title": "Dog ears",
+      "group": "ears",
+      "referenceId": "DOG_EARS",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 8,
+      "status": "rejected-draft"
+    },
+    {
+      "id": "original_panda_ears",
+      "title": "Panda ears",
+      "group": "ears",
+      "referenceId": "PANDA_EARS",
+      "referenceGeometry": "2d",
+      "referenceSolids": 0,
+      "referencePlanes": 4,
+      "status": "rejected-draft"
+    }
+  ]
+}

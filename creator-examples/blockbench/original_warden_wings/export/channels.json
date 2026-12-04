@@ -1,10 +1,10 @@
 [
   {
-    "label": "Upper wings",
-    "default": "#2d8e96"
+    "label": "Sculk membrane",
+    "default": "#35949e"
   },
   {
-    "label": "Wing tips",
-    "default": "#67ccd1"
+    "label": "Bones",
+    "default": "#c5c6ae"
   }
 ]

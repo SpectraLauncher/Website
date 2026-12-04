@@ -1,10 +1,10 @@
 [
   {
-    "label": "Upper wings",
-    "default": "#f5dfb3"
+    "label": "Feathers",
+    "default": "#d4b68c"
   },
   {
-    "label": "Wing tips",
-    "default": "#e6ad82"
+    "label": "Highlights",
+    "default": "#f6e1ba"
   }
 ]

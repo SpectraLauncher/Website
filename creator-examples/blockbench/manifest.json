@@ -1177,7 +1177,7 @@
     {
       "id": "original_pixie_wings",
       "title": "Pixie wings",
-      "summary": "An original Spectra pixie wings design with shaded textures and editable colors.",
+      "summary": "Original pixie wings with a painted shaded texture, independent material colors and articulated movement.",
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
@@ -1187,12 +1187,12 @@
       "variants": [],
       "channels": [
         {
-          "label": "Upper wings",
-          "default": "#f5dfb3"
+          "label": "Feathers",
+          "default": "#d4b68c"
         },
         {
-          "label": "Wing tips",
-          "default": "#e6ad82"
+          "label": "Highlights",
+          "default": "#f6e1ba"
         }
       ],
       "allowOutline": false,
@@ -1200,12 +1200,12 @@
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_undead_wings",
       "title": "Undead wings",
-      "summary": "An original Spectra undead wings design with shaded textures and editable colors.",
+      "summary": "Original undead wings with a painted shaded texture, independent material colors and articulated movement.",
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
@@ -1215,12 +1215,12 @@
       "variants": [],
       "channels": [
         {
-          "label": "Upper wings",
-          "default": "#bcb8d8"
+          "label": "Membranes",
+          "default": "#93789f"
         },
         {
-          "label": "Wing tips",
-          "default": "#9d77c7"
+          "label": "Bones",
+          "default": "#e3dae1"
         }
       ],
       "allowOutline": false,
@@ -1228,12 +1228,12 @@
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_wilderness_wings",
       "title": "Wilderness wings",
-      "summary": "An original Spectra wilderness wings design with shaded textures and editable colors.",
+      "summary": "Original wilderness wings with a painted shaded texture, independent material colors and articulated movement.",
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
@@ -1243,12 +1243,12 @@
       "variants": [],
       "channels": [
         {
-          "label": "Upper wings",
-          "default": "#d39b51"
+          "label": "Leaves",
+          "default": "#b2753c"
         },
         {
-          "label": "Wing tips",
-          "default": "#b46d36"
+          "label": "Leaf edges",
+          "default": "#e4bc69"
         }
       ],
       "allowOutline": false,
@@ -1256,12 +1256,12 @@
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_valkyrie_wings",
       "title": "Valkyrie wings",
-      "summary": "An original Spectra valkyrie wings design with shaded textures and editable colors.",
+      "summary": "Original valkyrie wings with a painted shaded texture, independent material colors and articulated movement.",
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
@@ -1271,12 +1271,12 @@
       "variants": [],
       "channels": [
         {
-          "label": "Upper wings",
-          "default": "#efd68c"
+          "label": "Feathers",
+          "default": "#ba9553"
         },
         {
-          "label": "Wing tips",
-          "default": "#c89f4b"
+          "label": "Engraved edges",
+          "default": "#f1db9a"
         }
       ],
       "allowOutline": false,
@@ -1284,40 +1284,40 @@
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_mech_wings",
       "title": "Mech wings",
-      "summary": "An original Spectra mech wings design with shaded textures and editable colors.",
+      "summary": "Articulated mechanical wings with volumetric motors, knuckles and four powered fingers. Includes an alternate painted 2D style.",
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
-      "cubes": 32,
-      "bones": 45,
+      "cubes": 94,
+      "bones": 49,
       "animationLength": 5,
       "variants": [],
       "channels": [
         {
           "label": "Frame",
-          "default": "#454750"
+          "default": "#62616a"
         },
         {
           "label": "Energy",
-          "default": "#cc8bf0"
+          "default": "#cf83ed"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_warden_wings",
       "title": "Warden wings",
-      "summary": "An original Spectra warden wings design with shaded textures and editable colors.",
+      "summary": "Original warden wings with a painted shaded texture, independent material colors and articulated movement.",
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
@@ -1327,12 +1327,12 @@
       "variants": [],
       "channels": [
         {
-          "label": "Upper wings",
-          "default": "#2d8e96"
+          "label": "Sculk membrane",
+          "default": "#35949e"
         },
         {
-          "label": "Wing tips",
-          "default": "#67ccd1"
+          "label": "Bones",
+          "default": "#c5c6ae"
         }
       ],
       "allowOutline": false,
@@ -1340,12 +1340,12 @@
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_gothic_moth_wings",
       "title": "Gothic moth wings",
-      "summary": "An original Spectra gothic moth wings design with shaded textures and editable colors.",
+      "summary": "Original gothic moth wings with a painted shaded texture, independent material colors and articulated movement.",
       "category": "back",
       "websiteSlot": "back",
       "attachment": "body",
@@ -1355,12 +1355,12 @@
       "variants": [],
       "channels": [
         {
-          "label": "Upper wings",
-          "default": "#bb6353"
+          "label": "Membranes",
+          "default": "#8c4f59"
         },
         {
-          "label": "Wing tips",
-          "default": "#da9271"
+          "label": "Veins",
+          "default": "#e1a383"
         }
       ],
       "allowOutline": false,
@@ -1368,7 +1368,7 @@
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_baby_chicken",
