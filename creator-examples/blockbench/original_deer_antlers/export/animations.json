@@ -3,8 +3,23 @@
   "animations": {
     "animation.spectra.original_deer_antlers.idle": {
       "loop": true,
-      "animation_length": 5,
-      "bones": {}
+      "animation_length": 4,
+      "bones": {
+        "antlers": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "4": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
     }
   }
 }

@@ -2015,30 +2015,30 @@
     {
       "id": "original_demon_horns",
       "title": "Demon horns",
-      "summary": "An original Spectra demon horns design with shaded textures and editable colors.",
+      "summary": "Curved demon horns drawn on angled cutout planes, with shaded ridges and independently colored tips.",
       "category": "ears",
       "websiteSlot": "ears",
       "attachment": "head",
-      "cubes": 16,
-      "bones": 7,
-      "animationLength": 5,
+      "cubes": 4,
+      "bones": 8,
+      "animationLength": 4,
       "variants": [],
       "channels": [
         {
           "label": "Horn",
-          "default": "#953e46"
+          "default": "#ab444f"
         },
         {
           "label": "Tips",
-          "default": "#c47971"
+          "default": "#e78874"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_fox_ears",
@@ -2071,30 +2071,30 @@
     {
       "id": "original_gothic_horns",
       "title": "Gothic horns",
-      "summary": "An original Spectra gothic horns design with shaded textures and editable colors.",
+      "summary": "Curled ram horns and two forward spikes, combining simple solid bases with painted cutout profiles.",
       "category": "ears",
       "websiteSlot": "ears",
       "attachment": "head",
-      "cubes": 18,
-      "bones": 7,
-      "animationLength": 5,
+      "cubes": 14,
+      "bones": 18,
+      "animationLength": 4,
       "variants": [],
       "channels": [
         {
           "label": "Horn",
-          "default": "#463248"
+          "default": "#4e3b65"
         },
         {
           "label": "Tips",
-          "default": "#9164ad"
+          "default": "#b18acd"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_cat_ears",
@@ -2127,30 +2127,30 @@
     {
       "id": "original_deer_antlers",
       "title": "Deer antlers",
-      "summary": "An original Spectra deer antlers design with shaded textures and editable colors.",
+      "summary": "Branching deer antlers made from intersecting painted planes, with warm grain and pale tips.",
       "category": "ears",
       "websiteSlot": "ears",
       "attachment": "head",
-      "cubes": 14,
-      "bones": 7,
-      "animationLength": 5,
+      "cubes": 8,
+      "bones": 14,
+      "animationLength": 4,
       "variants": [],
       "channels": [
         {
-          "label": "Horn",
-          "default": "#956d46"
+          "label": "Antler",
+          "default": "#a77e59"
         },
         {
           "label": "Tips",
-          "default": "#c69b6b"
+          "default": "#d9c09a"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_wolf_ears",

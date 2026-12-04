@@ -50,7 +50,7 @@ while keeping attached accessories. They require Spectra Cosmetics **0.7.1**.
 Sprite wings, tails and flame effects disable the inverted-hull outline.
 
 The initial collection was rejected for visual quality. Eight wings, all twelve
-head pets and three ear accessories have since been rebuilt; the other 74 originals remain `draft: true` and are skipped by the
+head pets and six ear accessories have since been rebuilt; the other 71 originals remain `draft: true` and are skipped by the
 importer. `original-collection-progress.json` records every item's state and
 whether its reference uses solid geometry, planes or emitters.
 
@@ -125,6 +125,22 @@ backing dimensions and quiet 16-second twitch animations. The three species
 differ in size, splay, palette and markings. Regenerate their close-up sheet and
 smooth GIFs with `node tools/render-head-pet-overview.mjs --ears --idle`.
 `original-previews/ears-closeup.png` shows only the rebuilt ears.
+
+Demon Horns and Deer Antlers follow their references' planar construction.
+Demon Horns use two angled profiles; Deer Antlers use two intersecting profiles
+per side, joined at a shared opaque texel and rotation pivot. Gothic Horns have
+two rear curls, two forward spikes and six small solid backing elements.
+Each profile is split into disjoint horn and tip masks for independent tints;
+all three disable the inverted-hull outline and remain rigid on the head.
+
+Their art deliberately uses large pixels and just four grayscale shades, in
+response to the request for a less realistic Minecraft style. The sprite grids
+are 9×14 for Demon Horns, 12×14 and 6×13 for Gothic Horns, and 8×15 plus 12×12 for
+Deer Antlers. The model sizes are unchanged by the reduced texture resolution.
+The 128×128 export atlas also holds the editing skin reference; it does not mean
+that each horn is painted at 128×128. Their original silhouettes, shading and
+attachments live in `tools/lib/horn-antler-art.mjs`.
+`original-previews/horns-closeup.png` shows this batch.
 
 The collection has passed bundle/UV/animation checks and CPU render review; it has
 not been play-tested as a complete 97-item outfit catalog in Minecraft.

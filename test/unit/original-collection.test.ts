@@ -24,7 +24,7 @@ describe('original Spectra collection', () => {
     const original = manifest.models.filter((item: any) => item.original)
     expect(original).toHaveLength(97)
     expect(new Set(original.map((item: any) => item.id)).size).toBe(97)
-    const rebuilt=[...collection.wings,...collection.head_pet,'Kitsune ears','Fox ears','Cat ears']
+    const rebuilt=[...collection.wings,...collection.head_pet,'Kitsune ears','Fox ears','Cat ears','Demon horns','Gothic horns','Deer antlers']
     for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !rebuilt.includes(title) })
     const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, existsSync(`${root}/${id}/export/channels.json`) ? json(id, 'export/channels.json') : []])).digest('hex') })
     expect(new Set(hashes).size).toBe(97)
@@ -255,6 +255,49 @@ describe('original Spectra collection', () => {
     expect(progress.remaining).toBe(97-ready.length)
     for(const item of progress.models)expect(item.status).toBe(ready.some((entry:any)=>entry.id===item.id)?'rebuilt':'rejected-draft')
   })
+  it('keeps the horns and antlers coarse, with four grayscale shades and the reference construction type', async () => {
+    for(const[title,solids,planes,rectangles]of[
+      ['Demon horns',0,4,['9x14']],['Gothic horns',6,8,['12x14','6x13']],['Deer antlers',0,8,['8x15','12x12']],
+    ] as const){
+      const id=originalId(title),file=geometry(title),bones=file['minecraft:geometry'][0].bones,cubes=bones.flatMap((bone:any)=>bone.cubes)
+      expect(cubes.filter((cube:any)=>cube.size.every((n:number)=>n>0)),title).toHaveLength(solids)
+      const profiles=cubes.filter((cube:any)=>cube.size[2]===0)
+      expect(profiles,title).toHaveLength(planes)
+      expect([...new Set(profiles.map((cube:any)=>cube.uv.north.uv_size.map(Math.abs).join('x')))].sort()).toEqual([...rectangles].sort())
+      expect(parseGeometry(file).filter(bone=>bone.part).map(bone=>bone.name)).toEqual(['head'])
+      expect(manifest.models.find((item:any)=>item.id===id)).toMatchObject({draft:false,allowOutline:false})
+      const pixels=await sharp(`${root}/${id}/export/texture.png`).ensureAlpha().raw().toBuffer(),shades=new Set<number>()
+      for(const cube of cubes)for(const face of Object.values(cube.uv) as any[]){
+        const[x,y]=face.uv,[width,height]=face.uv_size
+        for(let v=Math.min(y,y+height);v<Math.max(y,y+height);v++)for(let u=Math.min(x,x+width);u<Math.max(x,x+width);u++){
+          const at=(v*128+u)*4
+          if(!pixels[at+3])continue
+          expect([128,168,208,248],title).toContain(pixels[at]);shades.add(pixels[at]!)
+        }
+      }
+      expect(shades.size).toBeGreaterThanOrEqual(2)
+      for(const profile of profiles.filter((cube:any)=>cube.name.endsWith('_0'))){
+        const[x,y]=profile.uv.north.uv,[width,height]=profile.uv.north.uv_size
+        for(let v=y;v<y+height;v++)for(let u=Math.min(x,x+width);u<Math.max(x,x+width);u++)expect(Boolean(pixels[(v*128+u)*4+3]&&pixels[(v*128+u+32)*4+3]),title).toBe(false)
+      }
+      const animation=parseAnimation(json(id,'export/animations.json'),'idle')!
+      for(const name of animation.bones.keys())for(const time of[0,1.15,3.99])expect(poseBone(animation,name,time)).toEqual({position:[0,0,0],rotation:[0,0,0],scale:[1,1,1]})
+    }
+  })
+  it('joins the two antler planes at a shared opaque texel and a common rotation pivot', async () => {
+    const id=originalId('Deer antlers'),bones=geometry('Deer antlers')['minecraft:geometry'][0].bones,pixels=await sharp(`${root}/${id}/export/texture.png`).ensureAlpha().raw().toBuffer()
+    const point=(cube:any,u:number,v:number)=>{
+      const[x,y]=cube.uv.north.uv,[width,height]=cube.uv.north.uv_size
+      return[cube.origin[0]+(u-x)/width*cube.size[0],cube.origin[1]+(1-(v-y)/height)*cube.size[1],cube.origin[2]]
+    }
+    for(const side of['left','right']){
+      const joint=bones.find((bone:any)=>bone.name==='antler_'+side+'_branch'),stem=bones.find((bone:any)=>bone.name==='color_0_'+side+'_stem').cubes[0],branch=bones.find((bone:any)=>bone.name==='color_0_'+side+'_crown').cubes[0]
+      expect(joint.parent).toBe('antler_'+side)
+      for(const p of[point(stem,3.5,41.5),point(branch,.5,75.5)])for(let axis=0;axis<3;axis++)expect(p[axis]).toBeCloseTo(joint.pivot[axis],6)
+    }
+    expect(pixels[(41*128+3)*4+3]).toBe(255)
+    expect(pixels[(75*128)*4+3]).toBe(255)
+  })
   it('uses original meshes rather than copying the downloaded Essential wheat', () => {
     const wheat = geometry('Wheat in mouth')['minecraft:geometry'][0]
     expect(wheat.description.identifier).toBe('geometry.spectra.original_wheat_in_mouth')
@@ -266,9 +309,8 @@ describe('original Spectra collection', () => {
       for (const title of titles) for (const part of parts) expect(geometry(title)['minecraft:geometry'][0].bones.some((bone: any) => bone.name === part)).toBe(true)
     }
   })
-  it('connects rotated antler beams and tentacle segments at their actual model-space endpoints', () => {
+  it('connects rotated tentacle segments at their actual model-space endpoints', () => {
     for (const [title, name, endpoints] of [
-      ['Deer antlers', 'antler_beam_1_0', [[3, 31.6, 1], [4.8, 33, 1]]],
       ['Ender tentacles', 'arm_1_0_0', [[2.5, 20, 4.2], [6, 22, 4.2]]],
     ] as const) {
       const source = geometry(title), model = source['minecraft:geometry'][0]

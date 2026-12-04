@@ -1,7 +1,7 @@
 {
   "total": 97,
-  "rebuilt": 23,
-  "remaining": 74,
+  "rebuilt": 26,
+  "remaining": 71,
   "models": [
     {
       "id": "original_wheat_in_mouth",
@@ -875,7 +875,7 @@
       "referenceGeometry": "2d",
       "referenceSolids": 0,
       "referencePlanes": 2,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_fox_ears",
@@ -895,7 +895,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 6,
       "referencePlanes": 8,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_cat_ears",
@@ -915,7 +915,7 @@
       "referenceGeometry": "2d",
       "referenceSolids": 0,
       "referencePlanes": 4,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_wolf_ears",
