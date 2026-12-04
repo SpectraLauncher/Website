@@ -22,7 +22,8 @@ a[aria-current=true] { border-color: var(--aero-accent); background: #152230; }
 .stage { position: relative; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 12px; background: radial-gradient(70% 60% at 50% 62%, color-mix(in oklab, var(--tint) 34%, transparent), transparent 70%), var(--aero-well); }
 .stage > :deep(img), .stage > :deep(canvas) { width: 84%; height: 84%; object-fit: contain; transition: transform .5s var(--aero-ease); }
 a:hover .stage > :deep(img) { transform: scale(1.06) translateY(-2px); }
-.badge { position: absolute; top: 8px; left: 8px; }
+.badge { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+.badge > :deep(*) { background-color: rgb(16 18 24 / 88%); }
 .info { display: grid; gap: 2px; padding: 8px 6px 0; }
 .info b { font-weight: 650; }
 .info span { color: var(--aero-muted); font-size: .88rem; }

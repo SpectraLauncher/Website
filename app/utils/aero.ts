@@ -1,4 +1,4 @@
-export interface AeroFilterOption { id: string, label: string, count?: number }
+export interface AeroFilterOption { id: string, label: string, count?: number, note?: string }
 
 export interface AeroStar {
   left: number

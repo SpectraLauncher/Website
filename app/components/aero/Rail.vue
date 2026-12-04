@@ -19,9 +19,12 @@ onUpdated(sync)
         <h2 class="aero-title"><slot name="title">{{ title }}</slot></h2>
         <p v-if="lede" class="lede">{{ lede }}</p>
       </div>
-      <div v-show="state.scrollable" class="controls">
-        <AeroButton variant="ghost" size="sm" icon="i-pixelarticons-arrow-left" :disabled="state.atStart" :aria-label="t('aero.rail.back')" @click="go(-1)" />
-        <AeroButton variant="ghost" size="sm" icon="i-pixelarticons-arrow-right" :disabled="state.atEnd" :aria-label="t('aero.rail.forward')" @click="go(1)" />
+      <div class="controls">
+        <slot name="more" />
+        <template v-if="state.scrollable">
+          <AeroButton variant="ghost" size="sm" icon="i-pixelarticons-arrow-left" :disabled="state.atStart" :aria-label="t('aero.rail.back')" @click="go(-1)" />
+          <AeroButton variant="ghost" size="sm" icon="i-pixelarticons-arrow-right" :disabled="state.atEnd" :aria-label="t('aero.rail.forward')" @click="go(1)" />
+        </template>
       </div>
     </div>
     <ul ref="list" class="list" :style="{ '--cols': columns }" @scroll.passive="sync"><slot /></ul>
@@ -31,7 +34,7 @@ onUpdated(sync)
 <style scoped>
 .head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; }
 .lede { margin-top: 4px; color: var(--aero-muted); font-size: .95rem; }
-.controls { display: flex; gap: 8px; }
+.controls { display: flex; flex: none; align-items: center; gap: 8px; }
 .list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 16px; margin: 0; padding: 0 0 12px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .list::-webkit-scrollbar { display: none; }
 .list > :deep(*) { scroll-snap-align: start; }
