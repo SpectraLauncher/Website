@@ -1,10 +1,10 @@
 [
   {
-    "label": "Main color",
-    "default": "#646d4f"
+    "label": "Rubber",
+    "default": "#68734f"
   },
   {
-    "label": "Accents",
-    "default": "#a9aa7a"
+    "label": "Filters",
+    "default": "#a2a176"
   }
 ]

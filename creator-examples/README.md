@@ -50,8 +50,8 @@ while keeping attached accessories. They require Spectra Cosmetics **0.7.1**.
 Sprite wings, tails and flame effects disable the inverted-hull outline.
 
 The initial collection was rejected for visual quality. Eight wings, all twelve
-head pets, all twelve ear accessories and three face accessories have since been rebuilt;
-the other 62 originals remain `draft: true` and are skipped by the
+head pets, all twelve ear accessories and six face accessories have since been rebuilt;
+the other 59 originals remain `draft: true` and are skipped by the
 importer. `original-collection-progress.json` records every item's state and
 whether its reference uses solid geometry, planes or emitters.
 
@@ -175,6 +175,18 @@ art and construction are authored in `tools/lib/face-accessories.mjs`.
 All three disable the inverted-hull outline. Generate their close-up sheet and
 GIFs using `node tools/render-head-pet-overview.mjs --face --idle`.
 `original-previews/face-closeup.png` shows the rebuilt face accessories.
+
+Gas Mask uses four solid elements: a cutout strap carrier, a central respirator
+and two angled square filters. Vent details are painted on 4×4 face tiles; the
+head straps use 8×8 tiles, with both eye openings left clear. Rubber and filters
+have independent tints. Wide Glowing Eyes and Tall Glowing Eyes each use two
+disjoint 8×8 facial masks with four visible texels: two 2×1 lights or two 1×2
+lights. They sit just above the skin and below the outer hat layer, and use
+separate Glow/Core colors with matching emissive masks. Their light shapes stay
+fixed while the head moves. All three are authored in
+`tools/lib/mask-and-glowing-eyes.mjs` and disable the inverted-hull outline.
+`original-previews/mask-and-eyes-closeup.png` shows this batch. The unit checks
+also compare actual CPU renders with and without the eye emissive texture.
 
 The collection has passed bundle/UV/animation checks and CPU render review; it has
 not been play-tested as a complete 97-item outfit catalog in Minecraft.

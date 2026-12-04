@@ -1,7 +1,7 @@
 {
   "total": 97,
-  "rebuilt": 35,
-  "remaining": 62,
+  "rebuilt": 38,
+  "remaining": 59,
   "models": [
     {
       "id": "original_wheat_in_mouth",
@@ -21,7 +21,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 4,
       "referencePlanes": 0,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_fire_eyes",
@@ -61,7 +61,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 1,
       "referencePlanes": 0,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_tall_glowing_eyes",
@@ -71,7 +71,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 1,
       "referencePlanes": 0,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_nerdy_glasses",

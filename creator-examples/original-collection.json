@@ -151,30 +151,30 @@
     {
       "id": "original_gas_mask",
       "title": "Gas mask",
-      "summary": "An original Spectra gas mask design with shaded textures and editable colors.",
+      "summary": "A compact gas mask with two angled square filters, a central respirator and pixel-painted head straps.",
       "category": "face",
       "websiteSlot": "face",
       "attachment": "head",
-      "cubes": 18,
-      "bones": 3,
-      "animationLength": 5,
+      "cubes": 4,
+      "bones": 7,
+      "animationLength": 4,
       "variants": [],
       "channels": [
         {
-          "label": "Main color",
-          "default": "#646d4f"
+          "label": "Rubber",
+          "default": "#68734f"
         },
         {
-          "label": "Accents",
-          "default": "#a9aa7a"
+          "label": "Filters",
+          "default": "#a2a176"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_fire_eyes",
@@ -263,58 +263,58 @@
     {
       "id": "original_wide_glowing_eyes",
       "title": "Wide glowing eyes",
-      "summary": "An original Spectra wide glowing eyes design with shaded textures and editable colors.",
+      "summary": "Two wide pixel eye lights, with a bright inner core and independently colored emissive glow.",
       "category": "face",
       "websiteSlot": "face",
       "attachment": "head",
-      "cubes": 4,
-      "bones": 7,
-      "animationLength": 5,
+      "cubes": 2,
+      "bones": 4,
+      "animationLength": 4,
       "variants": [],
       "channels": [
         {
-          "label": "Main color",
-          "default": "#c3a06b"
+          "label": "Glow",
+          "default": "#a278e3"
         },
         {
-          "label": "Accents",
-          "default": "#d8808a"
+          "label": "Core",
+          "default": "#f6edff"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_tall_glowing_eyes",
       "title": "Tall glowing eyes",
-      "summary": "An original Spectra tall glowing eyes design with shaded textures and editable colors.",
+      "summary": "Two narrow vertical eye lights, with a bright core and independently colored emissive glow.",
       "category": "face",
       "websiteSlot": "face",
       "attachment": "head",
-      "cubes": 4,
-      "bones": 7,
-      "animationLength": 5,
+      "cubes": 2,
+      "bones": 4,
+      "animationLength": 4,
       "variants": [],
       "channels": [
         {
-          "label": "Main color",
-          "default": "#c3a06b"
+          "label": "Glow",
+          "default": "#6bd3df"
         },
         {
-          "label": "Accents",
-          "default": "#a6dbe0"
+          "label": "Core",
+          "default": "#ecfbff"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_nerdy_glasses",

@@ -1,10 +1,10 @@
 [
   {
-    "label": "Main color",
-    "default": "#c3a06b"
+    "label": "Glow",
+    "default": "#a278e3"
   },
   {
-    "label": "Accents",
-    "default": "#d8808a"
+    "label": "Core",
+    "default": "#f6edff"
   }
 ]

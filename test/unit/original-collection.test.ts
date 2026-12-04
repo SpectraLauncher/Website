@@ -10,7 +10,7 @@ import { decorationHiddenParts } from '../../shared/utils/decoration-visibility'
 import { holdPlayerVisibility } from '../../app/lib/decorations/playerVisibility'
 import { validateDecorationBundle } from '../../server/utils/decoration-bundle'
 import { parseAnimation, parseGeometry, poseBone } from '../../app/lib/decorations/bedrock'
-import { catalogPose, decorationRenderFaces } from '../../app/lib/decorations/catalogRender'
+import { catalogPose, decorationRenderFaces, renderCatalogDecoration } from '../../app/lib/decorations/catalogRender'
 
 const root = 'creator-examples/blockbench'
 const manifest = JSON.parse(readFileSync(root + '/manifest.json', 'utf8'))
@@ -24,7 +24,7 @@ describe('original Spectra collection', () => {
     const original = manifest.models.filter((item: any) => item.original)
     expect(original).toHaveLength(97)
     expect(new Set(original.map((item: any) => item.id)).size).toBe(97)
-    const rebuilt=[...collection.wings,...collection.head_pet,...collection.ears,'Wheat in mouth','Summer shades','Nerdy glasses']
+    const rebuilt=[...collection.wings,...collection.head_pet,...collection.ears,'Wheat in mouth','Summer shades','Nerdy glasses','Gas mask','Wide glowing eyes','Tall glowing eyes']
     for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !rebuilt.includes(title) })
     const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, existsSync(`${root}/${id}/export/channels.json`) ? json(id, 'export/channels.json') : []])).digest('hex') })
     expect(new Set(hashes).size).toBe(97)
@@ -416,6 +416,61 @@ describe('original Spectra collection', () => {
         const[x,y]=face.uv,[w,h]=face.uv_size
         for(let v=Math.min(y,y+h);v<Math.max(y,y+h);v++)for(let u=Math.min(x,x+w);u<Math.max(x,x+w);u++)if(pixels[(v*128+u)*4+3])expect([128,168,208,248],title).toContain(pixels[(v*128+u)*4])
       }
+    }
+  })
+  it('keeps the gas mask to four connected solids and leaves both eye openings clear', async () => {
+    const id=originalId('Gas mask'),file=geometry('Gas mask'),bones=file['minecraft:geometry'][0].bones,cubes=bones.flatMap((bone:any)=>bone.cubes),straps=cubes.find((cube:any)=>cube.name==='mask_straps')
+    expect(cubes).toHaveLength(4)
+    expect(cubes.every((cube:any)=>cube.size.every((n:number)=>n>0))).toBe(true)
+    expect(cubes.filter((cube:any)=>/^filter_(left|right)$/.test(cube.name))).toHaveLength(2)
+    expect(straps.origin[0]).toBeLessThan(-4.5);expect(straps.origin[2]).toBeLessThan(-4.5)
+    const pixels=await sharp(`${root}/${id}/export/texture.png`).ensureAlpha().raw().toBuffer(),emissive=await sharp(`${root}/${id}/export/emissive.png`).ensureAlpha().raw().toBuffer()
+    for(const x of[1,2,5,6])expect(pixels[(36*128+x)*4+3]).toBe(0)
+    for(const cube of cubes)for(const face of Object.values(cube.uv) as any[]){
+      const[x,y]=face.uv,[width,height]=face.uv_size
+      for(let v=Math.min(y,y+height);v<Math.max(y,y+height);v++)for(let u=Math.min(x,x+width);u<Math.max(x,x+width);u++){
+        const at=(v*128+u)*4
+        if(pixels[at+3])expect([128,168,208,248]).toContain(pixels[at])
+        expect(emissive[at+3]).toBe(0)
+      }
+    }
+    for(const side of['left','right']){
+      const filter=bones.find((bone:any)=>bone.name==='filter_'+side),cube=cubes.find((cube:any)=>cube.name==='filter_'+side)
+      expect(filter.parent).toBe('gas_mask')
+      expect(cube.origin[2]+cube.size[2]).toBeCloseTo(-4.4,6)
+      expect(cube.origin[2]+cube.size[2]).toBeGreaterThan(straps.origin[2])
+    }
+  })
+  it('uses four emissive texels for the wide and tall eyes without adding a solid rim', async () => {
+    for(const[title,expectedWidth,expectedHeight]of[['Wide glowing eyes',2,1],['Tall glowing eyes',1,2]] as const){
+      const id=originalId(title),file=geometry(title),cubes=file['minecraft:geometry'][0].bones.flatMap((bone:any)=>bone.cubes)
+      expect(cubes).toHaveLength(2)
+      for(const cube of cubes){expect(cube.size).toEqual([8,8,0]);expect(Object.keys(cube.uv)).toEqual(['north']);expect(cube.origin[2]).toBeLessThan(-4);expect(cube.origin[2]).toBeGreaterThan(-4.1)}
+      const pixels=await sharp(`${root}/${id}/export/texture.png`).ensureAlpha().raw().toBuffer(),emissive=await sharp(`${root}/${id}/export/emissive.png`).ensureAlpha().raw().toBuffer(),left:number[][]=[]
+      let glowing=0
+      for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+        let visible=false
+        for(const channel of[0,1]){
+          const at=((32+y)*128+channel*24+x)*4
+          expect(emissive.slice(at,at+4)).toEqual(pixels.slice(at,at+4))
+          if(pixels[at+3]){glowing++;expect(visible).toBe(false);visible=true}
+        }
+        if(visible&&x<4)left.push([x,y])
+      }
+      expect(glowing).toBe(4)
+      expect(Math.max(...left.map(p=>p[0]!))-Math.min(...left.map(p=>p[0]!))+1).toBe(expectedWidth)
+      expect(Math.max(...left.map(p=>p[1]!))-Math.min(...left.map(p=>p[1]!))+1).toBe(expectedHeight)
+      expect(manifest.models.find((item:any)=>item.id===id)).toMatchObject({draft:false,allowOutline:false})
+    }
+  })
+  it('actually brightens the eye renders when their emissive texture is present', async () => {
+    const texture=async(path:string)=>{const{data,info}=await sharp(path).ensureAlpha().raw().toBuffer({resolveWithObject:true});return{width:info.width,height:info.height,data:new Uint8ClampedArray(data)}}
+    const skin=await texture('public/skins/makotopd-c99628852983.png')
+    for(const title of['Wide glowing eyes','Tall glowing eyes']){
+      const id=originalId(title),files={'geometry.json':geometry(title),'channels.json':json(id,'export/channels.json')},textures={'texture.png':await texture(`${root}/${id}/export/texture.png`)},source={slot:'face',files,textures,model:'slim' as const}
+      const ordinary=renderCatalogDecoration(skin,source,256),glowing=renderCatalogDecoration(skin,{...source,textures:{...textures,'emissive.png':await texture(`${root}/${id}/export/emissive.png`)}},256)
+      const light=(data:Uint8ClampedArray)=>data.reduce((sum,value,i)=>sum+(i%4===3?0:value),0)
+      expect(light(glowing.data),title).toBeGreaterThan(light(ordinary.data))
     }
   })
   it('binds head pets to the head, and limb effects to both appropriate limbs', () => {

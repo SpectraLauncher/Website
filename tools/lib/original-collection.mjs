@@ -8,6 +8,7 @@ import { referenceBasedEars } from './original-ears.mjs'
 import { referenceBasedBack } from './original-back.mjs'
 import { faceFlames } from './original-face-flames.mjs'
 import { faceAccessory } from './face-accessories.mjs'
+import { maskAndGlowingEyes } from './mask-and-glowing-eyes.mjs'
 import { particlePixel, beeAura } from './original-particle-art.mjs'
 
 export const collection = {
@@ -74,6 +75,7 @@ function ear(api,title,index){return referenceBasedEars(kit(api,title,'ears','he
 function face(api,title,index){
   const k=kit(api,title,'face','head',[index===0?'#b68746':index===1?'#434d54':index===7?'#34323a':'#c3a06b',index===0?'#e4c274':index===2?'#ff8b45':index===3?'#dca4e5':index===5?'#d8808a':'#a6dbe0']),{root,group,box,cycle}=k
   if([0,4,7].includes(index))return faceAccessory(k,index)
+  if([1,5,6].includes(index))return maskAndGlowingEyes(k,index)
   if(index===2)return faceFlames(k)
   if(index===0){const sprig=group('harvest_sprig',root,[1.1,25.9,-4.8],[0,0,132]);box(sprig,'stalk',[1.04,25.9,-4.86],[.12,3.5,.12],'main');for(let i=0;i<5;i++)for(const sign of[-1,1]){box(sprig,'seed_'+sign+'_'+i,[1+sign*.24,27.2+i*.4,-4.93],[.27,.55,.16],'accent',{rotation:[0,0,-sign*32]});box(sprig,'awn_'+sign+'_'+i,[1.1+sign*.46,27.45+i*.4,-4.92],[.06,.7,.08],'main',{rotation:[0,0,-sign*23]})}cycle(sprig,'rotation',t=>[0,0,.8*Math.sin(t*Math.PI*2)])}
   else if(index===1){k.m.channels[0].default='#646d4f';k.m.channels[1].default='#a9aa7a';box(root,'mask_body',[-2.4,24.5,-5.2],[4.8,2.7,1.2],'main');for(const sign of[-1,1]){box(root,'filter_'+sign,[sign*2.5-.7,24.8,-6],[1.4,2,1.4],'metal');for(let i=0;i<3;i++)box(root,'filter_vent_'+sign+'_'+i,[sign*2.5-.45,25+i*.45,-6.12],[.9,.16,.2],'dark');box(root,'strap_'+sign,[sign*4.05-.2,26,-3],[.4,1.2,6],'accent');box(root,'goggle_'+sign,[sign*2-.95,27.7,-4.85],[1.9,1.8,.5],'main');box(root,'lens_'+sign,[sign*2-.65,28,-5.38],[1.3,1.15,.12],'dark');box(root,'lens_glint_'+sign,[sign*2-.45,28.75,-5.52],[.6,.15,.08],'soft')}box(root,'central_valve',[-.7,25.1,-5.5],[1.4,1.4,.5],'accent')}
