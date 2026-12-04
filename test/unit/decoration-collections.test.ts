@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decorationCollections } from '../../app/utils/decoration-collections'
+import { decorationCollections, relatedDecorations } from '../../app/utils/decoration-collections'
 import { BUILTIN_DECORATIONS, filterDecorations, type CatalogBundle } from '../../shared/utils/decorations'
 
 const items = BUILTIN_DECORATIONS.map(item => ({ ...item, projectId: `project-${item.id}` }))
@@ -49,5 +49,28 @@ describe('decoration collections', () => {
     const [collection] = decorationCollections(items, [bundle('constructor', ['wisp'])])
     expect(collection?.bundle.slug).toBe('constructor')
     expect(typeof collection?.tone).toBe('string')
+  })
+})
+
+describe('related decorations', () => {
+  const tagged = items.map(item => item.id === 'stardust_trail' ? { ...item, tags: ['new' as const] } : item.id === 'moth_wings' ? { ...item, tags: ['new' as const] } : item)
+  const aura = { ...tagged.find(item => item.id === 'stardust_aura')!, tags: ['new' as const] }
+
+  it('fills the same-slot rail without the decoration itself', () => {
+    const { sameSlot } = relatedDecorations(aura, tagged)
+    expect(sameSlot.map(item => item.id)).toContain('stardust_trail')
+    expect(sameSlot.every(item => item.slot === aura.slot && item.id !== aura.id)).toBe(true)
+  })
+
+  it('suggests other slots, decorations sharing a tag first', () => {
+    const { more } = relatedDecorations(aura, tagged)
+    expect(more.every(item => item.slot !== aura.slot)).toBe(true)
+    expect(more[0]?.id).toBe('moth_wings')
+  })
+
+  it('caps both rails', () => {
+    const { sameSlot, more } = relatedDecorations(aura, tagged, 1)
+    expect(sameSlot).toHaveLength(1)
+    expect(more).toHaveLength(1)
   })
 })

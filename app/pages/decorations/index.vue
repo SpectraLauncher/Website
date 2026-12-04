@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { decorationPrice, DECORATION_CATEGORIES, DECORATION_TAGS, filterDecorations, type Decoration } from '~~/shared/utils/decorations'
-import { decorationCollections, type CollectionTone } from '../../utils/decoration-collections'
+import { COLLECTION_TINT, DECORATION_TAG_TONE, decorationCollections } from '../../utils/decoration-collections'
 
 definePageMeta({ middleware: 'decorations' })
 useSeoMeta({ title: 'Decorations · Spectra', description: 'Explore animated decorations, discover sets and try them on in 3D.' })
@@ -44,12 +44,10 @@ const activeFilter = computed({
 const shelves = computed(() => DECORATION_TAGS
   .map(entry => ({ key: entry.id, title: entry.shelf, items: filterDecorations(items.value, { tag: entry.id }), to: { path: localePath('/decorations'), query: { tag: entry.id } } }))
   .filter(shelf => shelf.items.length))
-const TONE_TINT: Record<CollectionTone, string> = { green: '#9fdcb8', violet: '#9b84ff', cyan: '#4dd2ff', amber: '#f0c674', rose: '#f3a1ad' }
 const slotLabel = (item: Decoration) => DECORATION_CATEGORIES.find(entry => entry.id === item.slot)?.label ?? ''
 const subtitle = (item: Decoration) => `${slotLabel(item)} · ${decorationPrice(item)}`
 const itemPath = (item: Decoration) => localePath(`/decorations/${item.slug}`)
 const setPath = (slug: string) => ({ path: localePath('/decorations'), query: { bundle: slug } })
-const TAG_TONE = { new: 'accent', popular: 'warm', seasonal: 'free', limited: 'rose' } as const
 const itemTags = (item: Decoration) => DECORATION_TAGS.filter(entry => item.tags?.includes(entry.id))
 let searchTimer: ReturnType<typeof setTimeout> | undefined
 watch(search, value => {
@@ -91,7 +89,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
       <template v-else-if="isGallery && items.length">
         <AeroRail v-if="collections.length" title="Sets" lede="Decorations made to be worn together." :columns="3">
           <template #more><AeroButton variant="ghost" size="sm" :to="{ path: localePath('/decorations'), query: { category: 'sets' } }">All sets</AeroButton></template>
-          <AeroSetCard v-for="entry in collections" :key="entry.bundle.id" :to="setPath(entry.bundle.slug)" :title="entry.bundle.title" :items="entry.items.map(item => item.title)" :tint="TONE_TINT[entry.tone]" badge="Set">
+          <AeroSetCard v-for="entry in collections" :key="entry.bundle.id" :to="setPath(entry.bundle.slug)" :title="entry.bundle.title" :items="entry.items.map(item => item.title)" :tint="COLLECTION_TINT[entry.tone]" badge="Set">
             <template #image><DecorationsRender v-if="entry.artwork[0]" :item="entry.artwork[0]" :size="512" decorative /></template>
           </AeroSetCard>
         </AeroRail>
@@ -99,7 +97,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
           <template #more><AeroButton variant="ghost" size="sm" :to="shelf.to">See all</AeroButton></template>
           <AeroDecoCard v-for="item in shelf.items" :key="item.id" :to="itemPath(item)" :title="item.title" :subtitle="subtitle(item)" :tint="item.channels?.[0]?.default">
             <template #image><DecorationsRender :item="item" :size="512" /></template>
-            <template v-if="itemTags(item).length" #badge><AeroChip v-for="entry in itemTags(item)" :key="entry.id" :tone="TAG_TONE[entry.id]" size="sm">{{ entry.label }}</AeroChip></template>
+            <template v-if="itemTags(item).length" #badge><AeroChip v-for="entry in itemTags(item)" :key="entry.id" :tone="DECORATION_TAG_TONE[entry.id]" size="sm">{{ entry.label }}</AeroChip></template>
           </AeroDecoCard>
         </AeroRail>
         <section class="shelf">
@@ -107,7 +105,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
           <ul class="grid">
             <AeroDecoCard v-for="item in items" :key="item.id" :to="itemPath(item)" :title="item.title" :subtitle="subtitle(item)" :tint="item.channels?.[0]?.default">
               <template #image><DecorationsRender :item="item" :size="512" /></template>
-              <template v-if="itemTags(item).length" #badge><AeroChip v-for="entry in itemTags(item)" :key="entry.id" :tone="TAG_TONE[entry.id]" size="sm">{{ entry.label }}</AeroChip></template>
+              <template v-if="itemTags(item).length" #badge><AeroChip v-for="entry in itemTags(item)" :key="entry.id" :tone="DECORATION_TAG_TONE[entry.id]" size="sm">{{ entry.label }}</AeroChip></template>
             </AeroDecoCard>
           </ul>
         </section>
@@ -116,7 +114,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
       <section v-else-if="isSets">
         <AeroSectionHead size="title">Sets<template #lede>Decorations made to be worn together.</template></AeroSectionHead>
         <ul v-if="shownSets.length" class="grid sets">
-          <AeroSetCard v-for="entry in shownSets" :key="entry.bundle.id" :to="setPath(entry.bundle.slug)" :title="entry.bundle.title" :items="entry.items.map(item => item.title)" :tint="TONE_TINT[entry.tone]" badge="Set">
+          <AeroSetCard v-for="entry in shownSets" :key="entry.bundle.id" :to="setPath(entry.bundle.slug)" :title="entry.bundle.title" :items="entry.items.map(item => item.title)" :tint="COLLECTION_TINT[entry.tone]" badge="Set">
             <template #image><DecorationsRender v-if="entry.artwork[0]" :item="entry.artwork[0]" :size="512" decorative /></template>
           </AeroSetCard>
         </ul>
@@ -144,7 +142,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
         <ul v-else-if="filtered.length" class="grid">
           <AeroDecoCard v-for="item in filtered" :key="item.id" :to="itemPath(item)" :title="item.title" :subtitle="subtitle(item)" :tint="item.channels?.[0]?.default">
             <template #image><DecorationsRender :item="item" :size="512" /></template>
-            <template v-if="itemTags(item).length" #badge><AeroChip v-for="entry in itemTags(item)" :key="entry.id" :tone="TAG_TONE[entry.id]" size="sm">{{ entry.label }}</AeroChip></template>
+            <template v-if="itemTags(item).length" #badge><AeroChip v-for="entry in itemTags(item)" :key="entry.id" :tone="DECORATION_TAG_TONE[entry.id]" size="sm">{{ entry.label }}</AeroChip></template>
           </AeroDecoCard>
         </ul>
         <AeroEmptyState v-else title="No decorations found" text="Try a different name or category.">
