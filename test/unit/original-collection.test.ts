@@ -1,0 +1,100 @@
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { describe, expect, it } from 'vitest'
+import { Group, Mesh } from 'three'
+import { collection, originalId } from '../../tools/lib/original-collection.mjs'
+import { DECORATION_SLOTS, wearableIds } from '../../shared/utils/decorations'
+import { decorationHiddenParts } from '../../shared/utils/decoration-visibility'
+import { holdPlayerVisibility } from '../../app/lib/decorations/playerVisibility'
+import { validateDecorationBundle } from '../../server/utils/decoration-bundle'
+import { parseGeometry } from '../../app/lib/decorations/bedrock'
+import { catalogPose, decorationRenderFaces } from '../../app/lib/decorations/catalogRender'
+
+const root = 'creator-examples/blockbench'
+const manifest = JSON.parse(readFileSync(root + '/manifest.json', 'utf8'))
+const json = (id: string, file: string) => JSON.parse(readFileSync(`${root}/${id}/${file}`, 'utf8'))
+const geometry = (title: string) => json(originalId(title), 'export/geometry.json')
+
+describe('original Spectra collection', () => {
+  it('covers all 97 requested motifs with distinct identities and model data', () => {
+    const titles = Object.values(collection).flat() as string[]
+    expect(titles).toHaveLength(97)
+    const original = manifest.models.filter((item: any) => item.original)
+    expect(original).toHaveLength(97)
+    expect(new Set(original.map((item: any) => item.id)).size).toBe(97)
+    for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: true })
+    const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, json(id, 'export/channels.json')])).digest('hex') })
+    expect(new Set(hashes).size).toBe(97)
+  })
+  it('has independent slots for accessories that can be worn together', () => {
+    for (const slot of ['hat', 'face', 'ears', 'headpet', 'shoes']) expect(DECORATION_SLOTS).toContain(slot)
+    const ids = ['Crown', 'Gas mask', 'Fox ears', 'Baby chicken', 'Fire feet'].map(originalId)
+    const items = ids.map(id => { const m = manifest.models.find((m: any) => m.id === id); return { id, slot: m.websiteSlot, priceMinor: 0 } })
+    expect(wearableIds(ids, items as any, [])).toHaveLength(5)
+  })
+  it('uses original meshes rather than copying the downloaded Essential wheat', () => {
+    const wheat = geometry('Wheat in mouth')['minecraft:geometry'][0]
+    expect(wheat.description.identifier).toBe('geometry.spectra.original_wheat_in_mouth')
+    expect(wheat.bones.flatMap((bone: any) => bone.cubes ?? []).length).toBeGreaterThan(5)
+  })
+  it('binds head pets to the head, and limb effects to both appropriate limbs', () => {
+    for (const title of collection.head_pet) expect(geometry(title)['minecraft:geometry'][0].bones[0].name).toBe('head')
+    for (const [titles, parts] of [[collection.arms, ['rightArm', 'leftArm']], [collection.shoes, ['rightLeg', 'leftLeg']]] as const) {
+      for (const title of titles) for (const part of parts) expect(geometry(title)['minecraft:geometry'][0].bones.some((bone: any) => bone.name === part)).toBe(true)
+    }
+  })
+  it('connects rotated antler beams and tentacle segments at their actual model-space endpoints', () => {
+    for (const [title, name, endpoints] of [
+      ['Deer antlers', 'antler_beam_1_0', [[3, 31.6, 1], [4.8, 33, 1]]],
+      ['Ender tentacles', 'arm_1_0_0', [[2.5, 20, 4.2], [6, 22, 4.2]]],
+    ] as const) {
+      const source = geometry(title), model = source['minecraft:geometry'][0]
+      const cube = model.bones.flatMap((bone: any) => bone.cubes).find((cube: any) => cube.name === name)
+      const parsed = parseGeometry({ ...source, 'minecraft:geometry': [{ ...model, bones: [{ name: 'root', cubes: [cube] }] }] })[0]!
+      const centers = []
+      for (let face = 0; face < parsed.positions.length; face += 12) centers.push([0, 1, 2].map(axis => [0, 1, 2, 3].reduce((sum, vertex) => sum + parsed.positions[face + vertex * 3 + axis]!, 0) / 4))
+      for (const [x, y, z] of endpoints) expect(Math.min(...centers.map(point => Math.hypot(point[0]! - x, point[1]! - (24 - y), point[2]! - z)))).toBeLessThan(.08)
+    }
+  })
+  it('keeps the painted fox tail behind the torso instead of rotating it through the skin', () => {
+    const id = originalId('Fox tail')
+    const faces = decorationRenderFaces({ slot: 'tail', files: { 'geometry.json': geometry('Fox tail'), 'animations.json': json(id, 'export/animations.json') }, textures: { 'texture.png': { width: 128, height: 128, data: new Uint8ClampedArray(128 * 128 * 4) } } }, catalogPose('tail'))
+    expect(faces.length).toBeGreaterThan(0)
+    expect(Math.max(...faces.flatMap(face => face.corners.map(point => point[2])))).toBeLessThan(-2.5)
+  })
+  it('declares actual head hiding, and rejects unsupported visibility instructions', async () => {
+    for (const title of ['Headless', 'Enderman takeover']) expect(decorationHiddenParts(geometry(title))).toEqual(['head'])
+    const bundle = json(originalId('Headless'), originalId('Headless') + '.spectra-cosmetic')
+    bundle.files['geometry.json']['minecraft:geometry'][0].description.spectra_hidden_parts = ['cape']
+    await expect(validateDecorationBundle(bundle)).rejects.toThrow('Invalid hidden player parts')
+  })
+  it('hides both skin layers while keeping attached cosmetics and other players visible', () => {
+    const part = new Group() as Group & { innerLayer: Mesh, outerLayer: Mesh }
+    part.innerLayer = new Mesh(); part.outerLayer = new Mesh(); part.outerLayer.visible = false
+    const hat = new Group(); part.add(part.innerLayer, part.outerLayer, hat)
+    const first = holdPlayerVisibility({ head: part }, geometry('Headless'))
+    const second = holdPlayerVisibility({ head: part }, geometry('Enderman takeover'))
+    expect(part.innerLayer.visible).toBe(false); expect(hat.visible).toBe(true); expect(part.visible).toBe(true)
+    first.remove(); expect(part.innerLayer.visible).toBe(false)
+    second.remove(); expect(part.innerLayer.visible).toBe(true); expect(part.outerLayer.visible).toBe(false)
+    second.remove(); expect(part.innerLayer.visible).toBe(true)
+    expect(new Mesh().visible).toBe(true)
+  })
+  it('makes footsteps remain in world space while companion-like particles follow the player', () => {
+    const particles = (title: string) => json(originalId(title), 'particle/particle.json').particle_effect.components
+    expect(particles('Fire footsteps')['minecraft:emitter_local_space'].position).toBe(false)
+    const bees = geometry('Bee friends')['minecraft:geometry'][0].bones
+    expect(bees.some((bone: any) => bone.name === 'bee_orbit' && bone.parent === 'root')).toBe(true)
+    expect(bees.filter((bone: any) => /^bee_\d$/.test(bone.name))).toHaveLength(4)
+    expect(particles('Snow particles')['minecraft:particle_motion_dynamic'].linear_acceleration[1]).toBeLessThan(0)
+    expect(particles('Rising souls')['minecraft:particle_motion_dynamic'].linear_acceleration[1]).toBeGreaterThan(0)
+  })
+  it('renders actual native particle motion at different preview times', () => {
+    const id = originalId('Rising souls'), definition = json(id, 'particle/particle.json')
+    const source = { slot: 'particles', files: { 'particle.json': definition }, textures: { 'particle.png': { width: 32, height: 32, data: new Uint8ClampedArray(32 * 32 * 4) } } }
+    const first = decorationRenderFaces({ ...source, time: 1.6 }, catalogPose('particles'))
+    const later = decorationRenderFaces({ ...source, time: 2.1 }, catalogPose('particles'))
+    expect(first.length).toBeGreaterThan(0)
+    expect(first.map(face => face.corners)).not.toEqual(later.map(face => face.corners))
+  })
+})

@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Fabric",
+    "default": "#e3be77"
+  },
+  {
+    "label": "Trim",
+    "default": "#c94c4d"
+  }
+]

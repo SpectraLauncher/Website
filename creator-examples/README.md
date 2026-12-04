@@ -24,3 +24,37 @@ resource-pack adaptation, cape binding, stepped flame frames and world-space fol
 [Breeze aura](blockbench/breeze_aura/README.md) adds two counter-rotating wind
 layers, independent color channels and an editable ten-cube authoring project.
 Its 15-frame flipbook fits the existing cosmetic format without engine changes.
+
+## Original accessory collection
+
+The additional 97 projects in `blockbench/original_*/` are original Spectra
+interpretations of the requested motifs. Their silhouettes, attachments and
+effect behavior were reviewed against the locally downloaded Essential catalog;
+Essential geometry, texture and animation files are not included in the exports.
+
+`original-previews/` contains ten contact sheets. Each project contains an editable
+`.bbmodel`, a ready-to-validate `.spectra-cosmetic`, Bedrock exports, neutral shaded
+textures, an emissive mask, named tint channels and a preview on MakotoPD.
+Arm projects also include a Classic-width version. `Jasper hat` was matched to
+Essential's **Jester Hat**; its stable project ID remains `original_jasper_hat`.
+
+The 16 native particle projects have their actual upload files in `particle/`.
+Their Blockbench geometry is an authoring illustration; particle behavior is
+defined by `particle.json`. Their preview PNGs and GIFs render the native emitter.
+Bee Friends is a model aura with four orbiting bees and independently moving
+wings. Flame fists, feet and eyes use stepped texture frames on limb-bound planes.
+
+New slots allow hats, ears, face accessories, head pets and shoes to be equipped
+independently. Headless and Enderman Takeover hide both vanilla head skin layers
+while keeping attached accessories. They require Spectra Cosmetics **0.7.1**.
+Sprite wings, tails and flame effects disable the inverted-hull outline.
+
+These originals remain `draft: true` in the manifest and are deliberately skipped
+by the local catalog importer. They are reviewable assets, not published products.
+The collection has passed bundle/UV/animation checks and CPU render review; it has
+not been play-tested as a complete 97-item outfit catalog in Minecraft.
+
+Regenerate only this collection with `node tools/generate-original-collection.mjs`.
+Render the source previews with `SPECTRA_EXAMPLE_PREVIEWS=1 pnpm exec vitest run
+test/unit/creator-examples.test.ts -t original_`, then run
+`node tools/original-collection-overviews.mjs` to refresh the contact sheets.

@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Main color",
+    "default": "#cde87c"
+  },
+  {
+    "label": "Accents",
+    "default": "#f1e7d4"
+  }
+]

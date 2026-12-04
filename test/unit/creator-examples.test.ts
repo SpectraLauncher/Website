@@ -3,7 +3,7 @@ import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 import { validateDecorationBundle } from '../../server/utils/decoration-bundle'
 import { parseAnimation, parseGeometry, poseBone, channelMap, bakeTints } from '../../app/lib/decorations/bedrock'
-import { catalogPose, decorationRenderFaces, renderCatalogDecoration, trimCatalogRender } from '../../app/lib/decorations/catalogRender'
+import { catalogPose, decorationRenderFaces, renderCatalogDecoration, trimCatalogRender, type CatalogRenderSource } from '../../app/lib/decorations/catalogRender'
 import type { Texture } from '../../app/utils/mc/skinRender'
 import { filterDecorations, type Decoration } from '../../shared/utils/decorations'
 
@@ -185,8 +185,8 @@ describe('editable creator examples', () => {
     expect(arm.reduce((n: number, bone: any) => n + (bone.cubes?.length || 0), 0)).toBe(12)
   })
   it('includes at least two distinct examples for every attachment category and a companion', () => {
-    expect(manifest.models).toHaveLength(37)
-    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(37)
+    expect(manifest.models).toHaveLength(134)
+    expect(new Set(manifest.models.map((model: any) => model.id)).size).toBe(134)
     for (const category of ['head', 'back', 'arms', 'particles']) expect(manifest.models.filter((model: any) => model.category === category).length).toBeGreaterThanOrEqual(2)
     expect(manifest.models.filter((model: any) => model.category === 'companion').length).toBeGreaterThanOrEqual(6)
   })
@@ -261,6 +261,7 @@ describe('editable creator examples', () => {
     const geometryRender = trimCatalogRender(renderCatalogDecoration(skin, { ...source, slot: item.category === 'particles' ? 'effect-model' : item.category }, 512))
     if (process.env.SPECTRA_EXAMPLE_PREVIEWS) writeFileSync(directory + '/blockbench-preview.png', await png(geometryRender))
     let preview = geometryRender
+    let animatedSource: CatalogRenderSource = source
     if (item.category === 'particles') {
       const particle = json(directory + '/particle/particle.json'), image = readFileSync(directory + '/particle/particle.png')
       await expect(validateDecorationBundle({ format: 1, slot: 'particles', files: { 'particle.json': particle, 'particle.png': image.toString('base64') } })).resolves.toHaveProperty('sha512')
@@ -269,6 +270,7 @@ describe('editable creator examples', () => {
       expect(faces.length).toBeGreaterThan(10)
       expect(faces.flatMap(face => face.corners.flat()).every(Number.isFinite)).toBe(true)
       preview = trimCatalogRender(renderCatalogDecoration(skin, emitter, 512))
+      animatedSource = emitter
     }
     if (process.env.SPECTRA_EXAMPLE_PREVIEWS) {
       writeFileSync(directory + '/preview.png', await png(preview))
@@ -282,7 +284,7 @@ describe('editable creator examples', () => {
             return [name, { position: value.position, rotation: value.rotation.map(r => r * 180 / Math.PI), scale: value.scale }]
           }))
           const still = { ...source, slot: item.category === 'particles' ? 'effect-model' : item.category, files: { ...files, 'animations.json': { animations: { idle: { loop: true, animation_length: 1, bones: snapshot } } } } }
-          const result = renderCatalogDecoration(skin, still, 320)
+          const result = renderCatalogDecoration(skin, item.category === 'particles' ? { ...animatedSource, time: 1.6 + time } : still, 320)
           frames.push(Buffer.from(result.data))
         }
         writeFileSync(directory + '/animation.gif', await sharp(Buffer.concat(frames), { raw: { width: 320, height: 320 * 24, channels: 4, pageHeight: 320 } }).gif({ loop: 0, delay: Math.round(shown.length / 24 * 1000) }).toBuffer())

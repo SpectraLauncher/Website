@@ -1,0 +1,1017 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.spectra.original_enderman_takeover",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ],
+        "spectra_hidden_parts": [
+          "head"
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "eye_glint_-1",
+              "origin": [
+                -2.25,
+                28.1,
+                -4.42
+              ],
+              "size": [
+                0.5,
+                0.4,
+                0.1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    8
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    8
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    8
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    8
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    8
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    12
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "eye_glint_1",
+              "origin": [
+                1.75,
+                28.1,
+                -4.42
+              ],
+              "size": [
+                0.5,
+                0.4,
+                0.1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    8
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    8
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    8
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    8
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    8
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    12
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_0_head",
+          "parent": "head",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "shadow_shell",
+              "origin": [
+                -4.15,
+                23.9,
+                -4.15
+              ],
+              "size": [
+                8.3,
+                8.3,
+                8.3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "color_1_head",
+          "parent": "head",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "ender_eye_-1",
+              "origin": [
+                -2.95,
+                28,
+                -4.34
+              ],
+              "size": [
+                1.9,
+                0.65,
+                0.22
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    48,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ender_eye_1",
+              "origin": [
+                1.05,
+                28,
+                -4.34
+              ],
+              "size": [
+                1.9,
+                0.65,
+                0.22
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    48,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ender_mote_-1_0",
+          "parent": "body",
+          "pivot": [
+            -2,
+            24,
+            1
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_ender_mote_-1_0",
+          "parent": "ender_mote_-1_0",
+          "pivot": [
+            -2,
+            24,
+            1
+          ],
+          "cubes": [
+            {
+              "name": "mote_-1_0",
+              "origin": [
+                -2.12,
+                24,
+                0.9
+              ],
+              "size": [
+                0.24,
+                0.24,
+                0.24
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    48,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ender_mote_-1_1",
+          "parent": "body",
+          "pivot": [
+            -3,
+            24.8,
+            1
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_ender_mote_-1_1",
+          "parent": "ender_mote_-1_1",
+          "pivot": [
+            -3,
+            24.8,
+            1
+          ],
+          "cubes": [
+            {
+              "name": "mote_-1_1",
+              "origin": [
+                -3.12,
+                24.8,
+                0.9
+              ],
+              "size": [
+                0.24,
+                0.24,
+                0.24
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    48,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ender_mote_-1_2",
+          "parent": "body",
+          "pivot": [
+            -4,
+            25.6,
+            1
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_ender_mote_-1_2",
+          "parent": "ender_mote_-1_2",
+          "pivot": [
+            -4,
+            25.6,
+            1
+          ],
+          "cubes": [
+            {
+              "name": "mote_-1_2",
+              "origin": [
+                -4.12,
+                25.6,
+                0.9
+              ],
+              "size": [
+                0.24,
+                0.24,
+                0.24
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    48,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ender_mote_1_0",
+          "parent": "body",
+          "pivot": [
+            2,
+            24,
+            1
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_ender_mote_1_0",
+          "parent": "ender_mote_1_0",
+          "pivot": [
+            2,
+            24,
+            1
+          ],
+          "cubes": [
+            {
+              "name": "mote_1_0",
+              "origin": [
+                1.88,
+                24,
+                0.9
+              ],
+              "size": [
+                0.24,
+                0.24,
+                0.24
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    48,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ender_mote_1_1",
+          "parent": "body",
+          "pivot": [
+            3,
+            24.8,
+            1
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_ender_mote_1_1",
+          "parent": "ender_mote_1_1",
+          "pivot": [
+            3,
+            24.8,
+            1
+          ],
+          "cubes": [
+            {
+              "name": "mote_1_1",
+              "origin": [
+                2.88,
+                24.8,
+                0.9
+              ],
+              "size": [
+                0.24,
+                0.24,
+                0.24
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    48,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ender_mote_1_2",
+          "parent": "body",
+          "pivot": [
+            4,
+            25.6,
+            1
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_ender_mote_1_2",
+          "parent": "ender_mote_1_2",
+          "pivot": [
+            4,
+            25.6,
+            1
+          ],
+          "cubes": [
+            {
+              "name": "mote_1_2",
+              "origin": [
+                3.88,
+                25.6,
+                0.9
+              ],
+              "size": [
+                0.24,
+                0.24,
+                0.24
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    48,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

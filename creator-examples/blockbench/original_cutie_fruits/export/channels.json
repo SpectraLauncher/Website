@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Fruit",
+    "default": "#c4566b"
+  },
+  {
+    "label": "Leaves",
+    "default": "#7c9a63"
+  }
+]

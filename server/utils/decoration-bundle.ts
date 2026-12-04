@@ -5,6 +5,7 @@ import { isDecorationPlayerName, type DecorationPlayer } from '../../shared/util
 import { parseDecorationChannels, parseDecorationVariants } from '../../shared/utils/decoration-options'
 import { channelMap, parseGeometry } from '../../app/lib/decorations/bedrock'
 import { validateCapeFiles } from './decoration-capes'
+import { decorationHiddenParts } from '../../shared/utils/decoration-visibility'
 
 export const DECORATION_FILES = ['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'channels.json', 'variants.json', 'particle.json', 'particle.png', 'cape.json'] as const
 export const TEXTURE_SIZE = 512
@@ -91,6 +92,7 @@ export async function validateDecorationBundle(input: unknown) {
   if (particle && files['channels.json'] !== undefined) invalid('Particle effects have no color channels')
   if (particle && files['variants.json'] !== undefined) invalid('Particle effects have no model styles')
   if (dimensions) {
+    try { decorationHiddenParts(files['geometry.json']) } catch { invalid('Invalid hidden player parts') }
     let channels = 0
     if (files['channels.json'] !== undefined) {
       try { channels = parseDecorationChannels(files['channels.json']).length }

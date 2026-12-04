@@ -1,0 +1,1313 @@
+{
+  "format": 1,
+  "slot": "ears",
+  "allowOutline": true,
+  "files": {
+    "geometry.json": {
+      "format_version": "1.12.0",
+      "minecraft:geometry": [
+        {
+          "description": {
+            "identifier": "geometry.spectra.original_deer_antlers",
+            "texture_width": 128,
+            "texture_height": 128,
+            "visible_bounds_width": 6,
+            "visible_bounds_height": 5,
+            "visible_bounds_offset": [
+              0,
+              1,
+              0
+            ]
+          },
+          "bones": [
+            {
+              "name": "head",
+              "pivot": [
+                0,
+                24,
+                0
+              ],
+              "cubes": []
+            },
+            {
+              "name": "ear_-1",
+              "parent": "head",
+              "pivot": [
+                -3.1,
+                31.7,
+                0
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_0_ear_-1",
+              "parent": "ear_-1",
+              "pivot": [
+                -3.1,
+                31.7,
+                0
+              ],
+              "cubes": [
+                {
+                  "name": "antler_beam_-1_0",
+                  "origin": [
+                    -4.425,
+                    31.09982457490086,
+                    0.65
+                  ],
+                  "size": [
+                    1.05,
+                    2.400350850198275,
+                    0.7
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        0,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    -3.9,
+                    32.3,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    -52.12501634890182
+                  ]
+                },
+                {
+                  "name": "antler_beam_-1_1",
+                  "origin": [
+                    -5.94,
+                    32.73615951895947,
+                    0.65
+                  ],
+                  "size": [
+                    0.88,
+                    2.727680962081062,
+                    0.7
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        0,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    -5.5,
+                    34.1,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    -32.471192290848464
+                  ]
+                },
+                {
+                  "name": "tine_-1_0",
+                  "origin": [
+                    -4.625,
+                    32.85886116991581,
+                    0.725
+                  ],
+                  "size": [
+                    0.65,
+                    3.2822776601683796,
+                    0.55
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        0,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    -4.3,
+                    34.5,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    18.43494882292201
+                  ]
+                },
+                {
+                  "name": "tine_-1_1",
+                  "origin": [
+                    -7.364999999999999,
+                    34.21873295964481,
+                    0.725
+                  ],
+                  "size": [
+                    0.53,
+                    2.9625340807103813,
+                    0.55
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        0,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    -7.1,
+                    35.7,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    -50.710593137499565
+                  ]
+                },
+                {
+                  "name": "tine_-1_2",
+                  "origin": [
+                    -7.805,
+                    36.64,
+                    0.725
+                  ],
+                  "size": [
+                    0.41000000000000003,
+                    3.1199999999999988,
+                    0.55
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        0,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    -7.6,
+                    38.2,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    -36.869897645844034
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "color_1_ear_-1",
+              "parent": "ear_-1",
+              "pivot": [
+                -3.1,
+                31.7,
+                0
+              ],
+              "cubes": [
+                {
+                  "name": "antler_beam_-1_2",
+                  "origin": [
+                    -6.855,
+                    35.10151356759953,
+                    0.65
+                  ],
+                  "size": [
+                    0.71,
+                    2.4969728648009397,
+                    0.7
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        32,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    -6.5,
+                    36.35,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    -14.620873988631667
+                  ]
+                },
+                {
+                  "name": "antler_beam_-1_3",
+                  "origin": [
+                    -6.969999999999999,
+                    37.433362702478924,
+                    0.65
+                  ],
+                  "size": [
+                    0.54,
+                    1.6332745950421557,
+                    0.7
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        32,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    -6.699999999999999,
+                    38.25,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    7.594643368591451
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ear_1",
+              "parent": "head",
+              "pivot": [
+                3.1,
+                31.7,
+                0
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_0_ear_1",
+              "parent": "ear_1",
+              "pivot": [
+                3.1,
+                31.7,
+                0
+              ],
+              "cubes": [
+                {
+                  "name": "antler_beam_1_0",
+                  "origin": [
+                    3.375,
+                    31.09982457490086,
+                    0.65
+                  ],
+                  "size": [
+                    1.05,
+                    2.400350850198275,
+                    0.7
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        0,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    3.9,
+                    32.3,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    52.12501634890182
+                  ]
+                },
+                {
+                  "name": "antler_beam_1_1",
+                  "origin": [
+                    5.06,
+                    32.73615951895947,
+                    0.65
+                  ],
+                  "size": [
+                    0.88,
+                    2.727680962081062,
+                    0.7
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        0,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    5.5,
+                    34.1,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    32.471192290848464
+                  ]
+                },
+                {
+                  "name": "tine_1_0",
+                  "origin": [
+                    3.9749999999999996,
+                    32.85886116991581,
+                    0.725
+                  ],
+                  "size": [
+                    0.65,
+                    3.2822776601683796,
+                    0.55
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        0,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    4.3,
+                    34.5,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    -18.43494882292201
+                  ]
+                },
+                {
+                  "name": "tine_1_1",
+                  "origin": [
+                    6.835,
+                    34.21873295964481,
+                    0.725
+                  ],
+                  "size": [
+                    0.53,
+                    2.9625340807103813,
+                    0.55
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        0,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    7.1,
+                    35.7,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    50.710593137499565
+                  ]
+                },
+                {
+                  "name": "tine_1_2",
+                  "origin": [
+                    7.395,
+                    36.64,
+                    0.725
+                  ],
+                  "size": [
+                    0.41000000000000003,
+                    3.1199999999999988,
+                    0.55
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        0,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        0,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    7.6,
+                    38.2,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    36.869897645844034
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "color_1_ear_1",
+              "parent": "ear_1",
+              "pivot": [
+                3.1,
+                31.7,
+                0
+              ],
+              "cubes": [
+                {
+                  "name": "antler_beam_1_2",
+                  "origin": [
+                    6.145,
+                    35.10151356759953,
+                    0.65
+                  ],
+                  "size": [
+                    0.71,
+                    2.4969728648009397,
+                    0.7
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        32,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    6.5,
+                    36.35,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    14.620873988631667
+                  ]
+                },
+                {
+                  "name": "antler_beam_1_3",
+                  "origin": [
+                    6.43,
+                    37.433362702478924,
+                    0.65
+                  ],
+                  "size": [
+                    0.54,
+                    1.6332745950421557,
+                    0.7
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        32,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  },
+                  "pivot": [
+                    6.699999999999999,
+                    38.25,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    -7.594643368591451
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "animations.json": {
+      "format_version": "1.8.0",
+      "animations": {
+        "animation.spectra.original_deer_antlers.idle": {
+          "loop": true,
+          "animation_length": 5,
+          "bones": {}
+        }
+      }
+    },
+    "channels.json": [
+      {
+        "label": "Horn",
+        "default": "#956d46"
+      },
+      {
+        "label": "Tips",
+        "default": "#c69b6b"
+      }
+    ],
+    "texture.png": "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",
+    "emissive.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAhElEQVR4nO3QwQnAMADEsOy/dDtCoJ/6QJrA+JyL5+L8rN43rz643jevPrjeN68+uN43rz643jevPrjeN68+uN43rz643gcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJzPXhqc/hDCyRcxAAAAAElFTkSuQmCC"
+  }
+}

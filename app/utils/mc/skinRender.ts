@@ -23,6 +23,7 @@ export interface RenderFace {
 }
 
 export interface RenderOptions {
+  hiddenParts?: string[]
   skin: Texture
   pose: Pose
   crop: RenderCrop
@@ -176,6 +177,7 @@ export function renderSkin(opts: RenderOptions): SkinRenderResult {
 
   const parts = posedParts(opts.pose, opts.model, spec.overlay)
     .filter(p => !spec.parts || spec.parts.includes(p.part.id))
+    .filter(p => !opts.hiddenParts?.includes(p.part.id))
 
   const quads: Array<{ corners: PoseVec[], solid: PoseVec[], uv: UvRect, shade: Rgb, gloss: number, vShift: number[], tex: number, uvs?: Array<[number, number]>, castsShadow?: boolean, emissive?: Texture | null }> = []
   const textures = [opts.skin, opts.cape ?? opts.skin]

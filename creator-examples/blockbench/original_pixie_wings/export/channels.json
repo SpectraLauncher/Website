@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Upper wings",
+    "default": "#f5dfb3"
+  },
+  {
+    "label": "Wing tips",
+    "default": "#e6ad82"
+  }
+]

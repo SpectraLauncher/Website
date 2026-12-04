@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Gold",
+    "default": "#e3b955"
+  },
+  {
+    "label": "Jewels",
+    "default": "#bd4e59"
+  }
+]

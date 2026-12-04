@@ -1,0 +1,1097 @@
+{
+  "format": 1,
+  "slot": "headpet",
+  "allowOutline": true,
+  "files": {
+    "geometry.json": {
+      "format_version": "1.12.0",
+      "minecraft:geometry": [
+        {
+          "description": {
+            "identifier": "geometry.spectra.original_baby_sulfur_cube",
+            "texture_width": 128,
+            "texture_height": 128,
+            "visible_bounds_width": 6,
+            "visible_bounds_height": 5,
+            "visible_bounds_offset": [
+              0,
+              1,
+              0
+            ]
+          },
+          "bones": [
+            {
+              "name": "head",
+              "pivot": [
+                0,
+                24,
+                0
+              ],
+              "cubes": []
+            },
+            {
+              "name": "animal",
+              "parent": "head",
+              "pivot": [
+                0,
+                32.2,
+                0
+              ],
+              "cubes": [
+                {
+                  "name": "eye_-1.3",
+                  "origin": [
+                    -1.625,
+                    34.3,
+                    -2.7
+                  ],
+                  "size": [
+                    0.65,
+                    0.8,
+                    0.16
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        8,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        8,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        8,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        8,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        8,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        8,
+                        12
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "eye_glint_-1.3",
+                  "origin": [
+                    -1.4625000000000001,
+                    34.796,
+                    -2.77
+                  ],
+                  "size": [
+                    0.195,
+                    0.20800000000000002,
+                    0.08
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        0,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        0,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        0,
+                        12
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "eye_1.3",
+                  "origin": [
+                    0.9750000000000001,
+                    34.3,
+                    -2.7
+                  ],
+                  "size": [
+                    0.65,
+                    0.8,
+                    0.16
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        8,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        8,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        8,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        8,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        8,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        8,
+                        12
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "eye_glint_1.3",
+                  "origin": [
+                    1.1375,
+                    34.796,
+                    -2.77
+                  ],
+                  "size": [
+                    0.195,
+                    0.20800000000000002,
+                    0.08
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        0,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        0,
+                        8
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        0,
+                        12
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "animal_head",
+              "parent": "animal",
+              "pivot": [
+                0,
+                35.6,
+                -1.6
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_0_animal",
+              "parent": "animal",
+              "pivot": [
+                0,
+                32.2,
+                0
+              ],
+              "cubes": [
+                {
+                  "name": "sulfur_body_center",
+                  "origin": [
+                    -2.15,
+                    32.4,
+                    -2.6
+                  ],
+                  "size": [
+                    4.3,
+                    4.5,
+                    5.2
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        64
+                      ],
+                      "uv_size": [
+                        16,
+                        16
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        16,
+                        64
+                      ],
+                      "uv_size": [
+                        16,
+                        16
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        32,
+                        64
+                      ],
+                      "uv_size": [
+                        16,
+                        16
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        80
+                      ],
+                      "uv_size": [
+                        16,
+                        16
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        16,
+                        80
+                      ],
+                      "uv_size": [
+                        16,
+                        16
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        32,
+                        80
+                      ],
+                      "uv_size": [
+                        16,
+                        16
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "sulfur_body_edge",
+                  "origin": [
+                    -2.6,
+                    32.85,
+                    -2.15
+                  ],
+                  "size": [
+                    5.2,
+                    3.6,
+                    4.3
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        64
+                      ],
+                      "uv_size": [
+                        16,
+                        16
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        16,
+                        64
+                      ],
+                      "uv_size": [
+                        16,
+                        16
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        32,
+                        64
+                      ],
+                      "uv_size": [
+                        16,
+                        16
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        0,
+                        80
+                      ],
+                      "uv_size": [
+                        16,
+                        16
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        16,
+                        80
+                      ],
+                      "uv_size": [
+                        16,
+                        16
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        32,
+                        80
+                      ],
+                      "uv_size": [
+                        16,
+                        16
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "color_1_animal",
+              "parent": "animal",
+              "pivot": [
+                0,
+                32.2,
+                0
+              ],
+              "cubes": [
+                {
+                  "name": "mineral_-2.7",
+                  "origin": [
+                    -2.7,
+                    33,
+                    -1.4
+                  ],
+                  "size": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        40,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "mineral_1.7",
+                  "origin": [
+                    1.7,
+                    34,
+                    1.2
+                  ],
+                  "size": [
+                    1.2,
+                    1.2,
+                    1.2
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        40,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "mineral_-1.6",
+                  "origin": [
+                    -1.6,
+                    36.5,
+                    0.8
+                  ],
+                  "size": [
+                    1.3,
+                    1.3,
+                    1.3
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        40,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "mineral_0.8",
+                  "origin": [
+                    0.8,
+                    32.2,
+                    -1.9
+                  ],
+                  "size": [
+                    1.1,
+                    1.1,
+                    1.1
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        40,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        40,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "small_mouth",
+                  "origin": [
+                    -0.35,
+                    33.2,
+                    -2.75
+                  ],
+                  "size": [
+                    0.7,
+                    0.4,
+                    0.15
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "east": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "west": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        8
+                      ]
+                    },
+                    "up": {
+                      "uv": [
+                        32,
+                        0
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    },
+                    "down": {
+                      "uv": [
+                        32,
+                        4
+                      ],
+                      "uv_size": [
+                        8,
+                        4
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "animations.json": {
+      "format_version": "1.8.0",
+      "animations": {
+        "animation.spectra.original_baby_sulfur_cube.idle": {
+          "loop": true,
+          "animation_length": 5,
+          "bones": {
+            "animal": {
+              "scale": {
+                "0": [
+                  1,
+                  1,
+                  1
+                ],
+                "5": [
+                  1,
+                  1,
+                  1
+                ],
+                "0.1563": [
+                  1.0039,
+                  0.9951,
+                  1.0039
+                ],
+                "0.3125": [
+                  1.0077,
+                  0.9904,
+                  1.0077
+                ],
+                "0.4688": [
+                  1.0111,
+                  0.9861,
+                  1.0111
+                ],
+                "0.625": [
+                  1.0141,
+                  0.9823,
+                  1.0141
+                ],
+                "0.7813": [
+                  1.0166,
+                  0.9792,
+                  1.0166
+                ],
+                "0.9375": [
+                  1.0185,
+                  0.9769,
+                  1.0185
+                ],
+                "1.0938": [
+                  1.0196,
+                  0.9755,
+                  1.0196
+                ],
+                "1.25": [
+                  1.02,
+                  0.975,
+                  1.02
+                ],
+                "1.4063": [
+                  1.0196,
+                  0.9755,
+                  1.0196
+                ],
+                "1.5625": [
+                  1.0185,
+                  0.9769,
+                  1.0185
+                ],
+                "1.7188": [
+                  1.0166,
+                  0.9792,
+                  1.0166
+                ],
+                "1.875": [
+                  1.0141,
+                  0.9823,
+                  1.0141
+                ],
+                "2.0313": [
+                  1.0111,
+                  0.9861,
+                  1.0111
+                ],
+                "2.1875": [
+                  1.0077,
+                  0.9904,
+                  1.0077
+                ],
+                "2.3438": [
+                  1.0039,
+                  0.9951,
+                  1.0039
+                ],
+                "2.5": [
+                  1,
+                  1,
+                  1
+                ],
+                "2.6563": [
+                  0.9961,
+                  1.0049,
+                  0.9961
+                ],
+                "2.8125": [
+                  0.9923,
+                  1.0096,
+                  0.9923
+                ],
+                "2.9688": [
+                  0.9889,
+                  1.0139,
+                  0.9889
+                ],
+                "3.125": [
+                  0.9859,
+                  1.0177,
+                  0.9859
+                ],
+                "3.2813": [
+                  0.9834,
+                  1.0208,
+                  0.9834
+                ],
+                "3.4375": [
+                  0.9815,
+                  1.0231,
+                  0.9815
+                ],
+                "3.5938": [
+                  0.9804,
+                  1.0245,
+                  0.9804
+                ],
+                "3.75": [
+                  0.98,
+                  1.025,
+                  0.98
+                ],
+                "3.9063": [
+                  0.9804,
+                  1.0245,
+                  0.9804
+                ],
+                "4.0625": [
+                  0.9815,
+                  1.0231,
+                  0.9815
+                ],
+                "4.2188": [
+                  0.9834,
+                  1.0208,
+                  0.9834
+                ],
+                "4.375": [
+                  0.9859,
+                  1.0177,
+                  0.9859
+                ],
+                "4.5313": [
+                  0.9889,
+                  1.0139,
+                  0.9889
+                ],
+                "4.6875": [
+                  0.9923,
+                  1.0096,
+                  0.9923
+                ],
+                "4.8438": [
+                  0.9961,
+                  1.0049,
+                  0.9961
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "channels.json": [
+      {
+        "label": "Coat",
+        "default": "#dbd596"
+      },
+      {
+        "label": "Markings",
+        "default": "#f2e7af"
+      }
+    ],
+    "texture.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAL20lEQVR4nO2da2wU1xXHpx8ti9BA7DgUSkoSqbSCfFi2SG2TrBIntElDAjQEViENinmkpalC2kCUpuERBbcqpSQfKISYiAIhuIB52QYDtgGDAfMyNm+b96M8LPGQFVClW52bPaO745kzs57dvTve85d+mvs6s9Y9Z+6duXd2bQifamhocKxra2tLub2b+vR5TDz66EBb+vX7sTBcVNb8P0GRk5NjkpubK1HLjBRJCOEZUu3t7YLCTVVVVaKlpSXOWZCGMnCu2/n92rupV69+om/fH0pnq46Hsj59HvMcAOfaRBx2AWCHkekBcOPGDUHhphUrVkjAWeA0dBw4Fsrdzu/X3k0FBX0l4GxwOjoeAqOgoK+nALA6Xw2CwAfAhQsXBIWb5s+fLx0FDgPHofOgHHA7v197N+Xn95aOBoeD49H5UJ6f39vVQU7OR6xDvnVKMFKopATAyZMnBYWXAFCdiFculrud36+9lwBQgwCv/GQHwFvRX8eRqQHwyTsTxMKPp0ogbTQ2NgoKNxUXF0vQieg8LHc7v197N/Xs+ZAEgwCdj+WGhwBwugGEOnD0ttIvbYG6Dh2uWb964idi2DM/l0Da2L17t6Bw05QpUyR4xaLzsNzt/H7t3XT//XkSvOLR+Vhu+BwByj+f7RgAUNe8d6eYWDxFAmkj01RbWyso3DR+/HgJOAuvWkhjudv5/dq76b77ekjA2XjVQxrLjSQEQO2KEjIApi78qyQjA6DtSqugKCj4AUnprOfEka9ftaW+ZJiY99pEsWzcZFH+9oeibuosCaShDOpOj6D577+GkVxpmkgyqXoWSZllSE8GbmsHKpPWtgKmP6z5RNSpc106c0RQPPjgwyRf/DkiNn76gnS26ngog+BQnd80/VOJGgRHXy4iOfvZUJIz+4pIJlbOICmLOX5O9e24IID0YOPfEtO5K2q+JZbHeqsdnEsNBCpQhi5rigsCaz4R54Pt0GVNtnlHtRzbLyjy8/uSzHnnpxJwNjgdHQ+BAeXgaGsAYBkEwIEXx5Icn/0CybG6sSRFa/9CMifmeHScmkacHKi2oc7htJAEdeAg1enWfKLOB6x5Us0HdwmKvLzvk0wbN0g6GhwOjkfnQzlgHf6tU0D982NIDhX/guTg1jEkY0vfJ5m0tjXOkSoxJ8Q5VXWuWu9m77febpRJxvmNffXVgiIvrzcJOhqDAK98LFfvATAQ1ACoGTKapH7mczTlo0nGLPkjSW5urujevbs8duvWzUzjEVAf5dRHuu/0eMTE6NX/23ROd4lqT53f4bqU5ao9nBPK5PmVzzXP0at/524wd1RXCIoHHvgeyeToQAkGATofy4tHvN7hRhDSUA5UFo4kqfnwGZLq1SNJRpf8gSQnJ0c6Bh0EnY938FAHzsZHufUL/iHBRzqoAyfgo2DMcdJZ6gqhen41ANyWivE80LZDHQRdrI3hR5srVguKnj17kRS91F+CVzw6H8vff36EGQTq3A9lUFf29HCSyqkRkoqvhpO8Mu93JDmxFTs8gpNKvljQIQDgMQ4f7/CRTg0AsMGr3xoA1vOrZXY+gXMl6sfO2EitX71cUPTo8RDJyMJHJOBsvOohjeW/jfzSDAJwvOp8qFv+1EskZe8+QbL6y5dIhv9zPEmOw3YuOBWhnvMR1fmA095AuraLPWvCwhZBUfpRPYnRxRQKhUQ0GpVA+vr16yaw+ZSofaJ5t/Orbe3spk2bJvAYiUTc/fPmvGZBsfSDWhKjiykajYqZM2dKIJ1oAFjtE827nR+cjW0h3Xa4Ls4OnQ5HDAZSb8zdLygWvbeJxOhiigY8APDK9zwCvPb3nYJi/uR1JEYXUyg2tIYHDRYDBjze6Sngm2/uSucAkE7XFKA639MIMPqTrYLis9//h8QIuEIODsEAsOJ1Tr93754ZAJDu7D2BXbkXW88d8Mr0ckEx+62lJEbAFR40WKhEIoVm2i4A1CEb2jgN6eB0Fach/+XfvC1Gz/hajJtRYuYhDWWQtrPzMp147oBhH6wWFLOKSkiMgCusOH/UqNcl8IjnFACAauM3AIYUTRPf/eia6XAMCCiDupQHwND3vhIU09+YR2IEXOHYVQ+Oh4UdfMaHMi8BQE0BKk7D9o+GvCmM6UI6HNIApKEM0imfArJdYWXoVwMA0skIgL893F/Mz3vc0WkDn3xRPDVxjrzaIQ1AGsogzQGgYQpY+PFUefQ7BfxsQqF4d8CTMgichm14rQ3mfACnAMxDXcqngGxX2OYmEJzvdQqgAuDZV591vQcA4O1mcDa+6YxpbMsBkMYACCtPAum4B8C8NQDS9hiY7QrbBAD1GJiqANC2DpDtCvsMAL+PgW55ngJSrEikUDjhFBhqGycHWq9ODoAMVcTi9KcjhXFr/3ZgPbT3spSMIwVPAQFQyLIhk+hmECvgilpuoDgAskxRDoDsVig2h2OeR4AurpDDTZxX29T/hSztmsnr7dmhUbHNoHR/rtz+9VDGSqMikUJHB8BzfVI/LPY+AGbxfYCkfgYreQonOwBY2T0FsDJMo1yCAPcE0vG38GZQihW22exJxCbVfx9LUwCECeemMwCS/T6AEOJPqf6bA69wBl3dPAVk+PsABqFkvJ3DAZDh7wMYrK6rUCgkLl68KG7dumXixUadl/3a8zt+GhWNRhN2oPUVsc7ao/Phy6W86aRJUQ6A7FW0k0O49R1AngICqijxrK22c3ptvLMvgbo972OZvp7pYop24vt06hzv9r0BO7x+L4AqS22vsDyrMwGgfvGEAyDgK4UDfAYATwEZqLDLMrDXAKBWEzkAMlhh5fcC7Fb7vAYA2vMUkIUjQCRSKH9phAqCZNwD8D2EZg1wCAD8sSn8uRmeArqQwi4jgPqDU5BO5T0A30SmSBHlp2KodtQUkI57AJ4CfCrsst/v930BN3sOAM264LLfb0ci7wu42Wsfwu/cuSNU7t69G5en6i5duiR02yetI7JVN2/eFCrt7e1xeWvd+fPnzbya1mWvu/8Cr7a2NoGcOXNG3L5928xbga1NaANge932uvsv8Lp27ZoAWlpaJOfOnZN5K1iH7RDd9rr7L/C6cuWKOHHihMnp06flEcqtYB3Wq0dd9rr7L/A6evSoUDl16pSZhiFX5erVq3HlVlsd9rr7L/CCYbWpqcnk+PHj8gjlVi5fvhyXx3Y67XX3X+AFwypw6NAhyZEjR2TeDnhuVfPQXre97v4LvGDIRfbv3y/Onj1r5q1Y66C9bnvd/Rd4wZCr0traGpffu3evpzpd9rr7L/CCIVcFfq4c0/X19SbWOqzXba+7/wKvw4cPC5Vjx47JY11dXQewTq3Xba+7/wKvgwcPCpXm5maxbds2W3bt2iXbYH79+vVCt73u/gu89u3bJ1QaGxvlsbq6ugNYp9brttfdf4HXnj17hMqBAwfM9ObNm02sdViv2153/wVeGzduFCpbt26Ny5eWljrW2ZFue939F3jp3s9X9wHUvQA7rHUNDQ0cAH6lez+f2guwq4P/qIV5SPvugGyX7v18dR9g586d5l6AHbDwA20AbK+7/wIv3fv5uAewfft2CSzuYJkK1mE7RHf/BV669/NhPb+mpsYEFnfgCOVWsA7r4ai7/wIv3fv5W7ZsiQMWeDANQ74KLAKp5ZDW3X+Bl+79fBjWN23aZAKLO3BU9wEQWABS89BOd/8FXrr383FNv6KiQgKLO3b7AAAs/qh5aK+7/wIv3fv56lo/rO3Dej+1F2Btr7v/Ai/d+/nW9f4dO3bE5desWUPW6e6/wEv3fr663g/U1taa6VWrVplY67Bed/8FXrr38532AmAPwIq6F4Bluvsv8NK9n19eXh5HVVWVWL58uS0rV66UbTC/YMECDgC/0r2fv27dujgqKyvlcenSpR3AOrXedwdku3Tv55eVlcWxYcMGM7148WITax3W6+6/wEv3fv6iRYviWLJkSVx+7ty5jnWA7v5jsVgsFovFYrFYLBaLxWKxWCwWi8VisVgsFovFYrFYLBaLxWKxWCwWi8VisVgsFovFYrFYLBaLxTJSrP8DJsXrjMZPpFAAAAAASUVORK5CYII=",
+    "emissive.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAhElEQVR4nO3QwQnAMADEsOy/dDtCoJ/6QJrA+JyL5+L8rN43rz643jevPrjeN68+uN43rz643jevPrjeN68+uN43rz643gcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJzPXhqc/hDCyRcxAAAAAElFTkSuQmCC"
+  }
+}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DECORATION_SLOTS, type Decoration } from '~~/shared/utils/decorations'
+import { DECORATION_SLOTS, DECORATION_CATEGORIES, type Decoration } from '~~/shared/utils/decorations'
 import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
 const localePath = useLocalePath()
 const { data, refresh } = await useFetch('/api/catalog/decorations/creator')
@@ -62,7 +62,7 @@ async function changeStatus(id: string, publish: boolean) {
       <UFormField label="Name" required><UInput v-model="form.title" class="w-full" maxlength="80" :disabled="!!result" @input="followTitle" /></UFormField>
       <UFormField label="URL slug" required hint="Lowercase letters, numbers and hyphens"><UInput v-model="form.slug" class="w-full" maxlength="64" :disabled="!!result" /></UFormField>
       <UFormField label="Summary" required><UTextarea v-model="form.summary" class="w-full" maxlength="400" :disabled="!!result" /></UFormField>
-      <UFormField label="Category"><USelect v-model="form.slot" :items="DECORATION_SLOTS.map(value => ({ value, label: value.charAt(0).toUpperCase() + value.slice(1) }))" class="w-full" :disabled="!!result" /></UFormField>
+      <UFormField label="Category"><USelect v-model="form.slot" :items="DECORATION_SLOTS.map(value => ({ value, label: DECORATION_CATEGORIES.find(category => category.id === value)?.label ?? value }))" class="w-full" :disabled="!!result" /></UFormField>
       <USwitch v-if="!['particles', 'cloak'].includes(form.slot)" v-model="form.allowOutline" label="Allow outline" :description="flatModel ? 'Flat models cannot use outlines.' : 'Let players add an outline to this decoration.'" :disabled="busy || !!result || flatModel" />
       <DecorationsPlayerPicker v-model="previewPlayer" v-model:pending="playerPending" :disabled="busy || !!result" label="Catalog player" description="This player's skin will appear in the default catalog renders. A copy is saved with the decoration." />
       <UFormField label="Exported files" required><label class="publisher-files"><input type="file" multiple accept=".json,.png" :disabled="!!result" class="sr-only" aria-label="Choose exported decoration files" @change="selectFiles" /><span>Choose files</span><span>{{ files.length ? `${files.length} files selected` : 'No files selected' }}</span></label><p class="file-hint">Models: geometry.json, texture.png, optional animations.json, emissive.png, channels.json for colors and variants.json for styles. Particles: particle.json and particle.png.</p><ul v-if="files.length" class="file-list"><li v-for="file in files" :key="file.name">{{ file.name }} <span>{{ Math.ceil(file.size / 1024) }} KB</span></li></ul></UFormField>

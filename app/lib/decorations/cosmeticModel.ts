@@ -3,9 +3,10 @@ import type { DecorationSlot } from '../../../shared/utils/decorations'
 import { colorShift, resolveDecorationSettings, type DecorationSettings } from '../../../shared/utils/decoration-options'
 import { loadParticlePreview, wearParticlePreview } from './particlePreview'
 import { createPetFollower } from './follower'
+import { holdPlayerVisibility } from './playerVisibility'
 import { bakeTints, channelMap, mirrorGeometry, parseGeometry, parseAnimation, poseBone, PART_PIVOT, type BedrockBone, type BedrockAnimation } from './bedrock'
 
-export const COSMETICS_VERSION = '0.5.2'
+export const COSMETICS_VERSION = '0.7.1'
 
 export const COSMETICS = [
   { id: 'crystal_crown', slot: 'head' },
@@ -19,7 +20,8 @@ export const COSMETICS = [
 export type CosmeticId = typeof COSMETICS[number]['id']
 export type CosmeticSelection = CosmeticId | { id: string, slot: string, builtinId?: string, assetUrl?: string, assetFiles?: string[], channels?: { label: string, default: string }[], allowOutline?: boolean, variants?: { id: string, label: string, hide?: string[] }[], side?: 'left' | 'right', cape?: import('../../../shared/utils/cape-design').CapeDesign, settings?: DecorationSettings }
 export type CosmeticSlot = DecorationSlot
-export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'back', 'arms', 'tail', 'companion', 'aura', 'cloak', 'cape', 'pet']
+export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'hat', 'ears', 'face', 'headpet', 'back', 'arms', 'shoes', 'tail', 'companion', 'aura', 'cloak', 'cape', 'pet']
+
 
 /** The skin of a skinview3d player: a part per limb, y up. */
 export type SkinParts = Object3D & Record<'head' | 'body' | 'cape' | 'rightArm' | 'leftArm' | 'rightLeg' | 'leftLeg', Object3D>
@@ -248,9 +250,10 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
   }
   update(0)
 
+  const visibility = holdPlayerVisibility(skin, loaded.geometry)
   return {
     objects: follower ? [follower.group] : [],
-    update,
+    update(seconds) { visibility.update(); update(seconds) },
     play(name, seconds) {
       const clip = clips.get(name)
       if (!clip) return false
@@ -258,6 +261,7 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
       return true
     },
     remove() {
+      visibility.remove()
       effect?.remove()
       follower?.remove()
       for (const root of roots) root.removeFromParent()

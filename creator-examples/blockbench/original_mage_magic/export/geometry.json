@@ -1,0 +1,490 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.spectra.original_mage_magic",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "mote_0",
+          "parent": "root",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_mote_0",
+          "parent": "mote_0",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "mote_plane_0",
+              "origin": [
+                8.4,
+                4,
+                0
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mote_1",
+          "parent": "root",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_mote_1",
+          "parent": "mote_1",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "mote_plane_1",
+              "origin": [
+                6.681152949374527,
+                6.1,
+                5.2900672706322585
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    24,
+                    64
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mote_2",
+          "parent": "root",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_mote_2",
+          "parent": "mote_2",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "mote_plane_2",
+              "origin": [
+                2.181152949374527,
+                8.2,
+                8.559508646656381
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mote_3",
+          "parent": "root",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_mote_3",
+          "parent": "mote_3",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "mote_plane_3",
+              "origin": [
+                -3.3811529493745263,
+                10.3,
+                8.559508646656383
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    24,
+                    64
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mote_4",
+          "parent": "root",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_mote_4",
+          "parent": "mote_4",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "mote_plane_4",
+              "origin": [
+                -7.881152949374526,
+                12.4,
+                5.290067270632259
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mote_5",
+          "parent": "root",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_mote_5",
+          "parent": "mote_5",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "mote_plane_5",
+              "origin": [
+                -9.6,
+                14.5,
+                1.102182119232618e-15
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    24,
+                    64
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mote_6",
+          "parent": "root",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_mote_6",
+          "parent": "mote_6",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "mote_plane_6",
+              "origin": [
+                -7.881152949374527,
+                16.6,
+                -5.290067270632258
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mote_7",
+          "parent": "root",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_mote_7",
+          "parent": "mote_7",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "mote_plane_7",
+              "origin": [
+                -3.381152949374528,
+                18.700000000000003,
+                -8.559508646656381
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    24,
+                    64
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mote_8",
+          "parent": "root",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_mote_8",
+          "parent": "mote_8",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "mote_plane_8",
+              "origin": [
+                2.181152949374525,
+                20.8,
+                -8.559508646656383
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mote_9",
+          "parent": "root",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_1_mote_9",
+          "parent": "mote_9",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "mote_plane_9",
+              "origin": [
+                6.6811529493745265,
+                22.900000000000002,
+                -5.29006727063226
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0
+              ],
+              "uv": {
+                "south": {
+                  "uv": [
+                    24,
+                    64
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

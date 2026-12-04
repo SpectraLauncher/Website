@@ -1,7 +1,7 @@
 import type { DecorationPlayer } from './decoration-player'
 import type { CapeDesign } from './cape-design'
 
-export const DECORATION_SLOTS = ['head', 'back', 'arms', 'tail', 'companion', 'particles', 'aura', 'cloak', 'cape', 'pet'] as const
+export const DECORATION_SLOTS = ['head', 'hat', 'ears', 'face', 'headpet', 'back', 'arms', 'shoes', 'tail', 'companion', 'particles', 'aura', 'cloak', 'cape', 'pet'] as const
 export type DecorationSlot = typeof DECORATION_SLOTS[number]
 
 export interface Decoration {
@@ -32,8 +32,13 @@ export interface Decoration {
 export const DECORATION_CATEGORIES = [
   { id: 'all', label: 'All decorations', icon: 'i-pixelarticons-layout' },
   { id: 'head', label: 'Headwear', icon: 'i-pixelarticons-crown' },
+  { id: 'hat', label: 'Hats', icon: 'i-pixelarticons-crown' },
+  { id: 'ears', label: 'Ears & horns', icon: 'i-pixelarticons-heart' },
+  { id: 'face', label: 'Face', icon: 'i-pixelarticons-user' },
+  { id: 'headpet', label: 'Head pets', icon: 'i-pixelarticons-heart' },
   { id: 'back', label: 'Wings & back', icon: 'i-pixelarticons-cloud' },
   { id: 'arms', label: 'Arms', icon: 'i-pixelarticons-zap' },
+  { id: 'shoes', label: 'Footwear', icon: 'i-pixelarticons-zap' },
   { id: 'tail', label: 'Tails', icon: 'i-pixelarticons-zap' },
   { id: 'companion', label: 'Companions', icon: 'i-pixelarticons-heart' },
   { id: 'particles', label: 'Particles', icon: 'i-pixelarticons-sparkles' },

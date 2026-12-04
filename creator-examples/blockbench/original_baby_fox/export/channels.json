@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Coat",
+    "default": "#e3e3db"
+  },
+  {
+    "label": "Markings",
+    "default": "#a9b5b9"
+  }
+]

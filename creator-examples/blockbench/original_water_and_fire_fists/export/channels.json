@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Water",
+    "default": "#7bcbdc"
+  },
+  {
+    "label": "Fire",
+    "default": "#e8a56b"
+  }
+]

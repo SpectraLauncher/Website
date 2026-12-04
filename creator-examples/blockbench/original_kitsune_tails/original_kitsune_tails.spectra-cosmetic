@@ -1,0 +1,1440 @@
+{
+  "format": 1,
+  "slot": "tail",
+  "allowOutline": false,
+  "files": {
+    "geometry.json": {
+      "format_version": "1.12.0",
+      "minecraft:geometry": [
+        {
+          "description": {
+            "identifier": "geometry.spectra.original_kitsune_tails",
+            "texture_width": 128,
+            "texture_height": 128,
+            "visible_bounds_width": 6,
+            "visible_bounds_height": 5,
+            "visible_bounds_offset": [
+              0,
+              1,
+              0
+            ]
+          },
+          "bones": [
+            {
+              "name": "body",
+              "pivot": [
+                0,
+                24,
+                0
+              ],
+              "cubes": []
+            },
+            {
+              "name": "tail_0",
+              "parent": "body",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "rotation": [
+                -24,
+                0,
+                -48
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_1_tail_0_0",
+              "parent": "tail_0",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "cubes": [
+                {
+                  "name": "fur_panel_0_0",
+                  "origin": [
+                    -3.5,
+                    22,
+                    4.2
+                  ],
+                  "size": [
+                    7,
+                    10,
+                    0.12
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        64
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        64
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "color_0_tail_0_1",
+              "parent": "tail_0",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "cubes": [
+                {
+                  "name": "fur_panel_0_1",
+                  "origin": [
+                    -3.5,
+                    12,
+                    4.2
+                  ],
+                  "size": [
+                    7,
+                    10,
+                    0.12
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        96
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        96
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tail_1",
+              "parent": "body",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "rotation": [
+                -24,
+                0,
+                -24
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_1_tail_1_0",
+              "parent": "tail_1",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "cubes": [
+                {
+                  "name": "fur_panel_1_0",
+                  "origin": [
+                    -3.5,
+                    22,
+                    4.2
+                  ],
+                  "size": [
+                    7,
+                    10,
+                    0.12
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        64
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        64
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "color_0_tail_1_1",
+              "parent": "tail_1",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "cubes": [
+                {
+                  "name": "fur_panel_1_1",
+                  "origin": [
+                    -3.5,
+                    12,
+                    4.2
+                  ],
+                  "size": [
+                    7,
+                    10,
+                    0.12
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        96
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        96
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tail_2",
+              "parent": "body",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "rotation": [
+                -24,
+                0,
+                0
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_1_tail_2_0",
+              "parent": "tail_2",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "cubes": [
+                {
+                  "name": "fur_panel_2_0",
+                  "origin": [
+                    -3.5,
+                    22,
+                    4.2
+                  ],
+                  "size": [
+                    7,
+                    10,
+                    0.12
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        64
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        64
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "color_0_tail_2_1",
+              "parent": "tail_2",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "cubes": [
+                {
+                  "name": "fur_panel_2_1",
+                  "origin": [
+                    -3.5,
+                    12,
+                    4.2
+                  ],
+                  "size": [
+                    7,
+                    10,
+                    0.12
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        96
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        96
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tail_3",
+              "parent": "body",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "rotation": [
+                -24,
+                0,
+                24
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_1_tail_3_0",
+              "parent": "tail_3",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "cubes": [
+                {
+                  "name": "fur_panel_3_0",
+                  "origin": [
+                    -3.5,
+                    22,
+                    4.2
+                  ],
+                  "size": [
+                    7,
+                    10,
+                    0.12
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        64
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        64
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "color_0_tail_3_1",
+              "parent": "tail_3",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "cubes": [
+                {
+                  "name": "fur_panel_3_1",
+                  "origin": [
+                    -3.5,
+                    12,
+                    4.2
+                  ],
+                  "size": [
+                    7,
+                    10,
+                    0.12
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        96
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        96
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tail_4",
+              "parent": "body",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "rotation": [
+                -24,
+                0,
+                48
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_1_tail_4_0",
+              "parent": "tail_4",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "cubes": [
+                {
+                  "name": "fur_panel_4_0",
+                  "origin": [
+                    -3.5,
+                    22,
+                    4.2
+                  ],
+                  "size": [
+                    7,
+                    10,
+                    0.12
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        64
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        64
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "color_0_tail_4_1",
+              "parent": "tail_4",
+              "pivot": [
+                0,
+                12,
+                4.2
+              ],
+              "cubes": [
+                {
+                  "name": "fur_panel_4_1",
+                  "origin": [
+                    -3.5,
+                    12,
+                    4.2
+                  ],
+                  "size": [
+                    7,
+                    10,
+                    0.12
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        96
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        96
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "animations.json": {
+      "format_version": "1.8.0",
+      "animations": {
+        "animation.spectra.original_kitsune_tails.idle": {
+          "loop": true,
+          "animation_length": 5,
+          "bones": {
+            "tail_0": {
+              "rotation": {
+                "0": [
+                  0,
+                  0,
+                  0
+                ],
+                "5": [
+                  0,
+                  0,
+                  0
+                ],
+                "0.1563": [
+                  0.2341,
+                  0.6828,
+                  0
+                ],
+                "0.3125": [
+                  0.4592,
+                  1.3394,
+                  0
+                ],
+                "0.4688": [
+                  0.6667,
+                  1.9445,
+                  0
+                ],
+                "0.625": [
+                  0.8485,
+                  2.4749,
+                  0
+                ],
+                "0.7813": [
+                  0.9978,
+                  2.9101,
+                  0
+                ],
+                "0.9375": [
+                  1.1087,
+                  3.2336,
+                  0
+                ],
+                "1.0938": [
+                  1.1769,
+                  3.4327,
+                  0
+                ],
+                "1.25": [
+                  1.2,
+                  3.5,
+                  0
+                ],
+                "1.4063": [
+                  1.1769,
+                  3.4327,
+                  0
+                ],
+                "1.5625": [
+                  1.1087,
+                  3.2336,
+                  0
+                ],
+                "1.7188": [
+                  0.9978,
+                  2.9101,
+                  0
+                ],
+                "1.875": [
+                  0.8485,
+                  2.4749,
+                  0
+                ],
+                "2.0313": [
+                  0.6667,
+                  1.9445,
+                  0
+                ],
+                "2.1875": [
+                  0.4592,
+                  1.3394,
+                  0
+                ],
+                "2.3438": [
+                  0.2341,
+                  0.6828,
+                  0
+                ],
+                "2.5": [
+                  0,
+                  0,
+                  0
+                ],
+                "2.6563": [
+                  -0.2341,
+                  -0.6828,
+                  0
+                ],
+                "2.8125": [
+                  -0.4592,
+                  -1.3394,
+                  0
+                ],
+                "2.9688": [
+                  -0.6667,
+                  -1.9445,
+                  0
+                ],
+                "3.125": [
+                  -0.8485,
+                  -2.4749,
+                  0
+                ],
+                "3.2813": [
+                  -0.9978,
+                  -2.9101,
+                  0
+                ],
+                "3.4375": [
+                  -1.1087,
+                  -3.2336,
+                  0
+                ],
+                "3.5938": [
+                  -1.1769,
+                  -3.4327,
+                  0
+                ],
+                "3.75": [
+                  -1.2,
+                  -3.5,
+                  0
+                ],
+                "3.9063": [
+                  -1.1769,
+                  -3.4327,
+                  0
+                ],
+                "4.0625": [
+                  -1.1087,
+                  -3.2336,
+                  0
+                ],
+                "4.2188": [
+                  -0.9978,
+                  -2.9101,
+                  0
+                ],
+                "4.375": [
+                  -0.8485,
+                  -2.4749,
+                  0
+                ],
+                "4.5313": [
+                  -0.6667,
+                  -1.9445,
+                  0
+                ],
+                "4.6875": [
+                  -0.4592,
+                  -1.3394,
+                  0
+                ],
+                "4.8438": [
+                  -0.2341,
+                  -0.6828,
+                  0
+                ]
+              }
+            },
+            "tail_1": {
+              "rotation": {
+                "0": [
+                  -0.7053,
+                  -2.0572,
+                  0
+                ],
+                "5": [
+                  -0.7053,
+                  -2.0572,
+                  0
+                ],
+                "0.1563": [
+                  -0.5024,
+                  -1.4653,
+                  0
+                ],
+                "0.3125": [
+                  -0.2801,
+                  -0.8171,
+                  0
+                ],
+                "0.4688": [
+                  -0.0471,
+                  -0.1374,
+                  0
+                ],
+                "0.625": [
+                  0.1877,
+                  0.5475,
+                  0
+                ],
+                "0.7813": [
+                  0.4153,
+                  1.2114,
+                  0
+                ],
+                "0.9375": [
+                  0.627,
+                  1.8287,
+                  0
+                ],
+                "1.0938": [
+                  0.8146,
+                  2.3758,
+                  0
+                ],
+                "1.25": [
+                  0.9708,
+                  2.8316,
+                  0
+                ],
+                "1.4063": [
+                  1.0898,
+                  3.1785,
+                  0
+                ],
+                "1.5625": [
+                  1.1668,
+                  3.4033,
+                  0
+                ],
+                "1.7188": [
+                  1.1991,
+                  3.4973,
+                  0
+                ],
+                "1.875": [
+                  1.1852,
+                  3.4569,
+                  0
+                ],
+                "2.0313": [
+                  1.1258,
+                  3.2837,
+                  0
+                ],
+                "2.1875": [
+                  1.0232,
+                  2.9842,
+                  0
+                ],
+                "2.3438": [
+                  0.8812,
+                  2.5701,
+                  0
+                ],
+                "2.5": [
+                  0.7053,
+                  2.0572,
+                  0
+                ],
+                "2.6563": [
+                  0.5024,
+                  1.4653,
+                  0
+                ],
+                "2.8125": [
+                  0.2801,
+                  0.8171,
+                  0
+                ],
+                "2.9688": [
+                  0.0471,
+                  0.1374,
+                  0
+                ],
+                "3.125": [
+                  -0.1877,
+                  -0.5475,
+                  0
+                ],
+                "3.2813": [
+                  -0.4153,
+                  -1.2114,
+                  0
+                ],
+                "3.4375": [
+                  -0.627,
+                  -1.8287,
+                  0
+                ],
+                "3.5938": [
+                  -0.8146,
+                  -2.3758,
+                  0
+                ],
+                "3.75": [
+                  -0.9708,
+                  -2.8316,
+                  0
+                ],
+                "3.9063": [
+                  -1.0898,
+                  -3.1785,
+                  0
+                ],
+                "4.0625": [
+                  -1.1668,
+                  -3.4033,
+                  0
+                ],
+                "4.2188": [
+                  -1.1991,
+                  -3.4973,
+                  0
+                ],
+                "4.375": [
+                  -1.1852,
+                  -3.4569,
+                  0
+                ],
+                "4.5313": [
+                  -1.1258,
+                  -3.2837,
+                  0
+                ],
+                "4.6875": [
+                  -1.0232,
+                  -2.9842,
+                  0
+                ],
+                "4.8438": [
+                  -0.8812,
+                  -2.5701,
+                  0
+                ]
+              }
+            },
+            "tail_2": {
+              "rotation": {
+                "0": [
+                  -1.1413,
+                  -3.3287,
+                  0
+                ],
+                "5": [
+                  -1.1413,
+                  -3.3287,
+                  0
+                ],
+                "0.1563": [
+                  -1.047,
+                  -3.0537,
+                  0
+                ],
+                "0.3125": [
+                  -0.9125,
+                  -2.6614,
+                  0
+                ],
+                "0.4688": [
+                  -0.7429,
+                  -2.1668,
+                  0
+                ],
+                "0.625": [
+                  -0.5448,
+                  -1.589,
+                  0
+                ],
+                "0.7813": [
+                  -0.3257,
+                  -0.95,
+                  0
+                ],
+                "0.9375": [
+                  -0.0942,
+                  -0.2746,
+                  0
+                ],
+                "1.0938": [
+                  0.141,
+                  0.4114,
+                  0
+                ],
+                "1.25": [
+                  0.3708,
+                  1.0816,
+                  0
+                ],
+                "1.4063": [
+                  0.5863,
+                  1.7102,
+                  0
+                ],
+                "1.5625": [
+                  0.7793,
+                  2.2731,
+                  0
+                ],
+                "1.7188": [
+                  0.9424,
+                  2.7486,
+                  0
+                ],
+                "1.875": [
+                  1.0692,
+                  3.1185,
+                  0
+                ],
+                "2.0313": [
+                  1.1549,
+                  3.3686,
+                  0
+                ],
+                "2.1875": [
+                  1.1963,
+                  3.4892,
+                  0
+                ],
+                "2.3438": [
+                  1.1917,
+                  3.4757,
+                  0
+                ],
+                "2.5": [
+                  1.1413,
+                  3.3287,
+                  0
+                ],
+                "2.6563": [
+                  1.047,
+                  3.0537,
+                  0
+                ],
+                "2.8125": [
+                  0.9125,
+                  2.6614,
+                  0
+                ],
+                "2.9688": [
+                  0.7429,
+                  2.1668,
+                  0
+                ],
+                "3.125": [
+                  0.5448,
+                  1.589,
+                  0
+                ],
+                "3.2813": [
+                  0.3257,
+                  0.95,
+                  0
+                ],
+                "3.4375": [
+                  0.0942,
+                  0.2746,
+                  0
+                ],
+                "3.5938": [
+                  -0.141,
+                  -0.4114,
+                  0
+                ],
+                "3.75": [
+                  -0.3708,
+                  -1.0816,
+                  0
+                ],
+                "3.9063": [
+                  -0.5863,
+                  -1.7102,
+                  0
+                ],
+                "4.0625": [
+                  -0.7793,
+                  -2.2731,
+                  0
+                ],
+                "4.2188": [
+                  -0.9424,
+                  -2.7486,
+                  0
+                ],
+                "4.375": [
+                  -1.0692,
+                  -3.1185,
+                  0
+                ],
+                "4.5313": [
+                  -1.1549,
+                  -3.3686,
+                  0
+                ],
+                "4.6875": [
+                  -1.1963,
+                  -3.4892,
+                  0
+                ],
+                "4.8438": [
+                  -1.1917,
+                  -3.4757,
+                  0
+                ]
+              }
+            },
+            "tail_3": {
+              "rotation": {
+                "0": [
+                  -1.1413,
+                  -3.3287,
+                  0
+                ],
+                "5": [
+                  -1.1413,
+                  -3.3287,
+                  0
+                ],
+                "0.1563": [
+                  -1.1917,
+                  -3.4757,
+                  0
+                ],
+                "0.3125": [
+                  -1.1963,
+                  -3.4892,
+                  0
+                ],
+                "0.4688": [
+                  -1.1549,
+                  -3.3686,
+                  0
+                ],
+                "0.625": [
+                  -1.0692,
+                  -3.1185,
+                  0
+                ],
+                "0.7813": [
+                  -0.9424,
+                  -2.7486,
+                  0
+                ],
+                "0.9375": [
+                  -0.7793,
+                  -2.2731,
+                  0
+                ],
+                "1.0938": [
+                  -0.5863,
+                  -1.7102,
+                  0
+                ],
+                "1.25": [
+                  -0.3708,
+                  -1.0816,
+                  0
+                ],
+                "1.4063": [
+                  -0.141,
+                  -0.4114,
+                  0
+                ],
+                "1.5625": [
+                  0.0942,
+                  0.2746,
+                  0
+                ],
+                "1.7188": [
+                  0.3257,
+                  0.95,
+                  0
+                ],
+                "1.875": [
+                  0.5448,
+                  1.589,
+                  0
+                ],
+                "2.0313": [
+                  0.7429,
+                  2.1668,
+                  0
+                ],
+                "2.1875": [
+                  0.9125,
+                  2.6614,
+                  0
+                ],
+                "2.3438": [
+                  1.047,
+                  3.0537,
+                  0
+                ],
+                "2.5": [
+                  1.1413,
+                  3.3287,
+                  0
+                ],
+                "2.6563": [
+                  1.1917,
+                  3.4757,
+                  0
+                ],
+                "2.8125": [
+                  1.1963,
+                  3.4892,
+                  0
+                ],
+                "2.9688": [
+                  1.1549,
+                  3.3686,
+                  0
+                ],
+                "3.125": [
+                  1.0692,
+                  3.1185,
+                  0
+                ],
+                "3.2813": [
+                  0.9424,
+                  2.7486,
+                  0
+                ],
+                "3.4375": [
+                  0.7793,
+                  2.2731,
+                  0
+                ],
+                "3.5938": [
+                  0.5863,
+                  1.7102,
+                  0
+                ],
+                "3.75": [
+                  0.3708,
+                  1.0816,
+                  0
+                ],
+                "3.9063": [
+                  0.141,
+                  0.4114,
+                  0
+                ],
+                "4.0625": [
+                  -0.0942,
+                  -0.2746,
+                  0
+                ],
+                "4.2188": [
+                  -0.3257,
+                  -0.95,
+                  0
+                ],
+                "4.375": [
+                  -0.5448,
+                  -1.589,
+                  0
+                ],
+                "4.5313": [
+                  -0.7429,
+                  -2.1668,
+                  0
+                ],
+                "4.6875": [
+                  -0.9125,
+                  -2.6614,
+                  0
+                ],
+                "4.8438": [
+                  -1.047,
+                  -3.0537,
+                  0
+                ]
+              }
+            },
+            "tail_4": {
+              "rotation": {
+                "0": [
+                  -0.7053,
+                  -2.0572,
+                  0
+                ],
+                "5": [
+                  -0.7053,
+                  -2.0572,
+                  0
+                ],
+                "0.1563": [
+                  -0.8812,
+                  -2.5701,
+                  0
+                ],
+                "0.3125": [
+                  -1.0232,
+                  -2.9842,
+                  0
+                ],
+                "0.4688": [
+                  -1.1258,
+                  -3.2837,
+                  0
+                ],
+                "0.625": [
+                  -1.1852,
+                  -3.4569,
+                  0
+                ],
+                "0.7813": [
+                  -1.1991,
+                  -3.4973,
+                  0
+                ],
+                "0.9375": [
+                  -1.1668,
+                  -3.4033,
+                  0
+                ],
+                "1.0938": [
+                  -1.0898,
+                  -3.1785,
+                  0
+                ],
+                "1.25": [
+                  -0.9708,
+                  -2.8316,
+                  0
+                ],
+                "1.4063": [
+                  -0.8146,
+                  -2.3758,
+                  0
+                ],
+                "1.5625": [
+                  -0.627,
+                  -1.8287,
+                  0
+                ],
+                "1.7188": [
+                  -0.4153,
+                  -1.2114,
+                  0
+                ],
+                "1.875": [
+                  -0.1877,
+                  -0.5475,
+                  0
+                ],
+                "2.0313": [
+                  0.0471,
+                  0.1374,
+                  0
+                ],
+                "2.1875": [
+                  0.2801,
+                  0.8171,
+                  0
+                ],
+                "2.3438": [
+                  0.5024,
+                  1.4653,
+                  0
+                ],
+                "2.5": [
+                  0.7053,
+                  2.0572,
+                  0
+                ],
+                "2.6563": [
+                  0.8812,
+                  2.5701,
+                  0
+                ],
+                "2.8125": [
+                  1.0232,
+                  2.9842,
+                  0
+                ],
+                "2.9688": [
+                  1.1258,
+                  3.2837,
+                  0
+                ],
+                "3.125": [
+                  1.1852,
+                  3.4569,
+                  0
+                ],
+                "3.2813": [
+                  1.1991,
+                  3.4973,
+                  0
+                ],
+                "3.4375": [
+                  1.1668,
+                  3.4033,
+                  0
+                ],
+                "3.5938": [
+                  1.0898,
+                  3.1785,
+                  0
+                ],
+                "3.75": [
+                  0.9708,
+                  2.8316,
+                  0
+                ],
+                "3.9063": [
+                  0.8146,
+                  2.3758,
+                  0
+                ],
+                "4.0625": [
+                  0.627,
+                  1.8287,
+                  0
+                ],
+                "4.2188": [
+                  0.4153,
+                  1.2114,
+                  0
+                ],
+                "4.375": [
+                  0.1877,
+                  0.5475,
+                  0
+                ],
+                "4.5313": [
+                  -0.0471,
+                  -0.1374,
+                  0
+                ],
+                "4.6875": [
+                  -0.2801,
+                  -0.8171,
+                  0
+                ],
+                "4.8438": [
+                  -0.5024,
+                  -1.4653,
+                  0
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "channels.json": [
+      {
+        "label": "Fur",
+        "default": "#e7e1dc"
+      },
+      {
+        "label": "Tail tip",
+        "default": "#bb6872"
+      }
+    ],
+    "texture.png": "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",
+    "emissive.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAhElEQVR4nO3QwQnAMADEsOy/dDtCoJ/6QJrA+JyL5+L8rN43rz643jevPrjeN68+uN43rz643jevPrjeN68+uN43rz643gcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJzPXhqc/hDCyRcxAAAAAElFTkSuQmCC"
+  }
+}

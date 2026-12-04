@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Flames",
+    "default": "#f1a063"
+  },
+  {
+    "label": "Core",
+    "default": "#fff0c1"
+  }
+]

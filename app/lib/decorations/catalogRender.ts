@@ -8,6 +8,7 @@ import type { SkinModel } from '../../utils/mc/skin'
 import { sphereParticleSpawn } from './particleSpawn'
 import { capeAttachment, torsoJoints } from '../../utils/mc/skinExtras'
 import { previewCapeTexture } from './cape'
+import { decorationHiddenParts } from '../../../shared/utils/decoration-visibility'
 
 export interface CatalogRenderSource {
   slot: string
@@ -18,6 +19,7 @@ export interface CatalogRenderSource {
   tints?: (string | undefined)[]
   height?: number
   variant?: string
+  time?: number
 }
 
 export function catalogPose(slot: string, alternate = false): Pose {
@@ -53,7 +55,7 @@ export function decorationRenderFaces(source: CatalogRenderSource, pose: Pose): 
     const pivot = bone.part ? PART_PIVOT[bone.part] : bone.pivot
     const at = bone.part ? pivot : bone.pivot
     const rest = bone.part ? [0, 0, 0] : bone.rotation
-    const animated = idle && poseBone(idle, bone.name, 1.15)
+    const animated = idle && poseBone(idle, bone.name, source.time ?? 1.15)
     const matrix = new Matrix4().compose(
       new Vector3(at[0]! + (animated?.position[0] ?? 0), at[1]! - (animated?.position[1] ?? 0), at[2]! + (animated?.position[2] ?? 0)),
       new Quaternion().setFromEuler(new Euler(rest[0]! + (animated?.rotation[0] ?? 0), rest[1]! + (animated?.rotation[1] ?? 0), rest[2]! + (animated?.rotation[2] ?? 0), 'ZYX')),
@@ -110,7 +112,7 @@ function particleFaces(source: CatalogRenderSource, pose: Pose): RenderFace[] {
   const up = new Vector3(Math.sin(yaw) * Math.sin(pitch), Math.cos(pitch), Math.cos(yaw) * Math.sin(pitch))
   const random = (seed: number) => { const n = Math.sin(seed * 127.1 + 311.7) * 43758.5453; return n - Math.floor(n) }
   const faces: RenderFace[] = []
-  const time = 2.4, latest = Math.floor(time * rate)
+  const time = source.time ?? 2.4, latest = Math.floor(time * rate)
   for (let birth = Math.max(0, latest - count + 1); birth <= latest; birth++) {
     const age = time - birth / rate
     const variables: Record<string, number> = { particle_age: age, particle_lifetime: 1, ...Object.fromEntries([1, 2, 3, 4].map(n => [`particle_random_${n}`, random(birth * 7 + n)])) }
@@ -135,7 +137,7 @@ function particleFaces(source: CatalogRenderSource, pose: Pose): RenderFace[] {
 
 export function renderCatalogDecoration(skin: Texture, source: CatalogRenderSource, size = 512, alternate = false): SkinRenderResult {
   const pose = catalogPose(source.slot, alternate)
-  return renderSkin({ skin, pose, crop: 'full', model: source.model ?? 'classic', size, light: 'studio', groundShadow: true, shadowLength: 0.18, margin: 0.84, cape: source.slot === 'cloak' ? source.textures['texture.png'] : source.slot === 'cape' ? previewCapeTexture() : null, faces: decorationRenderFaces(source, pose) })
+  return renderSkin({ skin, pose, crop: 'full', model: source.model ?? 'classic', size, light: 'studio', groundShadow: true, shadowLength: 0.18, margin: 0.84, hiddenParts: decorationHiddenParts(source.files['geometry.json']), cape: source.slot === 'cloak' ? source.textures['texture.png'] : source.slot === 'cape' ? previewCapeTexture() : null, faces: decorationRenderFaces(source, pose) })
 }
 
 export function trimCatalogRender(result: SkinRenderResult): SkinRenderResult {

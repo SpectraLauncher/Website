@@ -1,0 +1,2852 @@
+{
+  "authorship": "Original Spectra exports authored after visual review of Essential references; no Essential asset data redistributed.",
+  "requested": {
+    "face": [
+      "Wheat in mouth",
+      "Gas mask",
+      "Fire eyes",
+      "Big glowing eyes",
+      "Summer shades",
+      "Wide glowing eyes",
+      "Tall glowing eyes",
+      "Nerdy glasses"
+    ],
+    "wings": [
+      "Mixed angel wings",
+      "Pixie wings",
+      "Undead wings",
+      "Wilderness wings",
+      "Valkyrie wings",
+      "Mech wings",
+      "Warden wings",
+      "Gothic moth wings"
+    ],
+    "particles": [
+      "Rising souls",
+      "Snow particles",
+      "Fireflies",
+      "Ender glow",
+      "Falling flowers",
+      "Mage magic",
+      "Glitter aura",
+      "Cherry blossoms",
+      "Void matter",
+      "Lightning energy",
+      "Demonic energy",
+      "Dripping sludge",
+      "Astral aura",
+      "Ender glyphs",
+      "Fire footsteps",
+      "Ocean aura",
+      "Bee friends"
+    ],
+    "head_pet": [
+      "Baby chicken",
+      "Axolotl",
+      "Cat",
+      "Little endy",
+      "Little spider",
+      "Baby fox",
+      "Baby slime",
+      "Raven",
+      "Raccoon",
+      "Baby wolf",
+      "Duck",
+      "Baby sulfur cube"
+    ],
+    "head": [
+      "Headless",
+      "Enderman takeover"
+    ],
+    "back": [
+      "Wolf tail",
+      "Fox tail",
+      "Cat tail",
+      "Cutie fruits",
+      "Gothic blade",
+      "Ender tentacles",
+      "Kitsune tails",
+      "Mimic backpack",
+      "Holy sword",
+      "Warden crawlers",
+      "Lightning blade",
+      "Hollow blade",
+      "Ender excalibur",
+      "Rabbit tail",
+      "Mega blade",
+      "Double katanas",
+      "Outdoor rucksack"
+    ],
+    "arms": [
+      "Fire fists",
+      "Dark magic fists",
+      "Water & fire fists",
+      "Lightning arms",
+      "Spirit flame fists",
+      "Pride bracelet"
+    ],
+    "shoes": [
+      "Fire feet",
+      "Dark magic feet",
+      "Spirit flame feet",
+      "Lightning legs"
+    ],
+    "hat": [
+      "Cutie bow",
+      "Ushanka hat",
+      "Gat",
+      "Jasper hat",
+      "Sorcerer cone",
+      "Crown",
+      "Straw hat",
+      "Headset",
+      "Cowboy hat",
+      "Fedora",
+      "Fancy top hat"
+    ],
+    "ears": [
+      "Kitsune ears",
+      "Demon horns",
+      "Fox ears",
+      "Gothic horns",
+      "Cat ears",
+      "Deer antlers",
+      "Wolf ears",
+      "Bunny ears",
+      "Deer ears",
+      "Elf ears",
+      "Dog ears",
+      "Panda ears"
+    ]
+  },
+  "models": [
+    {
+      "id": "original_wheat_in_mouth",
+      "title": "Wheat in mouth",
+      "summary": "An original Spectra wheat in mouth design with shaded textures and editable colors.",
+      "category": "face",
+      "websiteSlot": "face",
+      "attachment": "head",
+      "cubes": 21,
+      "bones": 4,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#b68746"
+        },
+        {
+          "label": "Accents",
+          "default": "#e4c274"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_gas_mask",
+      "title": "Gas mask",
+      "summary": "An original Spectra gas mask design with shaded textures and editable colors.",
+      "category": "face",
+      "websiteSlot": "face",
+      "attachment": "head",
+      "cubes": 18,
+      "bones": 3,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#646d4f"
+        },
+        {
+          "label": "Accents",
+          "default": "#a9aa7a"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_fire_eyes",
+      "title": "Fire eyes",
+      "summary": "An original Spectra fire eyes design with shaded textures and editable colors.",
+      "category": "face",
+      "websiteSlot": "face",
+      "attachment": "head",
+      "cubes": 16,
+      "bones": 25,
+      "animationLength": 1,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Flames",
+          "default": "#f1a063"
+        },
+        {
+          "label": "Core",
+          "default": "#fff0c1"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_big_glowing_eyes",
+      "title": "Big glowing eyes",
+      "summary": "An original Spectra big glowing eyes design with shaded textures and editable colors.",
+      "category": "face",
+      "websiteSlot": "face",
+      "attachment": "head",
+      "cubes": 4,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#c3a06b"
+        },
+        {
+          "label": "Accents",
+          "default": "#dca4e5"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_summer_shades",
+      "title": "Summer shades",
+      "summary": "An original Spectra summer shades design with shaded textures and editable colors.",
+      "category": "face",
+      "websiteSlot": "face",
+      "attachment": "head",
+      "cubes": 19,
+      "bones": 3,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#c3a06b"
+        },
+        {
+          "label": "Accents",
+          "default": "#a6dbe0"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_wide_glowing_eyes",
+      "title": "Wide glowing eyes",
+      "summary": "An original Spectra wide glowing eyes design with shaded textures and editable colors.",
+      "category": "face",
+      "websiteSlot": "face",
+      "attachment": "head",
+      "cubes": 4,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#c3a06b"
+        },
+        {
+          "label": "Accents",
+          "default": "#d8808a"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_tall_glowing_eyes",
+      "title": "Tall glowing eyes",
+      "summary": "An original Spectra tall glowing eyes design with shaded textures and editable colors.",
+      "category": "face",
+      "websiteSlot": "face",
+      "attachment": "head",
+      "cubes": 4,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#c3a06b"
+        },
+        {
+          "label": "Accents",
+          "default": "#a6dbe0"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_nerdy_glasses",
+      "title": "Nerdy glasses",
+      "summary": "An original Spectra nerdy glasses design with shaded textures and editable colors.",
+      "category": "face",
+      "websiteSlot": "face",
+      "attachment": "head",
+      "cubes": 11,
+      "bones": 3,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#34323a"
+        },
+        {
+          "label": "Accents",
+          "default": "#a6dbe0"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_mixed_angel_wings",
+      "title": "Mixed angel wings",
+      "summary": "An original Spectra mixed angel wings design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 8,
+      "bones": 13,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Upper wings",
+          "default": "#f0d5da"
+        },
+        {
+          "label": "Wing tips",
+          "default": "#a7dce9"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_pixie_wings",
+      "title": "Pixie wings",
+      "summary": "An original Spectra pixie wings design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 8,
+      "bones": 13,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Upper wings",
+          "default": "#f5dfb3"
+        },
+        {
+          "label": "Wing tips",
+          "default": "#e6ad82"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_undead_wings",
+      "title": "Undead wings",
+      "summary": "An original Spectra undead wings design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 8,
+      "bones": 13,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Upper wings",
+          "default": "#bcb8d8"
+        },
+        {
+          "label": "Wing tips",
+          "default": "#9d77c7"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_wilderness_wings",
+      "title": "Wilderness wings",
+      "summary": "An original Spectra wilderness wings design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 8,
+      "bones": 13,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Upper wings",
+          "default": "#d39b51"
+        },
+        {
+          "label": "Wing tips",
+          "default": "#b46d36"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_valkyrie_wings",
+      "title": "Valkyrie wings",
+      "summary": "An original Spectra valkyrie wings design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 8,
+      "bones": 13,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Upper wings",
+          "default": "#efd68c"
+        },
+        {
+          "label": "Wing tips",
+          "default": "#c89f4b"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_mech_wings",
+      "title": "Mech wings",
+      "summary": "An original Spectra mech wings design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 32,
+      "bones": 45,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Frame",
+          "default": "#454750"
+        },
+        {
+          "label": "Energy",
+          "default": "#cc8bf0"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_warden_wings",
+      "title": "Warden wings",
+      "summary": "An original Spectra warden wings design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 8,
+      "bones": 13,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Upper wings",
+          "default": "#2d8e96"
+        },
+        {
+          "label": "Wing tips",
+          "default": "#67ccd1"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_gothic_moth_wings",
+      "title": "Gothic moth wings",
+      "summary": "An original Spectra gothic moth wings design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 8,
+      "bones": 13,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Upper wings",
+          "default": "#bb6353"
+        },
+        {
+          "label": "Wing tips",
+          "default": "#da9271"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_baby_chicken",
+      "title": "Baby chicken",
+      "summary": "An original Spectra baby chicken design with shaded textures and editable colors.",
+      "category": "headpet",
+      "websiteSlot": "headpet",
+      "attachment": "head",
+      "cubes": 17,
+      "bones": 11,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Coat",
+          "default": "#f5d365"
+        },
+        {
+          "label": "Markings",
+          "default": "#e5a84b"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_axolotl",
+      "title": "Axolotl",
+      "summary": "An original Spectra axolotl design with shaded textures and editable colors.",
+      "category": "headpet",
+      "websiteSlot": "headpet",
+      "attachment": "head",
+      "cubes": 32,
+      "bones": 22,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Coat",
+          "default": "#b28ad6"
+        },
+        {
+          "label": "Markings",
+          "default": "#f2ad78"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_cat",
+      "title": "Cat",
+      "summary": "An original Spectra cat design with shaded textures and editable colors.",
+      "category": "headpet",
+      "websiteSlot": "headpet",
+      "attachment": "head",
+      "cubes": 35,
+      "bones": 18,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Coat",
+          "default": "#383640"
+        },
+        {
+          "label": "Markings",
+          "default": "#ede6d7"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_little_endy",
+      "title": "Little endy",
+      "summary": "An original Spectra little endy design with shaded textures and editable colors.",
+      "category": "headpet",
+      "websiteSlot": "headpet",
+      "attachment": "head",
+      "cubes": 15,
+      "bones": 6,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Coat",
+          "default": "#282537"
+        },
+        {
+          "label": "Markings",
+          "default": "#bf6b9c"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_little_spider",
+      "title": "Little spider",
+      "summary": "An original Spectra little spider design with shaded textures and editable colors.",
+      "category": "headpet",
+      "websiteSlot": "headpet",
+      "attachment": "head",
+      "cubes": 26,
+      "bones": 22,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Coat",
+          "default": "#38323d"
+        },
+        {
+          "label": "Markings",
+          "default": "#a5404f"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_baby_fox",
+      "title": "Baby fox",
+      "summary": "An original Spectra baby fox design with shaded textures and editable colors.",
+      "category": "headpet",
+      "websiteSlot": "headpet",
+      "attachment": "head",
+      "cubes": 40,
+      "bones": 10,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Coat",
+          "default": "#e3e3db"
+        },
+        {
+          "label": "Markings",
+          "default": "#a9b5b9"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_baby_slime",
+      "title": "Baby slime",
+      "summary": "An original Spectra baby slime design with shaded textures and editable colors.",
+      "category": "headpet",
+      "websiteSlot": "headpet",
+      "attachment": "head",
+      "cubes": 13,
+      "bones": 5,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Coat",
+          "default": "#84c668"
+        },
+        {
+          "label": "Markings",
+          "default": "#caed9a"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_raven",
+      "title": "Raven",
+      "summary": "An original Spectra raven design with shaded textures and editable colors.",
+      "category": "headpet",
+      "websiteSlot": "headpet",
+      "attachment": "head",
+      "cubes": 20,
+      "bones": 11,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Coat",
+          "default": "#393945"
+        },
+        {
+          "label": "Markings",
+          "default": "#757b98"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_raccoon",
+      "title": "Raccoon",
+      "summary": "An original Spectra raccoon design with shaded textures and editable colors.",
+      "category": "headpet",
+      "websiteSlot": "headpet",
+      "attachment": "head",
+      "cubes": 41,
+      "bones": 9,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Coat",
+          "default": "#a38d72"
+        },
+        {
+          "label": "Markings",
+          "default": "#d7c6a9"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_baby_wolf",
+      "title": "Baby wolf",
+      "summary": "An original Spectra baby wolf design with shaded textures and editable colors.",
+      "category": "headpet",
+      "websiteSlot": "headpet",
+      "attachment": "head",
+      "cubes": 40,
+      "bones": 10,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Coat",
+          "default": "#a8a6a2"
+        },
+        {
+          "label": "Markings",
+          "default": "#e1d8c8"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_duck",
+      "title": "Duck",
+      "summary": "An original Spectra duck design with shaded textures and editable colors.",
+      "category": "headpet",
+      "websiteSlot": "headpet",
+      "attachment": "head",
+      "cubes": 22,
+      "bones": 12,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Coat",
+          "default": "#6d9d70"
+        },
+        {
+          "label": "Markings",
+          "default": "#997254"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_baby_sulfur_cube",
+      "title": "Baby sulfur cube",
+      "summary": "An original Spectra baby sulfur cube design with shaded textures and editable colors.",
+      "category": "headpet",
+      "websiteSlot": "headpet",
+      "attachment": "head",
+      "cubes": 11,
+      "bones": 5,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Coat",
+          "default": "#dbd596"
+        },
+        {
+          "label": "Markings",
+          "default": "#f2e7af"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_headless",
+      "title": "Headless",
+      "summary": "An original Spectra headless design with shaded textures and editable colors.",
+      "category": "head",
+      "websiteSlot": "head",
+      "attachment": "body",
+      "cubes": 5,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#282b40"
+        },
+        {
+          "label": "Accents",
+          "default": "#a885d6"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_enderman_takeover",
+      "title": "Enderman takeover",
+      "summary": "An original Spectra enderman takeover design with shaded textures and editable colors.",
+      "category": "head",
+      "websiteSlot": "head",
+      "attachment": "body",
+      "cubes": 11,
+      "bones": 16,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#19161f"
+        },
+        {
+          "label": "Accents",
+          "default": "#c582dd"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_wolf_tail",
+      "title": "Wolf tail",
+      "summary": "An original Spectra wolf tail design with shaded textures and editable colors.",
+      "category": "tail",
+      "websiteSlot": "tail",
+      "attachment": "body",
+      "cubes": 2,
+      "bones": 4,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fur",
+          "default": "#a48b6a"
+        },
+        {
+          "label": "Tail tip",
+          "default": "#eae2d2"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_fox_tail",
+      "title": "Fox tail",
+      "summary": "An original Spectra fox tail design with shaded textures and editable colors.",
+      "category": "tail",
+      "websiteSlot": "tail",
+      "attachment": "body",
+      "cubes": 2,
+      "bones": 4,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fur",
+          "default": "#d18b50"
+        },
+        {
+          "label": "Tail tip",
+          "default": "#eae2d2"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_cat_tail",
+      "title": "Cat tail",
+      "summary": "An original Spectra cat tail design with shaded textures and editable colors.",
+      "category": "tail",
+      "websiteSlot": "tail",
+      "attachment": "body",
+      "cubes": 2,
+      "bones": 4,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fur",
+          "default": "#b28b6b"
+        },
+        {
+          "label": "Tail tip",
+          "default": "#eae2d2"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_cutie_fruits",
+      "title": "Cutie fruits",
+      "summary": "An original Spectra cutie fruits design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 10,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fruit",
+          "default": "#c4566b"
+        },
+        {
+          "label": "Leaves",
+          "default": "#7c9a63"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_gothic_blade",
+      "title": "Gothic blade",
+      "summary": "An original Spectra gothic blade design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 70,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Blade",
+          "default": "#544659"
+        },
+        {
+          "label": "Inlays",
+          "default": "#9f82a9"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_ender_tentacles",
+      "title": "Ender tentacles",
+      "summary": "An original Spectra ender tentacles design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 36,
+      "bones": 61,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Limbs",
+          "default": "#382e4c"
+        },
+        {
+          "label": "Energy",
+          "default": "#b77fcd"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_kitsune_tails",
+      "title": "Kitsune tails",
+      "summary": "An original Spectra kitsune tails design with shaded textures and editable colors.",
+      "category": "tail",
+      "websiteSlot": "tail",
+      "attachment": "body",
+      "cubes": 10,
+      "bones": 16,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fur",
+          "default": "#e7e1dc"
+        },
+        {
+          "label": "Tail tip",
+          "default": "#bb6872"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_mimic_backpack",
+      "title": "Mimic backpack",
+      "summary": "An original Spectra mimic backpack design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 27,
+      "bones": 6,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Wood",
+          "default": "#a27645"
+        },
+        {
+          "label": "Hardware",
+          "default": "#d4ad62"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_holy_sword",
+      "title": "Holy sword",
+      "summary": "An original Spectra holy sword design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 50,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Blade",
+          "default": "#e2cb83"
+        },
+        {
+          "label": "Inlays",
+          "default": "#f0e5c4"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_warden_crawlers",
+      "title": "Warden crawlers",
+      "summary": "An original Spectra warden crawlers design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 32,
+      "bones": 57,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Limbs",
+          "default": "#30434a"
+        },
+        {
+          "label": "Energy",
+          "default": "#90cfca"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_lightning_blade",
+      "title": "Lightning blade",
+      "summary": "An original Spectra lightning blade design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 54,
+      "bones": 23,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Blade",
+          "default": "#d6ecf1"
+        },
+        {
+          "label": "Inlays",
+          "default": "#a7d6ef"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_hollow_blade",
+      "title": "Hollow blade",
+      "summary": "An original Spectra hollow blade design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 34,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Blade",
+          "default": "#71878d"
+        },
+        {
+          "label": "Inlays",
+          "default": "#a7cecb"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_ender_excalibur",
+      "title": "Ender excalibur",
+      "summary": "An original Spectra ender excalibur design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 46,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Blade",
+          "default": "#bd70d0"
+        },
+        {
+          "label": "Inlays",
+          "default": "#ecc4f1"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_rabbit_tail",
+      "title": "Rabbit tail",
+      "summary": "An original Spectra rabbit tail design with shaded textures and editable colors.",
+      "category": "tail",
+      "websiteSlot": "tail",
+      "attachment": "body",
+      "cubes": 7,
+      "bones": 3,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fur",
+          "default": "#aa8f6e"
+        },
+        {
+          "label": "Tail tips",
+          "default": "#e6d9c4"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_mega_blade",
+      "title": "Mega blade",
+      "summary": "An original Spectra mega blade design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 70,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Blade",
+          "default": "#a63c51"
+        },
+        {
+          "label": "Inlays",
+          "default": "#dc795d"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_double_katanas",
+      "title": "Double katanas",
+      "summary": "An original Spectra double katanas design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 34,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Blade",
+          "default": "#d5c9b9"
+        },
+        {
+          "label": "Inlays",
+          "default": "#9e494b"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_outdoor_rucksack",
+      "title": "Outdoor rucksack",
+      "summary": "An original Spectra outdoor rucksack design with shaded textures and editable colors.",
+      "category": "back",
+      "websiteSlot": "back",
+      "attachment": "body",
+      "cubes": 25,
+      "bones": 3,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Canvas",
+          "default": "#886c50"
+        },
+        {
+          "label": "Leather",
+          "default": "#bcaa87"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_fire_fists",
+      "title": "Fire fists",
+      "summary": "An original Spectra fire fists design with shaded textures and editable colors.",
+      "category": "arms",
+      "websiteSlot": "arms",
+      "attachment": "root",
+      "cubes": 128,
+      "bones": 51,
+      "animationLength": 1,
+      "variants": [
+        "classic"
+      ],
+      "channels": [
+        {
+          "label": "Energy",
+          "default": "#efac6b"
+        },
+        {
+          "label": "Core light",
+          "default": "#fff0d5"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_dark_magic_fists",
+      "title": "Dark magic fists",
+      "summary": "An original Spectra dark magic fists design with shaded textures and editable colors.",
+      "category": "arms",
+      "websiteSlot": "arms",
+      "attachment": "root",
+      "cubes": 128,
+      "bones": 51,
+      "animationLength": 1,
+      "variants": [
+        "classic"
+      ],
+      "channels": [
+        {
+          "label": "Energy",
+          "default": "#a67bd5"
+        },
+        {
+          "label": "Core light",
+          "default": "#ead4fb"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_water_and_fire_fists",
+      "title": "Water & fire fists",
+      "summary": "An original Spectra water & fire fists design with shaded textures and editable colors.",
+      "category": "arms",
+      "websiteSlot": "arms",
+      "attachment": "root",
+      "cubes": 128,
+      "bones": 35,
+      "animationLength": 1,
+      "variants": [
+        "classic"
+      ],
+      "channels": [
+        {
+          "label": "Water",
+          "default": "#7bcbdc"
+        },
+        {
+          "label": "Fire",
+          "default": "#e8a56b"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_lightning_arms",
+      "title": "Lightning arms",
+      "summary": "An original Spectra lightning arms design with shaded textures and editable colors.",
+      "category": "arms",
+      "websiteSlot": "arms",
+      "attachment": "root",
+      "cubes": 128,
+      "bones": 51,
+      "animationLength": 1,
+      "variants": [
+        "classic"
+      ],
+      "channels": [
+        {
+          "label": "Energy",
+          "default": "#78cfe6"
+        },
+        {
+          "label": "Core light",
+          "default": "#e6f4f6"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_spirit_flame_fists",
+      "title": "Spirit flame fists",
+      "summary": "An original Spectra spirit flame fists design with shaded textures and editable colors.",
+      "category": "arms",
+      "websiteSlot": "arms",
+      "attachment": "root",
+      "cubes": 128,
+      "bones": 51,
+      "animationLength": 1,
+      "variants": [
+        "classic"
+      ],
+      "channels": [
+        {
+          "label": "Energy",
+          "default": "#87bfb0"
+        },
+        {
+          "label": "Core light",
+          "default": "#e4ede2"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_pride_bracelet",
+      "title": "Pride bracelet",
+      "summary": "An original Spectra pride bracelet design with shaded textures and editable colors.",
+      "category": "arms",
+      "websiteSlot": "arms",
+      "attachment": "root",
+      "cubes": 16,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [
+        "classic"
+      ],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#53698c"
+        },
+        {
+          "label": "Accents",
+          "default": "#96e6ff"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_fire_feet",
+      "title": "Fire feet",
+      "summary": "An original Spectra fire feet design with shaded textures and editable colors.",
+      "category": "shoes",
+      "websiteSlot": "shoes",
+      "attachment": "root",
+      "cubes": 128,
+      "bones": 51,
+      "animationLength": 1,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Energy",
+          "default": "#efac6b"
+        },
+        {
+          "label": "Core light",
+          "default": "#fff0d5"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_dark_magic_feet",
+      "title": "Dark magic feet",
+      "summary": "An original Spectra dark magic feet design with shaded textures and editable colors.",
+      "category": "shoes",
+      "websiteSlot": "shoes",
+      "attachment": "root",
+      "cubes": 128,
+      "bones": 51,
+      "animationLength": 1,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Energy",
+          "default": "#a67bd5"
+        },
+        {
+          "label": "Core light",
+          "default": "#ead4fb"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_spirit_flame_feet",
+      "title": "Spirit flame feet",
+      "summary": "An original Spectra spirit flame feet design with shaded textures and editable colors.",
+      "category": "shoes",
+      "websiteSlot": "shoes",
+      "attachment": "root",
+      "cubes": 128,
+      "bones": 51,
+      "animationLength": 1,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Energy",
+          "default": "#87bfb0"
+        },
+        {
+          "label": "Core light",
+          "default": "#e4ede2"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_lightning_legs",
+      "title": "Lightning legs",
+      "summary": "An original Spectra lightning legs design with shaded textures and editable colors.",
+      "category": "shoes",
+      "websiteSlot": "shoes",
+      "attachment": "root",
+      "cubes": 128,
+      "bones": 51,
+      "animationLength": 1,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Energy",
+          "default": "#78cfe6"
+        },
+        {
+          "label": "Core light",
+          "default": "#e6f4f6"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_cutie_bow",
+      "title": "Cutie bow",
+      "summary": "An original Spectra cutie bow design with shaded textures and editable colors.",
+      "category": "hat",
+      "websiteSlot": "hat",
+      "attachment": "head",
+      "cubes": 10,
+      "bones": 10,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fabric",
+          "default": "#edb9d1"
+        },
+        {
+          "label": "Trim",
+          "default": "#fce3ee"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_ushanka_hat",
+      "title": "Ushanka hat",
+      "summary": "An original Spectra ushanka hat design with shaded textures and editable colors.",
+      "category": "hat",
+      "websiteSlot": "hat",
+      "attachment": "head",
+      "cubes": 12,
+      "bones": 9,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fabric",
+          "default": "#656065"
+        },
+        {
+          "label": "Trim",
+          "default": "#dcd5c6"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_gat",
+      "title": "Gat",
+      "summary": "An original Spectra gat design with shaded textures and editable colors.",
+      "category": "hat",
+      "websiteSlot": "hat",
+      "attachment": "head",
+      "cubes": 12,
+      "bones": 3,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fabric",
+          "default": "#28262c"
+        },
+        {
+          "label": "Trim",
+          "default": "#514e59"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_jasper_hat",
+      "title": "Jester hat",
+      "summary": "An original Spectra jasper hat design with shaded textures and editable colors.",
+      "category": "hat",
+      "websiteSlot": "hat",
+      "attachment": "head",
+      "cubes": 22,
+      "bones": 8,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fabric",
+          "default": "#8849b3"
+        },
+        {
+          "label": "Trim",
+          "default": "#e9c25e"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_sorcerer_cone",
+      "title": "Sorcerer cone",
+      "summary": "An original Spectra sorcerer cone design with shaded textures and editable colors.",
+      "category": "hat",
+      "websiteSlot": "hat",
+      "attachment": "head",
+      "cubes": 28,
+      "bones": 6,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fabric",
+          "default": "#34549e"
+        },
+        {
+          "label": "Trim",
+          "default": "#efc859"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_crown",
+      "title": "Crown",
+      "summary": "An original Spectra crown design with shaded textures and editable colors.",
+      "category": "hat",
+      "websiteSlot": "hat",
+      "attachment": "head",
+      "cubes": 26,
+      "bones": 3,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Gold",
+          "default": "#e3b955"
+        },
+        {
+          "label": "Jewels",
+          "default": "#bd4e59"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_straw_hat",
+      "title": "Straw hat",
+      "summary": "An original Spectra straw hat design with shaded textures and editable colors.",
+      "category": "hat",
+      "websiteSlot": "hat",
+      "attachment": "head",
+      "cubes": 17,
+      "bones": 5,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fabric",
+          "default": "#e3be77"
+        },
+        {
+          "label": "Trim",
+          "default": "#c94c4d"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_headset",
+      "title": "Headset",
+      "summary": "An original Spectra headset design with shaded textures and editable colors.",
+      "category": "hat",
+      "websiteSlot": "hat",
+      "attachment": "head",
+      "cubes": 17,
+      "bones": 3,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fabric",
+          "default": "#2b2b35"
+        },
+        {
+          "label": "Trim",
+          "default": "#e0a1c8"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_cowboy_hat",
+      "title": "Cowboy hat",
+      "summary": "An original Spectra cowboy hat design with shaded textures and editable colors.",
+      "category": "hat",
+      "websiteSlot": "hat",
+      "attachment": "head",
+      "cubes": 13,
+      "bones": 5,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fabric",
+          "default": "#79543f"
+        },
+        {
+          "label": "Trim",
+          "default": "#b99b6f"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_fedora",
+      "title": "Fedora",
+      "summary": "An original Spectra fedora design with shaded textures and editable colors.",
+      "category": "hat",
+      "websiteSlot": "hat",
+      "attachment": "head",
+      "cubes": 11,
+      "bones": 5,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fabric",
+          "default": "#665448"
+        },
+        {
+          "label": "Trim",
+          "default": "#b89b78"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_fancy_top_hat",
+      "title": "Fancy top hat",
+      "summary": "An original Spectra fancy top hat design with shaded textures and editable colors.",
+      "category": "hat",
+      "websiteSlot": "hat",
+      "attachment": "head",
+      "cubes": 12,
+      "bones": 6,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Fabric",
+          "default": "#34353f"
+        },
+        {
+          "label": "Trim",
+          "default": "#5b83b6"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_kitsune_ears",
+      "title": "Kitsune ears",
+      "summary": "An original Spectra kitsune ears design with shaded textures and editable colors.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 12,
+      "bones": 9,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Outer fur",
+          "default": "#e6e1d5"
+        },
+        {
+          "label": "Inner ears",
+          "default": "#c996a0"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_demon_horns",
+      "title": "Demon horns",
+      "summary": "An original Spectra demon horns design with shaded textures and editable colors.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 16,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Horn",
+          "default": "#953e46"
+        },
+        {
+          "label": "Tips",
+          "default": "#c47971"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_fox_ears",
+      "title": "Fox ears",
+      "summary": "An original Spectra fox ears design with shaded textures and editable colors.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 12,
+      "bones": 9,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Outer fur",
+          "default": "#cb8a4c"
+        },
+        {
+          "label": "Inner ears",
+          "default": "#e4c1a8"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_gothic_horns",
+      "title": "Gothic horns",
+      "summary": "An original Spectra gothic horns design with shaded textures and editable colors.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 18,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Horn",
+          "default": "#463248"
+        },
+        {
+          "label": "Tips",
+          "default": "#9164ad"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_cat_ears",
+      "title": "Cat ears",
+      "summary": "An original Spectra cat ears design with shaded textures and editable colors.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 10,
+      "bones": 9,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Outer fur",
+          "default": "#be8555"
+        },
+        {
+          "label": "Inner ears",
+          "default": "#d8b7a5"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_deer_antlers",
+      "title": "Deer antlers",
+      "summary": "An original Spectra deer antlers design with shaded textures and editable colors.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 14,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Horn",
+          "default": "#956d46"
+        },
+        {
+          "label": "Tips",
+          "default": "#c69b6b"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_wolf_ears",
+      "title": "Wolf ears",
+      "summary": "An original Spectra wolf ears design with shaded textures and editable colors.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 10,
+      "bones": 9,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Outer fur",
+          "default": "#a28b77"
+        },
+        {
+          "label": "Inner ears",
+          "default": "#d6bdad"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_bunny_ears",
+      "title": "Bunny ears",
+      "summary": "An original Spectra bunny ears design with shaded textures and editable colors.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 10,
+      "bones": 9,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Outer fur",
+          "default": "#53515a"
+        },
+        {
+          "label": "Inner ears",
+          "default": "#b997a4"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_deer_ears",
+      "title": "Deer ears",
+      "summary": "An original Spectra deer ears design with shaded textures and editable colors.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 10,
+      "bones": 9,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Outer fur",
+          "default": "#a4845f"
+        },
+        {
+          "label": "Inner ears",
+          "default": "#c6a188"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_elf_ears",
+      "title": "Elf ears",
+      "summary": "An original Spectra elf ears design with shaded textures and editable colors.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 10,
+      "bones": 9,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Outer fur",
+          "default": "#ac8c7c"
+        },
+        {
+          "label": "Inner ears",
+          "default": "#dbb8aa"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_dog_ears",
+      "title": "Dog ears",
+      "summary": "An original Spectra dog ears design with shaded textures and editable colors.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 10,
+      "bones": 9,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Outer fur",
+          "default": "#ad835d"
+        },
+        {
+          "label": "Inner ears",
+          "default": "#d6b7a0"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_panda_ears",
+      "title": "Panda ears",
+      "summary": "An original Spectra panda ears design with shaded textures and editable colors.",
+      "category": "ears",
+      "websiteSlot": "ears",
+      "attachment": "head",
+      "cubes": 6,
+      "bones": 7,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Outer fur",
+          "default": "#34323a"
+        },
+        {
+          "label": "Inner ears",
+          "default": "#aaa7a0"
+        }
+      ],
+      "allowOutline": true,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_rising_souls",
+      "title": "Rising souls",
+      "summary": "An original Spectra rising souls design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#73d6dc"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_snow_particles",
+      "title": "Snow particles",
+      "summary": "An original Spectra snow particles design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#daedff"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_fireflies",
+      "title": "Fireflies",
+      "summary": "An original Spectra fireflies design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#cde87c"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_ender_glow",
+      "title": "Ender glow",
+      "summary": "An original Spectra ender glow design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#b27ad8"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_falling_flowers",
+      "title": "Falling flowers",
+      "summary": "An original Spectra falling flowers design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#e9a1ca"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_mage_magic",
+      "title": "Mage magic",
+      "summary": "An original Spectra mage magic design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#9c86e9"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_glitter_aura",
+      "title": "Glitter aura",
+      "summary": "An original Spectra glitter aura design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#ecdca5"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_cherry_blossoms",
+      "title": "Cherry blossoms",
+      "summary": "An original Spectra cherry blossoms design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#eaa0bd"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_void_matter",
+      "title": "Void matter",
+      "summary": "An original Spectra void matter design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#8773b8"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_lightning_energy",
+      "title": "Lightning energy",
+      "summary": "An original Spectra lightning energy design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#a4d9f0"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_demonic_energy",
+      "title": "Demonic energy",
+      "summary": "An original Spectra demonic energy design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#df7f88"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_dripping_sludge",
+      "title": "Dripping sludge",
+      "summary": "An original Spectra dripping sludge design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#90b16c"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_astral_aura",
+      "title": "Astral aura",
+      "summary": "An original Spectra astral aura design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#b9a2e8"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_ender_glyphs",
+      "title": "Ender glyphs",
+      "summary": "An original Spectra ender glyphs design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#ad82d5"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_fire_footsteps",
+      "title": "Fire footsteps",
+      "summary": "An original Spectra fire footsteps design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#efac61"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_ocean_aura",
+      "title": "Ocean aura",
+      "summary": "An original Spectra ocean aura design with shaded textures and editable colors.",
+      "category": "particles",
+      "websiteSlot": "particles",
+      "attachment": "root",
+      "cubes": 10,
+      "bones": 21,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Main color",
+          "default": "#80c8e8"
+        },
+        {
+          "label": "Accents",
+          "default": "#f1e7d4"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    },
+    {
+      "id": "original_bee_friends",
+      "title": "Bee friends",
+      "summary": "An original Spectra bee friends design with shaded textures and editable colors.",
+      "category": "aura",
+      "websiteSlot": "aura",
+      "attachment": "root",
+      "cubes": 60,
+      "bones": 26,
+      "animationLength": 5,
+      "variants": [],
+      "channels": [
+        {
+          "label": "Honey",
+          "default": "#e3c16b"
+        },
+        {
+          "label": "Pollen",
+          "default": "#ede3a3"
+        }
+      ],
+      "allowOutline": false,
+      "tags": [
+        "new"
+      ],
+      "original": true,
+      "draft": true
+    }
+  ]
+}

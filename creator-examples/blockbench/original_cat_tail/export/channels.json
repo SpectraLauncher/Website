@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Fur",
+    "default": "#b28b6b"
+  },
+  {
+    "label": "Tail tip",
+    "default": "#eae2d2"
+  }
+]

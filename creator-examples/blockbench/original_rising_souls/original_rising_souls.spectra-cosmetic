@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "slot": "particles",
+  "allowOutline": false,
+  "files": {
+    "particle.json": {
+      "format_version": "1.10.0",
+      "particle_effect": {
+        "description": {
+          "identifier": "spectra:original_rising_souls",
+          "basic_render_parameters": {
+            "material": "particles_blend",
+            "texture": "particle"
+          }
+        },
+        "components": {
+          "minecraft:emitter_local_space": {
+            "position": true,
+            "rotation": false
+          },
+          "minecraft:emitter_lifetime_looping": {
+            "active_time": 4,
+            "sleep_time": 0
+          },
+          "minecraft:emitter_rate_steady": {
+            "spawn_rate": 13,
+            "max_particles": 24
+          },
+          "minecraft:emitter_shape_sphere": {
+            "offset": [
+              0,
+              0.75,
+              0
+            ],
+            "radius": 0.65,
+            "surface_only": false,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          "minecraft:particle_lifetime_expression": {
+            "max_lifetime": 1.8
+          },
+          "minecraft:particle_initial_speed": 0.2,
+          "minecraft:particle_motion_dynamic": {
+            "linear_acceleration": [
+              0,
+              0.45,
+              0
+            ],
+            "linear_drag_coefficient": 0.1
+          },
+          "minecraft:particle_initial_spin": {
+            "rotation": "variable.particle_random_4 * 90 - 45",
+            "rotation_rate": 0
+          },
+          "minecraft:particle_appearance_billboard": {
+            "size": [
+              "0.23 * math.sin(180 * variable.particle_age / variable.particle_lifetime)",
+              "0.23 * math.sin(180 * variable.particle_age / variable.particle_lifetime)"
+            ],
+            "facing_camera_mode": "rotate_xyz",
+            "uv": {
+              "texture_width": 32,
+              "texture_height": 32,
+              "uv": [
+                0,
+                0
+              ],
+              "uv_size": [
+                32,
+                32
+              ]
+            }
+          },
+          "minecraft:particle_appearance_tinting": {
+            "color": [
+              1,
+              1,
+              1,
+              "math.sin(180 * variable.particle_age / variable.particle_lifetime)"
+            ]
+          }
+        }
+      }
+    },
+    "particle.png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAPoAAAD6AG1e1JrAAACL0lEQVRYhe2W/0sTcRjHP/9oSBDSgmL2QyiFQhb7wYyIEMmFmann9JobZ25eczfTNcqWYd+EvvwgBLfdNrddWRkRr4/74bhfRO5uK/QNDzw8z/u99/Pc3e4+Qpzgf8SpuzNm15hidkVbMaaY1AI3Pn1v1jwzPlfqnpgvnX2glkOTB0FOjR6cQMy778+Xzj18VD4/HbfCSsLqiSWti3PJCkFOjR4cuL6ahybV8oWZBWl4SdUqfQuPq5cTS9UryYMgp0YPDlw0vg0Qnk1Y/DhGA1q6dnVpuXYtre9eTz+RQU6NHhy4aHwx74klrd74YrVfS9UGU/puRM/Uh1ay9WHDaNzM5WSQU6MHBy4atJ4H6I0vyq3ZFJNbq6uNO+trzZFn683RQt4myKnRgwMXDVrPA/RrKWl+I2vUnfXx4vNvE5svZJA7e3DRoPU8wGBKl5vfXnvadNaVd6/2Yu83ZZA7e3DRoPU8QETPyMvOpWbT6TfF7+r2673Ep60f2pe3PwlyavTgwEWD1vMAQyvZOvc3ulGwp7ZeSnNMl3c+/Mp83d4nyKnRgwMXDVrPAwwbRoOHjM241GyLYc78uJ+vfP5NkFOjBwcuGrTCD4wW8jYPG/ebTdka46K984cgp0YPDlw0vpj/EwOAo94CEQSmjvAQiiChHvI3FO2A4noRsXnbzKMbBdv9Kg78sjvh/hiJdiLi+hyLdmPAdSARnUBf60gmOoVw61AqOo2QnwfPExxb/AWK9uzq3+0JjwAAAABJRU5ErkJggg=="
+  }
+}

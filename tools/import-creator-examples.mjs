@@ -30,6 +30,7 @@ const { capeMetadata } = await jiti.import(resolve(root, 'server/utils/decoratio
 const manifest = JSON.parse(await readFile(resolve(root, 'creator-examples/blockbench/manifest.json'), 'utf8'))
 const capes = JSON.parse(await readFile(resolve(root, 'creator-examples/capes/manifest.json'), 'utf8'))
 manifest.models.push(...capes.map(item => ({ ...item, category: 'cloak', websiteSlot: 'cloak', allowOutline: false, tags: ['new'] })))
+manifest.models = manifest.models.filter(item => !item.draft)
 const requested = process.argv.slice(3)
 if (requested.some(id => !manifest.models.some(item => item.id === id))) throw new Error('Unknown creator example: ' + requested.filter(id => !manifest.models.some(item => item.id === id)).join(', '))
 const models = requested.length ? manifest.models.filter(item => requested.includes(item.id)) : manifest.models

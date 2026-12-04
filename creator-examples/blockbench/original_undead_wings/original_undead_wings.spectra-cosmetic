@@ -1,0 +1,1144 @@
+{
+  "format": 1,
+  "slot": "back",
+  "allowOutline": false,
+  "files": {
+    "geometry.json": {
+      "format_version": "1.12.0",
+      "minecraft:geometry": [
+        {
+          "description": {
+            "identifier": "geometry.spectra.original_undead_wings",
+            "texture_width": 128,
+            "texture_height": 128,
+            "visible_bounds_width": 6,
+            "visible_bounds_height": 5,
+            "visible_bounds_offset": [
+              0,
+              1,
+              0
+            ]
+          },
+          "bones": [
+            {
+              "name": "body",
+              "pivot": [
+                0,
+                24,
+                0
+              ],
+              "cubes": []
+            },
+            {
+              "name": "wing_-1",
+              "parent": "body",
+              "pivot": [
+                -2,
+                20.5,
+                3.8
+              ],
+              "cubes": []
+            },
+            {
+              "name": "outer_wing_-1",
+              "parent": "wing_-1",
+              "pivot": [
+                -13,
+                20.5,
+                3.8
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_0_wing_-1_0",
+              "parent": "wing_-1",
+              "pivot": [
+                -2,
+                20.5,
+                3.8
+              ],
+              "cubes": [
+                {
+                  "name": "wing_panel_-1_0_0",
+                  "origin": [
+                    -13,
+                    20.5,
+                    3.8
+                  ],
+                  "size": [
+                    11,
+                    13.5,
+                    0
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        32,
+                        64
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        64
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "color_1_wing_-1_1",
+              "parent": "wing_-1",
+              "pivot": [
+                -2,
+                20.5,
+                3.8
+              ],
+              "cubes": [
+                {
+                  "name": "wing_panel_-1_0_1",
+                  "origin": [
+                    -13,
+                    7,
+                    3.8
+                  ],
+                  "size": [
+                    11,
+                    13.5,
+                    0
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        32,
+                        96
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        0,
+                        96
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "color_0_outer_wing_-1_0",
+              "parent": "outer_wing_-1",
+              "pivot": [
+                -13,
+                20.5,
+                3.8
+              ],
+              "cubes": [
+                {
+                  "name": "wing_panel_-1_1_0",
+                  "origin": [
+                    -24,
+                    20.5,
+                    3.8
+                  ],
+                  "size": [
+                    11,
+                    13.5,
+                    0
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        64,
+                        64
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        64
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "color_1_outer_wing_-1_1",
+              "parent": "outer_wing_-1",
+              "pivot": [
+                -13,
+                20.5,
+                3.8
+              ],
+              "cubes": [
+                {
+                  "name": "wing_panel_-1_1_1",
+                  "origin": [
+                    -24,
+                    7,
+                    3.8
+                  ],
+                  "size": [
+                    11,
+                    13.5,
+                    0
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        64,
+                        96
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        96
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "wing_1",
+              "parent": "body",
+              "pivot": [
+                2,
+                20.5,
+                3.8
+              ],
+              "cubes": []
+            },
+            {
+              "name": "outer_wing_1",
+              "parent": "wing_1",
+              "pivot": [
+                13,
+                20.5,
+                3.8
+              ],
+              "cubes": []
+            },
+            {
+              "name": "color_0_wing_1_0",
+              "parent": "wing_1",
+              "pivot": [
+                2,
+                20.5,
+                3.8
+              ],
+              "cubes": [
+                {
+                  "name": "wing_panel_1_0_0",
+                  "origin": [
+                    2,
+                    20.5,
+                    3.8
+                  ],
+                  "size": [
+                    11,
+                    13.5,
+                    0
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        64
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        64
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "color_1_wing_1_1",
+              "parent": "wing_1",
+              "pivot": [
+                2,
+                20.5,
+                3.8
+              ],
+              "cubes": [
+                {
+                  "name": "wing_panel_1_0_1",
+                  "origin": [
+                    2,
+                    7,
+                    3.8
+                  ],
+                  "size": [
+                    11,
+                    13.5,
+                    0
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        0,
+                        96
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        32,
+                        96
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "color_0_outer_wing_1_0",
+              "parent": "outer_wing_1",
+              "pivot": [
+                13,
+                20.5,
+                3.8
+              ],
+              "cubes": [
+                {
+                  "name": "wing_panel_1_1_0",
+                  "origin": [
+                    13,
+                    20.5,
+                    3.8
+                  ],
+                  "size": [
+                    11,
+                    13.5,
+                    0
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        32,
+                        64
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        64,
+                        64
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "color_1_outer_wing_1_1",
+              "parent": "outer_wing_1",
+              "pivot": [
+                13,
+                20.5,
+                3.8
+              ],
+              "cubes": [
+                {
+                  "name": "wing_panel_1_1_1",
+                  "origin": [
+                    13,
+                    7,
+                    3.8
+                  ],
+                  "size": [
+                    11,
+                    13.5,
+                    0
+                  ],
+                  "uv": {
+                    "north": {
+                      "uv": [
+                        32,
+                        96
+                      ],
+                      "uv_size": [
+                        32,
+                        32
+                      ]
+                    },
+                    "south": {
+                      "uv": [
+                        64,
+                        96
+                      ],
+                      "uv_size": [
+                        -32,
+                        32
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "animations.json": {
+      "format_version": "1.8.0",
+      "animations": {
+        "animation.spectra.original_undead_wings.idle": {
+          "loop": true,
+          "animation_length": 5,
+          "bones": {
+            "wing_-1": {
+              "rotation": {
+                "0": [
+                  0,
+                  -10,
+                  0
+                ],
+                "5": [
+                  0,
+                  -10,
+                  0
+                ],
+                "0.1563": [
+                  0.2341,
+                  -11.7558,
+                  0
+                ],
+                "0.3125": [
+                  0.4592,
+                  -13.4442,
+                  0
+                ],
+                "0.4688": [
+                  0.6667,
+                  -15.0001,
+                  0
+                ],
+                "0.625": [
+                  0.8485,
+                  -16.364,
+                  0
+                ],
+                "0.7813": [
+                  0.9978,
+                  -17.4832,
+                  0
+                ],
+                "0.9375": [
+                  1.1087,
+                  -18.3149,
+                  0
+                ],
+                "1.0938": [
+                  1.1769,
+                  -18.8271,
+                  0
+                ],
+                "1.25": [
+                  1.2,
+                  -19,
+                  0
+                ],
+                "1.4063": [
+                  1.1769,
+                  -18.8271,
+                  0
+                ],
+                "1.5625": [
+                  1.1087,
+                  -18.3149,
+                  0
+                ],
+                "1.7188": [
+                  0.9978,
+                  -17.4832,
+                  0
+                ],
+                "1.875": [
+                  0.8485,
+                  -16.364,
+                  0
+                ],
+                "2.0313": [
+                  0.6667,
+                  -15.0001,
+                  0
+                ],
+                "2.1875": [
+                  0.4592,
+                  -13.4442,
+                  0
+                ],
+                "2.3438": [
+                  0.2341,
+                  -11.7558,
+                  0
+                ],
+                "2.5": [
+                  0,
+                  -10,
+                  0
+                ],
+                "2.6563": [
+                  -0.2341,
+                  -8.2442,
+                  0
+                ],
+                "2.8125": [
+                  -0.4592,
+                  -6.5558,
+                  0
+                ],
+                "2.9688": [
+                  -0.6667,
+                  -4.9999,
+                  0
+                ],
+                "3.125": [
+                  -0.8485,
+                  -3.636,
+                  0
+                ],
+                "3.2813": [
+                  -0.9978,
+                  -2.5168,
+                  0
+                ],
+                "3.4375": [
+                  -1.1087,
+                  -1.6851,
+                  0
+                ],
+                "3.5938": [
+                  -1.1769,
+                  -1.1729,
+                  0
+                ],
+                "3.75": [
+                  -1.2,
+                  -1,
+                  0
+                ],
+                "3.9063": [
+                  -1.1769,
+                  -1.1729,
+                  0
+                ],
+                "4.0625": [
+                  -1.1087,
+                  -1.6851,
+                  0
+                ],
+                "4.2188": [
+                  -0.9978,
+                  -2.5168,
+                  0
+                ],
+                "4.375": [
+                  -0.8485,
+                  -3.636,
+                  0
+                ],
+                "4.5313": [
+                  -0.6667,
+                  -4.9999,
+                  0
+                ],
+                "4.6875": [
+                  -0.4592,
+                  -6.5558,
+                  0
+                ],
+                "4.8438": [
+                  -0.2341,
+                  -8.2442,
+                  0
+                ]
+              }
+            },
+            "outer_wing_-1": {
+              "rotation": {
+                "0": [
+                  0,
+                  1.927,
+                  0
+                ],
+                "5": [
+                  0,
+                  1.927,
+                  0
+                ],
+                "0.1563": [
+                  0,
+                  1.2062,
+                  0
+                ],
+                "0.3125": [
+                  0,
+                  0.4389,
+                  0
+                ],
+                "0.4688": [
+                  0,
+                  -0.3451,
+                  0
+                ],
+                "0.625": [
+                  0,
+                  -1.116,
+                  0
+                ],
+                "0.7813": [
+                  0,
+                  -1.8439,
+                  0
+                ],
+                "0.9375": [
+                  0,
+                  -2.501,
+                  0
+                ],
+                "1.0938": [
+                  0,
+                  -3.0619,
+                  0
+                ],
+                "1.25": [
+                  0,
+                  -3.5052,
+                  0
+                ],
+                "1.4063": [
+                  0,
+                  -3.8138,
+                  0
+                ],
+                "1.5625": [
+                  0,
+                  -3.9758,
+                  0
+                ],
+                "1.7188": [
+                  0,
+                  -3.9851,
+                  0
+                ],
+                "1.875": [
+                  0,
+                  -3.8412,
+                  0
+                ],
+                "2.0313": [
+                  0,
+                  -3.5497,
+                  0
+                ],
+                "2.1875": [
+                  0,
+                  -3.1217,
+                  0
+                ],
+                "2.3438": [
+                  0,
+                  -2.5738,
+                  0
+                ],
+                "2.5": [
+                  0,
+                  -1.927,
+                  0
+                ],
+                "2.6563": [
+                  0,
+                  -1.2062,
+                  0
+                ],
+                "2.8125": [
+                  0,
+                  -0.4389,
+                  0
+                ],
+                "2.9688": [
+                  0,
+                  0.3451,
+                  0
+                ],
+                "3.125": [
+                  0,
+                  1.116,
+                  0
+                ],
+                "3.2813": [
+                  0,
+                  1.8439,
+                  0
+                ],
+                "3.4375": [
+                  0,
+                  2.501,
+                  0
+                ],
+                "3.5938": [
+                  0,
+                  3.0619,
+                  0
+                ],
+                "3.75": [
+                  0,
+                  3.5052,
+                  0
+                ],
+                "3.9063": [
+                  0,
+                  3.8138,
+                  0
+                ],
+                "4.0625": [
+                  0,
+                  3.9758,
+                  0
+                ],
+                "4.2188": [
+                  0,
+                  3.9851,
+                  0
+                ],
+                "4.375": [
+                  0,
+                  3.8412,
+                  0
+                ],
+                "4.5313": [
+                  0,
+                  3.5497,
+                  0
+                ],
+                "4.6875": [
+                  0,
+                  3.1217,
+                  0
+                ],
+                "4.8438": [
+                  0,
+                  2.5738,
+                  0
+                ]
+              }
+            },
+            "wing_1": {
+              "rotation": {
+                "0": [
+                  0,
+                  10,
+                  0
+                ],
+                "5": [
+                  0,
+                  10,
+                  0
+                ],
+                "0.1563": [
+                  0.2341,
+                  11.7558,
+                  0
+                ],
+                "0.3125": [
+                  0.4592,
+                  13.4442,
+                  0
+                ],
+                "0.4688": [
+                  0.6667,
+                  15.0001,
+                  0
+                ],
+                "0.625": [
+                  0.8485,
+                  16.364,
+                  0
+                ],
+                "0.7813": [
+                  0.9978,
+                  17.4832,
+                  0
+                ],
+                "0.9375": [
+                  1.1087,
+                  18.3149,
+                  0
+                ],
+                "1.0938": [
+                  1.1769,
+                  18.8271,
+                  0
+                ],
+                "1.25": [
+                  1.2,
+                  19,
+                  0
+                ],
+                "1.4063": [
+                  1.1769,
+                  18.8271,
+                  0
+                ],
+                "1.5625": [
+                  1.1087,
+                  18.3149,
+                  0
+                ],
+                "1.7188": [
+                  0.9978,
+                  17.4832,
+                  0
+                ],
+                "1.875": [
+                  0.8485,
+                  16.364,
+                  0
+                ],
+                "2.0313": [
+                  0.6667,
+                  15.0001,
+                  0
+                ],
+                "2.1875": [
+                  0.4592,
+                  13.4442,
+                  0
+                ],
+                "2.3438": [
+                  0.2341,
+                  11.7558,
+                  0
+                ],
+                "2.5": [
+                  0,
+                  10,
+                  0
+                ],
+                "2.6563": [
+                  -0.2341,
+                  8.2442,
+                  0
+                ],
+                "2.8125": [
+                  -0.4592,
+                  6.5558,
+                  0
+                ],
+                "2.9688": [
+                  -0.6667,
+                  4.9999,
+                  0
+                ],
+                "3.125": [
+                  -0.8485,
+                  3.636,
+                  0
+                ],
+                "3.2813": [
+                  -0.9978,
+                  2.5168,
+                  0
+                ],
+                "3.4375": [
+                  -1.1087,
+                  1.6851,
+                  0
+                ],
+                "3.5938": [
+                  -1.1769,
+                  1.1729,
+                  0
+                ],
+                "3.75": [
+                  -1.2,
+                  1,
+                  0
+                ],
+                "3.9063": [
+                  -1.1769,
+                  1.1729,
+                  0
+                ],
+                "4.0625": [
+                  -1.1087,
+                  1.6851,
+                  0
+                ],
+                "4.2188": [
+                  -0.9978,
+                  2.5168,
+                  0
+                ],
+                "4.375": [
+                  -0.8485,
+                  3.636,
+                  0
+                ],
+                "4.5313": [
+                  -0.6667,
+                  4.9999,
+                  0
+                ],
+                "4.6875": [
+                  -0.4592,
+                  6.5558,
+                  0
+                ],
+                "4.8438": [
+                  -0.2341,
+                  8.2442,
+                  0
+                ]
+              }
+            },
+            "outer_wing_1": {
+              "rotation": {
+                "0": [
+                  0,
+                  -1.927,
+                  0
+                ],
+                "5": [
+                  0,
+                  -1.927,
+                  0
+                ],
+                "0.1563": [
+                  0,
+                  -1.2062,
+                  0
+                ],
+                "0.3125": [
+                  0,
+                  -0.4389,
+                  0
+                ],
+                "0.4688": [
+                  0,
+                  0.3451,
+                  0
+                ],
+                "0.625": [
+                  0,
+                  1.116,
+                  0
+                ],
+                "0.7813": [
+                  0,
+                  1.8439,
+                  0
+                ],
+                "0.9375": [
+                  0,
+                  2.501,
+                  0
+                ],
+                "1.0938": [
+                  0,
+                  3.0619,
+                  0
+                ],
+                "1.25": [
+                  0,
+                  3.5052,
+                  0
+                ],
+                "1.4063": [
+                  0,
+                  3.8138,
+                  0
+                ],
+                "1.5625": [
+                  0,
+                  3.9758,
+                  0
+                ],
+                "1.7188": [
+                  0,
+                  3.9851,
+                  0
+                ],
+                "1.875": [
+                  0,
+                  3.8412,
+                  0
+                ],
+                "2.0313": [
+                  0,
+                  3.5497,
+                  0
+                ],
+                "2.1875": [
+                  0,
+                  3.1217,
+                  0
+                ],
+                "2.3438": [
+                  0,
+                  2.5738,
+                  0
+                ],
+                "2.5": [
+                  0,
+                  1.927,
+                  0
+                ],
+                "2.6563": [
+                  0,
+                  1.2062,
+                  0
+                ],
+                "2.8125": [
+                  0,
+                  0.4389,
+                  0
+                ],
+                "2.9688": [
+                  0,
+                  -0.3451,
+                  0
+                ],
+                "3.125": [
+                  0,
+                  -1.116,
+                  0
+                ],
+                "3.2813": [
+                  0,
+                  -1.8439,
+                  0
+                ],
+                "3.4375": [
+                  0,
+                  -2.501,
+                  0
+                ],
+                "3.5938": [
+                  0,
+                  -3.0619,
+                  0
+                ],
+                "3.75": [
+                  0,
+                  -3.5052,
+                  0
+                ],
+                "3.9063": [
+                  0,
+                  -3.8138,
+                  0
+                ],
+                "4.0625": [
+                  0,
+                  -3.9758,
+                  0
+                ],
+                "4.2188": [
+                  0,
+                  -3.9851,
+                  0
+                ],
+                "4.375": [
+                  0,
+                  -3.8412,
+                  0
+                ],
+                "4.5313": [
+                  0,
+                  -3.5497,
+                  0
+                ],
+                "4.6875": [
+                  0,
+                  -3.1217,
+                  0
+                ],
+                "4.8438": [
+                  0,
+                  -2.5738,
+                  0
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "channels.json": [
+      {
+        "label": "Upper wings",
+        "default": "#bcb8d8"
+      },
+      {
+        "label": "Wing tips",
+        "default": "#9d77c7"
+      }
+    ],
+    "texture.png": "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",
+    "emissive.png": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAArklEQVR4nO3bsQ0AIRADQfqvGYkvgRDfe6YC6zZDYq2Lc7EeS983XvqB0/eNl37g9H3jpR84fd946QdO3zde+oHT942XfuD0feOlHzh9HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAT+y9z+sNPCJ+MfGLiV9MfAAAAAAAAAAAAAAAAJjK76Bi4hcTv5j4xcQHAAAACOGhppj4xcQvJn4x8QGSfIh1OVxJRxCtAAAAAElFTkSuQmCC"
+  }
+}

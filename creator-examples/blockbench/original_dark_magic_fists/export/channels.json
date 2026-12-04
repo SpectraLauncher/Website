@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Energy",
+    "default": "#a67bd5"
+  },
+  {
+    "label": "Core light",
+    "default": "#ead4fb"
+  }
+]

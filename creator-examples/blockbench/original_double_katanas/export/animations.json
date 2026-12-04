@@ -1,0 +1,10 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.spectra.original_double_katanas.idle": {
+      "loop": true,
+      "animation_length": 5,
+      "bones": {}
+    }
+  }
+}
