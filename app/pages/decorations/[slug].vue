@@ -28,7 +28,7 @@ const related = computed(() => item.value ? relatedDecorations(item.value, items
 const sets = computed(() => decorationCollections(items.value, data.value?.bundles ?? []).filter(entry => entry.items.some(member => member.id === item.value?.id)))
 const tryOn = computed(() => ({ path: localePath('/dashboard/decorations'), query: { try: item.value?.slug, ...(Object.keys(settings.value).length ? { options: JSON.stringify(settings.value) } : {}) } }))
 const itemPath = (entry: Decoration) => localePath(`/decorations/${entry.slug}`)
-const setPath = (slug: string) => ({ path: localePath('/decorations'), query: { bundle: slug } })
+const setPath = (slug: string) => localePath(`/decorations/sets/${slug}`)
 const slotPath = computed(() => ({ path: localePath('/decorations'), query: { category: item.value?.slot } }))
 const subtitle = (entry: Decoration) => `${slotLabel(entry)} · ${decorationPrice(entry)}`
 const entryTags = (entry: Decoration) => DECORATION_TAGS.filter(tag => entry.tags?.includes(tag.id))

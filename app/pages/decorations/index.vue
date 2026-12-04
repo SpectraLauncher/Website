@@ -7,28 +7,23 @@ useSeoMeta({ title: 'Decorations · Spectra', description: 'Explore animated dec
 const route = useRoute()
 const router = useRouter()
 const localePath = useLocalePath()
+if (typeof route.query.bundle === 'string') await navigateTo(localePath(`/decorations/sets/${encodeURIComponent(route.query.bundle)}`), { redirectCode: 301, replace: true })
 const { data, status, error, refresh } = await useFetch('/api/catalog/decorations')
-const checkout = usePaddleCheckout(refresh)
 const queryValue = (key: string) => typeof route.query[key] === 'string' ? route.query[key] as string : ''
 const search = ref(queryValue('q'))
 const category = computed(() => queryValue('category') || 'featured')
-const bundle = computed(() => data.value?.bundles.find(item => item.slug === queryValue('bundle')))
-const bundleForSale = computed(() => {
-  const owned = data.value?.owned ?? []
-  return bundle.value?.priceMinor && checkout.available && filtered.value.some(item => !owned.includes(item.id)) ? bundle.value : null
-})
 const tag = computed(() => DECORATION_TAGS.find(item => item.id === queryValue('tag')))
 const sort = computed(() => queryValue('sort') === 'name' ? 'name' : 'featured')
 const items = computed(() => data.value?.items || [])
 const collections = computed(() => decorationCollections(items.value, data.value?.bundles ?? []))
-const filtered = computed(() => filterDecorations(items.value, { q: queryValue('q'), category: ['featured', 'sets'].includes(category.value) ? 'all' : category.value, tag: tag.value?.id, bundle: bundle.value, sort: sort.value }))
-const isGallery = computed(() => !queryValue('q') && category.value === 'featured' && !bundle.value && !tag.value)
-const isSets = computed(() => category.value === 'sets' && !bundle.value && !tag.value)
+const filtered = computed(() => filterDecorations(items.value, { q: queryValue('q'), category: ['featured', 'sets'].includes(category.value) ? 'all' : category.value, tag: tag.value?.id, sort: sort.value }))
+const isGallery = computed(() => !queryValue('q') && category.value === 'featured' && !tag.value)
+const isSets = computed(() => category.value === 'sets' && !tag.value)
 const shownSets = computed(() => {
   const q = queryValue('q').toLowerCase()
   return collections.value.filter(entry => !q || `${entry.bundle.title} ${entry.items.map(item => item.title).join(' ')}`.toLowerCase().includes(q))
 })
-const title = computed(() => queryValue('q') ? `Results for “${queryValue('q')}”` : bundle.value?.title || tag.value?.shelf || DECORATION_CATEGORIES.find(item => item.id === category.value)?.label || 'Decorations')
+const title = computed(() => queryValue('q') ? `Results for “${queryValue('q')}”` : tag.value?.shelf || DECORATION_CATEGORIES.find(item => item.id === category.value)?.label || 'Decorations')
 const count = (id: string) => items.value.filter(item => id === 'all' || item.slot === id).length
 const filters = computed(() => [
   { id: 'featured', label: 'Featured' },
@@ -38,7 +33,7 @@ const filters = computed(() => [
   { id: 'animations', label: 'Animations', note: 'Soon' },
 ])
 const activeFilter = computed({
-  get: () => bundle.value ? '' : tag.value ? `tag:${tag.value.id}` : category.value,
+  get: () => tag.value ? `tag:${tag.value.id}` : category.value,
   set: id => router.replace({ query: { ...(queryValue('q') ? { q: queryValue('q') } : {}), ...(id.startsWith('tag:') ? { tag: id.slice(4) } : id === 'featured' ? {} : { category: id }) } }),
 })
 const shelves = computed(() => DECORATION_TAGS
@@ -47,7 +42,7 @@ const shelves = computed(() => DECORATION_TAGS
 const slotLabel = (item: Decoration) => DECORATION_CATEGORIES.find(entry => entry.id === item.slot)?.label ?? ''
 const subtitle = (item: Decoration) => `${slotLabel(item)} · ${decorationPrice(item)}`
 const itemPath = (item: Decoration) => localePath(`/decorations/${item.slug}`)
-const setPath = (slug: string) => ({ path: localePath('/decorations'), query: { bundle: slug } })
+const setPath = (slug: string) => localePath(`/decorations/sets/${slug}`)
 const itemTags = (item: Decoration) => DECORATION_TAGS.filter(entry => item.tags?.includes(entry.id))
 let searchTimer: ReturnType<typeof setTimeout> | undefined
 watch(search, value => {
@@ -127,15 +122,12 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
         <AeroSectionHead size="title">
           {{ title }}
           <template #lede>
-            <template v-if="bundle?.summary">{{ bundle.summary }} </template>
             <template v-if="category !== 'animations'">{{ filtered.length }} {{ filtered.length === 1 ? 'decoration' : 'decorations' }}</template>
           </template>
-          <template v-if="filtered.length || bundleForSale" #actions>
-            <AeroButton v-if="bundleForSale" variant="violet" size="sm" :disabled="!!checkout.busy.value" @click="checkout.buy('bundle', bundleForSale.id)">{{ checkout.busy.value ? 'Opening checkout…' : `Buy the set for ${decorationPrice({ priceMinor: bundleForSale.priceMinor!, currency: 'USD' })}` }}</AeroButton>
+          <template v-if="filtered.length" #actions>
             <USelect v-if="filtered.length" :model-value="sort" :items="[{ label: 'Featured', value: 'featured' }, { label: 'Name: A–Z', value: 'name' }]" aria-label="Sort decorations" size="sm" @update:model-value="router.replace({ query: { ...route.query, sort: $event } })" />
           </template>
         </AeroSectionHead>
-        <p v-if="checkout.problem.value" class="problem" role="alert">{{ checkout.problem.value }}</p>
         <AeroEmptyState v-if="category === 'animations'" icon="i-pixelarticons-play" title="Animations are coming" text="This is where you’ll discover emotes and character animations when they are published.">
           <AeroButton variant="ghost" size="sm" :to="{ path: localePath('/decorations'), query: { category: 'all' } }">Explore decorations</AeroButton>
         </AeroEmptyState>
@@ -165,7 +157,6 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
 .loading { padding: 48px 0; text-align: center; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .grid.sets { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.problem { margin: -24px 0 24px; color: #ffb0b0; font-size: .92rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 560px) {
   .catalog-head { padding-top: 104px; }
