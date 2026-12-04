@@ -2,7 +2,7 @@ import {hybridAnimalEars} from './hybrid-animal-ears.mjs'
 import {hornAntlerArt} from './horn-antler-art.mjs'
 
 export function referenceBasedEars(k,index){
-  if([0,2,4].includes(index))return hybridAnimalEars(k,index)
+  if([0,2,4,6,7,8].includes(index))return hybridAnimalEars(k,index)
   if([1,3,5].includes(index))return hornAntlerArt(k,index)
   const {m,root,group,box,cycle}=k
   const palette=[['#e6e1d5','#c996a0'],['#953e46','#c47971'],['#cb8a4c','#e4c1a8'],['#463248','#9164ad'],['#be8555','#d8b7a5'],['#956d46','#c69b6b'],['#a28b77','#d6bdad'],['#53515a','#b997a4'],['#a4845f','#c6a188'],['#ac8c7c','#dbb8aa'],['#ad835d','#d6b7a0'],['#34323a','#aaa7a0']]

@@ -2155,86 +2155,86 @@
     {
       "id": "original_wolf_ears",
       "title": "Wolf ears",
-      "summary": "An original Spectra wolf ears design with shaded textures and editable colors.",
+      "summary": "Upright rounded wolf ears with coarse gray fur, pale centers and independent curious twitches.",
       "category": "ears",
       "websiteSlot": "ears",
       "attachment": "head",
-      "cubes": 10,
+      "cubes": 8,
       "bones": 9,
-      "animationLength": 5,
+      "animationLength": 16,
       "variants": [],
       "channels": [
         {
-          "label": "Outer fur",
-          "default": "#a28b77"
+          "label": "Fur",
+          "default": "#827b79"
         },
         {
           "label": "Inner ears",
-          "default": "#d6bdad"
+          "default": "#ddc8b7"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_bunny_ears",
       "title": "Bunny ears",
-      "summary": "An original Spectra bunny ears design with shaded textures and editable colors.",
+      "summary": "Long rabbit ears with ivory fur, pink centers and a slow, gentle twitch.",
       "category": "ears",
       "websiteSlot": "ears",
       "attachment": "head",
-      "cubes": 10,
+      "cubes": 6,
       "bones": 9,
-      "animationLength": 5,
+      "animationLength": 16,
       "variants": [],
       "channels": [
         {
-          "label": "Outer fur",
-          "default": "#53515a"
+          "label": "Fur",
+          "default": "#eee6df"
         },
         {
           "label": "Inner ears",
-          "default": "#b997a4"
+          "default": "#da9eae"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_deer_ears",
       "title": "Deer ears",
-      "summary": "An original Spectra deer ears design with shaded textures and editable colors.",
+      "summary": "Wide fawn ears made from two-sided cutout profiles, with warm fur, cream centers and a subtle flick.",
       "category": "ears",
       "websiteSlot": "ears",
       "attachment": "head",
-      "cubes": 10,
+      "cubes": 6,
       "bones": 9,
-      "animationLength": 5,
+      "animationLength": 16,
       "variants": [],
       "channels": [
         {
-          "label": "Outer fur",
-          "default": "#a4845f"
+          "label": "Fur",
+          "default": "#b88b60"
         },
         {
           "label": "Inner ears",
-          "default": "#c6a188"
+          "default": "#e8cdb5"
         }
       ],
-      "allowOutline": true,
+      "allowOutline": false,
       "tags": [
         "new"
       ],
       "original": true,
-      "draft": true
+      "draft": false
     },
     {
       "id": "original_elf_ears",

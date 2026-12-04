@@ -24,7 +24,7 @@ describe('original Spectra collection', () => {
     const original = manifest.models.filter((item: any) => item.original)
     expect(original).toHaveLength(97)
     expect(new Set(original.map((item: any) => item.id)).size).toBe(97)
-    const rebuilt=[...collection.wings,...collection.head_pet,'Kitsune ears','Fox ears','Cat ears','Demon horns','Gothic horns','Deer antlers']
+    const rebuilt=[...collection.wings,...collection.head_pet,'Kitsune ears','Fox ears','Cat ears','Demon horns','Gothic horns','Deer antlers','Wolf ears','Bunny ears','Deer ears']
     for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !rebuilt.includes(title) })
     const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, existsSync(`${root}/${id}/export/channels.json`) ? json(id, 'export/channels.json') : []])).digest('hex') })
     expect(new Set(hashes).size).toBe(97)
@@ -254,6 +254,39 @@ describe('original Spectra collection', () => {
     expect(progress.rebuilt).toBe(ready.length)
     expect(progress.remaining).toBe(97-ready.length)
     for(const item of progress.models)expect(item.status).toBe(ready.some((entry:any)=>entry.id===item.id)?'rebuilt':'rejected-draft')
+  })
+  it('keeps the next animal ears coarse and nests their animated roots inside the head', async () => {
+    for(const[title,solids,planes,grid]of[['Wolf ears',4,4,[7,10]],['Bunny ears',2,4,[5,16]],['Deer ears',0,6,[9,6]]] as const){
+      const id=originalId(title),file=geometry(title),bones=file['minecraft:geometry'][0].bones,cubes=bones.flatMap((bone:any)=>bone.cubes)
+      expect(cubes.filter((cube:any)=>cube.size.every((n:number)=>n>0)),title).toHaveLength(solids)
+      expect(cubes.filter((cube:any)=>cube.size[2]===0),title).toHaveLength(planes)
+      const front=cubes.find((cube:any)=>cube.name==='left_fur_profile')
+      expect(front.uv.north.uv_size).toEqual(grid)
+      expect(parseGeometry(file).filter(bone=>bone.part).map(bone=>bone.name)).toEqual(['head'])
+      expect(manifest.models.find((item:any)=>item.id===id)).toMatchObject({draft:false,allowOutline:false,animationLength:16})
+      const pixels=await sharp(`${root}/${id}/export/texture.png`).ensureAlpha().raw().toBuffer(),clip=parseAnimation(json(id,'export/animations.json'),'idle')!
+      for(const cube of cubes)for(const face of Object.values(cube.uv) as any[]){
+        const[x,y]=face.uv,[width,height]=face.uv_size
+        for(let v=Math.min(y,y+height);v<Math.max(y,y+height);v++)for(let u=Math.min(x,x+width);u<Math.max(x,x+width);u++){
+          const at=(v*128+u)*4
+          if(!pixels[at+3])continue
+          expect([128,168,208,248],title).toContain(pixels[at])
+        }
+      }
+      for(let y=0;y<grid[1];y++)for(let x=0;x<grid[0];x++)expect(Boolean(pixels[((32+y)*128+x)*4+3]&&pixels[((32+y)*128+20+x)*4+3]),title).toBe(false)
+      const rootTexel=title==='Deer ears'?[0,3]:[Math.floor(grid[0]/2),grid[1]-1]
+      expect(pixels[((32+rootTexel[1]!)*128+rootTexel[0]!)*4+3],title).toBe(255)
+      for(const[side,time]of[['right',4.4],['left',10.1]] as const){
+        const name='ear_'+side,bone=bones.find((bone:any)=>bone.name===name),first=poseBone(clip,name,0)!,peak=poseBone(clip,name,time)!
+        expect(bone.parent).toBe('head')
+        expect(Math.abs(bone.pivot[0]),title).toBeLessThanOrEqual(3.5)
+        expect(bone.pivot[1],title).toBeLessThanOrEqual(31.6)
+        if(title==='Bunny ears')expect(bone.pivot[1]).toBeCloseTo(30.55,6)
+        expect(poseBone(clip,name,16)).toEqual(first)
+        expect(Math.abs(peak.rotation[2]!)).toBeGreaterThan(.05)
+        expect(peak.position).toEqual([0,0,0]);expect(peak.scale).toEqual([1,1,1])
+      }
+    }
   })
   it('keeps the horns and antlers coarse, with four grayscale shades and the reference construction type', async () => {
     for(const[title,solids,planes,rectangles]of[

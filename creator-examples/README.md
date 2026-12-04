@@ -50,7 +50,7 @@ while keeping attached accessories. They require Spectra Cosmetics **0.7.1**.
 Sprite wings, tails and flame effects disable the inverted-hull outline.
 
 The initial collection was rejected for visual quality. Eight wings, all twelve
-head pets and six ear accessories have since been rebuilt; the other 71 originals remain `draft: true` and are skipped by the
+head pets and nine ear accessories have since been rebuilt; the other 68 originals remain `draft: true` and are skipped by the
 importer. `original-collection-progress.json` records every item's state and
 whether its reference uses solid geometry, planes or emitters.
 
@@ -141,6 +141,16 @@ The 128×128 export atlas also holds the editing skin reference; it does not mea
 that each horn is painted at 128×128. Their original silhouettes, shading and
 attachments live in `tools/lib/horn-antler-art.mjs`.
 `original-previews/horns-closeup.png` shows this batch.
+
+Wolf Ears and Bunny Ears use coarse front masks over four and two solid backing
+elements respectively. Deer Ears use front fur/inner masks and a plain fur back
+on each side, without solid geometry. Their grids are 7×10, 5×16 and 9×6, with
+four grayscale shades. All three have independent 16-second idle twitches,
+separate fur/inner tint channels and no inverted-hull outline. Their roots are
+set inside the head and their splay is restrained; Bunny Ears sit an additional
+one model unit lower after attachment review. They are authored alongside the
+earlier pairs in `tools/lib/hybrid-animal-ears.mjs`.
+`original-previews/woodland-ears-closeup.png` shows the three pairs.
 
 The collection has passed bundle/UV/animation checks and CPU render review; it has
 not been play-tested as a complete 97-item outfit catalog in Minecraft.

@@ -1,7 +1,7 @@
 {
   "total": 97,
-  "rebuilt": 26,
-  "remaining": 71,
+  "rebuilt": 29,
+  "remaining": 68,
   "models": [
     {
       "id": "original_wheat_in_mouth",
@@ -925,7 +925,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 4,
       "referencePlanes": 2,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_bunny_ears",
@@ -935,7 +935,7 @@
       "referenceGeometry": "3d",
       "referenceSolids": 2,
       "referencePlanes": 2,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_deer_ears",
@@ -945,7 +945,7 @@
       "referenceGeometry": "2d",
       "referenceSolids": 0,
       "referencePlanes": 4,
-      "status": "rejected-draft"
+      "status": "rebuilt"
     },
     {
       "id": "original_elf_ears",
