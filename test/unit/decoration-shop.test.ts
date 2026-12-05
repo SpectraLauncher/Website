@@ -51,9 +51,15 @@ describe('Paddle signatures', () => {
 describe('Paddle events', () => {
   beforeEach(() => { db.exec.mockReset().mockResolvedValue(1); db.one.mockReset() })
   it('completes only the pending purchase of the account named in the transaction', async () => {
-    await shop.applyPaddleEvent({ event_type: 'transaction.completed', data: { id: 'txn_1', custom_data: { userId: 'u1' } } })
+    await shop.applyPaddleEvent({ event_type: 'transaction.completed', data: { id: 'txn_1', custom_data: { shop: 'spectra-decorations', userId: 'u1' } } })
     expect(db.exec.mock.calls[0]![0]).toMatch(/SET status = 'completed'[\s\S]*status = 'pending'/)
     expect(db.exec.mock.calls[0]![1].slice(0, 2)).toEqual(['txn_1', 'u1'])
+  })
+  it('leaves sales of other products on the same Paddle account alone', async () => {
+    await shop.applyPaddleEvent({ event_type: 'transaction.completed', data: { id: 'txn_other', custom_data: { userId: 'u1' } } })
+    await shop.applyPaddleEvent({ event_type: 'transaction.completed', data: { id: 'txn_other', custom_data: null } })
+    expect(db.exec).not.toHaveBeenCalled()
+    expect(db.one).not.toHaveBeenCalled()
   })
   it('takes decorations back only for an approved full refund or a chargeback, and returns them on reversal', async () => {
     for (const data of [{ action: 'refund', type: 'partial', status: 'approved' }, { action: 'refund', type: 'full', status: 'pending_approval' }, { action: 'credit', type: 'full', status: 'approved' }]) {
@@ -97,7 +103,7 @@ describe('checkout', () => {
     const body = JSON.parse(init.body)
     expect(body.items[0].price.unit_price).toEqual({ amount: '599', currency_code: 'EUR' })
     expect(body.items[0].price.tax_mode).toBe('internal')
-    expect(body.custom_data).toEqual({ userId: 'u1', kind: 'bundle', ref: 'night' })
+    expect(body.custom_data).toEqual({ shop: 'spectra-decorations', userId: 'u1', kind: 'bundle', ref: 'night' })
     expect(db.exec.mock.calls[0]![1]).toEqual(['txn_new', 'u1', 'bundle', 'night', ['lantern', 'wings'], 599, expect.any(Number)])
   })
 

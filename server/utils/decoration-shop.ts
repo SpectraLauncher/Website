@@ -18,6 +18,10 @@ export function paddleConfigured() {
   return Boolean(config.paddleApiKey && config.paddleWebhookSecret && config.public.paddleClientToken)
 }
 
+// Marks our transactions: a Paddle account can sell other products too, and every
+// destination on it receives their events.
+const PADDLE_SHOP = 'spectra-decorations'
+
 function paddleApi() {
   return useRuntimeConfig().public.paddleEnv === 'production' ? 'https://api.paddle.com' : 'https://sandbox-api.paddle.com'
 }
@@ -56,7 +60,7 @@ export async function createCheckout(user: { id: string, email?: string | null }
         product: { name: offer.title, tax_category: 'standard' },
       } }],
       currency_code: 'EUR',
-      custom_data: { userId: user.id, kind: offer.kind, ref: offer.ref },
+      custom_data: { shop: PADDLE_SHOP, userId: user.id, kind: offer.kind, ref: offer.ref },
     }),
     signal: AbortSignal.timeout(10_000),
   })
@@ -84,7 +88,7 @@ export function verifyPaddleSignature(raw: string, header: string, secret: strin
 
 interface PaddleEvent {
   event_type?: string
-  data?: { id?: string, status?: string, action?: string, type?: string, transaction_id?: string, custom_data?: { userId?: unknown } | null }
+  data?: { id?: string, status?: string, action?: string, type?: string, transaction_id?: string, custom_data?: { shop?: unknown, userId?: unknown } | null }
 }
 
 /**
@@ -94,7 +98,7 @@ interface PaddleEvent {
 export async function applyPaddleEvent(event: PaddleEvent) {
   const data = event.data ?? {}
   const now = Date.now()
-  if (event.event_type === 'transaction.completed' && data.id) {
+  if (event.event_type === 'transaction.completed' && data.id && data.custom_data?.shop === PADDLE_SHOP) {
     const granted = await exec(`UPDATE cosmetic_purchase SET status = 'completed', updated = $3
       WHERE transaction_id = $1 AND user_id = $2 AND status = 'pending'`, [data.id, data.custom_data?.userId, now])
     if (!granted && !await one('SELECT 1 FROM cosmetic_purchase WHERE transaction_id = $1', [data.id])) console.warn(`[paddle] completed transaction ${data.id} has no purchase record`)
