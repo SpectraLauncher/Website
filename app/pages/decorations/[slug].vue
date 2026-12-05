@@ -43,7 +43,7 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
 
 <template>
   <AeroPage v-if="item">
-    <AeroShowroom :tint="item.channels?.[0]?.default" :nametag="previewPlayer.name">
+    <AeroShowroom :tint="item.channels?.[0]?.default">
       <template #stage>
         <ClientOnly><DecorationsPreview class="preview" :cosmetics="cosmetics" :skin-url="previewPlayer.skin" :player-name="previewPlayer.name" :cape-url="previewPlayer.cape" :model="previewPlayer.model" :spin="spin" :animation="item.slot === 'pet' ? 'walk' : 'none'" :distance="48" :presentation="presentation" fit /></ClientOnly>
       </template>

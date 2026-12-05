@@ -26,7 +26,7 @@ function replay() { if (set.value) presentation.value = { id: set.value.bundle.i
 
 <template>
   <AeroPage v-if="set">
-    <AeroShowroom :tint="COLLECTION_TINT[set.tone]" :nametag="DEFAULT_DECORATION_PLAYER.name">
+    <AeroShowroom :tint="COLLECTION_TINT[set.tone]">
       <template #stage>
         <ClientOnly><DecorationsPreview class="preview" :cosmetics="set.items" :skin-url="DEFAULT_DECORATION_PLAYER.skin" :player-name="DEFAULT_DECORATION_PLAYER.name" :model="DEFAULT_DECORATION_PLAYER.model" :spin="spin" :distance="52" :presentation="presentation" fit /></ClientOnly>
       </template>
