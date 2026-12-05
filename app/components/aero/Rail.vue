@@ -32,6 +32,7 @@ onUpdated(sync)
 </template>
 
 <style scoped>
+.aero-rail { min-width: 0; }
 .head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; }
 .lede { margin-top: 4px; color: var(--aero-muted); font-size: .95rem; }
 .controls { display: flex; flex: none; align-items: center; gap: 8px; }
