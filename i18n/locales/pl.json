@@ -2681,7 +2681,7 @@
   "privacy": {
     "title": "Polityka prywatności",
     "intro": "Co zbieramy, po co, komu to przekazujemy i co możesz z tym zrobić. Bez ogólników — poniżej jest lista konkretnych danych, które przetwarza ta strona i launcher.",
-    "updated": "Ostatnia aktualizacja: 29 września 2026",
+    "updated": "Ostatnia aktualizacja: 5 grudnia 2026",
     "sections": [
       {
         "title": "Kto odpowiada za dane",
@@ -2794,6 +2794,16 @@
         ]
       },
       {
+        "title": "Zakupy",
+        "gate": "decorations",
+        "body": [
+          "Gdy kupujesz dekorację, zapisujemy numer transakcji w Paddle, co kupiłeś, cenę i walutę, stan zakupu (czeka na płatność, opłacony albo zwrócony) i czas ostatniej zmiany. Nie widzimy i nie przechowujemy numerów kart ani innych danych płatniczych.",
+          "Sprzedawcą jest Paddle.com. Przetwarza twoje imię i nazwisko, adres e-mail, kraj i kod pocztowy rozliczenia, dane płatności i adres IP jako niezależny administrator, według własnej polityki prywatności pod adresem paddle.com/legal/privacy. Przekazujemy mu identyfikator konta i adres e-mail, żeby potwierdzenie i dekoracja trafiły na właściwe konto.",
+          "Podstawą prawną jest wykonanie zakupu (art. 6 ust. 1 lit. b RODO). Paddle przechowuje dokumentację transakcji i faktur, której wymaga od niego prawo podatkowe (art. 6 ust. 1 lit. c RODO).",
+          "Nasze zapisy zakupów trzymamy, dopóki istnieje konto, żeby to, co kupiłeś, zostało twoje, i usuwamy je razem z kontem. Paddle przechowuje własną dokumentację tak długo, jak wymaga tego prawo."
+        ]
+      },
+      {
         "title": "Analityka strony",
         "body": [
           "Do liczenia odwiedzin używamy Umami — narzędzia, które hostujemy na własnym serwerze pod adresem analytics.makoto.com.pl. Dane nie trafiają do żadnej firmy trzeciej.",
@@ -2882,10 +2892,57 @@
       }
     ]
   },
+  "refunds": {
+    "title": "Polityka zwrotów",
+    "intro": "Płatne dekoracje sprzedajemy przez Paddle.com, naszego sprzedawcę. Tu jest opisane, kiedy odzyskasz pieniądze i jak o to poprosić.",
+    "sections": [
+      {
+        "title": "Czternaście dni, bez podawania powodu",
+        "body": [
+          "Możesz poprosić o pełny zwrot za dowolną dekorację lub zestaw w ciągu 14 dni od zakupu, bez podawania powodu.",
+          "To obejmuje też twoje prawo odstąpienia od umowy jako konsumenta w UE lub Wielkiej Brytanii, więc nic nie tracisz przez to, że dekoracja odblokowała się od razu."
+        ]
+      },
+      {
+        "title": "Po czternastu dniach",
+        "body": [
+          "Zwracamy też pieniądze za dekorację, która nie działa zgodnie z opisem, gdy nie umiemy jej naprawić w rozsądnym czasie, oraz za płatność pobraną podwójnie albo przez pomyłkę.",
+          "Ta polityka nie ogranicza twoich praw wynikających z przepisów o ochronie konsumentów."
+        ]
+      },
+      {
+        "title": "Jak poprosić o zwrot",
+        "body": [
+          "Odpowiedz na e-mail z potwierdzeniem zakupu od Paddle, znajdź zamówienie na paddle.net albo napisz na %EMAIL%, podając adres e-mail użyty przy płatności i to, co kupiłeś.",
+          "Pieniądze wracają na metodę płatności, której użyłeś. Zwrot realizuje Paddle; w zależności od banku pojawia się zwykle w ciągu 5–10 dni roboczych."
+        ]
+      },
+      {
+        "title": "Co robi zwrot",
+        "body": [
+          "Pełny zwrot usuwa z konta i garderoby to, co odblokowała ta płatność. W przypadku zestawu są to wszystkie dekoracje z zestawu."
+        ]
+      },
+      {
+        "title": "Spory i chargebacki",
+        "body": [
+          "Zanim zakwestionujesz płatność w banku, napisz do nas: odpowiemy szybciej, a pieniądze wrócą tą samą drogą.",
+          "Dopóki płatność jest kwestionowana, odblokowane nią dekoracje są zablokowane. Wracają, jeśli spór zostanie rozstrzygnięty na naszą korzyść."
+        ]
+      },
+      {
+        "title": "Powtarzające się zwroty",
+        "body": [
+          "Jeśli jedno konto wciąż kupuje i zwraca te same dekoracje, możemy przestać mu sprzedawać. Należne już zwroty i tak wypłacimy."
+        ]
+      }
+    ],
+    "updated": "Ostatnia aktualizacja: 5 grudnia 2026"
+  },
   "terms": {
     "title": "Regulamin",
     "intro": "Zasady korzystania ze strony Spectra i ze Spectra Launchera.",
-    "updated": "Ostatnia aktualizacja: 29 września 2026",
+    "updated": "Ostatnia aktualizacja: 5 grudnia 2026",
     "sections": [
       {
         "title": "Czego dotyczy regulamin",
@@ -2968,6 +3025,18 @@
         ]
       },
       {
+        "title": "Płatne dekoracje",
+        "gate": "decorations",
+        "body": [
+          "Serwis i launcher są darmowe. Niektóre dekoracje i ich zestawy są płatne. Ceny podajemy w euro, z VAT.",
+          "Zakupy obsługuje Paddle.com, nasz sprzedawca internetowy i Merchant of Record. Paddle przyjmuje płatność, wystawia potwierdzenie zakupu i zajmuje się podatkami, zwrotami oraz reklamacjami płatności, a do samej płatności stosuje się jego warunki dla kupujących (Buyer Terms).",
+          "Zakup daje ci osobistą, niezbywalną licencję na używanie dekoracji na twoim koncie Spectra: w garderobie na tej stronie, w Spectra Launcherze i w modzie Spectra Cosmetics. Nie przenosi praw do projektu, nie ma wartości pieniężnej i nie można go sprzedać, wymienić ani przenieść na inne konto. Inni gracze widzą dekorację tylko wtedy, gdy też używają Spectra Cosmetics.",
+          "Dekoracja trafia na konto, gdy Paddle potwierdzi płatność, zwykle w ciągu kilku sekund. Zestaw daje wszystkie dekoracje, które zawiera w chwili zakupu.",
+          "Późniejsza zmiana ceny albo wycofanie dekoracji ze sprzedaży nie odbiera tego, co już kupiłeś. Zwrócona płatność albo płatność cofnięta przez bank odbiera dekorację; jeśli bank rozstrzygnie spór na naszą korzyść, dekoracja wraca. Zwroty opisuje polityka zwrotów.",
+          "Jeśli kiedyś przestaniemy oferować dekoracje, ogłosimy to co najmniej 30 dni wcześniej. Konto usunięte za łamanie regulaminu traci dekoracje bez zwrotu pieniędzy, chyba że prawo wymaga zwrotu."
+        ]
+      },
+      {
         "title": "Dostępność i brak gwarancji",
         "body": [
           "Usługa jest udostępniana w stanie, w jakim jest. Nie gwarantujemy nieprzerwanego działania ani tego, że będzie wolna od błędów.",
@@ -3013,7 +3082,7 @@
   "cookies": {
     "title": "Pliki cookie",
     "intro": "Ta strona nie prowadzi analityki ani reklamy. Używamy tylko tego, bez czego usługa nie zadziała, oraz jednego ciasteczka zapamiętującego język.",
-    "updated": "Ostatnia aktualizacja: 6 września 2026",
+    "updated": "Ostatnia aktualizacja: 5 grudnia 2026",
     "sections": [
       {
         "title": "Czym są pliki cookie",
@@ -3028,6 +3097,14 @@
           "Analityki też to dotyczy: używamy Umami na własnym serwerze, które nie zapisuje ciasteczek ani niczego innego na Twoim urządzeniu, więc nie ma tu czego akceptować ani odrzucać.",
           "Pokazywanie okna zgody, które niczego nie włącza ani nie wyłącza, byłoby wprowadzaniem w błąd. Zamiast tego informujemy i pokazujemy pełną listę poniżej.",
           "Gdyby kiedykolwiek pojawiło się narzędzie stawiające ciasteczka, dostaniesz prawdziwy wybór, zanim cokolwiek zostanie zapisane."
+        ]
+      },
+      {
+        "title": "Płatność",
+        "gate": "decorations",
+        "body": [
+          "Nic od operatora płatności nie ładuje się, zanim klikniesz „Kup”. Okno płatności, które się wtedy otwiera, pochodzi z Paddle.com, naszego sprzedawcy, i może zapisywać ciasteczka oraz podobne dane potrzebne do przyjęcia płatności i ochrony przed oszustwami.",
+          "Należą one do Paddle i obejmuje je jego własna polityka cookies. Są niezbędne do płatności, o którą prosisz, więc nie wymagają osobnej zgody."
         ]
       }
     ],
@@ -4155,7 +4232,8 @@
       "copyright": "Jak zgłosić naruszenie i jak odpowiedzieć na zgłoszenie.",
       "privacy": "Co zbieramy, po co, komu przekazujemy i co możesz z tym zrobić.",
       "cookies": "Te kilka ciasteczek, które serwis ustawia, i czemu nie ma banera.",
-      "security": "Jak zgłosić podatność i co się potem dzieje."
+      "security": "Jak zgłosić podatność i co się potem dzieje.",
+      "refunds": "Kiedy i jak odzyskasz pieniądze za dekorację."
     }
   },
   "rules": {

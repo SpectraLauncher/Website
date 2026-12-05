@@ -8,6 +8,8 @@ const localePath = useLocalePath()
 
 const config = useRuntimeConfig().public
 
+const decorationsOpen = await useDecorationsOpen()
+
 const fill = (text: string) => text
   .replace(/%CONTROLLER%/g, String(config.controller || '—'))
   .replace(/%EMAIL%/g, String(config.contactEmail || '—'))
@@ -17,7 +19,7 @@ const list = (key: string) => {
   return Array.isArray(value) ? (value as unknown[]) : []
 }
 
-const sections = computed(() => list(`${props.section}.sections`).map(entry => ({
+const sections = computed(() => list(`${props.section}.sections`).filter(entry => !(entry as { gate?: unknown }).gate || decorationsOpen.value).map(entry => ({
   title: fill(rt((entry as { title: string }).title)),
   body: lines((entry as { body: unknown[] }).body),
   points: lines((entry as { points?: unknown[] }).points)
@@ -90,7 +92,7 @@ useSeoMeta({
           <p class="mb-4 text-sm font-semibold">{{ t('legal.others') }}</p>
           <div class="flex flex-wrap gap-2">
             <NuxtLink
-              v-for="doc in LEGAL_DOCUMENTS.filter(d => d.id !== section)"
+              v-for="doc in LEGAL_DOCUMENTS.filter(d => d.id !== section && (!('gate' in d) || decorationsOpen))"
               :key="doc.id"
               :to="localePath(doc.path)"
               class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-1.5 text-xs text-muted transition-colors hover:border-white/20 hover:text-default"

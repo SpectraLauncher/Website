@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const localePath = useLocalePath()
+const decorationsOpen = await useDecorationsOpen()
 
 useSeoMeta({
   title: () => t('legal.title'),
@@ -25,7 +26,7 @@ defineOgImage('Spectra', {
         <p class="mb-10 text-lg/relaxed text-muted">{{ t('legal.intro') }}</p>
 
         <ul class="space-y-3">
-          <li v-for="doc in LEGAL_DOCUMENTS" :key="doc.id">
+          <li v-for="doc in LEGAL_DOCUMENTS.filter(d => !('gate' in d) || decorationsOpen)" :key="doc.id">
             <NuxtLink
               :to="localePath(doc.path)"
               class="group flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-white/20"

@@ -2681,7 +2681,7 @@
   "privacy": {
     "title": "Privacy policy",
     "intro": "What we collect, why, who we pass it to and what you can do about it. No hand-waving — below is the actual list of data this site and the launcher process.",
-    "updated": "Last updated: 29 September 2026",
+    "updated": "Last updated: 5 December 2026",
     "sections": [
       {
         "title": "Who is responsible",
@@ -2794,6 +2794,16 @@
         ]
       },
       {
+        "title": "Purchases",
+        "gate": "decorations",
+        "body": [
+          "When you buy a decoration we keep the Paddle transaction number, what you bought, the price and currency, the state of the purchase (waiting for payment, completed or refunded) and when it last changed. We never see or store card numbers or other payment details.",
+          "Paddle.com is the seller of record. It processes your name, e-mail address, billing country and postcode, payment details and IP address as an independent controller, under its own privacy notice at paddle.com/legal/privacy. We pass it your account identifier and e-mail address, so that the receipt and the decoration reach the right account.",
+          "The legal basis is performing the purchase (Art. 6(1)(b) GDPR). Paddle keeps the transaction and invoice records tax law requires of it (Art. 6(1)(c) GDPR).",
+          "Our purchase records are kept while your account exists, so that what you bought stays yours, and they are deleted with the account. Paddle keeps its own records for as long as the law requires."
+        ]
+      },
+      {
         "title": "Site analytics",
         "body": [
           "We count visits with Umami, which we host ourselves at analytics.makoto.com.pl. The data never reaches a third-party company.",
@@ -2882,10 +2892,57 @@
       }
     ]
   },
+  "refunds": {
+    "title": "Refund policy",
+    "intro": "Paid decorations are sold through Paddle.com, our reseller. This is when you get your money back and how to ask for it.",
+    "sections": [
+      {
+        "title": "Fourteen days, no reason needed",
+        "body": [
+          "You can ask for a full refund of any decoration or set within 14 days of buying it, without giving a reason.",
+          "This also covers your right of withdrawal as a consumer in the EU or the UK, so you lose nothing because the decoration was unlocked straight away."
+        ]
+      },
+      {
+        "title": "After fourteen days",
+        "body": [
+          "We also refund a decoration that does not work as described when we cannot fix it within a reasonable time, and any payment taken twice or by mistake.",
+          "Nothing in this policy limits your rights under consumer law."
+        ]
+      },
+      {
+        "title": "How to ask",
+        "body": [
+          "Reply to the receipt e-mail from Paddle, look up your order at paddle.net, or write to %EMAIL% with the e-mail address you paid with and what you bought.",
+          "The money goes back to the payment method you used. Paddle processes the refund; depending on your bank, it usually shows within 5 to 10 working days."
+        ]
+      },
+      {
+        "title": "What a refund does",
+        "body": [
+          "A full refund removes what that payment unlocked from your account and your wardrobe. For a set, that is every decoration in it."
+        ]
+      },
+      {
+        "title": "Disputes and chargebacks",
+        "body": [
+          "Please write to us before disputing a payment with your bank: we answer faster and the money comes back the same way.",
+          "While a payment is disputed, the decorations it unlocked are locked. They return if the dispute is decided in our favour."
+        ]
+      },
+      {
+        "title": "Repeated refunds",
+        "body": [
+          "If one account keeps buying and refunding the same decorations, we may stop selling to it. Refunds already due are still paid."
+        ]
+      }
+    ],
+    "updated": "Last updated: 5 December 2026"
+  },
   "terms": {
     "title": "Terms of service",
     "intro": "The rules for using the Spectra site and Spectra Launcher.",
-    "updated": "Last updated: 29 September 2026",
+    "updated": "Last updated: 5 December 2026",
     "sections": [
       {
         "title": "What these terms cover",
@@ -2968,6 +3025,18 @@
         ]
       },
       {
+        "title": "Paid decorations",
+        "gate": "decorations",
+        "body": [
+          "The site and the launcher are free. Some decorations, and some sets of them, cost money. Prices are shown in euros and include VAT.",
+          "Purchases are processed by Paddle.com, our online reseller and Merchant of Record. Paddle takes the payment, issues the receipt and handles tax, refunds and disputes, and its Buyer Terms apply to the payment itself.",
+          "A purchase gives you a personal, non-transferable licence to use that decoration on your Spectra account: in the wardrobe on this site, in Spectra Launcher and in the Spectra Cosmetics mod. It is not ownership of the design, it has no cash value, and it cannot be sold, traded or moved to another account. Other players see it only if they also run Spectra Cosmetics.",
+          "A decoration is added to your account once Paddle confirms the payment, usually within seconds. A set gives you every decoration in it at the moment you buy it.",
+          "A later price change, or taking a decoration off sale, does not touch what you already bought. A refunded payment, or one your bank reverses, takes the decoration back; if the bank later decides in our favour, it returns. Refunds are described in the refund policy.",
+          "If we ever stop offering decorations, we will announce it at least 30 days in advance. An account removed for breaking these terms loses its decorations without a refund, unless the law requires one."
+        ]
+      },
+      {
         "title": "Availability and warranties",
         "body": [
           "The service is provided as it is. We do not guarantee uninterrupted operation or that it will be free of defects.",
@@ -3013,7 +3082,7 @@
   "cookies": {
     "title": "Cookies",
     "intro": "This site runs no analytics and no advertising. We use only what the service cannot work without, plus one cookie that remembers your language.",
-    "updated": "Last updated: 6 September 2026",
+    "updated": "Last updated: 5 December 2026",
     "sections": [
       {
         "title": "What cookies are",
@@ -3028,6 +3097,14 @@
           "That includes analytics: we use Umami on our own server, which stores no cookies and nothing else on your device, so there is nothing here to accept or refuse.",
           "Showing a consent dialog that switches nothing on or off would be misleading. Instead we tell you, and list everything below.",
           "If a tool that sets cookies ever appears here, you will get a real choice before anything is stored."
+        ]
+      },
+      {
+        "title": "Checkout",
+        "gate": "decorations",
+        "body": [
+          "Nothing from our payment provider loads until you click Buy. The checkout that opens then is a window served by Paddle.com, our reseller, which may store cookies and similar data in it to take the payment and prevent fraud.",
+          "Those belong to Paddle and are covered by its own cookie policy. They are needed for the payment you asked for, so they need no separate consent."
         ]
       }
     ],
@@ -4155,7 +4232,8 @@
       "copyright": "How to report an infringement and how to answer one.",
       "privacy": "What we collect, why, who we pass it to and what you can do about it.",
       "cookies": "The handful of cookies this site sets, and why there is no banner.",
-      "security": "How to report a vulnerability and what happens when you do."
+      "security": "How to report a vulnerability and what happens when you do.",
+      "refunds": "When and how you get your money back for a decoration."
     }
   },
   "rules": {

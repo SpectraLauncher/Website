@@ -4,10 +4,14 @@
 //
 // To add a document: an entry here, a page rendering <LegalPage :section="id" />,
 // and a `<id>` block per locale with title, intro, updated and sections.
+//
+// A document or section marked with gate 'decorations' shows only to visitors the
+// decorations gate lets in, so the shop's terms open together with the shop.
 export const LEGAL_DOCUMENTS = [
   { id: 'terms', path: '/terms', icon: 'i-pixelarticons-hand' },
   { id: 'rules', path: '/legal/rules', icon: 'i-pixelarticons-scale' },
   { id: 'copyright', path: '/legal/copyright', icon: 'i-pixelarticons-letter-c-circle' },
+  { id: 'refunds', path: '/legal/refunds', icon: 'i-pixelarticons-euro', gate: 'decorations' },
   { id: 'privacy', path: '/privacy', icon: 'i-pixelarticons-lock' },
   { id: 'cookies', path: '/cookies', icon: 'i-pixelarticons-cake' },
   { id: 'security', path: '/legal/security', icon: 'i-pixelarticons-shield' },
