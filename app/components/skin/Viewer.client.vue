@@ -7,7 +7,7 @@ import {
 } from '~/utils/mc/skin'
 import { PIVOTS } from '~/utils/mc/skinPose'
 import { COSMETICS, wearCosmetic, type CosmeticSelection, type SkinParts, type WornCosmetic } from '~/lib/decorations/cosmeticModel'
-import { cameraProgress, fitDistance, presentationFor, reactionWeight, shortestTurn, type Reaction } from '~/lib/decorations/presentation'
+import { cameraProgress, fitDistance, framingDistance, presentationFor, reactionWeight, shortestTurn, type Reaction } from '~/lib/decorations/presentation'
 import { resolveDecorationSettings } from '~~/shared/utils/decoration-options'
 import { capeAngles, previewCapeTexture } from '~/lib/decorations/cape'
 
@@ -36,12 +36,12 @@ const selectionId = (selection: CosmeticSelection) => typeof selection === 'stri
 let worn: { id: string, effect: WornCosmetic }[] = []
 let building = false
 let framedIds: string | null = null
-let fitted: { target: THREE.Vector3, radius: number } | null = null
+let fitted: { target: THREE.Vector3, radius: number, corners: [number, number, number][] } | null = null
 let pendingPresentation: string | null = null
 let clock = 0
 let showing: {
   start: number
-  camera: { from: THREE.Spherical, fromTarget: THREE.Vector3, to: THREE.Spherical, toTarget: THREE.Vector3 } | null
+  camera: { from: THREE.Spherical, fromTarget: THREE.Vector3, to: THREE.Spherical, toTarget: THREE.Vector3, free?: boolean } | null
   reaction: Reaction | null
   cut: number | null
 } | null = null
@@ -112,7 +112,8 @@ function fitCamera() {
   // Sits the character a little above the controls laid over the bottom of the stage.
   target.y -= size.y * 0.04
   const radius = fitDistance(size, camera.fov, camera.aspect, props.distance, 0.04)
-  fitted = { target, radius }
+  const corners = [0, 1, 2, 3, 4, 5, 6, 7].map(i => [i & 1 ? bounds.max.x : bounds.min.x, i & 2 ? bounds.max.y : bounds.min.y, i & 4 ? bounds.max.z : bounds.min.z].map((value, axis) => value - target.getComponent(axis)) as [number, number, number])
+  fitted = { target, radius, corners }
   controls.maxDistance = Math.max(120, radius * 2)
   camera.far = Math.max(500, radius * 3)
   camera.updateProjectionMatrix()
@@ -141,6 +142,8 @@ function startPresentation() {
     (90 - plan.elevation) * Math.PI / 180,
     player.rotation.y + plan.azimuth * Math.PI / 180,
   )
+  const direction = new THREE.Vector3().setFromSpherical(new THREE.Spherical(1, to.phi, to.theta))
+  if (fitted) to.radius = Math.max(to.radius, framingDistance(fitted.corners, direction.toArray(), camera.fov, camera.aspect))
   if (reducedMotion) {
     showing = null
     controls.target.copy(target)
@@ -158,9 +161,10 @@ function stepPresentation() {
   if (!showing || !camera || !controls) return
   const elapsed = clock - showing.start
   if (showing.camera) {
-    const { from, fromTarget, to, toTarget } = showing.camera
+    const { from, fromTarget, to, toTarget, free } = showing.camera
     const t = cameraProgress(elapsed)
-    const at = new THREE.Spherical(from.radius + (to.radius - from.radius) * t, from.phi + (to.phi - from.phi) * t, from.theta + (to.theta - from.theta) * t)
+    const held = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target))
+    const at = new THREE.Spherical(from.radius + (to.radius - from.radius) * t, free ? held.phi : from.phi + (to.phi - from.phi) * t, free ? held.theta : from.theta + (to.theta - from.theta) * t)
     controls.target.lerpVectors(fromTarget, toTarget, t)
     camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(at))
     if (t >= 1) showing.camera = null
@@ -182,10 +186,10 @@ function stepPresentation() {
   if (!showing.camera && (!reaction || elapsed >= reaction.duration || (showing.cut !== null && weight === 0))) showing = null
 }
 
-/** The user took the camera: stop moving it and let the character settle. */
+/** The user took the camera: leave the turning to them, still pull back far enough to show everything, and let the character settle. */
 function interruptPresentation() {
   if (!showing) return
-  showing.camera = null
+  if (showing.camera) showing.camera.free = true
   showing.cut ??= clock - showing.start
 }
 

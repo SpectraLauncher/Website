@@ -83,6 +83,17 @@ export function shortestTurn(from: number, to: number) {
   return turn > Math.PI ? turn - Math.PI * 2 : turn < -Math.PI ? turn + Math.PI * 2 : turn
 }
 
+export function framingDistance(points: Euler[], direction: Euler, fovDegrees: number, aspect: number) {
+  const halfV = Math.tan(fovDegrees * Math.PI / 360)
+  const halfH = halfV * aspect
+  const [dx, dy, dz] = direction
+  const across = Math.hypot(dx, dz) || 1
+  const right: Euler = [dz / across, 0, -dx / across]
+  const up: Euler = [dy * right[2] - dz * right[1], dz * right[0] - dx * right[2], dx * right[1] - dy * right[0]]
+  const dot = (a: Euler, b: Euler) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+  return Math.max(0, ...points.map(point => dot(point, direction) + Math.max(Math.abs(dot(point, right)) / halfH, Math.abs(dot(point, up)) / halfV))) * 1.06
+}
+
 export function fitDistance(size: { x: number, y: number, z: number }, fovDegrees: number, aspect: number, minimum = 0, lift = 0) {
   const halfV = Math.tan(fovDegrees * Math.PI / 360)
   const halfH = halfV * aspect
