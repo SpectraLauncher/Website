@@ -149,6 +149,10 @@ async function recolor(texture: Texture | null, emissive: Texture | null, base: 
   return { texture: wrap(color.canvas), emissive: light && (glow || tints) ? wrap(light.canvas) : null }
 }
 
+export function glowMaterial(three: typeof import('three'), map: Texture) {
+  return new three.MeshBasicMaterial({ map, side: three.DoubleSide, transparent: true, alphaTest: .1, depthWrite: false, blending: three.CustomBlending, blendEquation: three.MaxEquation })
+}
+
 /** Puts a cosmetic on a skinview3d player, hung on the parts the game hangs it on. */
 export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts, outline = false): Promise<WornCosmetic> {
   if (typeof selection !== 'string' && selection.slot === 'cloak') return { update() {}, play() { return false }, remove() {} }
@@ -173,9 +177,7 @@ export async function wearCosmetic(selection: CosmeticSelection, skin: SkinParts
   const translucent = (loaded.geometry as any)?.['minecraft:geometry']?.[0]?.description?.spectra_translucent === true
   const solid = new three.MeshBasicMaterial({ map: painted?.texture ?? texture, side: three.DoubleSide, alphaTest: translucent ? .001 : .1, transparent: translucent, depthWrite: !translucent })
   const ink = new three.MeshBasicMaterial({ color: options.colors.outline ?? 0x080a0c, side: three.BackSide })
-  const glow = emissive && options.variant?.glow !== false && new three.MeshBasicMaterial({
-    map: painted?.emissive ?? emissive, side: three.DoubleSide, transparent: true, depthWrite: false, blending: three.AdditiveBlending,
-  })
+  const glow = emissive && options.variant?.glow !== false && glowMaterial(three, painted?.emissive ?? emissive)
   const geometries: { dispose: () => void }[] = []
   const roots: Group[] = []
   const groups = new Map<string, { outer: Group, inner: Group, bone: BedrockBone }>()
