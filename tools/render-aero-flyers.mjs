@@ -24,7 +24,7 @@ const SKINS = {
 }
 
 const FLYERS = {
-  lead: { skin: 'mako', items: ['original_mixed_angel_wings', 'original_little_spider'], yaw: 20, pitch: 30 },
+  lead: { skin: 'mako', items: ['original_mixed_angel_wings', 'original_little_spider'], yaw: 55, pitch: 28 },
   left: { skin: 'krzyhu', items: ['ender_dragon_wings'], yaw: 48, pitch: -10 },
   right: { skin: 'bvnny', items: ['fairy_wings', 'original_baby_chicken'], yaw: 28, pitch: 34 },
   far: { skin: 'alex', items: ['original_mech_wings', 'original_headset'], yaw: 58, pitch: 4 },
