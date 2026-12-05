@@ -131,7 +131,7 @@ useSchemaOrg(computed(() => [
         <AeroMoon class="moon" :size="64" />
         <AeroCloud class="cloud c1" :width="320" :height="28" :alpha="0.1" :seconds="130" />
         <AeroCloud class="cloud c2" :width="400" :height="32" :alpha="0.14" :seconds="110" />
-        <AeroFlyer src="/img/aero/fly-lead.webp" x="44%" y="13%" width="min(230px, 17vw)" :delay="1" class="flyer" />
+        <div class="flock"><AeroFlyer src="/img/aero/fly-lead.webp" x="44%" y="13%" width="min(230px, 17vw)" :delay="1" class="flyer" /></div>
       </template>
       <div class="aero-wrap hero-grid">
         <div class="hero-copy">
@@ -152,20 +152,20 @@ useSchemaOrg(computed(() => [
       <section class="aero-section">
         <div class="aero-wrap rows">
           <div v-for="(row, i) in rows" :key="row.title" class="row" :class="{ flip: i % 2 }">
-            <div class="row-copy">
+            <div v-reveal class="row-copy">
               <h2 class="aero-headline">{{ row.title }}</h2>
               <p class="aero-lede">{{ row.body }}</p>
             </div>
-            <AeroWindow title="Spectra Launcher" :src="`/screenshots/${row.shot}?v=1.1.0`" :alt="row.title" :width="1280" :height="800" />
+            <AeroWindow v-reveal="{ delay: 0.12 }" title="Spectra Launcher" :src="`/screenshots/${row.shot}?v=1.1.0`" :alt="row.title" :width="1280" :height="800" />
           </div>
         </div>
       </section>
 
       <section class="aero-section-tight">
         <div class="aero-wrap">
-          <AeroSectionHead size="title">{{ t('launcherPage.extrasTitle') }}</AeroSectionHead>
+          <AeroSectionHead v-reveal size="title">{{ t('launcherPage.extrasTitle') }}</AeroSectionHead>
           <ul class="extras">
-            <li v-for="item in extras" :key="item.title">
+            <li v-for="(item, i) in extras" :key="item.title" v-reveal="{ delay: (i % 3) * 0.08 }">
               <AeroPanel class="extra">
                 <span class="extra-icon"><UIcon :name="item.icon" aria-hidden="true" /></span>
                 <h3>{{ item.title }}</h3>
@@ -178,7 +178,7 @@ useSchemaOrg(computed(() => [
 
       <section class="aero-section-tight">
         <div class="aero-wrap">
-          <AeroPanel pad="lg" class="account">
+          <AeroPanel v-reveal pad="lg" class="account">
             <div class="account-copy">
               <h2 class="aero-headline">{{ t('launcherPage.accountTitle') }}</h2>
               <p class="aero-lede">{{ t('launcherPage.accountSub') }}</p>
@@ -194,9 +194,9 @@ useSchemaOrg(computed(() => [
 
       <section id="downloads" class="aero-section-tight downloads">
         <div class="aero-wrap">
-          <AeroSectionHead size="title">{{ t('launcherPage.dlTitle') }}<template #lede>{{ t('launcherPage.dlSub') }}</template></AeroSectionHead>
+          <AeroSectionHead v-reveal size="title">{{ t('launcherPage.dlTitle') }}<template #lede>{{ t('launcherPage.dlSub') }}</template></AeroSectionHead>
           <ul class="platforms">
-            <li v-for="platform in platforms" :key="platform.id">
+            <li v-for="(platform, i) in platforms" :key="platform.id" v-reveal="{ delay: i * 0.08 }">
               <AeroPanel class="platform">
                 <div class="platform-head">
                   <UIcon :name="platform.icon" class="platform-icon" aria-hidden="true" />
@@ -206,7 +206,7 @@ useSchemaOrg(computed(() => [
               </AeroPanel>
             </li>
           </ul>
-          <AeroPanel id="linux-install" class="linux">
+          <AeroPanel id="linux-install" v-reveal class="linux">
             <div class="platform-head">
               <UIcon name="i-simple-icons-linux" class="platform-icon" aria-hidden="true" />
               <div><h3>{{ t('launcherPage.linuxInstall.title') }}</h3><p>{{ t('launcherPage.linuxInstall.sub') }}</p></div>
@@ -228,8 +228,8 @@ useSchemaOrg(computed(() => [
 
       <section v-if="faq.length" class="aero-section-tight">
         <div class="aero-wrap faq">
-          <AeroSectionHead size="title">{{ t('colorCodes.faqTitle') }}</AeroSectionHead>
-          <UAccordion :items="faq" :ui="{ item: 'mb-3 rounded-2xl border border-white/10 border-b-0 bg-[#16181f] px-5', trigger: 'cursor-pointer py-4', body: 'pb-4 text-sm/relaxed text-muted' }" />
+          <AeroSectionHead v-reveal size="title">{{ t('colorCodes.faqTitle') }}</AeroSectionHead>
+          <UAccordion v-reveal="{ delay: 0.1 }" :items="faq" :ui="{ item: 'mb-3 rounded-2xl border border-white/10 border-b-0 bg-[#16181f] px-5', trigger: 'cursor-pointer py-4', body: 'pb-4 text-sm/relaxed text-muted' }" />
         </div>
       </section>
 
@@ -238,7 +238,7 @@ useSchemaOrg(computed(() => [
           <AeroCloud class="cloud c3" :width="340" :height="30" :alpha="0.14" :seconds="120" />
           <AeroFlyer src="/img/aero/fly-right.webp" x="70%" y="12%" width="min(280px, 24vw)" class="closing-flyer" />
         </template>
-        <div class="aero-wrap closing-copy">
+        <div v-reveal class="aero-wrap closing-copy">
           <h2 id="launcher-cta" class="aero-display">{{ t('launcherPage.ctaTitle') }}</h2>
           <p class="aero-lede lede">{{ t('launcherPage.ctaSub') }}</p>
           <AeroButton :href="primaryHref" variant="primary" size="lg" icon="i-pixelarticons-download">{{ t('hero.downloadFor', { os }) }}</AeroButton>
@@ -265,7 +265,14 @@ useSchemaOrg(computed(() => [
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .facts { display: flex; flex-wrap: wrap; gap: 6px 16px; color: #b9bfdc; font-size: .9rem; }
 .mono { font-family: ui-monospace, monospace; }
-.hero-shot { box-shadow: 0 50px 120px -40px rgb(0 0 0 / 90%); }
+.hero-shot { box-shadow: 0 50px 120px -40px rgb(0 0 0 / 90%); animation: aero-rise 1.1s .3s var(--aero-ease) both; }
+.hero-copy > * { animation: aero-rise .9s var(--aero-ease) both; }
+.hero-copy > :nth-child(2) { animation-delay: .08s; }
+.hero-copy > :nth-child(3) { animation-delay: .16s; }
+.hero-copy > :nth-child(4) { animation-delay: .24s; }
+.hero-copy > :nth-child(5) { animation-delay: .32s; }
+.flock { position: absolute; inset: 0; animation: aero-glide-in 1.8s .1s var(--aero-ease) both; }
+.moon { animation: aero-fade 1.6s var(--aero-ease) both; }
 
 .rows { display: grid; gap: 88px; }
 .row { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
