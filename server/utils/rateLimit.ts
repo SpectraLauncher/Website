@@ -86,6 +86,7 @@ const CATALOG_LIMITS: Array<[RegExp, string, number]> = [
   [/^\/api\/v2\//, 'v2', 120],
   [/^\/api\/catalog\/download\//, 'catalog-download', 120],
   [/^\/api\/catalog\/search$/, 'catalog-search', 60],
+  [/^\/api\/catalog\/decorations\/(renders|files|assets)\//, 'catalog-decoration-files', 1200],
   [/^\/api\/catalog\//, 'catalog', 120],
 ]
 

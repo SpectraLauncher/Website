@@ -48,5 +48,11 @@ assert.ok(limitFor('/api/auth/sign-up/email', 'POST').limit
 
 assert.equal(rule('/api/friends'), null, 'reszta API broni sie sesja')
 
+const hash = 'a'.repeat(128)
+assert.equal(rule(`/api/catalog/decorations/renders/${hash}/primary.png`), 'catalog-decoration-files', 'rendery dekoracji nie zjadaja limitu katalogu')
+assert.equal(rule(`/api/catalog/decorations/files/${hash}/texture.png`), 'catalog-decoration-files', 'pliki dekoracji maja wlasny licznik')
+assert.equal(rule('/api/catalog/decorations/gate'), 'catalog', 'bramka zostaje w limicie katalogu')
+assert.ok(limitFor(`/api/catalog/decorations/renders/${hash}/primary.png`, 'GET').limit >= 1000, 'jedna strona katalogu miesci sie w limicie plikow')
+
 console.log('✓ limity: 1/min na kod odznaki, 300/min na rendery, liczniki rozdzielne')
 console.log('✓ reguly per-IP: telemetria, mojang, kod paczki i logowanie; reszta nietknieta')
