@@ -155,18 +155,16 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
 </script>
 
 <template>
-  <div>
-    <SiteNavbar />
-
-    <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
-      <div
-        class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
-        style="background: radial-gradient(circle, rgba(99,102,241,0.9), transparent 65%)"
-      ></div>
+  <AeroPage>
+    <AeroSky tag="div" tone="dusk" :stars="70" class="login-sky">
+      <template #scenery>
+        <AeroMoon class="login-moon" :size="64" />
+        <AeroCloud class="login-cloud" :width="380" :height="32" :alpha="0.14" :seconds="120" />
+        <AeroFlyer src="/img/aero/fly-login.webp" x="6%" y="64%" width="min(340px, 26vw)" class="login-flyer" />
+      </template>
 
       <section class="container mx-auto grid items-center gap-14 px-4 pb-24 pt-40 lg:grid-cols-[1fr_minmax(380px,430px)]">
-        <div class="hidden lg:block">
+        <div class="hidden lg:block login-pitch">
           <UBadge variant="subtle" color="neutral" size="lg" class="mb-6" :label="t('auth.badge')" />
 
           <h2 class="mb-8 text-4xl font-semibold tracking-tight">
@@ -188,7 +186,7 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
           </p>
         </div>
 
-        <div class="rounded-xl border border-zinc-600/50 bg-panel p-6  sm:p-8">
+        <AeroPanel glass pad="lg" class="login-card">
           <template v-if="isSignForm">
             <div class="mb-7 grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-panel p-1">
               <button
@@ -419,8 +417,17 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
               </template>
             </i18n-t>
           </p>
-        </div>
+        </AeroPanel>
       </section>
-    </div>
-  </div>
+    </AeroSky>
+  </AeroPage>
 </template>
+
+<style scoped>
+.login-sky { min-height: 100svh; }
+.login-moon { position: absolute; top: 14%; left: 46%; }
+.login-cloud { position: absolute; top: 82%; left: 40%; }
+.login-pitch { align-self: start; padding-top: 24px; }
+.login-card { box-shadow: 0 40px 100px -40px rgb(0 0 0 / 80%); }
+@media (max-width: 1023px) { .login-flyer, .login-moon { display: none; } }
+</style>
