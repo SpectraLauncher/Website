@@ -1,0 +1,77 @@
+import { readFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
+import { resolve } from 'node:path'
+import sharp from 'sharp'
+
+const require = createRequire(resolve('package.json'))
+const { createJiti } = createRequire(require.resolve('nuxt/package.json'))('jiti')
+const jiti = createJiti(import.meta.url, { fsCache: false, tryNative: false })
+const { catalogPose, decorationRenderFaces } = await jiti.import(resolve('app/lib/decorations/catalogRender.ts'))
+const { renderSkin } = await jiti.import(resolve('app/utils/mc/skinRender.ts'))
+const { decorationHiddenParts } = await jiti.import(resolve('shared/utils/decoration-visibility.ts'))
+
+const decode = async file => {
+  const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  return { data: new Uint8ClampedArray(data), width: info.width, height: info.height }
+}
+
+const SKINS = {
+  mako: { file: 'public/skins/makotopd-c99628852983.png', model: 'slim' },
+  krzyhu: { file: 'public/skins/krzyhu__-398309a9d354.png', model: 'slim' },
+  alex: { file: 'public/skins/alex.png', model: 'slim' },
+  steve: { file: 'public/skins/steve.png', model: 'classic' },
+}
+
+const FLYERS = {
+  lead: { skin: 'mako', items: ['original_mixed_angel_wings', 'original_little_spider'], yaw: 20, pitch: 30 },
+  left: { skin: 'krzyhu', items: ['ender_dragon_wings'], yaw: 48, pitch: -10 },
+  right: { skin: 'steve', items: ['demon_wings', 'original_cowboy_hat'], yaw: 28, pitch: 12 },
+  far: { skin: 'alex', items: ['original_mech_wings', 'original_headset'], yaw: 58, pitch: 4 },
+  login: { skin: 'mako', items: ['original_valkyrie_wings', 'original_summer_shades'], yaw: 40, pitch: 2 },
+}
+
+const GLIDE = { body: [72, 0, 0], head: [-62, 0, 0], rightArm: [14, 0, -10], leftArm: [14, 0, 10], rightLeg: [6, 0, 3], leftLeg: [-4, 0, -3] }
+
+const manifest = JSON.parse(await readFile('creator-examples/blockbench/manifest.json', 'utf8'))
+async function source(id) {
+  const item = manifest.models.find(model => model.id === id)
+  if (!item) throw new Error(`Unknown decoration ${id}`)
+  const root = resolve('creator-examples/blockbench', id, 'export')
+  const files = {}
+  for (const name of ['geometry.json', 'animations.json', 'channels.json', 'variants.json']) {
+    try { files[name] = JSON.parse(await readFile(resolve(root, name), 'utf8')) } catch (error) { if (error.code !== 'ENOENT') throw error }
+  }
+  const textures = { 'texture.png': await decode(resolve(root, 'texture.png')) }
+  try { textures['emissive.png'] = await decode(resolve(root, 'emissive.png')) } catch {}
+  return { slot: item.websiteSlot, files, textures }
+}
+
+async function render({ skin, items, yaw, pitch }) {
+  const sources = await Promise.all(items.map(source))
+  const base = catalogPose('back')
+  const pose = { ...base, parts: { ...GLIDE }, camera: { ...base.camera, yaw, pitch, target: [0, 12, -6], distance: 84 } }
+  const { file, model } = SKINS[skin]
+  return renderSkin({
+    skin: await decode(file), pose, crop: 'full', model, size: 900, light: 'studio', groundShadow: false, shadowLength: 0.18, margin: 0.84,
+    hiddenParts: sources.flatMap(item => decorationHiddenParts(item.files['geometry.json'])),
+    faces: sources.flatMap(item => decorationRenderFaces({ ...item, model }, pose)),
+  })
+}
+
+function trim(frame) {
+  let left = Infinity, top = Infinity, right = -1, bottom = -1
+  for (let y = 0; y < frame.height; y++) for (let x = 0; x < frame.width; x++) {
+    if (frame.data[(y * frame.width + x) * 4 + 3] < 2) continue
+    left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y)
+  }
+  return { left, top, width: right - left + 1, height: bottom - top + 1 }
+}
+
+const names = process.argv.slice(2)
+for (const name of names.length ? names : Object.keys(FLYERS)) {
+  if (!FLYERS[name]) throw new Error(`Unknown flyer ${name}`)
+  const frame = await render(FLYERS[name])
+  await sharp(Buffer.from(frame.data), { raw: { width: frame.width, height: frame.height, channels: 4 } })
+    .extract(trim(frame)).webp({ quality: 84, alphaQuality: 90 }).toFile(resolve('public/img/aero', `fly-${name}.webp`))
+  console.log('fly', name)
+}
