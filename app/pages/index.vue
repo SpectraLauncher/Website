@@ -20,11 +20,20 @@ const TOUR = [
   { id: 'settings', shot: 'Settings' },
 ] as const
 const tab = ref<typeof TOUR[number]['id']>('home')
-const shot = computed(() => TOUR.find(entry => entry.id === tab.value)!.shot)
-function moveTab(step: number) {
+const autoplay = ref(false)
+onMounted(() => { autoplay.value = !matchMedia('(prefers-reduced-motion: reduce)').matches })
+function stepTab(step: number) {
   const index = TOUR.findIndex(entry => entry.id === tab.value)
   tab.value = TOUR[(index + step + TOUR.length) % TOUR.length]!.id
+}
+function moveTab(step: number) {
+  autoplay.value = false
+  stepTab(step)
   nextTick(() => document.getElementById(`tour-${tab.value}`)?.focus())
+}
+function pickTab(id: typeof tab.value) {
+  autoplay.value = false
+  tab.value = id
 }
 const LOADERS = ['Fabric', 'Forge', 'NeoForge', 'Quilt', 'Vanilla']
 const tools = FEATURED_TOOLS.slice(0, 8)
@@ -77,13 +86,16 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
           </AeroSectionHead>
           <div v-reveal="{ delay: 0.1 }" class="tour">
             <div class="tour-tabs" role="tablist" :aria-label="t('aero.home.tourLabel')" @keydown.down.prevent="moveTab(1)" @keydown.right.prevent="moveTab(1)" @keydown.up.prevent="moveTab(-1)" @keydown.left.prevent="moveTab(-1)">
-              <button v-for="entry in TOUR" :id="`tour-${entry.id}`" :key="entry.id" type="button" role="tab" :aria-selected="tab === entry.id" :tabindex="tab === entry.id ? 0 : -1" aria-controls="tour-panel" @click="tab = entry.id">
+              <button v-for="entry in TOUR" :id="`tour-${entry.id}`" :key="entry.id" type="button" role="tab" :aria-selected="tab === entry.id" :tabindex="tab === entry.id ? 0 : -1" aria-controls="tour-panel" @click="pickTab(entry.id)">
                 <b>{{ t(`aero.home.tour.${entry.id}.title`) }}</b><span>{{ t(`aero.home.tour.${entry.id}.text`) }}</span>
+                <i v-if="autoplay && tab === entry.id" class="tour-progress" aria-hidden="true" @animationend="stepTab(1)" />
               </button>
             </div>
             <p class="tour-note" aria-hidden="true">{{ t(`aero.home.tour.${tab}.text`) }}</p>
             <AeroWindow id="tour-panel" role="tabpanel" :aria-labelledby="`tour-${tab}`" title="Spectra Launcher">
-              <img :key="shot" class="tour-shot" :src="`/screenshots/${shot}.png?v=1.1.0`" :alt="t(`aero.home.tour.${tab}.title`)" width="1600" height="1000" loading="lazy">
+              <div class="tour-stage">
+                <img v-for="entry in TOUR" :key="entry.id" class="tour-shot" :class="{ on: tab === entry.id }" :src="`/screenshots/${entry.shot}.png?v=1.1.0`" :alt="tab === entry.id ? t(`aero.home.tour.${entry.id}.title`) : ''" width="1600" height="1000" loading="lazy">
+              </div>
             </AeroWindow>
           </div>
           <ul v-reveal class="loaders" :aria-label="t('aero.home.loadersLabel')">
@@ -194,15 +206,19 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
 .launcher { padding-top: clamp(140px, 14vw, 200px); }
 .tour { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 40px; align-items: start; }
 .tour-tabs { display: grid; gap: 6px; }
-.tour-tabs button { display: grid; gap: 4px; padding: 16px 18px; border: 1px solid transparent; border-radius: var(--aero-r); background: none; color: var(--aero-muted); font: inherit; text-align: left; cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
+.tour-tabs button { position: relative; display: grid; gap: 4px; overflow: hidden; padding: 16px 18px; border: 1px solid transparent; border-radius: var(--aero-r); background: none; color: var(--aero-muted); font: inherit; text-align: left; cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
 .tour-tabs button b { color: var(--aero-soft); font-size: 1.05rem; font-weight: 650; }
 .tour-tabs button span { font-size: .93rem; line-height: 1.45; }
 .tour-tabs button:hover { background: rgb(255 255 255 / 4%); }
 .tour-tabs button[aria-selected=true] { border-color: var(--aero-line-strong); background: var(--aero-panel); color: var(--aero-soft); }
 .tour-tabs button[aria-selected=true] b { color: #fff; }
 .tour-note { display: none; }
-.tour-shot { display: block; width: 100%; height: auto; animation: tour-in .3s var(--aero-ease); }
-@keyframes tour-in { from { opacity: 0; filter: blur(6px); } }
+.tour-progress { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--aero-accent); transform-origin: left; animation: tour-progress 6s linear both; }
+.tour:hover .tour-progress, .tour:focus-within .tour-progress { animation-play-state: paused; }
+@keyframes tour-progress { from { transform: scaleX(0); } }
+.tour-stage { display: grid; }
+.tour-shot { grid-area: 1 / 1; display: block; width: 100%; height: auto; opacity: 0; transform: scale(1.03); filter: blur(4px); transition: opacity .6s var(--aero-ease), transform .9s var(--aero-ease), filter .6s var(--aero-ease); }
+.tour-shot.on { opacity: 1; transform: none; filter: none; }
 .loaders { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin: 56px 0 0; padding: 26px 0 0; border-top: 1px solid var(--aero-line); color: var(--aero-muted); font-weight: 600; list-style: none; }
 .loaders li { display: flex; align-items: center; gap: 8px; }
 .loaders .sep { width: 1px; height: 18px; background: var(--aero-line-strong); }
