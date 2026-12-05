@@ -45,7 +45,7 @@ defineOgImage('Spectra', {
           </li>
         </ul>
 
-        <p class="mt-10 text-sm/relaxed text-dimmed">{{ t('legal.contact') }}</p>
+        <p class="mt-10 text-sm/relaxed text-dimmed">{{ t('legal.contact').replace(/%EMAIL%/g, String(useRuntimeConfig().public.contactEmail || '—')) }}</p>
       </section>
     </div>
   </div>

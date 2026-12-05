@@ -1,6 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { TOOLS } from './app/utils/tools'
-import { LEGAL_DOCUMENTS } from './shared/utils/legal'
 import { docPages } from './shared/utils/docs'
 
 // Named NUXT_PUBLIC_CATALOG_PUBLIC because the value has to survive two
@@ -18,9 +17,6 @@ import { docPages } from './shared/utils/docs'
 // but not indexed. Opening it to crawlers as well needs a rebuild with this
 // variable set.
 const CATALOG_PUBLIC = process.env.NUXT_PUBLIC_CATALOG_PUBLIC === 'true'
-
-// A gated document answers 404 to the prerenderer until the catalog opens.
-const LEGAL_PATHS = LEGAL_DOCUMENTS.filter(doc => CATALOG_PUBLIC || !('gate' in doc)).map(doc => doc.path).filter(path => path.startsWith('/legal/'))
 
 // Every URL prefix the catalog owns. While CATALOG_PUBLIC is off these join
 // PRIVATE_PATHS, which is what keeps them out of robots.txt and the sitemap.
@@ -61,11 +57,9 @@ const PRERENDER = [
   '/docs/api',
   ...docPages(CATALOG_PUBLIC).map(slug => `/docs/${slug}`),
   ...TOOLS.filter(tool => tool.page).map(tool => `/tools/${tool.id}`),
-  '/privacy',
-  '/terms',
-  '/cookies',
-  '/legal',
-  ...LEGAL_PATHS
+  // Legal pages are rendered per request: they show the contact address, the
+  // controller and the decoration sections, all of which come from the
+  // deployment's environment, which the image build never sees.
 ]
 
 export default defineNuxtConfig({

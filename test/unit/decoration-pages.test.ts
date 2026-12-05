@@ -36,4 +36,10 @@ describe('closed shop in the legal pages', () => {
     expect(JSON.stringify(open)).not.toMatch(/paddle/i)
     expect(dict.refunds.sections.length).toBeGreaterThan(0)
   })
+  it('legal pages render per request, so they see the deployment’s contact address and gate', () => {
+    const prerendered = readFileSync('nuxt.config.ts', 'utf8').match(/const PRERENDER = \[([\s\S]*?)\n\]/)?.[1] ?? ''
+    expect(prerendered).toContain('/tools')
+    expect(prerendered).not.toMatch(/'\/(privacy|terms|cookies|legal)|LEGAL/)
+    expect(readFileSync('app/pages/legal/index.vue', 'utf8')).toMatch(/replace\(\/%EMAIL%\/g/)
+  })
 })
