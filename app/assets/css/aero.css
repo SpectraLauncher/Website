@@ -78,23 +78,26 @@
 .aero-workspace {
   position: relative;
   --color-page: var(--aero-night);
-  --color-panel: var(--aero-panel);
-  --color-panel-line: rgb(214 220 240 / 11%);
-  --color-raised: var(--aero-panel-2);
-  --color-raised-line: rgb(214 220 240 / 14%);
+  --color-panel: #181b24;
+  --color-panel-line: rgb(214 220 240 / 15%);
+  --color-raised: #20242f;
+  --color-raised-line: rgb(214 220 240 / 18%);
   --ui-bg: var(--aero-night);
-  --ui-bg-muted: var(--aero-panel);
-  --ui-bg-elevated: var(--aero-panel-2);
-  --ui-bg-accented: var(--aero-raised);
-  --ui-border: rgb(214 220 240 / 14%);
-  --ui-border-muted: rgb(214 220 240 / 9%);
+  --ui-bg-muted: #181b24;
+  --ui-bg-elevated: #20242f;
+  --ui-bg-accented: #2a2f3b;
+  --ui-border: rgb(214 220 240 / 18%);
+  --ui-border-muted: rgb(214 220 240 / 12%);
+  --ui-border-accented: rgb(214 220 240 / 28%);
   --ui-text: var(--aero-text);
-  --ui-text-muted: var(--aero-soft);
-  --ui-text-dimmed: var(--aero-muted);
+  --ui-text-muted: #d2d6e8;
+  --ui-text-dimmed: #a9b0cc;
   --ui-text-highlighted: #fff;
 }
-.aero-workspace .ui-glass-card, .aero-workspace .spectra-side-nav { border-radius: var(--aero-r-lg); }
-.aero-workspace .spectra-side-nav [aria-current=page] { border-color: rgb(0 188 255 / 30%); background: rgb(0 188 255 / 12%); color: #8fe0ff; }
+.aero-workspace .ui-glass-card, .aero-workspace .spectra-side-nav { border-radius: var(--aero-r-lg); box-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 18px 40px -24px rgb(0 0 0 / 70%); }
+.aero-workspace .spectra-side-nav [aria-current=page] { border-color: rgb(0 188 255 / 38%); background: rgb(0 188 255 / 14%); color: #a6e8ff; }
+.aero-workspace .spectra-side-nav > p { font-size: 11px; color: var(--aero-muted); }
 .aero-workspace h1 { font-family: var(--aero-display); letter-spacing: -.02em; }
-.aero-workspace table th { background: var(--aero-panel-2); color: var(--aero-muted); }
-.aero-workspace table tbody tr:hover { background: rgb(255 255 255 / 4%); }
+.spectra-workspace .aero-workspace :is(input:not([type=checkbox]):not([type=radio]), textarea, [role=combobox]) { background-color: var(--aero-well); }
+.aero-workspace table th { background: #20242f; color: #b4bbd6; }
+.aero-workspace table tbody tr:hover { background: rgb(255 255 255 / 5%); }
