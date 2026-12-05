@@ -110,17 +110,22 @@ const localized = computed<NavigationMenuItem[]>(() => [
 const menuOpen = ref(false)
 watch(() => route.fullPath, () => { menuOpen.value = false })
 
+const scrolled = ref(false)
+const onScroll = () => { scrolled.value = window.scrollY > 24 }
+onMounted(() => { onScroll(); window.addEventListener('scroll', onScroll, { passive: true }) })
+onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+
 defineExpose({ items })
 </script>
 
 <template>
-    <header class="spectra-navigation fixed z-100">
+    <header class="spectra-navigation fixed z-100" :class="{ solid: scrolled || menuOpen }">
         <div class="relative px-4 py-3 lg:px-5">
 
-            <div class="relative w-full flex justify-between items-center">
-                <NuxtLink :to="localePath('/')" class="flex items-center">
-                    <img src="/logo-transparent.png" alt="" class="size-8" />
-                    <p class="ml-2 text-xl font-semibold tracking-tight">Spectra</p>
+            <div class="relative flex h-13 w-full items-center justify-between">
+                <NuxtLink :to="localePath('/')" class="brand">
+                    <img src="/logo-transparent.png" alt="" class="size-[30px]" />
+                    Spectra
                 </NuxtLink>
 
                 <div id="nav" class="hidden lg:block">
@@ -132,12 +137,21 @@ defineExpose({ items })
                             content: 'min-w-72',
                             childLink: 'gap-3 p-3',
                             childLinkDescription: 'text-wrap'
-                            ,link: 'px-3 py-2 rounded-lg text-sm font-medium data-[active]:text-[#25c8ec] data-[active]:bg-[#17333b] data-[active]:ring-1 data-[active]:ring-[#236173]'
+                            ,link: 'px-3 py-2 rounded-[10px] text-[15px] font-semibold text-(--aero-soft) before:rounded-[10px] hover:text-white hover:before:bg-white/6 data-[active]:text-white data-[active]:before:bg-white/8'
                         }"
                     />
                 </div>
 
-                <div class="hidden gap-3 items-center lg:flex">
+                <div class="hidden gap-2 items-center lg:flex">
+                    <UButton
+                        v-if="!me"
+                        :to="localePath('/launcher')"
+                        :label="t('nav.download')"
+                        icon="i-pixelarticons-download"
+                        variant="ghost"
+                        color="neutral"
+                        class="rounded-xl"
+                    />
                     <UDropdownMenu
                         v-if="canPublish"
                         :items="publishMenu"
@@ -182,7 +196,7 @@ defineExpose({ items })
                             trailing-icon="i-pixelarticons-chevron-down"
                             variant="ghost"
                             color="neutral"
-                            class="rounded-xl cursor-pointer"
+                            class="account rounded-xl cursor-pointer"
                         />
                     </UDropdownMenu>
                     <UButton
@@ -190,7 +204,7 @@ defineExpose({ items })
                         :to="localePath('/auth/login')"
                         :label="t('nav.login')"
                         variant="solid"
-                        color="neutral"
+                        color="primary"
                         icon="i-pixelarticons-login"
                         class="rounded-xl cursor-pointer"
                     />
@@ -272,20 +286,27 @@ defineExpose({ items })
 
 <style scoped>
 .spectra-navigation {
-  top: 16px;
-  left: max(20px, calc((100vw - 1560px) / 2));
-  right: max(20px, calc((100vw - 1560px) / 2));
-  background: rgb(29 32 37 / 78%);
-  border: 1px solid rgb(211 226 242 / 14%);
-  border-radius: 18px;
-  backdrop-filter: blur(24px) saturate(135%);
-  -webkit-backdrop-filter: blur(24px) saturate(135%);
-  color: #f0f2f5;
-  box-shadow: 0 12px 36px rgb(0 0 0 / 18%);
+  top: 14px;
+  left: max(14px, calc((100vw - 1240px) / 2));
+  right: max(14px, calc((100vw - 1240px) / 2));
+  border: 1px solid transparent;
+  border-radius: 16px;
+  color: var(--aero-text);
+  font-family: var(--aero-display);
+  transition: background .3s, border-color .3s, box-shadow .3s;
 }
-@supports not (backdrop-filter: blur(1px)) { .spectra-navigation { background: #1d2025; } }
+.spectra-navigation.solid {
+  background: rgb(18 20 27 / 82%);
+  border-color: var(--aero-line-strong);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 12px 40px -20px rgb(0 0 0 / 80%);
+}
+@supports not (backdrop-filter: blur(1px)) { .spectra-navigation.solid { background: #12141b; } }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 800; letter-spacing: -.03em; }
+.account { background: rgb(255 255 255 / 6%); box-shadow: inset 0 0 0 1px var(--aero-line-strong); }
 @media (max-width: 640px) {
   .spectra-navigation { top: 10px; left: 10px; right: 10px; border-radius: 15px; max-height: calc(100dvh - 20px); overflow-y: auto; }
 }
-@media (prefers-reduced-motion: reduce) { .spectra-navigation :deep(.transition-\[grid-template-rows\]) { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .spectra-navigation, .spectra-navigation :deep(.transition-\[grid-template-rows\]) { transition: none; } }
 </style>
