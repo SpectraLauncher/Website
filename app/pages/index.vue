@@ -48,14 +48,13 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
       </template>
 
       <div class="aero-wrap hero-copy">
-        <i18n-t :keypath="catalogOpen ? 'aero.home.title' : 'aero.home.titleClosed'" tag="h1" scope="global" class="aero-display" id="hero-title">
-          <template #hl><span class="aero-hl">{{ t(catalogOpen ? 'aero.home.titleHl' : 'aero.home.titleClosedHl') }}</span></template>
+        <i18n-t keypath="aero.home.title" tag="h1" scope="global" class="aero-display" id="hero-title">
+          <template #hl><span class="aero-hl">{{ t('aero.home.titleHl') }}</span></template>
         </i18n-t>
         <p class="aero-lede lede">{{ t(catalogOpen ? 'aero.home.lede' : 'aero.home.ledeClosed') }}</p>
         <div class="hero-actions">
           <AeroButton :href="downloadHref" variant="primary" size="lg" :icon="OS_ICON[os]">{{ t('hero.downloadFor', { os }) }}</AeroButton>
-          <AeroButton v-if="catalogOpen" :to="localePath('/decorations')" variant="ghost" size="lg">{{ t('aero.home.browseDecorations') }}</AeroButton>
-          <AeroButton v-else :to="localePath('/launcher')" variant="ghost" size="lg">{{ t('aero.home.seeLauncher') }}</AeroButton>
+          <AeroButton :to="localePath('/launcher')" variant="ghost" size="lg">{{ t('aero.home.seeLauncher') }}</AeroButton>
         </div>
         <ul class="trust">
           <li><UIcon name="i-pixelarticons-check" aria-hidden="true" />{{ t('aero.home.trustFree') }}</li>

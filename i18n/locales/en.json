@@ -4685,13 +4685,10 @@
       "forward": "Scroll forward"
     },
     "home": {
-      "title": "Fly in what you {hl}.",
-      "titleHl": "wear",
-      "titleClosed": "Your Minecraft, {hl}.",
-      "titleClosedHl": "in one place",
-      "lede": "Spectra is a free Minecraft launcher. Put on wings, hats and pets, and every Spectra player you meet sees them on you in game.",
-      "ledeClosed": "Spectra is a free Minecraft launcher with mods, instances, worlds and skins in one window, plus tools for everything around the game.",
-      "browseDecorations": "Browse decorations",
+      "title": "Free Minecraft {hl}",
+      "titleHl": "launcher",
+      "lede": "Mods, modpacks and instances in one place. Plus decorations other Spectra players see on you.",
+      "ledeClosed": "Mods, modpacks and instances in one place.",
       "seeLauncher": "See the launcher",
       "trustFree": "Free, no ads",
       "trustPlatforms": "Windows, macOS, Linux",

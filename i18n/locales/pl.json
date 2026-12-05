@@ -4685,13 +4685,10 @@
       "forward": "Przewiń dalej"
     },
     "home": {
-      "title": "Lataj w tym, co {hl}.",
-      "titleHl": "nosisz",
-      "titleClosed": "Twój Minecraft {hl}.",
-      "titleClosedHl": "w jednym miejscu",
-      "lede": "Spectra to darmowy launcher Minecrafta. Załóż skrzydła, kapelusze i zwierzaki, a każdy gracz Spectry zobaczy je na tobie w grze.",
-      "ledeClosed": "Spectra to darmowy launcher Minecrafta: mody, instancje, światy i skiny w jednym oknie, do tego narzędzia do wszystkiego wokół gry.",
-      "browseDecorations": "Przeglądaj dekoracje",
+      "title": "Darmowy {hl} Minecrafta",
+      "titleHl": "launcher",
+      "lede": "Mody, modpacki i instancje w jednym miejscu. Do tego dekoracje, które widzą na tobie inni gracze Spectry.",
+      "ledeClosed": "Mody, modpacki i instancje w jednym miejscu.",
       "seeLauncher": "Zobacz launcher",
       "trustFree": "Za darmo, bez reklam",
       "trustPlatforms": "Windows, macOS, Linux",
