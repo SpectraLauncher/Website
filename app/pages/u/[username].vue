@@ -272,7 +272,7 @@ useSchemaOrg(computed(() => (data.value
 </script>
 
 <template>
-  <UiPageShell>
+  <AeroShell width="1200px">
     <template v-if="error || !data">
       <UiPanel class="mx-auto max-w-lg p-10 text-center">
         <span class="inline-flex size-12 items-center justify-center rounded-2xl border border-raised-line bg-raised">
@@ -587,5 +587,5 @@ useSchemaOrg(computed(() => (data.value
     <template #after>
       <DiscordCta />
     </template>
-  </UiPageShell>
+  </AeroShell>
 </template>

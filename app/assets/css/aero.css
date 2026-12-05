@@ -74,3 +74,25 @@
 @media (prefers-reduced-motion: reduce) {
   .aero-page *, .aero-page *::before, .aero-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.aero-workspace {
+  position: relative;
+  --color-page: var(--aero-night);
+  --color-panel: var(--aero-panel);
+  --color-panel-line: rgb(214 220 240 / 11%);
+  --color-raised: var(--aero-panel-2);
+  --color-raised-line: rgb(214 220 240 / 14%);
+  --ui-bg: var(--aero-night);
+  --ui-bg-muted: var(--aero-panel);
+  --ui-bg-elevated: var(--aero-panel-2);
+  --ui-bg-accented: var(--aero-raised);
+  --ui-border: rgb(214 220 240 / 14%);
+  --ui-border-muted: rgb(214 220 240 / 9%);
+  --ui-text: var(--aero-text);
+  --ui-text-muted: var(--aero-soft);
+  --ui-text-dimmed: var(--aero-muted);
+  --ui-text-highlighted: #fff;
+}
+.aero-workspace .ui-glass-card, .aero-workspace .spectra-side-nav { border-radius: var(--aero-r-lg); }
+.aero-workspace .spectra-side-nav [aria-current=page] { border-color: rgb(0 188 255 / 30%); background: rgb(0 188 255 / 12%); color: #8fe0ff; }
+.aero-workspace h1 { font-family: var(--aero-display); letter-spacing: -.02em; }

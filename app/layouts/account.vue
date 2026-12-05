@@ -23,7 +23,7 @@ const avatar = computed(() => initialsAvatar(name.value))
 </script>
 
 <template>
-  <UiPageShell width="max-w-[1320px]" class="account-workspace">
+  <AeroShell class="account-workspace">
     <div class="grid gap-5 lg:grid-cols-[204px_1fr] lg:items-start lg:gap-6">
       <UiSideNav :model-value="current" :items="items">
         <template #header>
@@ -52,5 +52,5 @@ const avatar = computed(() => initialsAvatar(name.value))
         <slot />
       </div>
     </div>
-  </UiPageShell>
+  </AeroShell>
 </template>

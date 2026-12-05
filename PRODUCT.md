@@ -23,9 +23,11 @@ previews and publishing by approved creators and administrators.
 ## Operating Context
 
 The website and desktop launcher are parts of one product. Account and settings
-tasks should feel familiar when moving between them. The existing landing page
-is retained. Other existing pages, account settings, the admin panel and their
-navigation are in the redesign's scope; functionality and existing URLs remain.
+tasks should feel familiar when moving between them. Public pages and the
+account area (wardrobe, settings, public profiles) use the Aero style: a dusk
+Minecraft sky, flying players and graphite panels, built from the Aero*
+components. The admin panel keeps the Workspace style. Functionality and
+existing URLs remain.
 
 ## Capabilities and Constraints
 
