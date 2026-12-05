@@ -40,7 +40,7 @@ test/fixtures/*.schem
 test/fixtures/*.schematic
 
 # Design references: multi-megabyte source material, not part of the build.
-docs/
+/docs/
 
 # Local design tooling, inspection crops and review captures.
 .impeccable/build/
