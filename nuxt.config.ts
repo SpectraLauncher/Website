@@ -19,7 +19,8 @@ import { docPages } from './shared/utils/docs'
 // variable set.
 const CATALOG_PUBLIC = process.env.NUXT_PUBLIC_CATALOG_PUBLIC === 'true'
 
-const LEGAL_PATHS = LEGAL_DOCUMENTS.map(doc => doc.path).filter(path => path.startsWith('/legal/'))
+// A gated document answers 404 to the prerenderer until the catalog opens.
+const LEGAL_PATHS = LEGAL_DOCUMENTS.filter(doc => CATALOG_PUBLIC || !('gate' in doc)).map(doc => doc.path).filter(path => path.startsWith('/legal/'))
 
 // Every URL prefix the catalog owns. While CATALOG_PUBLIC is off these join
 // PRIVATE_PATHS, which is what keeps them out of robots.txt and the sitemap.

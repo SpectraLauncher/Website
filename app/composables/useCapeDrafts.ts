@@ -1,4 +1,4 @@
-import { CAPE_UPLOAD_HASH, type CapeDesign } from '../../shared/utils/cape-design'
+import { CAPE_UPLOAD_HASH, type CapeDesign } from '~~/shared/utils/cape-design'
 
 interface CapeDraft { image: string, width: number, height: number, saved?: boolean }
 const STORAGE = 'spectra-cape-draft-v1'
