@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const localePath = useLocalePath()
-const { t } = useI18n()
+const switchLocalePath = useSwitchLocalePath()
+const { t, locale, locales } = useI18n()
 const catalogOpen = useCatalogOpen()
 
 const COLUMNS = computed(() => [
@@ -57,7 +58,13 @@ const COLUMNS = computed(() => [
         </nav>
       </div>
 
-      <p class="bottom">{{ t('footer.disclaimer') }}</p>
+      <div class="bottom">
+        <p>{{ t('footer.disclaimer') }}</p>
+        <nav class="langs" :aria-label="t('footer.language')">
+          <UIcon name="i-pixelarticons-languages" aria-hidden="true" />
+          <NuxtLink v-for="item in locales" :key="item.code" :to="switchLocalePath(item.code)" :lang="item.code" :aria-current="item.code === locale ? 'true' : undefined">{{ item.name }}</NuxtLink>
+        </nav>
+      </div>
     </div>
   </footer>
 </template>
@@ -75,7 +82,12 @@ h2 { margin-bottom: 14px; color: var(--aero-muted); font-size: .9rem; font-weigh
 ul { display: grid; gap: 10px; }
 nav a { color: var(--aero-soft); font-size: .95rem; transition: color .2s; }
 nav a:hover { color: #fff; }
-.bottom { margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--aero-line); color: var(--aero-muted); font-size: .85rem; line-height: 1.6; }
+.bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--aero-line); color: var(--aero-muted); font-size: .85rem; line-height: 1.6; }
+.bottom p { max-width: 70ch; }
+.langs { display: flex; align-items: center; gap: 4px; }
+.langs > :first-child { width: 18px; height: 18px; margin-right: 6px; color: var(--aero-muted); }
+.langs a { padding: 4px 10px; border-radius: 8px; font-size: .88rem; }
+.langs a[aria-current] { background: rgb(255 255 255 / 8%); color: #fff; }
 @media (max-width: 860px) {
   .grid { grid-template-columns: 1fr 1fr; }
   .brand-col { grid-column: 1 / -1; }
