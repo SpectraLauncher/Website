@@ -125,242 +125,193 @@ useSchemaOrg(computed(() => [
 </script>
 
 <template>
-  <div>
-    <SiteNavbar />
-
-    <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[url('/bg-day.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%" aria-hidden="true"></div>
-
-      <section class="container mx-auto px-4 pb-16 pt-40">
-        <div class="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
-          <div>
-            <div class="mb-5 flex w-fit items-center gap-2 rounded-md bg-black/20 px-2 py-1 text-sm font-semibold ">
-              <img src="/logo-transparent.png" width="22" height="22" alt="" />
-              {{ t('launcherPage.kicker') }}
-            </div>
-
-            <h1 class="mb-5 text-5xl font-semibold tracking-tight md:text-6xl">
-              {{ t('launcherPage.title1') }}<br>
-              <span class="text-primary">{{ t('launcherPage.title2') }}</span>
-            </h1>
-
-            <p class="mb-8 max-w-[52ch] text-lg/relaxed text-muted">{{ t('launcherPage.sub') }}</p>
-
-            <div class="mb-6 flex flex-wrap items-center gap-3">
-              <UButton
-                :to="primaryHref"
-                external
-                size="xl"
-                color="neutral"
-                icon="i-pixelarticons-download"
-                class="rounded-xl"
-                :label="t('hero.downloadFor', { os })"
-              />
-              <UButton
-                to="#downloads"
-                size="xl"
-                variant="ghost"
-                color="neutral"
-                class="rounded-xl"
-                :label="t('hero.allPlatforms')"
-                trailing-icon="i-pixelarticons-arrow-down"
-              />
-            </div>
-
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-dimmed">
-              <span v-if="release?.version" class="font-mono">{{ release.version }}</span>
-              <span>Windows · macOS · Linux</span>
-              <span class="font-mono">GPLv3</span>
-              <span>{{ t('launcherPage.free') }}</span>
-            </div>
+  <AeroPage>
+    <AeroSky tag="section" tone="dusk" :stars="70" class="hero" aria-labelledby="launcher-title">
+      <template #scenery>
+        <AeroMoon class="moon" :size="64" />
+        <AeroCloud class="cloud c1" :width="320" :height="28" :alpha="0.1" :seconds="130" />
+        <AeroCloud class="cloud c2" :width="400" :height="32" :alpha="0.14" :seconds="110" />
+        <AeroFlyer src="/img/aero/fly-lead.webp" x="44%" y="13%" width="min(230px, 17vw)" :delay="1" class="flyer" />
+      </template>
+      <div class="aero-wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><img src="/logo-transparent.png" width="22" height="22" alt="">{{ t('launcherPage.kicker') }}</p>
+          <h1 id="launcher-title" class="aero-display">{{ t('launcherPage.title1') }}<br><span class="aero-hl">{{ t('launcherPage.title2') }}</span></h1>
+          <p class="aero-lede lede">{{ t('launcherPage.sub') }}</p>
+          <div class="actions">
+            <AeroButton :href="primaryHref" variant="primary" size="lg" icon="i-pixelarticons-download">{{ t('hero.downloadFor', { os }) }}</AeroButton>
+            <AeroButton href="#downloads" variant="ghost" size="lg" icon="i-pixelarticons-arrow-down">{{ t('hero.allPlatforms') }}</AeroButton>
           </div>
+          <p class="facts"><span v-if="release?.version" class="mono">{{ release.version }}</span><span>Windows · macOS · Linux</span><span class="mono">GPLv3</span><span>{{ t('launcherPage.free') }}</span></p>
+        </div>
+        <AeroWindow title="Spectra Launcher" src="/screenshots/MainMenu.png?v=1.1.0" alt="Spectra Launcher" :width="1280" :height="800" class="hero-shot" />
+      </div>
+    </AeroSky>
 
-          <UiGlassCard v-reveal class="p-3">
-            <img
-              src="/screenshots/MainMenu.png?v=1.1.0"
-              alt="Spectra Launcher"
-              class="block w-full rounded-2xl"
-              width="1280"
-              height="800"
-            />
-          </UiGlassCard>
+    <main>
+      <section class="aero-section">
+        <div class="aero-wrap rows">
+          <div v-for="(row, i) in rows" :key="row.title" class="row" :class="{ flip: i % 2 }">
+            <div class="row-copy">
+              <h2 class="aero-headline">{{ row.title }}</h2>
+              <p class="aero-lede">{{ row.body }}</p>
+            </div>
+            <AeroWindow title="Spectra Launcher" :src="`/screenshots/${row.shot}?v=1.1.0`" :alt="row.title" :width="1280" :height="800" />
+          </div>
         </div>
       </section>
-    </div>
 
-    <section class="container mx-auto flex flex-col gap-20 px-4 py-16">
-      <div
-        v-for="(row, i) in rows"
-        :key="row.title"
-        v-reveal
-        class="grid items-center gap-10 lg:grid-cols-2"
-      >
-        <div :class="i % 2 ? 'lg:order-2' : ''">
-          <h2 class="mb-4 text-3xl font-semibold tracking-tight">{{ row.title }}</h2>
-          <p class="max-w-[54ch] text-muted">{{ row.body }}</p>
+      <section class="aero-section-tight">
+        <div class="aero-wrap">
+          <AeroSectionHead size="title">{{ t('launcherPage.extrasTitle') }}</AeroSectionHead>
+          <ul class="extras">
+            <li v-for="item in extras" :key="item.title">
+              <AeroPanel class="extra">
+                <span class="extra-icon"><UIcon :name="item.icon" aria-hidden="true" /></span>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.body }}</p>
+              </AeroPanel>
+            </li>
+          </ul>
         </div>
-        <UiGlassCard class="p-2.5" :class="i % 2 ? 'lg:order-1' : ''">
-          <img
-            :src="`/screenshots/${row.shot}?v=1.1.0`"
-            :alt="row.title"
-            class="block w-full rounded-2xl"
-            loading="lazy"
-            width="1280"
-            height="800"
-          />
-        </UiGlassCard>
-      </div>
-    </section>
+      </section>
 
-    <section class="container mx-auto px-4 py-8">
-      <h2 v-reveal class="mb-6 text-2xl font-semibold tracking-tight">{{ t('launcherPage.extrasTitle') }}</h2>
-      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <UiGlassCard v-for="item in extras" :key="item.title" v-reveal class="p-6">
-          <UIcon :name="item.icon" class="mb-3 size-5 text-primary" />
-          <h3 class="mb-2 font-semibold tracking-tight">{{ item.title }}</h3>
-          <p class="text-sm/relaxed text-muted">{{ item.body }}</p>
-        </UiGlassCard>
-      </div>
-    </section>
-
-    <section class="container mx-auto px-4 py-16">
-      <div v-reveal class="relative overflow-hidden rounded-xl border border-zinc-600/50 bg-panel p-8  md:p-12">
-        <div
-          class="pointer-events-none absolute -right-20 -top-20 size-[420px] rounded-full opacity-20 blur-3xl"
-          style="background: radial-gradient(circle, rgba(99,102,241,0.9), transparent 65%)"
-        ></div>
-
-        <div class="relative grid gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <div>
-            <h2 class="mb-4 text-3xl font-semibold tracking-tight">{{ t('launcherPage.accountTitle') }}</h2>
-            <p class="mb-7 max-w-[46ch] text-muted">{{ t('launcherPage.accountSub') }}</p>
-            <UButton
-              :to="localePath('/auth/login')"
-              size="lg"
-              color="neutral"
-              class="rounded-xl"
-              icon="i-pixelarticons-avatar-circle-plus"
-              :label="t('launcherPage.accountCta')"
-            />
-            <p class="mt-3 text-xs text-dimmed">{{ t('launcherPage.accountNote') }}</p>
-          </div>
-
-          <div class="grid gap-3 sm:grid-cols-2">
-            <div
-              v-for="item in account"
-              :key="item.title"
-              class="rounded-2xl border border-white/10 bg-black/20 p-4"
-            >
-              <h3 class="mb-1.5 text-sm font-semibold tracking-tight">{{ item.title }}</h3>
-              <p class="text-xs/relaxed text-muted">{{ item.body }}</p>
+      <section class="aero-section-tight">
+        <div class="aero-wrap">
+          <AeroPanel pad="lg" class="account">
+            <div class="account-copy">
+              <h2 class="aero-headline">{{ t('launcherPage.accountTitle') }}</h2>
+              <p class="aero-lede">{{ t('launcherPage.accountSub') }}</p>
+              <AeroButton :to="localePath('/auth/login')" variant="violet" icon="i-pixelarticons-avatar-circle-plus">{{ t('launcherPage.accountCta') }}</AeroButton>
+              <p class="note">{{ t('launcherPage.accountNote') }}</p>
             </div>
-          </div>
+            <ul class="account-list">
+              <li v-for="item in account" :key="item.title"><h3>{{ item.title }}</h3><p>{{ item.body }}</p></li>
+            </ul>
+          </AeroPanel>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="downloads" class="container mx-auto scroll-mt-28 px-4 pb-16">
-      <h2 v-reveal class="mb-2 text-2xl font-semibold tracking-tight">{{ t('launcherPage.dlTitle') }}</h2>
-      <p v-reveal class="mb-6 max-w-[60ch] text-sm/relaxed text-muted">{{ t('launcherPage.dlSub') }}</p>
-
-      <div class="grid gap-4 md:grid-cols-3">
-        <div
-          v-for="platform in platforms"
-          :key="platform.id"
-          v-reveal
-          class="rounded-xl border border-zinc-600/50 bg-panel p-6 "
-        >
-          <div class="mb-5 flex items-center gap-3">
-            <UIcon :name="platform.icon" class="size-6 shrink-0 text-muted" />
-            <div>
-              <h3 class="text-base font-semibold tracking-tight">{{ platform.name }}</h3>
-              <p class="text-xs text-dimmed">{{ platform.sub }}</p>
+      <section id="downloads" class="aero-section-tight downloads">
+        <div class="aero-wrap">
+          <AeroSectionHead size="title">{{ t('launcherPage.dlTitle') }}<template #lede>{{ t('launcherPage.dlSub') }}</template></AeroSectionHead>
+          <ul class="platforms">
+            <li v-for="platform in platforms" :key="platform.id">
+              <AeroPanel class="platform">
+                <div class="platform-head">
+                  <UIcon :name="platform.icon" class="platform-icon" aria-hidden="true" />
+                  <div><h3>{{ platform.name }}</h3><p>{{ platform.sub }}</p></div>
+                </div>
+                <a v-for="build in platform.builds" :key="build.key" :href="build.href" class="build"><span>{{ build.label }}</span><span>{{ build.hint }}</span></a>
+              </AeroPanel>
+            </li>
+          </ul>
+          <AeroPanel id="linux-install" class="linux">
+            <div class="platform-head">
+              <UIcon name="i-simple-icons-linux" class="platform-icon" aria-hidden="true" />
+              <div><h3>{{ t('launcherPage.linuxInstall.title') }}</h3><p>{{ t('launcherPage.linuxInstall.sub') }}</p></div>
             </div>
-          </div>
-
-          <div class="space-y-2">
-            <ULink
-              v-for="build in platform.builds"
-              :key="build.key"
-              :to="build.href"
-              external
-              class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 transition-colors hover:border-white/20 hover:bg-white/10"
-            >
-              <span class="text-sm font-medium">{{ build.label }}</span>
-              <span class="shrink-0 text-xs text-dimmed">{{ build.hint }}</span>
-            </ULink>
-          </div>
+            <div class="command">
+              <code>{{ linuxCommand }}</code>
+              <AeroButton size="sm" variant="ghost" icon="i-pixelarticons-copy" @click="copyLinuxCommand">{{ t('colorCodes.copy') }}</AeroButton>
+            </div>
+            <p class="note">{{ t('launcherPage.linuxInstall.note') }} <a :href="`${siteUrl}/install.sh`">{{ t('launcherPage.linuxInstall.view') }}</a></p>
+          </AeroPanel>
+          <p class="dl-links">
+            <span v-if="release?.version" class="mono">{{ release.version }}</span>
+            <a :href="release?.releasesUrl || GITHUB_REPO">{{ t('launcherPage.dlAll') }}</a>
+            <a :href="GITHUB_REPO">{{ t('launcherPage.dlSource') }}</a>
+            <span>{{ t('launcherPage.dlNote') }}</span>
+          </p>
         </div>
-      </div>
+      </section>
 
-      <div
-        id="linux-install"
-        v-reveal
-        class="mt-4 scroll-mt-28 rounded-xl border border-zinc-600/50 bg-panel p-6 "
-      >
-        <div class="mb-4 flex items-center gap-3">
-          <UIcon name="i-simple-icons-linux" class="size-6 shrink-0 text-muted" />
-          <div>
-            <h3 class="text-base font-semibold tracking-tight">{{ t('launcherPage.linuxInstall.title') }}</h3>
-            <p class="text-xs text-dimmed">{{ t('launcherPage.linuxInstall.sub') }}</p>
-          </div>
+      <section v-if="faq.length" class="aero-section-tight">
+        <div class="aero-wrap faq">
+          <AeroSectionHead size="title">{{ t('colorCodes.faqTitle') }}</AeroSectionHead>
+          <UAccordion :items="faq" :ui="{ item: 'mb-3 rounded-2xl border border-white/10 border-b-0 bg-[#16181f] px-5', trigger: 'cursor-pointer py-4', body: 'pb-4 text-sm/relaxed text-muted' }" />
         </div>
+      </section>
 
-        <div class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 py-1.5 pl-4 pr-1.5">
-          <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-1 font-mono text-sm">{{ linuxCommand }}</code>
-          <UButton
-            icon="i-pixelarticons-copy"
-            color="neutral"
-            variant="soft"
-            size="sm"
-            class="shrink-0"
-            :label="t('colorCodes.copy')"
-            @click="copyLinuxCommand"
-          />
+      <AeroSky tag="section" tone="dusk" :stars="40" :seed="5" class="closing" aria-labelledby="launcher-cta">
+        <template #scenery>
+          <AeroCloud class="cloud c3" :width="340" :height="30" :alpha="0.14" :seconds="120" />
+          <AeroFlyer src="/img/aero/fly-right.webp" x="70%" y="12%" width="min(280px, 24vw)" class="closing-flyer" />
+        </template>
+        <div class="aero-wrap closing-copy">
+          <h2 id="launcher-cta" class="aero-display">{{ t('launcherPage.ctaTitle') }}</h2>
+          <p class="aero-lede lede">{{ t('launcherPage.ctaSub') }}</p>
+          <AeroButton :href="primaryHref" variant="primary" size="lg" icon="i-pixelarticons-download">{{ t('hero.downloadFor', { os }) }}</AeroButton>
         </div>
-
-        <p class="mt-3 text-xs/relaxed text-dimmed">
-          {{ t('launcherPage.linuxInstall.note') }}
-          <ULink :to="`${siteUrl}/install.sh`" external class="underline hover:text-default">{{ t('launcherPage.linuxInstall.view') }}</ULink>
-        </p>
-      </div>
-
-      <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-dimmed">
-        <span v-if="release?.version" class="font-mono">{{ release.version }}</span>
-        <ULink :to="release?.releasesUrl || GITHUB_REPO" external class="hover:text-default">{{ t('launcherPage.dlAll') }}</ULink>
-        <ULink :to="GITHUB_REPO" external class="hover:text-default">{{ t('launcherPage.dlSource') }}</ULink>
-        <span>{{ t('launcherPage.dlNote') }}</span>
-      </div>
-    </section>
-
-    <section v-if="faq.length" class="container mx-auto px-4 pb-16">
-      <h2 v-reveal class="mb-5 text-2xl font-semibold tracking-tight">{{ t('colorCodes.faqTitle') }}</h2>
-      <UAccordion
-        :items="faq"
-        :ui="{
-          item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
-          trigger: 'py-4 cursor-pointer',
-          body: 'pb-4 text-muted text-sm/relaxed'
-        }"
-      />
-    </section>
-
-    <section class="container mx-auto px-4 pb-24">
-      <div v-reveal class="rounded-xl border border-zinc-600/50 bg-panel p-10 text-center ">
-        <h2 class="mb-3 text-3xl font-semibold tracking-tight">{{ t('launcherPage.ctaTitle') }}</h2>
-        <p class="mx-auto mb-7 max-w-[48ch] text-muted">{{ t('launcherPage.ctaSub') }}</p>
-        <UButton
-          :to="primaryHref"
-          external
-          size="xl"
-          color="neutral"
-          icon="i-pixelarticons-download"
-          class="rounded-xl"
-          :label="t('hero.downloadFor', { os })"
-        />
-      </div>
-    </section>
+      </AeroSky>
+    </main>
 
     <DiscordCta />
-  </div>
+  </AeroPage>
 </template>
+
+<style scoped>
+.hero { padding: calc(72px + 8vh) 0 96px; }
+.moon { position: absolute; top: 15%; right: 6%; }
+.cloud { position: absolute; }
+.c1 { top: 70%; left: 4%; }
+.c2 { top: 80%; left: 56%; }
+.c3 { top: 74%; left: 12%; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; }
+.hero-copy { position: relative; display: grid; justify-items: start; gap: 20px; }
+.hero-copy h1 { font-size: clamp(2.6rem, 4.4vw, 4rem); }
+.kicker { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 6px; border-radius: 8px; background: rgb(0 0 0 / 25%); font-size: .9rem; font-weight: 650; }
+.lede { max-width: 52ch; color: #d6daf0; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 16px; color: #b9bfdc; font-size: .9rem; }
+.mono { font-family: ui-monospace, monospace; }
+.hero-shot { box-shadow: 0 50px 120px -40px rgb(0 0 0 / 90%); }
+
+.rows { display: grid; gap: 88px; }
+.row { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+.row.flip .row-copy { order: 2; }
+.row-copy { display: grid; gap: 14px; }
+
+.extras { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.extra { display: grid; gap: 8px; height: 100%; }
+.extra-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 6px; border: 1px solid rgb(0 188 255 / 18%); border-radius: 11px; background: rgb(0 188 255 / 10%); color: var(--aero-accent); }
+.extra h3, .account-list h3, .platform h3 { font-weight: 650; }
+.extra p, .account-list p { color: var(--aero-muted); font-size: .93rem; line-height: 1.55; }
+
+.account { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; background: radial-gradient(80% 90% at 100% 0%, rgb(155 132 255 / 18%), transparent 60%), var(--aero-panel); }
+.account-copy { display: grid; justify-items: start; align-content: start; gap: 16px; }
+.account-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.account-list li { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--aero-line); border-radius: var(--aero-r); background: rgb(0 0 0 / 20%); }
+.note { color: var(--aero-muted); font-size: .82rem; }
+.note a, .dl-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.downloads { scroll-margin-top: 96px; }
+.platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 16px; padding: 0; list-style: none; }
+.platform { display: grid; gap: 8px; height: 100%; }
+.platform-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.platform-head p { color: var(--aero-muted); font-size: .82rem; }
+.platform-icon { width: 24px; height: 24px; flex: none; color: var(--aero-soft); }
+.build { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 16px; border: 1px solid var(--aero-line); border-radius: 12px; background: rgb(255 255 255 / 4%); color: inherit; font-size: .93rem; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s; }
+.build:hover { border-color: var(--aero-line-strong); background: rgb(255 255 255 / 8%); }
+.build span:last-child { color: var(--aero-muted); font-size: .8rem; font-weight: 500; }
+.linux { scroll-margin-top: 96px; }
+.command { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border: 1px solid var(--aero-line); border-radius: 12px; background: var(--aero-well); }
+.command code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: .9rem; }
+.linux .note { margin-top: 12px; }
+.dl-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 20px; color: var(--aero-muted); font-size: .82rem; }
+.faq { max-width: 860px; }
+
+.closing { padding: 140px 0 150px; text-align: center; }
+.closing-copy { display: grid; justify-items: center; gap: 20px; }
+
+@media (max-width: 1000px) {
+  .hero-grid, .row, .account { grid-template-columns: 1fr; }
+  .row.flip .row-copy { order: 0; }
+  .platforms { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .flyer, .moon, .closing-flyer { display: none; }
+  .actions > * { width: 100%; }
+  .account-list { grid-template-columns: 1fr; }
+}
+</style>
