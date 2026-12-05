@@ -42,8 +42,6 @@ test/fixtures/*.schematic
 # Design references: multi-megabyte source material, not part of the build.
 /docs/
 
-# Local design tooling, inspection crops and review captures.
-.impeccable/build/
-.impeccable/review/
-.impeccable/questions/
-.impeccable/hook.cache.json
+# Local design tooling and the decoration source workshop: kept on disk, not in the repository.
+.impeccable/
+creator-examples/
