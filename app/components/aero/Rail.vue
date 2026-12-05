@@ -36,7 +36,7 @@ onUpdated(sync)
 .head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; }
 .lede { margin-top: 4px; color: var(--aero-muted); font-size: .95rem; }
 .controls { display: flex; flex: none; align-items: center; gap: 8px; }
-.list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 16px; margin: 0; padding: 0 0 12px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 16px; margin: -8px -8px 0; padding: 8px 8px 12px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 8px; scrollbar-width: none; overscroll-behavior-x: contain; }
 .list::-webkit-scrollbar { display: none; }
 .list > :deep(*) { scroll-snap-align: start; }
 @media (min-width: 1100px) { .list { grid-auto-columns: calc((100% - (var(--cols) - 1) * 16px) / var(--cols)); } }
