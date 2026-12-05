@@ -111,9 +111,9 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
             <AeroButton :to="localePath('/decorations')" variant="violet" size="lg" icon="i-pixelarticons-sparkles">{{ t('aero.home.openDecorations') }}</AeroButton>
           </div>
           <div class="lineup" role="img" :aria-label="t('aero.home.lineupLabel')">
-            <figure><AeroNametag>Alex</AeroNametag><img src="/img/aero/lineup-alex.webp" :alt="t('aero.home.lineupAlex')" width="537" height="547" loading="lazy"></figure>
-            <figure><AeroNametag>MakotoPD</AeroNametag><img src="/img/aero/lineup-mako.webp" :alt="t('aero.home.lineupMako')" width="537" height="547" loading="lazy"></figure>
-            <figure><AeroNametag>Steve</AeroNametag><img src="/img/aero/lineup-steve.webp" :alt="t('aero.home.lineupSteve')" width="537" height="547" loading="lazy"></figure>
+            <figure><img src="/img/aero/lineup-krzyhu.webp" :alt="t('aero.home.lineupKrzyhu')" width="537" height="548" loading="lazy"></figure>
+            <figure><img src="/img/aero/lineup-mako.webp" :alt="t('aero.home.lineupMako')" width="537" height="548" loading="lazy"></figure>
+            <figure><img src="/img/aero/lineup-bvnny.webp" :alt="t('aero.home.lineupBvnny')" width="537" height="548" loading="lazy"></figure>
           </div>
         </div>
       </section>
@@ -213,7 +213,6 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
 .lineup::before { content: ''; position: absolute; left: 4%; right: 4%; bottom: 0; height: 34%; border-radius: 50%; background: radial-gradient(closest-side, rgb(155 132 255 / 28%), transparent); filter: blur(10px); }
 .lineup figure { position: relative; display: grid; justify-items: center; flex: none; width: 52%; margin: 0 -11%; }
 .lineup figure:nth-child(2) { z-index: 1; }
-.lineup figure > :first-child { position: relative; top: 14%; }
 .lineup img { width: 100%; height: auto; filter: drop-shadow(0 24px 24px rgb(0 0 0 / 50%)); }
 
 .tools-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; align-items: start; }

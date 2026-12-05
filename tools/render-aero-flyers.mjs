@@ -31,6 +31,12 @@ const FLYERS = {
   login: { skin: 'mako', items: ['original_valkyrie_wings', 'original_summer_shades'], yaw: 40, pitch: 2 },
 }
 
+const LINEUP = {
+  krzyhu: { skin: 'krzyhu', items: ['original_kitsune_ears', 'original_fox_tail'], yaw: 34 },
+  mako: { skin: 'mako', items: ['original_crown', 'original_valkyrie_wings'], yaw: 18 },
+  bvnny: { skin: 'bvnny', items: ['original_cowboy_hat', 'original_baby_fox'], yaw: -30 },
+}
+
 const GLIDE = { body: [72, 0, 0], head: [-62, 0, 0], rightArm: [14, 0, -10], leftArm: [14, 0, 10], rightLeg: [6, 0, 3], leftLeg: [-4, 0, -3] }
 
 const manifest = JSON.parse(await readFile('creator-examples/blockbench/manifest.json', 'utf8'))
@@ -47,32 +53,43 @@ async function source(id) {
   return { slot: item.websiteSlot, files, textures }
 }
 
-async function render({ skin, items, yaw, pitch }) {
+async function render({ skin, items, yaw, pitch }, flying = true) {
   const sources = await Promise.all(items.map(source))
-  const base = catalogPose('back')
-  const pose = { ...base, parts: { ...GLIDE }, camera: { ...base.camera, yaw, pitch, target: [0, 12, -6], distance: 84 } }
+  const base = catalogPose(flying ? 'back' : 'head')
+  const pose = flying
+    ? { ...base, parts: { ...GLIDE }, camera: { ...base.camera, yaw, pitch, target: [0, 12, -6], distance: 84 } }
+    : { ...base, camera: { ...base.camera, yaw, pitch: 8 } }
   const { file, model } = SKINS[skin]
   return renderSkin({
-    skin: await decode(file), pose, crop: 'full', model, size: 900, light: 'studio', groundShadow: false, shadowLength: 0.18, margin: 0.84,
+    skin: await decode(file), pose, crop: 'full', model, size: flying ? 900 : 640, light: 'studio', groundShadow: !flying, shadowLength: 0.18, margin: 0.84,
     hiddenParts: sources.flatMap(item => decorationHiddenParts(item.files['geometry.json'])),
     faces: sources.flatMap(item => decorationRenderFaces({ ...item, model }, pose)),
   })
 }
 
-function trim(frame) {
+function trim(...frames) {
   let left = Infinity, top = Infinity, right = -1, bottom = -1
-  for (let y = 0; y < frame.height; y++) for (let x = 0; x < frame.width; x++) {
+  for (const frame of frames) for (let y = 0; y < frame.height; y++) for (let x = 0; x < frame.width; x++) {
     if (frame.data[(y * frame.width + x) * 4 + 3] < 2) continue
     left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y)
   }
   return { left, top, width: right - left + 1, height: bottom - top + 1 }
 }
 
+const save = (frame, box, file) => sharp(Buffer.from(frame.data), { raw: { width: frame.width, height: frame.height, channels: 4 } })
+  .extract(box).webp({ quality: 84, alphaQuality: 90 }).toFile(resolve('public/img/aero', file))
+
 const names = process.argv.slice(2)
-for (const name of names.length ? names : Object.keys(FLYERS)) {
+for (const name of names.length ? names : [...Object.keys(FLYERS), 'lineup']) {
+  if (name === 'lineup') {
+    const frames = await Promise.all(Object.values(LINEUP).map(entry => render(entry, false)))
+    const box = trim(...frames)
+    await Promise.all(Object.keys(LINEUP).map((id, i) => save(frames[i], box, `lineup-${id}.webp`)))
+    console.log('lineup')
+    continue
+  }
   if (!FLYERS[name]) throw new Error(`Unknown flyer ${name}`)
   const frame = await render(FLYERS[name])
-  await sharp(Buffer.from(frame.data), { raw: { width: frame.width, height: frame.height, channels: 4 } })
-    .extract(trim(frame)).webp({ quality: 84, alphaQuality: 90 }).toFile(resolve('public/img/aero', `fly-${name}.webp`))
+  await save(frame, trim(frame), `fly-${name}.webp`)
   console.log('fly', name)
 }
