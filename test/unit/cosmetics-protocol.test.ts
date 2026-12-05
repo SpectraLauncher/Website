@@ -21,8 +21,8 @@ const bundleUrl = (letter: string) => `/api/catalog/decorations/files/${hash(let
 const LANTERN = 'Hx7Lk2Qa', CAPE = 'Cp9Rt4Zm', DRAFT = 'Dr4ft000'
 const CATALOG: Decoration[] = [
   ...BUILTIN_DECORATIONS.map(item => ({ ...item, builtinId: item.id, assetUrl: bundleUrl('a') })),
-  { id: LANTERN, slug: 'lantern-hat', title: 'Lantern hat', summary: '', slot: 'head', priceMinor: 0, currency: 'USD', assetUrl: bundleUrl('b'), channels: [{ label: 'Glass', default: '#ffcc00' }] },
-  { id: CAPE, slug: 'storm-cape', title: 'Storm cape', summary: '', slot: 'cloak', priceMinor: 0, currency: 'USD', assetUrl: bundleUrl('c'), cape: { custom: true, presets: [{ id: 'default', label: 'Default', width: 64, height: 32 }, { id: 'night', label: 'Night', width: 128, height: 64 }] } },
+  { id: LANTERN, slug: 'lantern-hat', title: 'Lantern hat', summary: '', slot: 'head', priceMinor: 0, currency: 'EUR', assetUrl: bundleUrl('b'), channels: [{ label: 'Glass', default: '#ffcc00' }] },
+  { id: CAPE, slug: 'storm-cape', title: 'Storm cape', summary: '', slot: 'cloak', priceMinor: 0, currency: 'EUR', assetUrl: bundleUrl('c'), cape: { custom: true, presets: [{ id: 'default', label: 'Default', width: 64, height: 32 }, { id: 'night', label: 'Night', width: 128, height: 64 }] } },
 ]
 const event = (params: Record<string, string> = {}, bearer = token) => ({ headers: { authorization: `Bearer ${bearer}` }, context: { params } }) as any
 const read = (body: unknown) => vi.fn(async () => body)

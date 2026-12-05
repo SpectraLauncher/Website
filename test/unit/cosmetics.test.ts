@@ -17,8 +17,8 @@ vi.mock('../../server/utils/decoration-catalog', () => ({ listDecorations: vi.fn
 const bundleUrl = (letter: string) => `/api/catalog/decorations/files/${letter.repeat(128)}/bundle.spectra-cosmetic`
 const CATALOG: Decoration[] = [
   ...BUILTIN_DECORATIONS.map(item => ({ ...item, builtinId: item.id, assetUrl: bundleUrl('a') })),
-  { id: 'Hx7Lk2Qa', slug: 'lantern-hat', title: 'Lantern hat', summary: '', slot: 'head', priceMinor: 0, currency: 'USD', assetUrl: bundleUrl('b'), channels: [{ label: 'Glass', default: '#ffcc00' }] },
-  { id: 'Cp9Rt4Zm', slug: 'storm-cape', title: 'Storm cape', summary: '', slot: 'cloak', priceMinor: 0, currency: 'USD', assetUrl: bundleUrl('c'), cape: { custom: true, presets: [{ id: 'default', label: 'Default', width: 64, height: 32 }, { id: 'night', label: 'Night', width: 128, height: 64 }] } },
+  { id: 'Hx7Lk2Qa', slug: 'lantern-hat', title: 'Lantern hat', summary: '', slot: 'head', priceMinor: 0, currency: 'EUR', assetUrl: bundleUrl('b'), channels: [{ label: 'Glass', default: '#ffcc00' }] },
+  { id: 'Cp9Rt4Zm', slug: 'storm-cape', title: 'Storm cape', summary: '', slot: 'cloak', priceMinor: 0, currency: 'EUR', assetUrl: bundleUrl('c'), cape: { custom: true, presets: [{ id: 'default', label: 'Default', width: 64, height: 32 }, { id: 'night', label: 'Night', width: 128, height: 64 }] } },
 ]
 
 const uuid = '3c5ae9e3-4797-4f36-a037-b32f7977cf02'

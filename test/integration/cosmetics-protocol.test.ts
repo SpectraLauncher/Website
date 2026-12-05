@@ -24,8 +24,8 @@ vi.mock('../../server/utils/decoration-catalog', async () => {
       const published = (await database.pool!.query(`SELECT id FROM project WHERE status = 'published'`)).rows.map(row => row.id)
       return [
         ...BUILTIN_DECORATIONS.map(item => ({ ...item, builtinId: item.id, assetUrl: url('a') })),
-        { id: 'Hx7Lk2Qa', slug: 'lantern-hat', title: 'Lantern hat', summary: '', slot: 'head', priceMinor: 0, currency: 'USD', assetUrl: url('b') },
-        { id: 'Cp9Rt4Zm', slug: 'storm-cape', title: 'Storm cape', summary: '', slot: 'cloak', priceMinor: 0, currency: 'USD', assetUrl: url('c'), cape: { custom: true, presets: [{ id: 'default', label: 'Default', width: 64, height: 32 }] } },
+        { id: 'Hx7Lk2Qa', slug: 'lantern-hat', title: 'Lantern hat', summary: '', slot: 'head', priceMinor: 0, currency: 'EUR', assetUrl: url('b') },
+        { id: 'Cp9Rt4Zm', slug: 'storm-cape', title: 'Storm cape', summary: '', slot: 'cloak', priceMinor: 0, currency: 'EUR', assetUrl: url('c'), cape: { custom: true, presets: [{ id: 'default', label: 'Default', width: 64, height: 32 }] } },
       ].filter(item => item.builtinId || published.includes(item.id)).map(item => ({ ...item, priceMinor: database.prices[item.id] ?? 0 }))
     },
   }
@@ -115,7 +115,7 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('game protocol 2 a
     expect((await post('h', { protocol: 2, wear: [], players: [] })).wear).toEqual(['wisp', CAPE])
     expect((await post('g', { protocol: 2, wear: [LANTERN], players: [host] })).players[0].wear).toEqual(['wisp', CAPE])
     await postgres.pool.query(`INSERT INTO cosmetic_purchase (transaction_id, user_id, kind, ref_id, items, amount_minor, currency, created, updated)
-      VALUES ('txn_lantern', 'game-test-admin', 'item', $1, $2, 299, 'USD', 0, 0)`, [LANTERN, [LANTERN]])
+      VALUES ('txn_lantern', 'game-test-admin', 'item', $1, $2, 299, 'EUR', 0, 0)`, [LANTERN, [LANTERN]])
     await applyPaddleEvent({ event_type: 'transaction.completed', data: { id: 'txn_lantern', custom_data: { userId: 'second-account' } } })
     expect(await ownedDecorations('game-test-admin')).toEqual([])
     await applyPaddleEvent({ event_type: 'transaction.completed', data: { id: 'txn_lantern', custom_data: { userId: 'game-test-admin' } } })

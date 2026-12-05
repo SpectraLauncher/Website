@@ -50,11 +50,12 @@ export async function createCheckout(user: { id: string, email?: string | null }
       items: [{ quantity: 1, price: {
         description: `Spectra ${offer.kind} ${offer.ref}`,
         name: offer.title,
-        unit_price: { amount: String(offer.priceMinor), currency_code: 'USD' },
+        unit_price: { amount: String(offer.priceMinor), currency_code: 'EUR' },
+        tax_mode: 'internal',
         quantity: { minimum: 1, maximum: 1 },
         product: { name: offer.title, tax_category: 'standard' },
       } }],
-      currency_code: 'USD',
+      currency_code: 'EUR',
       custom_data: { userId: user.id, kind: offer.kind, ref: offer.ref },
     }),
     signal: AbortSignal.timeout(10_000),
@@ -67,7 +68,7 @@ export async function createCheckout(user: { id: string, email?: string | null }
   }
   const now = Date.now()
   await exec(`INSERT INTO cosmetic_purchase (transaction_id, user_id, kind, ref_id, items, amount_minor, currency, status, created, updated)
-    VALUES ($1, $2, $3, $4, $5, $6, 'USD', 'pending', $7, $7)`, [transactionId, user.id, offer.kind, offer.ref, offer.items, offer.priceMinor, now])
+    VALUES ($1, $2, $3, $4, $5, $6, 'EUR', 'pending', $7, $7)`, [transactionId, user.id, offer.kind, offer.ref, offer.items, offer.priceMinor, now])
   return { transactionId, email: user.email || undefined }
 }
 

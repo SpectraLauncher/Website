@@ -43,7 +43,7 @@ const move = (index: number, by: -1 | 1) => run(() => $fetch("/api/admin/decorat
       <li v-for="(bundle, index) in bundles" :key="bundle.id" class="flex items-center justify-between gap-4 border-t border-panel-line py-3">
         <div class="min-w-0">
           <p class="truncate text-sm font-semibold">{{ bundle.title }} <span class="font-normal text-muted">?bundle={{ bundle.slug }}</span></p>
-          <p class="mt-1 text-xs text-muted">{{ bundle.items.length }} {{ bundle.items.length === 1 ? 'decoration' : 'decorations' }} · {{ bundle.priceMinor ? `${(bundle.priceMinor / 100).toFixed(2)} USD` : 'not sold' }}</p>
+          <p class="mt-1 text-xs text-muted">{{ bundle.items.length }} {{ bundle.items.length === 1 ? 'decoration' : 'decorations' }} · {{ bundle.priceMinor ? `${(bundle.priceMinor / 100).toFixed(2)} EUR` : 'not sold' }}</p>
         </div>
         <div class="flex shrink-0 gap-1">
           <UButton color="neutral" variant="ghost" size="sm" icon="i-pixelarticons-arrow-up" :disabled="busy || index === 0" :aria-label="`Move ${bundle.title} up`" @click="move(index, -1)" />
@@ -61,7 +61,7 @@ const move = (index: number, by: -1 | 1) => run(() => $fetch("/api/admin/decorat
         <UFormField label="Title" required><UInput v-model="form.title" maxlength="80" class="w-full" @update:model-value="followTitle" /></UFormField>
         <UFormField label="Slug" required help="Used in the catalog link."><UInput v-model="form.slug" maxlength="64" class="w-full" /></UFormField>
       </div>
-      <UFormField label="Price (USD)" help="0 means the bundle is not sold; its decorations keep their own prices. Buying it grants every decoration in it.">
+      <UFormField label="Price (EUR)" help="0 means the bundle is not sold; its decorations keep their own prices. Buying it grants every decoration in it.">
         <UInput v-model="form.price" type="number" min="0" max="100" step="0.01" class="w-40" />
       </UFormField>
       <UFormField label="Summary"><UTextarea v-model="form.summary" :rows="2" maxlength="400" class="w-full" /></UFormField>

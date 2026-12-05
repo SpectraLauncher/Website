@@ -80,7 +80,7 @@ describe('editable creator examples', () => {
     for (let i = 0; i < 9; i++) expect(dragon.find((bone: any) => bone.name === 'body_segment_' + i).parent).toBe(i ? 'body_segment_' + (i - 1) : 'dragon')
   })
   it('finds Christmas and Arcana items by bundle in the order the bundle lists them, and by tag', () => {
-    const items = manifest.models.map((model: any, i: number) => ({ id: 'project-' + i, projectId: 'project-' + i, slug: model.id, title: model.title, summary: '', slot: model.websiteSlot, priceMinor: 0, currency: 'USD', tags: model.collections?.includes('christmas') ? ['seasonal'] : [] })) as Decoration[]
+    const items = manifest.models.map((model: any, i: number) => ({ id: 'project-' + i, projectId: 'project-' + i, slug: model.id, title: model.title, summary: '', slot: model.websiteSlot, priceMinor: 0, currency: 'EUR', tags: model.collections?.includes('christmas') ? ['seasonal'] : [] })) as Decoration[]
     const bundle = (name: string) => ({ id: name, slug: name, title: name, summary: '', items: manifest.models.flatMap((model: any, i: number) => model.collections?.includes(name) ? ['project-' + i] : []).reverse() })
     expect(filterDecorations(items, { bundle: bundle('christmas') })).toHaveLength(9)
     expect(filterDecorations(items, { bundle: bundle('arcana') }).map(item => item.projectId)).toEqual(bundle('arcana').items)

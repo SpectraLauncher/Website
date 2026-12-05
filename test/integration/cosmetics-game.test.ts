@@ -27,7 +27,7 @@ async function publish(pool: import('pg').Pool, id: string, slot: string, files:
   await pool.query('INSERT INTO version(id, project_id) VALUES ($1, $1)', [id])
   await pool.query('INSERT INTO version_file(id, version_id, sha512) VALUES ($1, $1, $2)', [id, sha512])
   await pool.query('INSERT INTO cosmetic_blob(sha512, content) VALUES ($1, $2)', [sha512, content])
-  database.published.push({ id, slug: id.toLowerCase(), title: id, summary: '', slot, priceMinor: 0, currency: 'USD', assetUrl: `/api/catalog/decorations/files/${sha512}/bundle.spectra-cosmetic`, ...meta })
+  database.published.push({ id, slug: id.toLowerCase(), title: id, summary: '', slot, priceMinor: 0, currency: 'EUR', assetUrl: `/api/catalog/decorations/files/${sha512}/bundle.spectra-cosmetic`, ...meta })
   return id
 }
 vi.mock('../../server/utils/db', () => ({

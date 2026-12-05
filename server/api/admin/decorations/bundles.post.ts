@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
   const summary = typeof body?.summary === 'string' ? body.summary.trim() : ''
   const items = Array.isArray(body?.items) ? [...new Set(body.items.filter((item): item is string => typeof item === 'string'))] : null
   const price = body?.priceMinor ?? 0
-  if (!Number.isInteger(price) || Number(price) < 0 || Number(price) > DECORATION_PRICE_MAX) throw createError({ statusCode: 400, statusMessage: `Enter a price from 0 to ${DECORATION_PRICE_MAX / 100} USD` })
+  if (!Number.isInteger(price) || Number(price) < 0 || Number(price) > DECORATION_PRICE_MAX) throw createError({ statusCode: 400, statusMessage: `Enter a price from 0 to ${DECORATION_PRICE_MAX / 100} EUR` })
   if (!title || title.length > 80 || summary.length > 400 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > SLUG_MAX || !items || items.length > 60) {
     throw createError({ statusCode: 400, statusMessage: 'Enter a title, a lowercase slug and up to 60 decorations' })
   }

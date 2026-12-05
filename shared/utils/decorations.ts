@@ -68,7 +68,7 @@ export interface CatalogBundle {
   title: string
   summary: string
   items: string[]
-  /** US cents; 0 or missing is free. */
+  /** Euro cents, VAT included; 0 or missing is free. */
   priceMinor?: number
 }
 
@@ -84,18 +84,18 @@ export function filterDecorations(items: Decoration[], filters: { q?: string, ca
 }
 
 export const BUILTIN_DECORATIONS: Decoration[] = [
-  { id: 'crystal_crown', slug: 'crystal-crown', title: 'Crystal crown', slot: 'head', summary: 'A golden crown with floating cyan crystals.', priceMinor: 0, currency: 'USD', builtinId: 'crystal_crown' },
-  { id: 'wisp', slug: 'wisp', title: 'Wisp', slot: 'companion', summary: 'A little luminous companion that floats beside you.', priceMinor: 0, currency: 'USD', builtinId: 'wisp' },
-  { id: 'moth_wings', slug: 'moth-wings', title: 'Moth wings', slot: 'back', summary: 'Violet wings with a softly glowing pattern.', priceMinor: 0, currency: 'USD', builtinId: 'moth_wings' },
-  { id: 'fox_tail', slug: 'fox-tail', title: 'Fox tail', slot: 'tail', summary: 'An animated fox tail with a white tip.', priceMinor: 0, currency: 'USD', builtinId: 'fox_tail' },
-  { id: 'stardust_aura', slug: 'stardust-aura', title: 'Stardust aura', slot: 'particles', summary: 'A cloud of violet stars that follows your character.', priceMinor: 0, currency: 'USD', builtinId: 'stardust_aura' },
-  { id: 'stardust_trail', slug: 'stardust-trail', title: 'Stardust trail', slot: 'particles', summary: 'Leave a fading trail of stars as you move.', priceMinor: 0, currency: 'USD', builtinId: 'stardust_trail' },
+  { id: 'crystal_crown', slug: 'crystal-crown', title: 'Crystal crown', slot: 'head', summary: 'A golden crown with floating cyan crystals.', priceMinor: 0, currency: 'EUR', builtinId: 'crystal_crown' },
+  { id: 'wisp', slug: 'wisp', title: 'Wisp', slot: 'companion', summary: 'A little luminous companion that floats beside you.', priceMinor: 0, currency: 'EUR', builtinId: 'wisp' },
+  { id: 'moth_wings', slug: 'moth-wings', title: 'Moth wings', slot: 'back', summary: 'Violet wings with a softly glowing pattern.', priceMinor: 0, currency: 'EUR', builtinId: 'moth_wings' },
+  { id: 'fox_tail', slug: 'fox-tail', title: 'Fox tail', slot: 'tail', summary: 'An animated fox tail with a white tip.', priceMinor: 0, currency: 'EUR', builtinId: 'fox_tail' },
+  { id: 'stardust_aura', slug: 'stardust-aura', title: 'Stardust aura', slot: 'particles', summary: 'A cloud of violet stars that follows your character.', priceMinor: 0, currency: 'EUR', builtinId: 'stardust_aura' },
+  { id: 'stardust_trail', slug: 'stardust-trail', title: 'Stardust trail', slot: 'particles', summary: 'Leave a fading trail of stars as you move.', priceMinor: 0, currency: 'EUR', builtinId: 'stardust_trail' },
 ]
 
-/** Highest price an administrator can set, in US cents. */
+/** Highest price an administrator can set, in euro cents. */
 export const DECORATION_PRICE_MAX = 100_00
 
-/** A stored price in US cents; anything that is not a whole number in range counts as free. */
+/** A stored price in euro cents; anything that is not a whole number in range counts as free. */
 export function decorationPriceMinor(value: unknown): number {
   return Number.isInteger(value) && Number(value) > 0 && Number(value) <= DECORATION_PRICE_MAX ? Number(value) : 0
 }

@@ -16,7 +16,7 @@ const presentation = ref({ id: set.value.bundle.id, key: 1 })
 const owned = (item: Decoration) => Boolean(item.priceMinor && decorationWearable(item, data.value?.owned ?? []))
 const priceMinor = computed(() => set.value?.bundle.priceMinor ?? 0)
 const forSale = computed(() => Boolean(priceMinor.value && checkout.available && set.value?.items.some(item => !owned(item))))
-const price = computed(() => decorationPrice({ priceMinor: priceMinor.value, currency: 'USD' }))
+const price = computed(() => decorationPrice({ priceMinor: priceMinor.value, currency: 'EUR' }))
 const others = computed(() => collections.value.filter(entry => entry.bundle.id !== set.value?.bundle.id))
 const slotLabel = (item: Decoration) => DECORATION_CATEGORIES.find(category => category.id === item.slot)?.label ?? ''
 const setPath = (slug: string) => localePath(`/decorations/sets/${slug}`)

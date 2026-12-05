@@ -13,7 +13,7 @@ const problem = ref('')
 const result = ref<{ id: string, slug: string, status: string, sha512: string, previewPlayer: Decoration['previewPlayer'], allowOutline?: boolean, cape?: Decoration['cape'] } | null>(null)
 const channels = shallowRef<Decoration['channels']>()
 const variants = shallowRef<Decoration['variants']>()
-const preview = computed<Decoration | null>(() => result.value ? { id: result.value.id, slug: result.value.slug, title: form.title, summary: form.summary, slot: form.slot as Decoration['slot'], priceMinor: 0, currency: 'USD', assetUrl: `/api/catalog/decorations/files/${result.value.sha512}/bundle.spectra-cosmetic`, assetFiles: files.value.map(file => file.name), channels: channels.value, variants: variants.value, cape: result.value.cape, allowOutline: result.value.allowOutline ?? (form.allowOutline && !flatModel.value && form.slot !== 'particles') } : null)
+const preview = computed<Decoration | null>(() => result.value ? { id: result.value.id, slug: result.value.slug, title: form.title, summary: form.summary, slot: form.slot as Decoration['slot'], priceMinor: 0, currency: 'EUR', assetUrl: `/api/catalog/decorations/files/${result.value.sha512}/bundle.spectra-cosmetic`, assetFiles: files.value.map(file => file.name), channels: channels.value, variants: variants.value, cape: result.value.cape, allowOutline: result.value.allowOutline ?? (form.allowOutline && !flatModel.value && form.slot !== 'particles') } : null)
 let selection = 0
 async function selectFiles(event: Event) {
   files.value = [...((event.target as HTMLInputElement).files || [])]; result.value = null; problem.value = ''; flatModel.value = false
