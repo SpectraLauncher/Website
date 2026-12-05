@@ -50,7 +50,7 @@ useSeoMeta({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <AeroBand />
 
       <section class="container mx-auto max-w-3xl px-4 pb-24 pt-40">
         <NuxtLink

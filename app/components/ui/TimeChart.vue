@@ -103,7 +103,7 @@ function track(event: MouseEvent) {
             :x2="W - PAD.right"
             :y1="y(tick)"
             :y2="y(tick)"
-            stroke="#1c2229"
+            style="stroke: var(--color-panel-line)"
             stroke-width="1"
           />
           <text
@@ -148,7 +148,7 @@ function track(event: MouseEvent) {
             :cy="y(s.values[at] ?? 0)"
             r="4"
             :fill="s.color"
-            stroke="#0e1216"
+            style="stroke: var(--color-panel)"
             stroke-width="2"
           />
         </g>

@@ -21,6 +21,8 @@ useSeoMeta({
   robots: 'noindex'
 })
 
+useHead({ htmlAttrs: { class: 'dark spectra-workspace' } })
+
 const goHome = () => clearError({ redirect: localePath('/') })
 </script>
 
@@ -29,7 +31,7 @@ const goHome = () => clearError({ redirect: localePath('/') })
     <div class="relative flex min-h-screen flex-col overflow-x-clip">
       <SiteNavbar />
 
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <AeroBand />
 
       <section class="container mx-auto flex max-w-2xl flex-1 flex-col items-center justify-center px-4 py-40 text-center">
         <p class="font-mono text-7xl font-semibold tracking-tight text-primary md:text-8xl">{{ status }}</p>
