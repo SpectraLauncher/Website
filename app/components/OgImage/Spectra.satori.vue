@@ -23,13 +23,13 @@ const clean = (text: string) => text.replace(/\s+[—|-]\s+Spectra(?: Launcher)?
     style="font-family: Inter, sans-serif; background-color: #05080f; background-image: radial-gradient(circle at 92% 8%, rgba(90, 0, 224, 0.45), transparent 46%), radial-gradient(circle at 4% 104%, rgba(127, 255, 63, 0.22), transparent 42%), radial-gradient(circle at 62% 120%, rgba(100, 160, 216, 0.25), transparent 45%)"
   >
     <div class="flex items-center">
-      <img src="/logo.png" width="56" height="56">
+      <img src="/logo-transparent.png" width="50" height="52">
       <div class="ml-4 flex text-3xl font-semibold tracking-tight">Spectra</div>
       <div v-if="kind" class="ml-5 flex rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xl font-semibold text-[#b5bdc9]">{{ kind }}</div>
     </div>
 
     <div class="flex w-full flex-col">
-      <div class="flex text-7xl font-bold leading-tight tracking-tight" style="max-width: 1000px">
+      <div class="flex font-bold leading-tight tracking-tight" :class="clean(title).length > 30 ? 'text-6xl' : 'text-7xl'" style="max-width: 1000px">
         {{ clean(title).length > 60 ? `${clean(title).slice(0, 60)}…` : clean(title) }}
       </div>
       <div v-if="description" class="mt-6 flex text-3xl leading-snug text-[#a0aab8]" style="max-width: 960px">

@@ -30,10 +30,13 @@ useHead(() => ({
   ]
 }))
 
-// No title or description here: the card and og:title/og:description are
-// inferred from whatever page is rendering. Setting them on the app pinned
-// every page that only set a title to the home page's share card.
-defineOgImage('Spectra')
+// The fallback card for pages without their own. og:title and og:description
+// are left to inference: setting them here pinned every page that only set a
+// title to the home page's text.
+defineOgImage('Spectra', {
+  title: () => t('meta.title').split(' — ')[0],
+  description: () => t('meta.title').split(' — ')[1] ?? t('meta.description')
+})
 
 useSeoMeta({
   title: () => t('meta.title'),

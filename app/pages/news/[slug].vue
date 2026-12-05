@@ -27,6 +27,7 @@ useSeoMeta({
   ogImage: () => article.value?.cover ?? undefined,
   ogType: 'article',
 })
+if (!article.value?.cover) defineOgImage('Spectra', { title: () => article.value?.title ?? t('news.title'), description: () => article.value?.summary ?? '', kind: () => t('og.news') })
 </script>
 
 <template>

@@ -9,7 +9,7 @@ useSeoMeta({
   title: () => t('docs.title'),
   description: () => t('docs.intro'),
 })
-defineOgImage('Spectra', { kind: () => t('og.docs') })
+defineOgImage('Spectra', { title: () => t('docs.title'), description: () => t('docs.intro'), kind: () => t('og.docs') })
 </script>
 
 <template>

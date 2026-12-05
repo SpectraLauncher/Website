@@ -42,7 +42,7 @@ useSeoMeta({
   description: () => (known.value ? t(`docs.pages.${slug.value}.summary`) : ''),
   robots: () => (known.value ? 'index,follow' : 'noindex,nofollow'),
 })
-defineOgImage('Spectra', { kind: () => t('og.docs') })
+defineOgImage('Spectra', { title, description: () => (known.value ? t(`docs.pages.${slug.value}.summary`) : ''), kind: () => t('og.docs') })
 </script>
 
 <template>

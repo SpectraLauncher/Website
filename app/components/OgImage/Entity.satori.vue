@@ -35,7 +35,7 @@ withDefaults(defineProps<{
   >
     <div class="flex h-full flex-1 flex-col justify-between p-16">
       <div class="flex items-center">
-        <img src="/logo.png" width="56" height="56">
+        <img src="/logo-transparent.png" width="50" height="52">
         <div class="ml-4 flex text-3xl font-semibold tracking-tight">Spectra</div>
         <div v-if="kind" class="ml-5 flex rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xl font-semibold text-[#b5bdc9]">{{ kind }}</div>
       </div>

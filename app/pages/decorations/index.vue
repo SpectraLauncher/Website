@@ -4,6 +4,7 @@ import { COLLECTION_TINT, DECORATION_TAG_TONE, decorationCollections } from '../
 
 definePageMeta({ middleware: 'decorations' })
 useSeoMeta({ title: 'Decorations', description: 'Explore animated decorations, discover sets and try them on in 3D.' })
+defineOgImage('Spectra', { title: 'Decorations', description: 'Explore animated decorations, discover sets and try them on in 3D.' })
 const route = useRoute()
 const router = useRouter()
 const localePath = useLocalePath()
