@@ -64,7 +64,7 @@ const groups = computed(() =>
   <div>
     <SiteNavbar />
 
-    <div class="relative">
+    <div class="relative tools-page">
       <AeroBand />
 
       <section class="container mx-auto max-w-[1320px] px-4 pb-8 pt-28">
@@ -97,7 +97,7 @@ const groups = computed(() =>
 
       <section class="container mx-auto max-w-[1320px] px-4 pb-12">
         <div v-if="groups.length" class="flex flex-col gap-8">
-          <div v-for="g in groups" :key="g.cat">
+          <div v-for="g in groups" :key="g.cat" v-reveal>
             <div class="mb-5 flex items-center gap-4">
               <h2 class="text-xl font-semibold tracking-tight">{{ t(`cats.${g.cat}`) }}</h2>
               <div class="h-px flex-1 bg-zinc-600/50"></div>

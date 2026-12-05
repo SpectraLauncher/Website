@@ -73,6 +73,8 @@
 @keyframes aero-rise { from { opacity: 0; transform: translateY(26px); } }
 @keyframes aero-fade { from { opacity: 0; } }
 @keyframes aero-glide-in { from { opacity: 0; transform: translate(-70px, 40px); } }
+.tools-page > section { animation: aero-rise .8s var(--aero-ease) backwards; }
+.tools-page > section + section { animation-delay: .12s; }
 
 @media (prefers-reduced-motion: reduce) {
   .aero-page *, .aero-page *::before, .aero-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

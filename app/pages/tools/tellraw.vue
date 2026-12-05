@@ -92,7 +92,7 @@ const tips = computed(() => (tm('tellraw.tips') as unknown[]).map(x => ({
   <div>
     <SiteNavbar />
 
-    <div class="relative">
+    <div class="relative tools-page">
       <AeroBand />
       <div
         class="pointer-events-none absolute left-1/2 top-16 -z-10 size-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"

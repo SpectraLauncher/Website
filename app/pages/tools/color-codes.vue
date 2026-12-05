@@ -30,7 +30,7 @@ const faq = computed(() => (tm('colorCodes.faq') as unknown[]).map((f, i) => ({
   <div>
     <SiteNavbar />
 
-    <div class="relative">
+    <div class="relative tools-page">
       <AeroBand />
       <div
         class="pointer-events-none absolute -z-10 size-[420px] rounded-full opacity-25 blur-3xl"
