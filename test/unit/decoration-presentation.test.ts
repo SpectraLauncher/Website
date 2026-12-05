@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CAMERA_DELAY, CAMERA_DURATION, REACTION_RELEASE, cameraProgress, presentationFor, reactionWeight, shortestTurn } from '../../app/lib/decorations/presentation'
+import { CAMERA_DELAY, CAMERA_DURATION, REACTION_RELEASE, cameraProgress, fitDistance, presentationFor, reactionWeight, shortestTurn } from '../../app/lib/decorations/presentation'
 
 describe('decoration presentation', () => {
   it('chooses a camera and reaction per slot and side', () => {
@@ -47,5 +47,23 @@ describe('decoration presentation', () => {
     expect(shortestTurn(0, Math.PI * 1.5)).toBeCloseTo(-Math.PI / 2)
     expect(shortestTurn(Math.PI * 1.9, Math.PI * 0.1)).toBeCloseTo(Math.PI * 0.2)
     expect(shortestTurn(1, 1)).toBe(0)
+  })
+
+  it('keeps every corner of a turning character inside the frame', () => {
+    const halfV = Math.tan(45 * Math.PI / 360)
+    for (const [size, aspect] of [[{ x: 16, y: 37, z: 8 }, 1], [{ x: 44, y: 34, z: 14 }, 1.4], [{ x: 16, y: 32, z: 8 }, 0.6]] as const) {
+      const distance = fitDistance(size, 45, aspect, 0, 0.04)
+      const center = size.y * 0.04
+      for (let yaw = 0; yaw < Math.PI * 2; yaw += Math.PI / 24) {
+        for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+          const x = sx * size.x / 2, z = sz * size.z / 2
+          const rx = x * Math.cos(yaw) - z * Math.sin(yaw), rz = x * Math.sin(yaw) + z * Math.cos(yaw)
+          const depth = distance - rz
+          expect(Math.abs(sy * size.y / 2 + center) / depth).toBeLessThanOrEqual(halfV)
+          expect(Math.abs(rx) / depth).toBeLessThanOrEqual(halfV * aspect)
+        }
+      }
+    }
+    expect(fitDistance({ x: 1, y: 1, z: 1 }, 45, 1, 60)).toBeGreaterThanOrEqual(60)
   })
 })

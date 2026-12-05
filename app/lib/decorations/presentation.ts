@@ -82,3 +82,12 @@ export function shortestTurn(from: number, to: number) {
   const turn = (to - from) % (Math.PI * 2)
   return turn > Math.PI ? turn - Math.PI * 2 : turn < -Math.PI ? turn + Math.PI * 2 : turn
 }
+
+export function fitDistance(size: { x: number, y: number, z: number }, fovDegrees: number, aspect: number, minimum = 0, lift = 0) {
+  const halfV = Math.tan(fovDegrees * Math.PI / 360)
+  const halfH = halfV * aspect
+  const reach = Math.hypot(size.x, size.z) / 2
+  const vertical = size.y * (0.5 + lift) / halfV + reach
+  const horizontal = reach / halfH + reach
+  return Math.max(minimum, vertical, horizontal) * 1.06
+}

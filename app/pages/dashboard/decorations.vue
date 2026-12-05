@@ -160,7 +160,7 @@ async function reload() { await refresh(); discard(); failure.value = false }
 
 <style scoped>
 .wardrobe-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: start; border: 1px solid var(--color-panel-line); border-radius: 12px; background: var(--color-panel); }
-.wardrobe-stage { position: sticky; top: 88px; min-width: 0; overflow: hidden; height: min(480px, calc(100vh - 112px)); min-height: 360px; }
+.wardrobe-stage { position: sticky; top: 88px; min-width: 0; overflow: hidden; height: min(640px, calc(100vh - 112px)); min-height: 440px; }
 .wardrobe-stage > :first-child { position: absolute; inset: 0; }
 .wardrobe-controls { display: flex; justify-content: center; gap: 8px; position: absolute; bottom: 20px; inset-inline: 16px; }
 .wardrobe-controls button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--color-raised); border: 1px solid var(--color-raised-line); border-radius: 7px; cursor: pointer; font-size: 12px; }
@@ -199,6 +199,6 @@ async function reload() { await refresh(); discard(); failure.value = false }
 .shelf-status { margin-top: 7px; font-size: 11px; font-weight: 400; color: var(--ui-text-muted); }
 button:focus-visible { outline: 2px solid #25c8ec; outline-offset: 3px; }
 @media (max-width: 1100px) { .wardrobe-workspace { grid-template-columns: minmax(0, 1fr) 280px; } }
-@media (max-width: 800px) { .wardrobe-workspace { grid-template-columns: minmax(0, 1fr); }.wardrobe-inspector { border-left: 0; border-top: 1px solid var(--color-panel-line); border-radius: 0 0 11px 11px; }.wardrobe-stage { position: relative; top: 0; height: 340px; min-height: 0; }.wardrobe-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 420px) { .wardrobe-stage { height: 300px; }.wardrobe-inspector { padding: 18px 16px; }.shelf-preview { height: 150px; } }
+@media (max-width: 800px) { .wardrobe-workspace { grid-template-columns: minmax(0, 1fr); }.wardrobe-inspector { border-left: 0; border-top: 1px solid var(--color-panel-line); border-radius: 0 0 11px 11px; }.wardrobe-stage { position: relative; top: 0; height: 420px; min-height: 0; }.wardrobe-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .wardrobe-stage { height: 380px; }.wardrobe-inspector { padding: 18px 16px; }.shelf-preview { height: 150px; } }
 </style>

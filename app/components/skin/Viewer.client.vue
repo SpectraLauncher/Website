@@ -7,7 +7,7 @@ import {
 } from '~/utils/mc/skin'
 import { PIVOTS } from '~/utils/mc/skinPose'
 import { COSMETICS, wearCosmetic, type CosmeticSelection, type SkinParts, type WornCosmetic } from '~/lib/decorations/cosmeticModel'
-import { cameraProgress, presentationFor, reactionWeight, shortestTurn, type Reaction } from '~/lib/decorations/presentation'
+import { cameraProgress, fitDistance, presentationFor, reactionWeight, shortestTurn, type Reaction } from '~/lib/decorations/presentation'
 import { resolveDecorationSettings } from '~~/shared/utils/decoration-options'
 import { capeAngles, previewCapeTexture } from '~/lib/decorations/cape'
 
@@ -111,8 +111,7 @@ function fitCamera() {
   const target = bounds.getCenter(new THREE.Vector3())
   // Sits the character a little above the controls laid over the bottom of the stage.
   target.y -= size.y * 0.04
-  const halfFov = Math.tan(camera.fov * Math.PI / 360)
-  const radius = Math.max(props.distance, size.y / (2 * halfFov), size.x / (2 * halfFov * camera.aspect)) * 1.18
+  const radius = fitDistance(size, camera.fov, camera.aspect, props.distance, 0.04)
   fitted = { target, radius }
   controls.maxDistance = Math.max(120, radius * 2)
   camera.far = Math.max(500, radius * 3)
@@ -130,12 +129,12 @@ function startPresentation() {
   const entry = worn.find(item => item.id === id)
   const selection = props.cosmetics.find(item => selectionId(item) === id)
   pendingPresentation = null
-  if (!entry || !selection) return
+  if (!entry || !selection) return fitCamera()
   const item = typeof selection === 'string' ? COSMETICS.find(cosmetic => cosmetic.id === selection)! : selection
   const options = resolveDecorationSettings(item, typeof selection === 'string' ? undefined : selection.settings)
   const side = options.side === 'right' ? -1 : options.side === 'left' ? 1 : undefined
   const plan = presentationFor(item.slot, side)
-  if (!plan) return
+  if (!plan) return fitCamera()
   const target = fitted?.target.clone() ?? controls.target.clone()
   const to = new THREE.Spherical(
     (fitted?.radius ?? camera.position.distanceTo(controls.target)) * plan.zoom,
@@ -484,6 +483,7 @@ function init(el: HTMLElement) {
     camera.aspect = el.clientWidth / Math.max(1, el.clientHeight)
     camera.updateProjectionMatrix()
     renderer.setSize(el.clientWidth, el.clientHeight)
+    if (fitted && !showing) fitCamera()
 
     renderer.render(scene, camera)
   })
