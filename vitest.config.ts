@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
 // Tests live in test/ rather than next to their sources because Nitro scans
@@ -10,6 +11,8 @@ import { defineConfig } from 'vitest/config'
 // own project with the 'nuxt' environment once there is a first component worth
 // testing — see stage 6.
 export default defineConfig({
+  // Only the root alias: app code imports shared/ through ~~ so that Vite never rewrites it into a broken relative path.
+  resolve: { alias: { '~~': fileURLToPath(new URL('.', import.meta.url)) } },
   test: {
     environment: 'node',
     include: ['test/**/*.test.ts'],
