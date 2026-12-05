@@ -75,7 +75,7 @@
   .aero-page *, .aero-page *::before, .aero-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-.aero-workspace { position: relative; }
+.aero-workspace { position: relative; isolation: isolate; }
 .spectra-workspace, .aero-workspace {
   --color-page: var(--aero-night);
   --color-panel: #181b24;

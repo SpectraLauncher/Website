@@ -61,7 +61,7 @@ useSeoMeta({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <AeroBand />
 
       <section class="container mx-auto max-w-lg px-4 pb-24 pt-40">
         <div class="rounded-xl border border-zinc-600/50 bg-panel p-8 ">

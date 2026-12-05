@@ -18,7 +18,7 @@ defineOgImage('Spectra', {
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <AeroBand />
 
       <section class="container mx-auto max-w-3xl px-4 pb-24 pt-40">
         <h1 class="mb-3 text-4xl font-semibold tracking-tight md:text-5xl">{{ t('legal.title') }}</h1>

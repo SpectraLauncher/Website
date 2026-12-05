@@ -66,7 +66,7 @@ useSchemaOrg(computed(() => (data.value
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <AeroBand />
 
       <section class="container mx-auto max-w-4xl px-4 pb-24 pt-40">
         <NuxtLink :to="localePath('/badges')" class="group mb-6 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-default">

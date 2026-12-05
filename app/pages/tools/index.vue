@@ -65,7 +65,7 @@ const groups = computed(() =>
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[440px] bg-[url('/bg.webp')] bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <AeroBand />
 
       <section class="container mx-auto max-w-[1320px] px-4 pb-8 pt-28">
         <div class="mb-3 flex items-center gap-3">

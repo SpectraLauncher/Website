@@ -31,7 +31,7 @@ const faq = computed(() => (tm('colorCodes.faq') as unknown[]).map((f, i) => ({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <AeroBand />
       <div
         class="pointer-events-none absolute -z-10 size-[420px] rounded-full opacity-25 blur-3xl"
         :style="`top: 60px; left: 50%; transform: translateX(-50%); background: hsl(${tool.glow} 90% 55% / 0.4)`"

@@ -53,7 +53,7 @@ useSchemaOrg(computed(() => [
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <AeroBand />
 
       <section class="container mx-auto px-4 pb-16 pt-40">
         <h1 class="mb-3 text-5xl font-semibold tracking-tight">{{ t('badges.title') }}</h1>

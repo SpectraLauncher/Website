@@ -16,7 +16,7 @@ useSeoMeta({
     <SiteNavbar />
 
     <div class="relative">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-page bg-cover bg-center mask-b-from-30% mask-b-to-100%"></div>
+      <AeroBand />
 
       <section class="mx-auto max-w-5xl px-4 pb-24 pt-40">
         <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{{ t('docs.title') }}</h1>
