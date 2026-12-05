@@ -6,7 +6,8 @@ export function holdPlayerVisibility(skin: Record<'head', Object3D>, geometry: u
   const owner = Symbol()
   const parts = decorationHiddenParts(geometry).flatMap(name => {
     const part = skin[name] as Object3D & { innerLayer?: Object3D, outerLayer?: Object3D }
-    return part.innerLayer && part.outerLayer ? [part.innerLayer, part.outerLayer] : [part]
+    if (part.innerLayer && part.outerLayer) return [part.innerLayer, part.outerLayer]
+    return part.children.filter(child => (child as Object3D & { isMesh?: boolean }).isMesh)
   })
   const update = () => { for (const part of parts) part.visible = false }
   for (const part of parts) {
