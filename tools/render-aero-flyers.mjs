@@ -18,6 +18,7 @@ const decode = async file => {
 const SKINS = {
   mako: { file: 'public/skins/makotopd-c99628852983.png', model: 'slim' },
   krzyhu: { file: 'public/skins/krzyhu__-398309a9d354.png', model: 'slim' },
+  bvnny: { file: 'public/skins/bvnny_69-3a8f625f71ef.png', model: 'slim' },
   alex: { file: 'public/skins/alex.png', model: 'slim' },
   steve: { file: 'public/skins/steve.png', model: 'classic' },
 }
@@ -25,7 +26,7 @@ const SKINS = {
 const FLYERS = {
   lead: { skin: 'mako', items: ['original_mixed_angel_wings', 'original_little_spider'], yaw: 20, pitch: 30 },
   left: { skin: 'krzyhu', items: ['ender_dragon_wings'], yaw: 48, pitch: -10 },
-  right: { skin: 'steve', items: ['demon_wings', 'original_cowboy_hat'], yaw: 28, pitch: 12 },
+  right: { skin: 'bvnny', items: ['fairy_wings', 'original_baby_chicken'], yaw: 28, pitch: 34 },
   far: { skin: 'alex', items: ['original_mech_wings', 'original_headset'], yaw: 58, pitch: 4 },
   login: { skin: 'mako', items: ['original_valkyrie_wings', 'original_summer_shades'], yaw: 40, pitch: 2 },
 }
