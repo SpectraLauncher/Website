@@ -69,7 +69,7 @@ describe('live decoration preview', () => {
       const {root}=skin()
       const worn=await wearCosmetic({id,slot:'headpet',assetUrl:`/api/catalog/decorations/files/${hash.repeat(128)}/bundle.spectra-cosmetic`,assetFiles:['geometry.json','animations.json','texture.png','emissive.png'],allowOutline:false},root)
       const materials:THREE.MeshBasicMaterial[]=[]
-      root.traverse(node=>{if(node instanceof THREE.Mesh){const material=node.material as THREE.MeshBasicMaterial;if(material.blending!==THREE.AdditiveBlending)materials.push(material)}})
+      root.traverse(node=>{if(node instanceof THREE.Mesh){const material=node.material as THREE.MeshBasicMaterial;if(material.blendEquation!==THREE.MaxEquation)materials.push(material)}})
       expect(materials.length).toBeGreaterThan(0)
       for(const material of materials){expect(material.transparent,id).toBe(transparent);expect(material.depthWrite,id).toBe(!transparent);expect(material.alphaTest,id).toBe(transparent?.001:.1)}
       worn.remove()
@@ -165,9 +165,9 @@ describe('decoration options in the live preview', () => {
     await wearCosmetic({ id: 'moth_wings', slot: 'back' }, glowing.root)
     const matte = skin()
     await wearCosmetic({ id: 'moth_wings', slot: 'back', settings: { variant: 'matte' } }, matte.root)
-    const additive = (root: THREE.Object3D) => meshes(root).filter(mesh => (mesh.material as THREE.Material).blending === THREE.AdditiveBlending).length
-    expect(additive(glowing.root)).toBeGreaterThan(0)
-    expect(additive(matte.root)).toBe(0)
+    const glows = (root: THREE.Object3D) => meshes(root).filter(mesh => (mesh.material as THREE.Material).blendEquation === THREE.MaxEquation).length
+    expect(glows(glowing.root)).toBeGreaterThan(0)
+    expect(glows(matte.root)).toBe(0)
   })
 
   it('moves a companion to the other shoulder', async () => {
