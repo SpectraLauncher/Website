@@ -69,15 +69,15 @@ function update(value: DecorationSettings) {
 <style scoped>
 .configurator { display: grid; gap: 18px; }
 fieldset { display: grid; gap: 8px; min-width: 0; }
-legend { margin-bottom: 8px; color: #aeb8c6; font-size: 12px; }
-.configurator-empty { color: #b5bdc9; font-size: 13px; line-height: 1.7; }
+legend { margin-bottom: 8px; color: var(--ui-text-muted); font-size: 12px; }
+.configurator-empty { color: var(--ui-text-muted); font-size: 13px; line-height: 1.7; }
 .height-value { margin-left: 8px; color: #e2e8ef; font-variant-numeric: tabular-nums; }
-.height-hint { color: #aeb8c6; font-size: 12px; line-height: 1.6; margin-top: 4px; }
+.height-hint { color: var(--ui-text-muted); font-size: 12px; line-height: 1.6; margin-top: 4px; }
 .segmented { display: flex; flex-wrap: wrap; gap: 6px; }
 .segmented button { padding: 8px 11px; border: 1px solid #38424d; border-radius: 7px; background: #262d35; font-size: 12px; cursor: pointer; transition: background .16s ease, border-color .16s ease; }
 .segmented button:hover { background: #2e3741; }
 .segmented button[aria-pressed=true] { border-color: #26859b; background: #17333b; color: #5ed9f1; }
-.reset { display: inline-flex; align-items: center; gap: 8px; justify-self: start; font-size: 12px; color: #b5bdc9; cursor: pointer; }
+.reset { display: inline-flex; align-items: center; gap: 8px; justify-self: start; font-size: 12px; color: var(--ui-text-muted); cursor: pointer; }
 .reset:hover { color: #5ed9f1; }
 button:focus-visible, input:focus-visible { outline: 2px solid #25c8ec; outline-offset: 3px; }
 @media (pointer: coarse) { .segmented button, .reset { min-height: 44px; } }

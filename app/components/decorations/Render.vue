@@ -21,6 +21,6 @@ watch(image, () => { error.value = false })
 <style scoped>
 .decoration-render { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; }
 img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.render-state { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 16px; color: #b5bdc9; font-size: 13px; text-align: center; }
+.render-state { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 16px; color: var(--ui-text-muted); font-size: 13px; text-align: center; }
 .render-state button { text-decoration: underline; text-underline-offset: 3px; }
 </style>
