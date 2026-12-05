@@ -30,16 +30,14 @@ useHead(() => ({
   ]
 }))
 
-defineOgImage('Spectra', {
-  title: () => t('meta.title'),
-  description: () => t('meta.description')
-})
+// No title or description here: the card and og:title/og:description are
+// inferred from whatever page is rendering. Setting them on the app pinned
+// every page that only set a title to the home page's share card.
+defineOgImage('Spectra')
 
 useSeoMeta({
   title: () => t('meta.title'),
   description: () => t('meta.description'),
-  ogTitle: () => t('meta.title'),
-  ogDescription: () => t('meta.description'),
   ogType: 'website',
   ogSiteName: 'Spectra Launcher',
   ogUrl: () => canonical.value,

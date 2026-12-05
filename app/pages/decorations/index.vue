@@ -3,7 +3,7 @@ import { decorationPrice, DECORATION_CATEGORIES, DECORATION_TAGS, filterDecorati
 import { COLLECTION_TINT, DECORATION_TAG_TONE, decorationCollections } from '../../utils/decoration-collections'
 
 definePageMeta({ middleware: 'decorations' })
-useSeoMeta({ title: 'Decorations · Spectra', description: 'Explore animated decorations, discover sets and try them on in 3D.' })
+useSeoMeta({ title: 'Decorations', description: 'Explore animated decorations, discover sets and try them on in 3D.' })
 const route = useRoute()
 const router = useRouter()
 const localePath = useLocalePath()

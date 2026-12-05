@@ -30,7 +30,8 @@ const seoDescription = computed(() => data.value?.badge.description || t('badges
 
 defineOgImage('Spectra', {
   title: () => data.value?.badge.name || t('badges.title'),
-  description: () => seoDescription.value
+  description: () => seoDescription.value,
+  kind: () => t('og.badge')
 })
 
 useSeoMeta({

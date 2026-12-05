@@ -23,6 +23,7 @@ const when = (ms: number | null) =>
 const to = (article: Card) => localePath(`/news/${article.slug}`)
 
 useSeoMeta({ title: () => t('news.title'), description: () => t('news.lead') })
+defineOgImage('Spectra', { kind: () => t('og.news') })
 </script>
 
 <template>

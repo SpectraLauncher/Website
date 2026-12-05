@@ -3,6 +3,15 @@
     "title": "Spectra Launcher — nowoczesny launcher do moddowanego Minecrafta",
     "description": "Nowoczesny launcher na komputer do moddowanego Minecrafta. Instancje, mody, światy i skiny — z wbudowanymi przeglądarkami Modrinth i CurseForge oraz każdym popularnym loaderem, w jednej szybkiej aplikacji."
   },
+  "og": {
+    "tool": "Narzędzie",
+    "legal": "Dokumenty",
+    "badge": "Odznaka",
+    "decoration": "Dekoracja",
+    "set": "Zestaw dekoracji",
+    "news": "Aktualności",
+    "docs": "Dokumentacja"
+  },
   "nav": {
     "launcher": "Launcher",
     "tools": "Narzędzia",

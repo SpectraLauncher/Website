@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { Decoration } from '~~/shared/utils/decorations'
+import { decorationRenderUrl, type Decoration } from '~~/shared/utils/decorations'
 
 const props = withDefaults(defineProps<{ item: Decoration, alternate?: boolean, size?: number, decorative?: boolean }>(), { alternate: false, size: 512, decorative: false })
 const error = ref(false)
 const attempt = ref(0)
 const image = computed(() => {
-  const hash = props.item.assetUrl?.match(/^\/api\/catalog\/decorations\/files\/([a-f0-9]{128})\/bundle\.spectra-cosmetic$/)?.[1]
-  return hash ? `/api/catalog/decorations/renders/${hash}/${props.alternate ? 'alternate' : 'primary'}.png?v=5&size=${props.size}${attempt.value ? `&retry=${attempt.value}` : ''}` : ''
+  const url = decorationRenderUrl(props.item, props.size as 256 | 512 | 768, props.alternate)
+  return url && attempt.value ? `${url}&retry=${attempt.value}` : url
 })
 watch(image, () => { error.value = false })
 </script>

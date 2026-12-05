@@ -62,6 +62,12 @@ export function decorationTags(value: unknown): DecorationTag[] {
 }
 
 /** A set of decorations an administrator put together; `items` are project ids, in order. */
+/** The studio render of a decoration, or '' when it has no uploaded bundle. */
+export function decorationRenderUrl(item: Pick<Decoration, 'assetUrl'>, size: 256 | 512 | 768 = 512, alternate = false) {
+  const hash = item.assetUrl?.match(/^\/api\/catalog\/decorations\/files\/([a-f0-9]{128})\/bundle\.spectra-cosmetic$/)?.[1]
+  return hash ? `/api/catalog/decorations/renders/${hash}/${alternate ? 'alternate' : 'primary'}.png?v=5&size=${size}` : ''
+}
+
 export interface CatalogBundle {
   id: string
   slug: string

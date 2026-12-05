@@ -6,6 +6,7 @@ const decorationsOpen = await useDecorationsOpen()
 useSeoMeta({
   title: () => t('legal.title'),
   description: () => t('legal.intro'),
+  kind: () => t('og.legal'),
 })
 
 defineOgImage('Spectra', {

@@ -36,7 +36,8 @@ const seoDescription = computed(() => fill(t(`${props.section}.intro`)))
 
 defineOgImage('Spectra', {
   title: () => t(`${props.section}.title`),
-  description: () => seoDescription.value
+  description: () => seoDescription.value,
+  kind: () => t('og.legal')
 })
 
 useSeoMeta({

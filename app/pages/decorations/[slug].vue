@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { decorationPrice, decorationWearable, DECORATION_CATEGORIES, DECORATION_TAGS, type Decoration } from '~~/shared/utils/decorations'
+import { decorationPrice, decorationRenderUrl, decorationWearable, DECORATION_CATEGORIES, DECORATION_TAGS, type Decoration } from '~~/shared/utils/decorations'
 import { isConfigurable, type DecorationSettings } from '~~/shared/utils/decoration-options'
 import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
 import { COLLECTION_TINT, DECORATION_TAG_TONE, decorationCollections, relatedDecorations } from '../../utils/decoration-collections'
@@ -11,7 +11,15 @@ const checkout = usePaddleCheckout(refresh)
 const items = computed(() => data.value?.items ?? [])
 const item = computed(() => items.value.find(item => item.slug === route.params.slug))
 if (!item.value) throw createError({ statusCode: 404 })
-useSeoMeta({ title: () => `${item.value?.title} · Spectra`, description: () => item.value?.summary })
+const { t } = useI18n()
+useSeoMeta({ title: () => item.value?.title, description: () => item.value?.summary })
+defineOgImage('Entity', { title: () => item.value?.title, description: () => item.value?.summary, kind: () => t('og.decoration'), image: () => item.value ? decorationRenderUrl(item.value) || undefined : undefined, portrait: true })
+useSchemaOrg(computed(() => item.value ? [defineProduct({
+  name: item.value.title,
+  description: item.value.summary,
+  image: decorationRenderUrl(item.value) || undefined,
+  offers: { price: (item.value.priceMinor / 100).toFixed(2), priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
+})] : []))
 const spin = ref(false)
 const settings = ref<DecorationSettings>({})
 const catalogPlayer = computed(() => item.value?.previewPlayer ?? DEFAULT_DECORATION_PLAYER)

@@ -27,7 +27,8 @@ export function useToolSeo(slug: string, key: string) {
 
   defineOgImage('Spectra', {
     title: () => name.value,
-    description: () => description.value
+    description: () => description.value,
+    kind: () => t('og.tool')
   })
 
   const list = <T>(path: string): T[] => {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { decorationPrice, decorationWearable, DECORATION_CATEGORIES, type Decoration } from '~~/shared/utils/decorations'
+import { decorationPrice, decorationRenderUrl, decorationWearable, DECORATION_CATEGORIES, type Decoration } from '~~/shared/utils/decorations'
 import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
 import { COLLECTION_TINT, decorationCollections } from '../../../utils/decoration-collections'
 definePageMeta({ middleware: 'decorations' })
@@ -10,7 +10,9 @@ const checkout = usePaddleCheckout(refresh)
 const collections = computed(() => decorationCollections(data.value?.items ?? [], data.value?.bundles ?? []))
 const set = computed(() => collections.value.find(entry => entry.bundle.slug === route.params.slug))
 if (!set.value) throw createError({ statusCode: 404 })
-useSeoMeta({ title: () => `${set.value?.bundle.title} set · Spectra`, description: () => set.value?.bundle.summary })
+const { t } = useI18n()
+useSeoMeta({ title: () => set.value?.bundle.title, description: () => set.value?.bundle.summary })
+defineOgImage('Entity', { title: () => set.value?.bundle.title, description: () => set.value?.bundle.summary, kind: () => t('og.set'), image: () => set.value?.items[0] ? decorationRenderUrl(set.value.items[0]) || undefined : undefined, portrait: true })
 const spin = ref(false)
 const presentation = ref({ id: set.value.bundle.id, key: 1 })
 const owned = (item: Decoration) => Boolean(item.priceMinor && decorationWearable(item, data.value?.owned ?? []))
