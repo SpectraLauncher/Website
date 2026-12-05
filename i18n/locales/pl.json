@@ -4679,6 +4679,70 @@
     "rail": {
       "back": "Przewiń wstecz",
       "forward": "Przewiń dalej"
+    },
+    "home": {
+      "title": "Lataj w tym, co {hl}.",
+      "titleHl": "nosisz",
+      "titleClosed": "Twój Minecraft {hl}.",
+      "titleClosedHl": "w jednym miejscu",
+      "lede": "Spectra to darmowy launcher Minecrafta. Załóż skrzydła, kapelusze i zwierzaki, a każdy gracz Spectry zobaczy je na tobie w grze.",
+      "ledeClosed": "Spectra to darmowy launcher Minecrafta: mody, instancje, światy i skiny w jednym oknie, do tego narzędzia do wszystkiego wokół gry.",
+      "browseDecorations": "Przeglądaj dekoracje",
+      "seeLauncher": "Zobacz launcher",
+      "trustFree": "Za darmo, bez reklam",
+      "trustPlatforms": "Windows, macOS, Linux",
+      "trustOpen": "Open source, GPLv3",
+      "shotAlt": "Ekran główny Spectra Launchera z ostatnimi instancjami i przyciskiem Graj",
+      "launcherTitle": "Launcher, w którym {hl} ma swoje miejsce.",
+      "launcherHl": "wszystko",
+      "launcherLede": "Mody z Modrinth i CurseForge jednym kliknięciem, każda instancja osobno, światy i skiny pod ręką. Java instaluje się sama.",
+      "tourLabel": "Ekrany launchera",
+      "tour": {
+        "home": {
+          "title": "Start",
+          "text": "Ostatnie instancje i przycisk Graj. Nic więcej nie przeszkadza."
+        },
+        "instances": {
+          "title": "Instancje",
+          "text": "Własna wersja, własne mody, własne zapisy. Zduplikuj, żeby poeksperymentować."
+        },
+        "mods": {
+          "title": "Mody",
+          "text": "Wyszukaj, kliknij Zainstaluj, a wszystkie zależności przyjdą same."
+        },
+        "skins": {
+          "title": "Skiny",
+          "text": "Podgląd skina w 3D, a każdy zapisany skin jedno kliknięcie dalej."
+        },
+        "settings": {
+          "title": "Ustawienia",
+          "text": "Ciemny albo czarny motyw OLED i własny kolor akcentu."
+        }
+      },
+      "loadersLabel": "Obsługiwane loadery i źródła",
+      "decosTitle": "Załóż. {hl}",
+      "decosHl": "Inni to zobaczą.",
+      "decosLede": "Dekoracje są na twojej postaci w grze. Każdy, kto gra przez Spectrę, widzi je na tobie; reszta widzi twój zwykły skin.",
+      "howPick": "Wybierz",
+      "howPickText": "Skrzydła, kapelusze, ogony i zwierzaki na każde miejsce.",
+      "howTint": "Pokoloruj",
+      "howTintText": "Zmień ich kolory w swojej szafie.",
+      "howPlay": "Graj",
+      "howPlayText": "Uruchom grę przez Spectrę, a pójdą z tobą.",
+      "openDecorations": "Otwórz dekoracje",
+      "lineupLabel": "Trzech graczy w grze, każdy w dekoracjach",
+      "lineupAlex": "Alex w uszach i lisim ogonie",
+      "lineupMako": "MakotoPD w koronie i ze skrzydłami",
+      "lineupSteve": "Steve w kowbojskim kapeluszu z małym lisem na głowie",
+      "toolsTitle": "{count} narzędzi do wszystkiego {hl} gry.",
+      "toolsHl": "wokół",
+      "toolsLede": "Każde robi jedną rzecz w przeglądarce, także na telefonie. Bez logowania.",
+      "toolsAll": "Wszystkie narzędzia ({count})",
+      "discordTitle": "Wpadnij na Discorda.",
+      "discordText": "Pomoc, polecenia modów, opinie o budowlach i weekendowe wydarzenia. To na Discordzie Spectra naprawdę żyje.",
+      "discordCta": "Dołącz do Discorda",
+      "closingTitle": "Gotowy do startu?",
+      "closingLede": "Pobierz Spectrę, zaloguj się i graj. Zajmie ci to około minuty."
     }
   }
 }

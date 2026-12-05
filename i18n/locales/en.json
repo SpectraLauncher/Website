@@ -4679,6 +4679,70 @@
     "rail": {
       "back": "Scroll back",
       "forward": "Scroll forward"
+    },
+    "home": {
+      "title": "Fly in what you {hl}.",
+      "titleHl": "wear",
+      "titleClosed": "Your Minecraft, {hl}.",
+      "titleClosedHl": "in one place",
+      "lede": "Spectra is a free Minecraft launcher. Put on wings, hats and pets, and every Spectra player you meet sees them on you in game.",
+      "ledeClosed": "Spectra is a free Minecraft launcher with mods, instances, worlds and skins in one window, plus tools for everything around the game.",
+      "browseDecorations": "Browse decorations",
+      "seeLauncher": "See the launcher",
+      "trustFree": "Free, no ads",
+      "trustPlatforms": "Windows, macOS, Linux",
+      "trustOpen": "Open source, GPLv3",
+      "shotAlt": "The Spectra Launcher home screen with recent instances and a Play button",
+      "launcherTitle": "A launcher that keeps {hl} in its place.",
+      "launcherHl": "everything",
+      "launcherLede": "Mods from Modrinth and CurseForge in one click, every instance kept apart, worlds and skins within reach. Java installs itself.",
+      "tourLabel": "Launcher screens",
+      "tour": {
+        "home": {
+          "title": "Home",
+          "text": "Your recent instances and a Play button. Nothing else in the way."
+        },
+        "instances": {
+          "title": "Instances",
+          "text": "Own version, own mods, own saves. Duplicate one to experiment."
+        },
+        "mods": {
+          "title": "Mods",
+          "text": "Search, hit Install, and every dependency comes along."
+        },
+        "skins": {
+          "title": "Skins",
+          "text": "A 3D preview of your skin, and every skin you saved one click away."
+        },
+        "settings": {
+          "title": "Settings",
+          "text": "Dark or pure-black OLED theme, your own accent colour."
+        }
+      },
+      "loadersLabel": "Supported loaders and sources",
+      "decosTitle": "Wear it. {hl}",
+      "decosHl": "They see it.",
+      "decosLede": "Decorations sit on your character in game. Anyone else playing through Spectra sees them on you; everyone else sees your normal skin.",
+      "howPick": "Pick",
+      "howPickText": "Wings, hats, tails and pets across every slot.",
+      "howTint": "Tint",
+      "howTintText": "Change their colours in your wardrobe.",
+      "howPlay": "Play",
+      "howPlayText": "Launch through Spectra and they come with you.",
+      "openDecorations": "Open decorations",
+      "lineupLabel": "Three players in game, each wearing decorations",
+      "lineupAlex": "Alex wearing ears and a fox tail",
+      "lineupMako": "MakotoPD wearing a crown and wings",
+      "lineupSteve": "Steve wearing a cowboy hat with a baby fox on top",
+      "toolsTitle": "{count} tools for everything {hl} the game.",
+      "toolsHl": "around",
+      "toolsLede": "Each one does a single job in the browser, on a phone too. No sign-in needed.",
+      "toolsAll": "See all {count} tools",
+      "discordTitle": "Come say hi.",
+      "discordText": "Support, mod recommendations, build feedback and weekend events. The Discord is where Spectra actually lives.",
+      "discordCta": "Join the Discord",
+      "closingTitle": "Ready for takeoff?",
+      "closingLede": "Download Spectra, sign in and start playing. It takes about a minute."
     }
   }
 }
