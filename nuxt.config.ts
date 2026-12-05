@@ -100,6 +100,9 @@ export default defineNuxtConfig({
       umamiId: process.env.NUXT_PUBLIC_UMAMI_ID || '',
       controller: process.env.NUXT_PUBLIC_CONTROLLER || '',
       contactEmail: process.env.NUXT_PUBLIC_CONTACT_EMAIL || '',
+      // NUXT_PUBLIC_DECORATION_SALES=true puts priced decorations on sale. Off, every
+      // decoration shows as free and the checkout stays closed.
+      decorationSales: false,
       // NUXT_PUBLIC_PADDLE_CLIENT_TOKEN and NUXT_PUBLIC_PADDLE_ENV ('sandbox' or 'production').
       paddleClientToken: '',
       paddleEnv: 'sandbox',

@@ -10,10 +10,14 @@
 // 'unsafe-inline' is the ceiling here. Add nuxt-security for nonces
 // if inline-script injection ever becomes a realistic risk.
 
+import { decorationSalesOpen } from '../utils/decoration-catalog'
+
 const TURNSTILE = 'https://challenges.cloudflare.com'
-// Paddle.js and its checkout frame, only once a client token is configured.
+// Paddle.js and its checkout frame, only while decorations are on sale and a client token is configured.
 const PADDLE_SCRIPT = 'https://cdn.paddle.com'
 const PADDLE_FRAMES = 'https://buy.paddle.com https://sandbox-buy.paddle.com'
+
+const paddleOn = () => Boolean(useRuntimeConfig().public.paddleClientToken) && decorationSalesOpen()
 
 function originOf(url: string): string | null {
   try {
@@ -30,7 +34,7 @@ function policy(): string {
 
   const umami = originOf(String(useRuntimeConfig().public.umamiSrc || ''))
   const extra = umami ? ` ${umami}` : ''
-  const paddle = useRuntimeConfig().public.paddleClientToken ? ` ${PADDLE_SCRIPT}` : ''
+  const paddle = paddleOn() ? ` ${PADDLE_SCRIPT}` : ''
   const paddleFrames = paddle ? ` ${PADDLE_FRAMES}` : ''
 
   cached = [
@@ -61,7 +65,7 @@ export default defineEventHandler((event) => {
     'x-content-type-options': 'nosniff',
     'referrer-policy': 'strict-origin-when-cross-origin',
     'permissions-policy':
-      `camera=(), microphone=(), geolocation=(), payment=(${useRuntimeConfig().public.paddleClientToken ? PADDLE_FRAMES.split(' ').map(origin => `"${origin}"`).join(' ') : ''})`,
+      `camera=(), microphone=(), geolocation=(), payment=(${paddleOn() ? PADDLE_FRAMES.split(' ').map(origin => `"${origin}"`).join(' ') : ''})`,
     'content-security-policy': policy(),
   })
 })

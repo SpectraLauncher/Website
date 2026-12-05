@@ -6,6 +6,7 @@ import { decorationPriceMinor, decorationWearable, wearableIds } from '../../sha
 const db = vi.hoisted(() => ({ exec: vi.fn(), one: vi.fn(), q: vi.fn() }))
 vi.mock('../../server/utils/db', () => db)
 vi.mock('../../server/utils/decoration-catalog', () => ({
+  decorationSalesOpen: () => [true, 'true'].includes(useRuntimeConfig().public.decorationSales as any),
   listDecorations: async () => [
     { id: 'wisp', projectId: 'p-wisp', title: 'Wisp', slot: 'companion', priceMinor: 0 },
     { id: 'lantern', projectId: 'p-lantern', title: 'Lantern hat', slot: 'head', priceMinor: 299 },
@@ -84,6 +85,7 @@ describe('checkout', () => {
     Object.assign(runtimeConfig, { paddleApiKey: 'pdl_sdbx_apikey_test', paddleWebhookSecret: 'secret' })
     ;(runtimeConfig.public as any).paddleClientToken = 'test_token'
     ;(runtimeConfig.public as any).paddleEnv = 'sandbox'
+    ;(runtimeConfig.public as any).decorationSales = true
     vi.stubGlobal('fetch', fetch)
     fetch.mockReset().mockResolvedValue({ ok: true, status: 201, json: async () => ({ data: { id: 'txn_new' } }) })
     db.exec.mockReset().mockResolvedValue(1)
@@ -93,6 +95,13 @@ describe('checkout', () => {
     vi.unstubAllGlobals()
     Object.assign(runtimeConfig, { paddleApiKey: '', paddleWebhookSecret: '' })
     ;(runtimeConfig.public as any).paddleClientToken = ''
+    ;(runtimeConfig.public as any).decorationSales = undefined
+  })
+
+  it('stays closed while sales are switched off, even with Paddle configured', async () => {
+    ;(runtimeConfig.public as any).decorationSales = false
+    await expect(shop.createCheckout({ id: 'u1' }, 'item', 'lantern')).rejects.toMatchObject({ statusCode: 503 })
+    expect(fetch).not.toHaveBeenCalled()
   })
 
   it('prices a bundle on the server and grants only its published decorations', async () => {

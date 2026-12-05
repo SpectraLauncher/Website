@@ -30,7 +30,7 @@ function loadPaddle(token: string, env: string): Promise<PaddleJs> {
 /** `paid` runs a few times after a completed checkout, while the payment notification arrives. */
 export function usePaddleCheckout(paid?: () => unknown) {
   const config = useRuntimeConfig().public
-  const available = Boolean(config.paddleClientToken)
+  const available = Boolean(config.paddleClientToken) && (config.decorationSales === true || config.decorationSales === 'true')
   const busy = ref('')
   const problem = ref('')
   const route = useRoute()

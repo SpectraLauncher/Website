@@ -6,6 +6,7 @@ const emit = defineEmits<{ changed: [] }>()
 const search = ref('')
 const saving = ref('')
 const problem = ref('')
+const salesOpen = [true, 'true'].includes(useRuntimeConfig().public.decorationSales as boolean | string)
 const shown = computed(() => props.decorations.filter(item => item.title.toLowerCase().includes(search.value.trim().toLowerCase())))
 
 async function setPrice(item: Decoration, value: string | number) {
@@ -29,7 +30,7 @@ async function toggle(item: Decoration, tag: DecorationTag) {
 <template>
   <UiPanel class="mb-8 p-6">
     <h2 class="text-lg font-semibold">Tags and prices</h2>
-    <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">Tags show on a decoration’s card, and every tag in use gets its own shelf at the top of the catalog. A price above 0 EUR puts a decoration on sale; accounts that bought it keep it if the price changes.</p>
+    <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">Tags show on a decoration’s card, and every tag in use gets its own shelf at the top of the catalog. A price above 0 EUR puts a decoration on sale; accounts that bought it keep it if the price changes.<template v-if="!salesOpen"> Sales are off (NUXT_PUBLIC_DECORATION_SALES), so everyone else sees every decoration as free and nothing can be bought.</template></p>
     <UInput v-model="search" type="search" icon="i-pixelarticons-search" placeholder="Find a decoration" aria-label="Find a decoration" class="mt-5 w-full max-w-sm" />
     <p v-if="problem" class="mt-4 text-sm text-red-300" role="alert">{{ problem }}</p>
     <ul class="mt-4">

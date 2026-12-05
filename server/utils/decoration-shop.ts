@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { one, q, exec } from './db'
-import { listDecorationBundles, listDecorations } from './decoration-catalog'
+import { decorationSalesOpen, listDecorationBundles, listDecorations } from './decoration-catalog'
 
 // Spectra sells decorations and bundles through Paddle, which is the merchant of
 // record. The server prices every transaction itself; a purchase is granted only
@@ -15,7 +15,7 @@ export async function ownedDecorations(userId: string): Promise<string[]> {
 
 export function paddleConfigured() {
   const config = useRuntimeConfig()
-  return Boolean(config.paddleApiKey && config.paddleWebhookSecret && config.public.paddleClientToken)
+  return Boolean(decorationSalesOpen() && config.paddleApiKey && config.paddleWebhookSecret && config.public.paddleClientToken)
 }
 
 // Marks our transactions: a Paddle account can sell other products too, and every

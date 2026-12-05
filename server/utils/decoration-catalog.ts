@@ -12,6 +12,16 @@ import { DEFAULT_DECORATION_PLAYER } from '../../shared/utils/decoration-player'
 import { decorationPlayerSnapshot } from './decoration-player'
 import { capeMetadata } from './decoration-capes'
 
+/**
+ * Whether decorations are on sale (NUXT_PUBLIC_DECORATION_SALES). While they are
+ * not, every price reads as 0: everything is free to wear and nothing can be
+ * bought. Only the admin catalog asks for the stored prices.
+ */
+export function decorationSalesOpen() {
+  const flag = useRuntimeConfig().public.decorationSales
+  return flag === true || flag === 'true'
+}
+
 export async function decorationCreator(user: { id: string, role?: string | null } | null) {
   return Boolean(user && (isAdmin(user) || await one('SELECT user_id FROM cosmetic_creator WHERE user_id = $1', [user.id])))
 }
@@ -28,8 +38,9 @@ export async function requireDecorationAdmin(event: H3Event) {
   return user!
 }
 
-export async function listDecorations(ownerId?: string): Promise<Decoration[]> {
+export async function listDecorations(ownerId?: string, storedPrices = false): Promise<Decoration[]> {
   await ensureBuiltinDecorations()
+  const priced = storedPrices || decorationSalesOpen()
   const rows = await q<{ id: string, slug: string, title: string, summary: string, meta: Record<string, any>, status: string, sha512: string | null, number: string | null }>(`
     SELECT p.id, p.slug, p.title, p.summary, p.meta, p.status, latest.sha512, latest.number
     FROM project p LEFT JOIN LATERAL (
@@ -42,7 +53,7 @@ export async function listDecorations(ownerId?: string): Promise<Decoration[]> {
   const custom = rows.filter(row => DECORATION_SLOTS.includes(row.meta.slot)).map(row => ({
     id: row.meta.builtinId || row.id, projectId: row.id, builtinId: row.meta.builtinId,
     slug: row.slug, title: row.title, summary: row.summary, slot: row.meta.slot,
-    priceMinor: decorationPriceMinor(row.meta.priceMinor), currency: 'EUR', version: row.number || undefined, status: row.status,
+    priceMinor: priced ? decorationPriceMinor(row.meta.priceMinor) : 0, currency: 'EUR', version: row.number || undefined, status: row.status,
     assetUrl: row.sha512 ? `/api/catalog/decorations/files/${row.sha512}/bundle.spectra-cosmetic` : undefined,
     tags: decorationTags(row.meta.tags),
     assetFiles: Array.isArray(row.meta.assetFiles) ? row.meta.assetFiles : [],
@@ -66,8 +77,9 @@ async function recordAuthoredSide(projectId: string, sha512: string) {
   return side
 }
 
-export function listDecorationBundles(): Promise<CatalogBundle[]> {
-  return q<CatalogBundle>('SELECT id, slug, title, summary, items, price_minor AS "priceMinor" FROM cosmetic_bundle ORDER BY position, created')
+export async function listDecorationBundles(storedPrices = false): Promise<CatalogBundle[]> {
+  const bundles = await q<CatalogBundle>('SELECT id, slug, title, summary, items, price_minor AS "priceMinor" FROM cosmetic_bundle ORDER BY position, created')
+  return storedPrices || decorationSalesOpen() ? bundles : bundles.map(bundle => ({ ...bundle, priceMinor: 0 }))
 }
 
 export async function publishDecoration(userId: string, input: Record<string, unknown>, admin = false, builtinId?: string) {
