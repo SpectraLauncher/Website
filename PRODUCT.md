@@ -26,7 +26,7 @@ The website and desktop launcher are parts of one product. Account and settings
 tasks should feel familiar when moving between them. Public pages and the
 account area (wardrobe, settings, public profiles) use the Aero style: a dusk
 Minecraft sky, flying players and graphite panels, built from the Aero*
-components. The admin panel keeps the Workspace style. Functionality and
+components. The admin panel uses the same Aero shell. Functionality and
 existing URLs remain.
 
 ## Capabilities and Constraints

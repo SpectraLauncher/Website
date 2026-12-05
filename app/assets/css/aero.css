@@ -96,3 +96,5 @@
 .aero-workspace .ui-glass-card, .aero-workspace .spectra-side-nav { border-radius: var(--aero-r-lg); }
 .aero-workspace .spectra-side-nav [aria-current=page] { border-color: rgb(0 188 255 / 30%); background: rgb(0 188 255 / 12%); color: #8fe0ff; }
 .aero-workspace h1 { font-family: var(--aero-display); letter-spacing: -.02em; }
+.aero-workspace table th { background: var(--aero-panel-2); color: var(--aero-muted); }
+.aero-workspace table tbody tr:hover { background: rgb(255 255 255 / 4%); }

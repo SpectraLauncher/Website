@@ -39,7 +39,7 @@ const ROLE_LABEL: Record<string, string> = {
   <!-- Wider than the rest of the site on purpose: the panel is tables and an
        editor, and at max-w-7xl the sidebar plus a list left about 300px to write
        an article in. -->
-  <UiPageShell width="max-w-[1480px]" class="admin-workspace">
+  <AeroShell width="1480px" class="admin-workspace">
     <div class="grid gap-5 lg:grid-cols-[204px_1fr] lg:items-start lg:gap-6">
       <UiSideNav :model-value="current" :items="items">
         <template #header>
@@ -64,5 +64,5 @@ const ROLE_LABEL: Record<string, string> = {
         <slot />
       </div>
     </div>
-  </UiPageShell>
+  </AeroShell>
 </template>
