@@ -1,48 +1,83 @@
 <script setup lang="ts">
 const localePath = useLocalePath()
 const { t } = useI18n()
+const catalogOpen = useCatalogOpen()
 
-const LEGAL = [
-  { key: 'terms.title', to: '/terms' },
-  { key: 'privacy.title', to: '/privacy' },
-  { key: 'legal.title', to: '/legal' },
-  { key: 'docs.title', to: '/docs' },
-  { key: 'news.title', to: '/news' }
-]
+const COLUMNS = computed(() => [
+  {
+    title: t('footer.product'),
+    links: [
+      { label: t('nav.launcher'), to: '/launcher' },
+      ...(catalogOpen ? [{ label: t('nav.decorations'), to: '/decorations' }] : []),
+      { label: t('nav.tools'), to: '/tools' },
+    ],
+  },
+  {
+    title: t('footer.resources'),
+    links: [
+      { label: t('docs.title'), to: '/docs' },
+      { label: t('news.title'), to: '/news' },
+      { label: t('badges.title'), to: '/badges' },
+    ],
+  },
+  {
+    title: t('footer.legal'),
+    links: [
+      { label: t('terms.title'), to: '/terms' },
+      { label: t('privacy.title'), to: '/privacy' },
+      { label: t('legal.title'), to: '/legal' },
+    ],
+  },
+])
 </script>
 
 <template>
-  <footer class="border-t border-white/10 bg-black/30">
-    <div class="container mx-auto flex flex-wrap items-center justify-between gap-6 px-4 py-10">
-      <div class="flex items-center gap-3">
-        <img src="/logo-transparent.png" width="28" height="28" alt="" />
-        <div>
-          <p class="text-sm font-semibold">Spectra</p>
-          <p class="text-xs text-dimmed">{{ t('footer.tagline') }}</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="grid">
+        <div class="brand-col">
+          <NuxtLink :to="localePath('/')" class="brand">
+            <img src="/logo-transparent.png" width="30" height="30" alt="">
+            Spectra
+          </NuxtLink>
+          <p>{{ t('footer.tagline') }}</p>
+          <div class="socials">
+            <a :href="DISCORD_INVITE" target="_blank" rel="noopener" aria-label="Discord"><UIcon name="i-simple-icons-discord" /></a>
+            <a href="https://github.com/MakotoPD/Spectra-Launcher" target="_blank" rel="noopener" aria-label="GitHub"><UIcon name="i-simple-icons-github" /></a>
+          </div>
         </div>
+
+        <nav v-for="column in COLUMNS" :key="column.title" :aria-label="column.title">
+          <h2>{{ column.title }}</h2>
+          <ul>
+            <li v-for="link in column.links" :key="link.to">
+              <NuxtLink :to="localePath(link.to)">{{ link.label }}</NuxtLink>
+            </li>
+          </ul>
+        </nav>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-        <NuxtLink
-          v-for="item in LEGAL"
-          :key="item.to"
-          :to="localePath(item.to)"
-          class="text-muted transition-colors hover:text-default"
-        >
-          {{ t(item.key) }}
-        </NuxtLink>
-
-        <a
-          href="https://github.com/MakotoPD/Spectra-Launcher"
-          target="_blank"
-          rel="noopener"
-          class="text-muted transition-colors hover:text-default"
-        >GitHub</a>
-      </nav>
-    </div>
-
-    <div class="container mx-auto px-4 pb-8">
-      <p class="text-xs/relaxed text-dimmed">{{ t('footer.disclaimer') }}</p>
+      <p class="bottom">{{ t('footer.disclaimer') }}</p>
     </div>
   </footer>
 </template>
+
+<style scoped>
+.site-footer { padding: 64px 0 36px; background: #070815; border-top: 1px solid var(--aero-line); font-family: var(--aero-display); }
+.wrap { width: min(1240px, calc(100% - 32px)); margin: 0 auto; }
+.grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 800; letter-spacing: -.03em; color: var(--aero-text); }
+.brand-col p { max-width: 34ch; margin-top: 14px; color: var(--aero-muted); font-size: .95rem; }
+.socials { display: flex; gap: 8px; margin-top: 18px; }
+.socials a { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--aero-line-strong); border-radius: 10px; color: var(--aero-soft); font-size: 18px; transition: color .2s, background .2s; }
+.socials a:hover { color: #fff; background: rgb(255 255 255 / 6%); }
+h2 { margin-bottom: 14px; color: var(--aero-muted); font-size: .9rem; font-weight: 600; }
+ul { display: grid; gap: 10px; }
+nav a { color: var(--aero-soft); font-size: .95rem; transition: color .2s; }
+nav a:hover { color: #fff; }
+.bottom { margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--aero-line); color: var(--aero-muted); font-size: .85rem; line-height: 1.6; }
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .brand-col { grid-column: 1 / -1; }
+}
+</style>

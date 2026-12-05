@@ -3062,6 +3062,9 @@
     "cleared": "Cleared."
   },
   "footer": {
+    "product": "Product",
+    "resources": "Resources",
+    "legal": "Legal",
     "tagline": "A Minecraft launcher and tools",
     "disclaimer": "Spectra is not an official Minecraft product. It is not approved by or associated with Mojang Studios or Microsoft."
   },
