@@ -190,6 +190,12 @@ export default defineNuxtConfig({
     sources: ['/api/__sitemap__/urls']
   },
 
+  ogImage: {
+    // The build prerenders every tool and docs card one after another, and the
+    // timeout counts the wait in that queue: at 15 s the last cards failed.
+    security: { renderTimeout: 60_000 }
+  },
+
   linkChecker: {
     skipInspections: ['no-error-response']
   },
