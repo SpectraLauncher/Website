@@ -1,8 +1,23 @@
 <script setup lang="ts">
+import type { Decoration } from '~~/shared/utils/decorations'
 definePageMeta({ middleware: ['admin', 'decoration-creator'], layout: 'admin' })
 useSeoMeta({ title: 'Decorations · Spectra administration' })
+const route = useRoute()
+const router = useRouter()
+const tabs = [
+  { value: 'list', label: 'Decorations', icon: 'i-pixelarticons-layout' },
+  { value: 'import', label: 'Add', icon: 'i-pixelarticons-upload' },
+  { value: 'bundles', label: 'Bundles', icon: 'i-pixelarticons-archive' },
+  { value: 'creators', label: 'Creators', icon: 'i-pixelarticons-users' },
+]
+const tab = ref(tabs.some(entry => entry.value === route.query.tab) ? String(route.query.tab) : 'list')
+const { data: catalog, refresh: refreshCatalog } = await useFetch<{ items: Decoration[] }>('/api/admin/decorations')
 const { data, refresh } = await useFetch<{ items: { id: string, username: string, name: string, created: number }[] }>('/api/admin/decorations/creators')
-const { data: catalog, refresh: refreshCatalog } = await useFetch('/api/catalog/decorations')
+const decorations = computed(() => catalog.value?.items ?? [])
+watch(tab, (value) => {
+  router.replace({ query: { ...route.query, tab: value === 'list' ? undefined : value } })
+  if (value === 'list') refreshCatalog()
+})
 const username = ref('')
 const busy = ref(false)
 const problem = ref('')
@@ -14,4 +29,39 @@ async function approve(name: string, approved: boolean) {
 }
 </script>
 
-<template><div><UiPageHeader title="Decorations" description="Arrange the catalog, publish items and manage approved creators." /><UiPanel class="mb-8 p-6"><h2 class="text-lg font-semibold">Approved creators</h2><p class="mt-2 text-sm leading-relaxed text-muted">Administrators can publish automatically. Approve a creator to give them access to the creator studio.</p><form class="mt-5 flex max-w-lg flex-wrap gap-3" @submit.prevent="approve(username, true)"><UInput v-model="username" placeholder="Spectra username" aria-label="Creator username" class="min-w-0 flex-1" /><UButton type="submit" :loading="busy" :disabled="!username.trim()" label="Approve creator" /></form><p v-if="problem" class="mt-4 text-sm text-red-300" role="alert">{{ problem }}</p><div v-for="creator in data?.items" :key="creator.id" class="mt-4 flex items-center justify-between gap-4 border-t border-panel-line pt-4"><div><p class="text-sm font-semibold">{{ creator.username || creator.name }}</p><p class="mt-1 text-xs text-muted">Approved {{ new Date(Number(creator.created)).toLocaleDateString('en') }}</p></div><UButton color="neutral" variant="subtle" :disabled="busy" size="sm" label="Revoke access" @click="approve(creator.username, false)" /></div><p v-if="!data?.items.length" class="mt-5 text-sm text-muted">No creators have been approved yet.</p></UiPanel><DecorationsAdminBundles :decorations="catalog?.items ?? []" /><DecorationsAdminTags :decorations="catalog?.items ?? []" @changed="refreshCatalog()" /><DecorationsPublisher /></div></template>
+<template>
+  <div>
+    <UiPageHeader title="Decorations" description="Publish decorations, set prices and tags, group them into bundles and choose who can create them." />
+    <UTabs v-model="tab" :items="tabs" :content="false" variant="link" class="mb-6" />
+
+    <DecorationsAdminCatalog v-if="tab === 'list'" :decorations="decorations" @changed="refreshCatalog()" />
+
+    <div v-else-if="tab === 'import'" class="grid gap-8">
+      <DecorationsAdminImport :existing="decorations.map(item => item.slug)" @changed="refreshCatalog()" />
+      <section>
+        <h2 class="mb-4 text-lg font-semibold">One decoration from exported files</h2>
+        <DecorationsPublisher hide-list />
+      </section>
+    </div>
+
+    <DecorationsAdminBundles v-else-if="tab === 'bundles'" :decorations="decorations" />
+
+    <UiPanel v-else class="p-6">
+      <h2 class="text-lg font-semibold">Approved creators</h2>
+      <p class="mt-2 text-sm leading-relaxed text-muted">Administrators can always publish. An approved creator gets the creator studio and can publish their own decorations.</p>
+      <form class="mt-5 flex max-w-lg flex-wrap gap-3" @submit.prevent="approve(username, true)">
+        <UInput v-model="username" placeholder="Spectra username" aria-label="Creator username" class="min-w-0 flex-1" />
+        <UButton type="submit" :loading="busy" :disabled="!username.trim()" label="Approve creator" />
+      </form>
+      <p v-if="problem" class="mt-4 text-sm text-red-300" role="alert">{{ problem }}</p>
+      <div v-for="creator in data?.items" :key="creator.id" class="mt-4 flex items-center justify-between gap-4 border-t border-panel-line pt-4">
+        <div>
+          <p class="text-sm font-semibold">{{ creator.username || creator.name }}</p>
+          <p class="mt-1 text-xs text-muted">Approved {{ new Date(Number(creator.created)).toLocaleDateString('en') }}</p>
+        </div>
+        <UButton color="neutral" variant="subtle" :disabled="busy" size="sm" label="Revoke access" @click="approve(creator.username, false)" />
+      </div>
+      <p v-if="!data?.items.length" class="mt-5 text-sm text-muted">No creators have been approved yet.</p>
+    </UiPanel>
+  </div>
+</template>

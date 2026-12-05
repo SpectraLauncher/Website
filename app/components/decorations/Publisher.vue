@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { DECORATION_SLOTS, DECORATION_CATEGORIES, type Decoration } from '~~/shared/utils/decorations'
 import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
+const props = defineProps<{ hideList?: boolean }>()
 const localePath = useLocalePath()
 const { data, refresh } = await useFetch('/api/catalog/decorations/creator')
 const form = reactive({ title: '', slug: '', summary: '', slot: 'head', authorship: false, allowOutline: true })
@@ -75,7 +76,7 @@ async function changeStatus(id: string, publish: boolean) {
       <div v-else class="flex flex-wrap gap-3"><UButton :loading="busy" :label="result.status === 'published' ? 'Unpublish' : 'Publish decoration'" @click="changeStatus(result.id, result.status !== 'published')" /><UButton color="neutral" variant="subtle" label="Create another" @click="result = null; files = []; form.title = ''; form.slug = ''; form.summary = ''; form.authorship = false; form.allowOutline = true; flatModel = false; previewPlayer = { ...DEFAULT_DECORATION_PLAYER }" /></div>
     </form>
     <div><div class="publisher-preview"><ClientOnly><DecorationsPreview :cosmetics="preview ? [preview] : []" :skin-url="previewPlayer.skin" :player-name="previewPlayer.name" :cape-url="previewPlayer.cape" :model="previewPlayer.model" :yaw="form.slot === 'back' || form.slot === 'tail' ? 155 : -25" fit /></ClientOnly></div><p class="mt-3 text-xs text-muted">Catalog player: {{ previewPlayer.name }}. {{ result ? (result.status === 'published' ? 'Published in the catalog.' : 'Draft saved. Review the model before publishing.') : 'Your decoration appears after validation.' }}</p>
-      <section class="publisher-projects"><h2>Your decorations</h2><div v-if="!data?.items.length" class="mt-4 text-sm text-muted">Your saved drafts and published decorations will appear here.</div><div v-for="item in data?.items" :key="item.id" class="publisher-project"><div><NuxtLink v-if="item.status === 'published'" :to="localePath(`/decorations/${item.slug}`)" class="font-semibold hover:text-primary">{{ item.title }}</NuxtLink><span v-else class="font-semibold">{{ item.title }}</span><p>{{ item.status === 'published' ? 'Published' : 'Draft' }} · {{ item.version }}</p></div><UButton color="neutral" variant="subtle" size="sm" :disabled="busy" :label="item.status === 'published' ? 'Unpublish' : 'Publish'" @click="changeStatus(item.projectId || item.id, item.status !== 'published')" /></div></section>
+      <section v-if="!props.hideList" class="publisher-projects"><h2>Your decorations</h2><div v-if="!data?.items.length" class="mt-4 text-sm text-muted">Your saved drafts and published decorations will appear here.</div><div v-for="item in data?.items" :key="item.id" class="publisher-project"><div><NuxtLink v-if="item.status === 'published'" :to="localePath(`/decorations/${item.slug}`)" class="font-semibold hover:text-primary">{{ item.title }}</NuxtLink><span v-else class="font-semibold">{{ item.title }}</span><p>{{ item.status === 'published' ? 'Published' : 'Draft' }} · {{ item.version }}</p></div><UButton color="neutral" variant="subtle" size="sm" :disabled="busy" :label="item.status === 'published' ? 'Unpublish' : 'Publish'" @click="changeStatus(item.projectId || item.id, item.status !== 'published')" /></div></section>
     </div>
   </div>
 </template>

@@ -11,7 +11,7 @@ vi.mock('../../server/utils/db', () => ({ one: vi.fn(async () => undefined), q: 
 describe('decoration routes over HTTP', () => {
   const server = createServer()
   let base = ''
-  const paths = ['/gate', '/', '/creator', '/publish', '/status', '/wardrobe', '/assets/wisp/geometry.json', '/files/' + 'a'.repeat(128) + '/texture.png', '/renders/' + 'a'.repeat(128) + '/primary.png', '/admin/creators', '/files/' + 'a'.repeat(128) + '/preview-skin.png', '/admin/bundles']
+  const paths = ['/gate', '/', '/creator', '/publish', '/status', '/wardrobe', '/assets/wisp/geometry.json', '/files/' + 'a'.repeat(128) + '/texture.png', '/renders/' + 'a'.repeat(128) + '/primary.png', '/admin/creators', '/files/' + 'a'.repeat(128) + '/preview-skin.png', '/admin/bundles', '/admin/all']
   beforeAll(async () => {
     const require = createRequire(import.meta.url)
     const h3 = createRequire(require.resolve('nuxt/package.json'))('h3')
@@ -41,6 +41,7 @@ describe('decoration routes over HTTP', () => {
       (await import('../../server/api/admin/decorations/creators.get')).default,
       (await import('../../server/api/catalog/decorations/files/[hash]/[name].get')).default,
       (await import('../../server/api/admin/decorations/bundles.get')).default,
+      (await import('../../server/api/admin/decorations/index.get')).default,
     ]
     const router = h3.createRouter()
     handlers.forEach((handler, index) => router.use(paths[index], handler))
@@ -71,6 +72,6 @@ describe('decoration routes over HTTP', () => {
   it('opening the catalog does not grant publishing or creator management', async () => {
     ;(runtimeConfig.public as any).catalogPublic = true
     expect((await fetch(base + '/gate')).status).toBe(200)
-    for (const path of ['/creator', '/publish', '/status', '/admin/creators']) expect((await fetch(base + path, { headers: { 'x-test-user': 'ordinary' } })).status, path).toBe(404)
+    for (const path of ['/creator', '/publish', '/status', '/admin/creators', '/admin/all']) expect((await fetch(base + path, { headers: { 'x-test-user': 'ordinary' } })).status, path).toBe(404)
   })
 })

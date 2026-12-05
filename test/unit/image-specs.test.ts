@@ -100,6 +100,7 @@ describe('kazdy upload mowi, czego oczekuje', () => {
     'app/pages/[type]/[slug]/settings/versions.vue',
     'app/components/ui/MarkdownEditor.vue',
     'app/pages/admin/catalog.vue',
+    'app/components/decorations/AdminImport.vue',
   ]
 
   it('przy kazdym wyborze zdjecia jest podpowiedz', () => {

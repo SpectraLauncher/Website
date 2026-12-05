@@ -38,7 +38,7 @@ export async function requireDecorationAdmin(event: H3Event) {
   return user!
 }
 
-export async function listDecorations(ownerId?: string, storedPrices = false): Promise<Decoration[]> {
+export async function listDecorations(ownerId?: string, storedPrices = false, everyStatus = false): Promise<Decoration[]> {
   await ensureBuiltinDecorations()
   const priced = storedPrices || decorationSalesOpen()
   const rows = await q<{ id: string, slug: string, title: string, summary: string, meta: Record<string, any>, status: string, sha512: string | null, number: string | null }>(`
@@ -47,7 +47,7 @@ export async function listDecorations(ownerId?: string, storedPrices = false): P
       SELECT f.sha512, v.number FROM version v JOIN version_file f ON f.version_id = v.id
       WHERE v.project_id = p.id AND f.is_primary ORDER BY v.created DESC LIMIT 1
     ) latest ON TRUE
-    WHERE p.type = 'cosmetic' AND ${ownerId ? 'p.owner_id = $1' : "p.status = 'published'"}
+    WHERE p.type = 'cosmetic' AND ${ownerId ? 'p.owner_id = $1' : everyStatus ? 'TRUE' : "p.status = 'published'"}
     ORDER BY CASE WHEN p.meta ? 'builtinId' THEN 0 ELSE 1 END, p.meta->>'builtinOrder', p.created DESC`, ownerId ? [ownerId] : [])
   for (const row of rows) if (SIDED_SLOTS.includes(row.meta.slot) && !row.meta.builtinId && !('side' in row.meta) && row.sha512) row.meta.side = await recordAuthoredSide(row.id, row.sha512)
   const custom = rows.filter(row => DECORATION_SLOTS.includes(row.meta.slot)).map(row => ({
