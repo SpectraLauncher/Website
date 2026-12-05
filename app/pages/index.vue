@@ -69,13 +69,13 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
     <main>
       <section class="aero-section launcher" aria-labelledby="launcher-title">
         <div class="aero-wrap">
-          <AeroSectionHead>
+          <AeroSectionHead v-reveal>
             <i18n-t keypath="aero.home.launcherTitle" scope="global" tag="span" id="launcher-title">
               <template #hl><span class="aero-hl">{{ t('aero.home.launcherHl') }}</span></template>
             </i18n-t>
             <template #lede>{{ t('aero.home.launcherLede') }}</template>
           </AeroSectionHead>
-          <div class="tour">
+          <div v-reveal="{ delay: 0.1 }" class="tour">
             <div class="tour-tabs" role="tablist" :aria-label="t('aero.home.tourLabel')" @keydown.down.prevent="moveTab(1)" @keydown.right.prevent="moveTab(1)" @keydown.up.prevent="moveTab(-1)" @keydown.left.prevent="moveTab(-1)">
               <button v-for="entry in TOUR" :id="`tour-${entry.id}`" :key="entry.id" type="button" role="tab" :aria-selected="tab === entry.id" :tabindex="tab === entry.id ? 0 : -1" aria-controls="tour-panel" @click="tab = entry.id">
                 <b>{{ t(`aero.home.tour.${entry.id}.title`) }}</b><span>{{ t(`aero.home.tour.${entry.id}.text`) }}</span>
@@ -86,7 +86,7 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
               <img :key="shot" class="tour-shot" :src="`/screenshots/${shot}.png?v=1.1.0`" :alt="t(`aero.home.tour.${tab}.title`)" width="1600" height="1000" loading="lazy">
             </AeroWindow>
           </div>
-          <ul class="loaders" :aria-label="t('aero.home.loadersLabel')">
+          <ul v-reveal class="loaders" :aria-label="t('aero.home.loadersLabel')">
             <li v-for="loader in LOADERS" :key="loader">{{ loader }}</li>
             <li class="sep" aria-hidden="true" />
             <li><UIcon name="i-simple-icons-modrinth" aria-hidden="true" />Modrinth</li>
@@ -97,7 +97,7 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
 
       <section v-if="catalogOpen" class="aero-section decos" aria-labelledby="decos-title">
         <div class="aero-wrap decos-grid">
-          <div class="decos-copy">
+          <div v-reveal class="decos-copy">
             <i18n-t keypath="aero.home.decosTitle" tag="h2" scope="global" class="aero-headline" id="decos-title">
               <template #hl><span class="aero-hl-violet">{{ t('aero.home.decosHl') }}</span></template>
             </i18n-t>
@@ -110,9 +110,9 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
             <AeroButton :to="localePath('/decorations')" variant="violet" size="lg" icon="i-pixelarticons-sparkles">{{ t('aero.home.openDecorations') }}</AeroButton>
           </div>
           <div class="lineup" role="img" :aria-label="t('aero.home.lineupLabel')">
-            <figure><img src="/img/aero/lineup-krzyhu.webp" :alt="t('aero.home.lineupKrzyhu')" width="537" height="548" loading="lazy"></figure>
-            <figure><img src="/img/aero/lineup-mako.webp" :alt="t('aero.home.lineupMako')" width="537" height="548" loading="lazy"></figure>
-            <figure><img src="/img/aero/lineup-bvnny.webp" :alt="t('aero.home.lineupBvnny')" width="537" height="548" loading="lazy"></figure>
+            <figure v-reveal="{ delay: 0.15 }"><img src="/img/aero/lineup-krzyhu.webp" :alt="t('aero.home.lineupKrzyhu')" width="537" height="548" loading="lazy"></figure>
+            <figure v-reveal><img src="/img/aero/lineup-mako.webp" :alt="t('aero.home.lineupMako')" width="537" height="548" loading="lazy"></figure>
+            <figure v-reveal="{ delay: 0.3 }"><img src="/img/aero/lineup-bvnny.webp" :alt="t('aero.home.lineupBvnny')" width="537" height="548" loading="lazy"></figure>
           </div>
         </div>
       </section>
@@ -120,14 +120,14 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
       <section class="aero-section" aria-labelledby="tools-title">
         <div class="aero-wrap tools-grid">
           <div>
-            <AeroSectionHead>
+            <AeroSectionHead v-reveal>
               <i18n-t keypath="aero.home.toolsTitle" scope="global" tag="span" id="tools-title">
                 <template #count>{{ TOOLS.length }}</template>
                 <template #hl><span class="aero-hl">{{ t('aero.home.toolsHl') }}</span></template>
               </i18n-t>
               <template #lede>{{ t('aero.home.toolsLede') }}</template>
             </AeroSectionHead>
-            <ul class="tool-list">
+            <ul v-reveal="{ delay: 0.1 }" class="tool-list">
               <li v-for="tool in tools" :key="tool.id">
                 <NuxtLink :to="toolPath(tool)">
                   <span class="tool-icon"><UIcon :name="tool.icon" aria-hidden="true" /></span>
@@ -137,7 +137,7 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
             </ul>
             <NuxtLink :to="localePath('/tools')" class="more">{{ t('aero.home.toolsAll', { count: TOOLS.length }) }}<UIcon name="i-pixelarticons-chevron-right" aria-hidden="true" /></NuxtLink>
           </div>
-          <aside class="discord" aria-labelledby="discord-title">
+          <aside v-reveal="{ delay: 0.2 }" class="discord" aria-labelledby="discord-title">
             <UIcon name="i-simple-icons-discord" class="discord-mark" aria-hidden="true" />
             <h2 id="discord-title" class="aero-headline">{{ t('aero.home.discordTitle') }}</h2>
             <p>{{ t('aero.home.discordText') }}</p>
@@ -155,7 +155,7 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
           <AeroCloud class="cloud c5" :width="380" :height="32" :alpha="0.16" :seconds="100" />
           <AeroFlyer src="/img/aero/fly-right.webp" x="4%" y="10%" width="min(300px, 26vw)" class="closing-flyer" />
         </template>
-        <div class="aero-wrap closing-copy">
+        <div v-reveal class="aero-wrap closing-copy">
           <h2 id="closing-title" class="aero-display">{{ t('aero.home.closingTitle') }}</h2>
           <p class="aero-lede lede">{{ t('aero.home.closingLede') }}</p>
           <AeroButton :href="downloadHref" variant="primary" size="lg" :icon="OS_ICON[os]">{{ t('hero.downloadFor', { os }) }}</AeroButton>
@@ -183,6 +183,13 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
 .trust li { display: flex; align-items: center; gap: 8px; }
 .trust li > :first-child { width: 16px; height: 16px; color: var(--aero-accent); }
 .hero-shot { width: min(1080px, calc(100% - 48px)); margin-top: 72px; margin-bottom: -120px; mask-image: linear-gradient(#000 55%, transparent 96%); }
+.hero-copy > * { animation: aero-rise .9s var(--aero-ease) both; }
+.hero-copy > :nth-child(2) { animation-delay: .1s; }
+.hero-copy > :nth-child(3) { animation-delay: .2s; }
+.hero-copy > :nth-child(4) { animation-delay: .3s; }
+.hero-shot { animation: aero-rise 1.2s .35s var(--aero-ease) both; }
+.flock { animation: aero-glide-in 1.8s .1s var(--aero-ease) both; }
+.moon { animation: aero-fade 1.6s var(--aero-ease) both; }
 
 .launcher { padding-top: clamp(140px, 14vw, 200px); }
 .tour { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 40px; align-items: start; }

@@ -70,6 +70,9 @@
 @keyframes aero-twinkle { 0%, 100% { opacity: var(--o, .6); } 50% { opacity: .15; } }
 @keyframes aero-drift { from { translate: 0 0; } to { translate: 60px 0; } }
 @keyframes aero-bob { from { translate: 0 0; rotate: 0deg; } to { translate: -10px -14px; rotate: -1.5deg; } }
+@keyframes aero-rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes aero-fade { from { opacity: 0; } }
+@keyframes aero-glide-in { from { opacity: 0; transform: translate(-70px, 40px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .aero-page *, .aero-page *::before, .aero-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
