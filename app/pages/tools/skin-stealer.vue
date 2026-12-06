@@ -379,6 +379,7 @@ onMounted(search)
         <h2 v-reveal class="mb-5 text-2xl font-semibold tracking-tight">{{ t('colorCodes.faqTitle') }}</h2>
         <UAccordion
           :items="faq"
+          :unmount-on-hide="false"
           :ui="{
             item: 'rounded-2xl border border-zinc-600/50 bg-panel  mb-3 px-5 border-b-0',
             trigger: 'py-4 cursor-pointer',
