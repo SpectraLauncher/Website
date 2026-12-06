@@ -261,3 +261,21 @@
   font-size: 0.8125em;
   padding: 0.1em 0.4em;
 }
+
+/* Snow season (app.vue sets .snow-season in December until Epiphany): a layer
+   of snow lying along the top edge of anything marked .snow-cap. The wavy
+   lower edge is a tiled mask, so it stretches to any width. The element must
+   already be positioned (relative, fixed...): this rule does not set it. */
+.snow-season .snow-cap::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  height: 13px;
+  border-radius: inherit;
+  background: linear-gradient(#fff, #e3ecf7);
+  opacity: .92;
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 13' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V5C112 5 111 9 104 9C98 9 97 6 90 6C84 6 83 12 76 12C70 12 69 7 62 7C55 7 54 9 46 9C38 9 37 5 30 5C24 5 22 11 15 11C8 11 7 5 0 5Z'/%3E%3C/svg%3E") 0 0 / 120px 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 13' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V5C112 5 111 9 104 9C98 9 97 6 90 6C84 6 83 12 76 12C70 12 69 7 62 7C55 7 54 9 46 9C38 9 37 5 30 5C24 5 22 11 15 11C8 11 7 5 0 5Z'/%3E%3C/svg%3E") 0 0 / 120px 100% repeat-x;
+}

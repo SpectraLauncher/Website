@@ -14,10 +14,17 @@ const ogLocale = computed(() =>
     .find(l => l.code === locale.value)?.language.replace('-', '_') || 'en_US'
 )
 
+// Falling snow and snow caps from December until Epiphany. Decided once on the
+// server so the client hydrates the same classes.
+const snowSeason = useState('snow-season', () => {
+  const now = new Date()
+  return now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6)
+})
+
 useHead(() => ({
   htmlAttrs: {
     lang: locale.value,
-    class: workspace.value ? 'dark spectra-workspace' : 'dark'
+    class: [workspace.value ? 'dark spectra-workspace' : 'dark', snowSeason.value ? 'snow-season' : ''].join(' ').trim()
   },
   link: [
     { rel: 'canonical', href: canonical.value },
@@ -82,6 +89,7 @@ useSeoMeta({
       <UiConfirmDialog />
       <SiteCookieNotice />
       <SiteAnalytics />
+      <SiteSnow v-if="snowSeason" />
     </div>
   </UApp>
 </template>

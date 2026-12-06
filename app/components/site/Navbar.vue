@@ -119,7 +119,7 @@ defineExpose({ items })
 </script>
 
 <template>
-    <header class="spectra-navigation fixed z-100" :class="{ solid: scrolled || menuOpen }">
+    <header class="spectra-navigation fixed z-100" :class="{ solid: scrolled || menuOpen, 'snow-cap': scrolled || menuOpen }">
         <div class="relative px-4 py-3 lg:px-5">
 
             <div class="relative flex h-13 w-full items-center justify-between">
