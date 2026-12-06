@@ -12,7 +12,8 @@ export function useToolSeo(slug: string, key: string) {
     return localised === `${key}.title` ? (tool?.name ?? slug) : localised
   })
 
-  const title = computed(() => `${name.value}`)
+  // A longer search-result title when the locale has one; the page heading keeps the short name.
+  const title = computed(() => te(`${key}.seoTitle`) ? t(`${key}.seoTitle`) : name.value)
   const description = computed(() => {
     const sub = t(`${key}.sub`)
     return sub === `${key}.sub` ? t(`tools.${slug}`) : sub

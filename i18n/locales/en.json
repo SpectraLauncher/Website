@@ -137,8 +137,13 @@
   },
   "colorCodes": {
     "title": "Minecraft Color Codes",
+    "seoTitle": "Minecraft Color Codes: § and & Codes, Hex, Bedrock",
     "sub": "Every color and formatting code, one click to copy. Write your text in the editor below and get a line ready to paste into chat, a sign, a server MOTD or a plugin config.",
     "colorsTitle": "Color codes",
+    "colorsNote": "Under each name: the hex value and the JSON name used by /tellraw. In server.properties write \\u00A7 in place of §, for example \\u00A74 for dark red.",
+    "bedrockTitle": "Bedrock-only color codes",
+    "bedrockNote": "These work only on Bedrock Edition; Java shows them as plain text. On Bedrock §m and §n are colors, not strikethrough and underline.",
+    "seeAll": "Need a single code? See every Minecraft color code",
     "formatsTitle": "Formatting codes",
     "genTitle": "Text generator",
     "genSub": "Select text and style it with the toolbar. The preview shows how it renders in game, and both outputs update as you type.",
@@ -206,7 +211,7 @@
       },
       {
         "q": "Does the formatting work on Bedrock too?",
-        "a": "Colors and most formatting codes work, with two exceptions: §n (underline) and §m (strikethrough) are ignored on Bedrock."
+        "a": "Partly. The 16 colors, bold, italic, §k and reset work. Bedrock has no underline or strikethrough: there §n and §m are the copper and redstone material colors. It also adds its own colors, §g and §h to §w, listed above."
       }
     ]
   },

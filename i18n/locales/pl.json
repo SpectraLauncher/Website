@@ -137,8 +137,13 @@
   },
   "colorCodes": {
     "title": "Kody kolorów Minecraft",
+    "seoTitle": "Kody kolorów Minecraft: § i &, hex, Bedrock",
     "sub": "Wszystkie kody kolorów i formatowania, kopiujesz jednym klikiem. Napisz tekst w edytorze poniżej i dostaniesz gotową linię do czatu, na tabliczkę, do MOTD serwera albo do configu pluginu.",
     "colorsTitle": "Kody kolorów",
+    "colorsNote": "Pod nazwą: wartość hex i nazwa JSON używana przez /tellraw. W server.properties wpisz \\u00A7 zamiast §, np. \\u00A74 dla ciemnoczerwonego.",
+    "bedrockTitle": "Kody kolorów tylko na Bedrocku",
+    "bedrockNote": "Działają tylko w Bedrock Edition; Java pokazuje je jako zwykły tekst. Na Bedrocku §m i §n to kolory, a nie przekreślenie i podkreślenie.",
+    "seeAll": "Potrzebujesz jednego kodu? Zobacz wszystkie kody kolorów Minecraft",
     "formatsTitle": "Kody formatowania",
     "genTitle": "Generator tekstu",
     "genSub": "Zaznacz tekst i sformatuj go paskiem narzędzi. Podgląd pokazuje, jak wygląda w grze, a oba wyjścia aktualizują się na bieżąco.",
@@ -206,7 +211,7 @@
       },
       {
         "q": "Czy formatowanie działa też na Bedrocku?",
-        "a": "Kolory i większość kodów formatowania tak, z dwoma wyjątkami: §n (podkreślenie) i §m (przekreślenie) są na Bedrocku ignorowane."
+        "a": "Częściowo. 16 kolorów, pogrubienie, kursywa, §k i reset działają. Bedrock nie ma podkreślenia ani przekreślenia: §n i §m to tam kolory materiałów miedzi i redstone. Dodaje też własne kolory, §g oraz §h do §w, wypisane wyżej."
       }
     ]
   },

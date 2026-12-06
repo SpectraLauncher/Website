@@ -30,6 +30,23 @@ export const MC_COLORS: McColor[] = [
   { code: 'f', name: 'White', hex: '#FFFFFF', shadow: '#3F3F3F' }
 ]
 
+// Bedrock Edition only; values from minecraft.wiki/w/Formatting_codes (Dec 2026).
+export const MC_BEDROCK_COLORS = [
+  { code: 'g', name: 'Minecoin Gold', id: 'minecoin_gold', hex: '#EFCE16' },
+  { code: 'h', name: 'Quartz', id: 'material_quartz', hex: '#D9CCB8' },
+  { code: 'i', name: 'Iron', id: 'material_iron', hex: '#A9B4B7' },
+  { code: 'j', name: 'Netherite', id: 'material_netherite', hex: '#8F727D' },
+  { code: 'm', name: 'Redstone', id: 'material_redstone', hex: '#EE222C' },
+  { code: 'n', name: 'Copper', id: 'material_copper', hex: '#C87363' },
+  { code: 'p', name: 'Gold', id: 'material_gold', hex: '#FFBF1E' },
+  { code: 'q', name: 'Emerald', id: 'material_emerald', hex: '#13A045' },
+  { code: 's', name: 'Diamond', id: 'material_diamond', hex: '#5FECFF' },
+  { code: 't', name: 'Lapis', id: 'material_lapis', hex: '#577BFF' },
+  { code: 'u', name: 'Amethyst', id: 'material_amethyst', hex: '#B66CDD' },
+  { code: 'v', name: 'Resin', id: 'material_resin', hex: '#FF6A00' },
+  { code: 'w', name: 'Party Blue', id: 'party_blue', hex: '#8BB3FF' }
+]
+
 export const MC_FORMATS: McFormat[] = [
   { code: 'l', key: 'bold', icon: 'i-pixelarticons-letter-b' },
   { code: 'o', key: 'italic', icon: 'i-pixelarticons-letter-i' },

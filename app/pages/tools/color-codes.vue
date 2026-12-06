@@ -13,6 +13,11 @@ const copy = async (value: string) => {
   toast.add({ title: t('colorCodes.copied', { value }), icon: 'i-pixelarticons-check', color: 'success' })
 }
 
+const colorGroups = computed(() => [
+  { title: t('colorCodes.colorsTitle'), note: t('colorCodes.colorsNote'), colors: MC_COLORS.map(c => ({ ...c, id: c.name.toLowerCase().replace(/ /g, '_') })) },
+  { title: t('colorCodes.bedrockTitle'), note: t('colorCodes.bedrockNote'), colors: MC_BEDROCK_COLORS }
+])
+
 const steps = computed(() => (tm('colorCodes.steps') as unknown[]).map((s, i) => ({
   n: String(i + 1).padStart(2, '0'),
   title: rt((s as { title: string }).title),
@@ -47,18 +52,21 @@ const faq = computed(() => (tm('colorCodes.faq') as unknown[]).map((f, i) => ({
         <p class="max-w-[64ch] text-lg text-muted">{{ t('colorCodes.sub') }}</p>
       </section>
 
-      <section class="container mx-auto px-4 pb-16">
-        <h2 v-reveal class="mb-5 text-2xl font-semibold tracking-tight">{{ t('colorCodes.colorsTitle') }}</h2>
+      <section v-for="group in colorGroups" :key="group.title" class="container mx-auto px-4 pb-16">
+        <h2 v-reveal class="mb-2 text-2xl font-semibold tracking-tight">{{ group.title }}</h2>
+        <p v-reveal class="mb-5 max-w-[70ch] text-sm text-muted">{{ group.note }}</p>
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div
-            v-for="c in MC_COLORS"
+            v-for="c in group.colors"
             :key="c.code"
             class="group flex items-center gap-3 rounded-2xl border border-zinc-600/50 bg-panel p-3  transition-colors hover:border-zinc-500"
           >
             <div class="size-11 shrink-0 rounded-xl border border-white/10" :style="{ background: c.hex }" />
             <div class="min-w-0 flex-1">
-              <div class="truncate text-sm font-medium">{{ c.name }}</div>
+              <div class="text-sm font-medium">{{ c.name }}</div>
               <div class="font-mono text-xs text-dimmed">{{ c.hex }}</div>
+              <!-- Wraps only after an underscore, so the name stays readable and copies intact. -->
+              <div class="font-mono text-xs text-dimmed"><template v-for="(part, i) in c.id.split('_')" :key="i">{{ i ? '_' : '' }}<wbr v-if="i">{{ part }}</template></div>
             </div>
             <div class="flex shrink-0 gap-1">
               <UButton

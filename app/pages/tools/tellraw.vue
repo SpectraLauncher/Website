@@ -107,6 +107,7 @@ const tips = computed(() => (tm('tellraw.tips') as unknown[]).map(x => ({
 
         <h1 class="mb-3 text-5xl font-semibold tracking-tight">{{ t('tellraw.title') }}</h1>
         <p class="max-w-[64ch] text-lg text-muted">{{ t('tellraw.sub') }}</p>
+        <NuxtLink :to="localePath('/tools/color-codes')" class="mt-3 inline-block text-sm text-muted underline underline-offset-2 transition-colors hover:text-default">{{ t('colorCodes.seeAll') }}</NuxtLink>
       </section>
 
       <section class="container mx-auto px-4 pb-16">
