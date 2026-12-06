@@ -93,7 +93,7 @@ onMounted(() => {
             <div data-anim="hero" class="flex w-fit max-w-full items-center gap-2 rounded-full border border-zinc-600/50 bg-black/10 px-3 py-2 text-xs sm:text-sm">
                 <UChip standalone inset color="success" class="animate-pulse" />
                 <div>
-                    <p class="text-muted">Launcher <span class="text-white">v{{ release?.version || '…' }}</span> · open beta<span class="hidden sm:inline"> · {{ DISCORD_MEMBERS }} members</span></p>
+                    <p class="text-muted">Launcher <span class="text-white">v{{ release?.version || '…' }}</span><span class="hidden sm:inline"> · {{ DISCORD_MEMBERS }} members</span></p>
                 </div>
             </div>
             <h1 class="mb-6 flex flex-wrap justify-center gap-x-[0.26em] text-4xl font-semibold sm:text-6xl lg:text-7xl xl:text-8xl">

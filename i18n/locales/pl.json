@@ -1212,7 +1212,7 @@
     "sub": "Zaprojektuj dwie linie, które gracze widzą obok Twojego serwera na liście, i skopiuj je dokładnie w takiej postaci, jakiej oczekuje server.properties.",
     "visual": "Wizualnie",
     "code": "Kod",
-    "codePh": "§6§lSpectra\n§7otwarta beta",
+    "codePh": "§6§lSpectra",
     "smallCaps": "Zamień zaznaczenie na kapitaliki",
     "selectFirst": "Najpierw zaznacz tekst",
     "lineLength": "Linia {n}: {len} / {max}",

@@ -9,9 +9,9 @@ const c = code => MC_COLORS.find(x => x.code === code)
 {
   const raw = motdRaw([
     [{ text: 'Spectra', color: c('6'), bold: true }],
-    [{ text: 'open beta', color: c('7') }]
+    [{ text: 'server', color: c('7') }]
   ])
-  assert.equal(raw, '§6§lSpectra\n§7open beta')
+  assert.equal(raw, '§6§lSpectra\n§7server')
 }
 
 // trzecia linia jest odcinana — vanilla i tak jej nie pokaze
@@ -35,7 +35,7 @@ assert.equal(motdRaw([[{ text: 'a' }], [{ text: 'b' }], [{ text: 'c' }]]), 'a\nb
 
 // parsowanie z powrotem
 {
-  const lines = parseMotd('§6§lSpectra\n§7open beta')
+  const lines = parseMotd('§6§lSpectra\n§7server')
   assert.equal(lines.length, 2)
   assert.equal(lines[0][0].text, 'Spectra')
   assert.equal(lines[0][0].color.code, '6')
@@ -59,7 +59,7 @@ assert.equal(motdRaw([[{ text: 'a' }], [{ text: 'b' }], [{ text: 'c' }]]), 'a\nb
 
 // pelny obieg: kody -> fragmenty -> kody
 {
-  const raw = '§6§lSpectra\n§7open beta'
+  const raw = '§6§lSpectra\n§7server'
   assert.equal(motdRaw(parseMotd(raw)), raw)
 }
 

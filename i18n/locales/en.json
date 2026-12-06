@@ -1212,7 +1212,7 @@
     "sub": "Design the two lines players see next to your server on the multiplayer list, then copy them in the exact form server.properties expects.",
     "visual": "Visual",
     "code": "Code",
-    "codePh": "§6§lSpectra\n§7open beta",
+    "codePh": "§6§lSpectra",
     "smallCaps": "Convert selection to small caps",
     "selectFirst": "Select some text first",
     "lineLength": "Line {n}: {len} / {max}",

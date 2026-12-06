@@ -14,7 +14,7 @@ const code = ref('')
 onMounted(() => {
   editor.value = new Editor({
     extensions: [StarterKit, TextStyle, Color, Obfuscated],
-    content: `<p><span style="color: #FFAA00"><strong>Spectra Network</strong></span></p><p><span style="color: #AAAAAA">open beta · </span><span style="color: #55FF55">join us</span></p>`,
+    content: `<p><span style="color: #FFAA00"><strong>Spectra Network</strong></span></p><p><span style="color: #55FF55">join us</span></p>`,
     editorProps: {
       attributes: { class: 'mc-editor min-h-24 px-5 py-4 focus:outline-none' }
     },
