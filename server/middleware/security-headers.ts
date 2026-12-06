@@ -16,6 +16,9 @@ const TURNSTILE = 'https://challenges.cloudflare.com'
 // Paddle.js and its checkout frame, only while decorations are on sale and a client token is configured.
 const PADDLE_SCRIPT = 'https://cdn.paddle.com'
 const PADDLE_FRAMES = 'https://buy.paddle.com https://sandbox-buy.paddle.com'
+// Google Tag Manager and the Google Analytics it loads; the script runs only after consent.
+const GOOGLE_SCRIPT = 'https://www.googletagmanager.com'
+const GOOGLE_CONNECT = 'https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com'
 
 const paddleOn = () => Boolean(useRuntimeConfig().public.paddleClientToken) && decorationSalesOpen()
 
@@ -36,6 +39,8 @@ function policy(): string {
   const extra = umami ? ` ${umami}` : ''
   const paddle = paddleOn() ? ` ${PADDLE_SCRIPT}` : ''
   const paddleFrames = paddle ? ` ${PADDLE_FRAMES}` : ''
+  const gtm = useRuntimeConfig().public.gtmId ? ` ${GOOGLE_SCRIPT}` : ''
+  const gtmConnect = gtm ? ` ${GOOGLE_CONNECT}` : ''
 
   cached = [
     `default-src 'self'`,
@@ -43,14 +48,14 @@ function policy(): string {
     `object-src 'none'`,
     `frame-ancestors 'self'`,
     `form-action 'self'`,
-    `script-src 'self' 'unsafe-inline' ${TURNSTILE}${extra}${paddle}`,
+    `script-src 'self' 'unsafe-inline' ${TURNSTILE}${extra}${paddle}${gtm}`,
     `style-src 'self' 'unsafe-inline'${paddle}`,
     // Avatars come from R2, Discord, Google, GitHub and Mojang; skins and heads
     // from textures.minecraft.net and mc-heads.net. Enumerating them would break
     // on the next OAuth provider, so images are allowed from any https origin.
     `img-src 'self' data: blob: https:`,
     `font-src 'self' data:`,
-    `connect-src 'self' ${TURNSTILE}${extra}${paddle}`,
+    `connect-src 'self' ${TURNSTILE}${extra}${paddle}${gtmConnect}`,
     `frame-src ${TURNSTILE}${paddleFrames}`,
     `worker-src 'self' blob:`,
     `manifest-src 'self'`,

@@ -1,23 +1,39 @@
 <script setup lang="ts">
 const { t } = useI18n()
+const { ask } = useCookieConsent()
+const gtm = Boolean(useRuntimeConfig().public.gtmId)
 
 const COOKIES = [
   { name: 'better-auth.session_token', kind: 'essential', life: 'cookies.life.session' },
   { name: 'spectra_lang', kind: 'functional', life: 'cookies.life.year' },
   { name: 'cf_clearance', kind: 'security', life: 'cookies.life.cloudflare' },
-  { name: 'better-auth.two_factor', kind: 'essential', life: 'cookies.life.minutes' }
+  { name: 'better-auth.two_factor', kind: 'essential', life: 'cookies.life.minutes' },
+  ...(gtm
+    ? [
+        { name: '_ga', kind: 'analytics', life: 'cookies.life.twoYears' },
+        { name: '_ga_<ID>', kind: 'analytics', life: 'cookies.life.twoYears' }
+      ]
+    : [])
 ]
 
 const STORAGE = [
-  { name: 'spectra_cookie_notice', key: 'cookies.storage.notice' }
+  { name: 'spectra_cookie_consent', key: 'cookies.storage.consent' }
 ]
 
 const cleared = ref(false)
+const changed = ref(false)
+
+function change() {
+  ask()
+  cleared.value = false
+  changed.value = true
+}
 
 function clearLocal() {
   try {
-    localStorage.removeItem('spectra_cookie_notice')
     document.cookie = 'spectra_lang=; Max-Age=0; path=/'
+    ask()
+    changed.value = false
     cleared.value = true
   }
   catch { /* nie ma czego czyscic */ }
@@ -44,7 +60,7 @@ function clearLocal() {
               <td class="px-4 py-3 font-mono text-xs">{{ row.name }}</td>
               <td class="px-4 py-3 text-xs">{{ t(`cookies.kind.${row.kind}`) }}</td>
               <td class="px-4 py-3 text-xs text-muted">{{ t(row.life) }}</td>
-              <td class="px-4 py-3 text-xs/relaxed text-muted">{{ t(`cookies.why.${row.name.replace(/[.\-]/g, '_')}`) }}</td>
+              <td class="px-4 py-3 text-xs/relaxed text-muted">{{ t(`cookies.why.${row.name.replace(/[^a-z0-9]/gi, '_')}`) }}</td>
             </tr>
           </tbody>
         </table>
@@ -60,8 +76,9 @@ function clearLocal() {
         <p class="mb-4 text-sm/relaxed text-muted">{{ t('cookies.manageBody') }}</p>
 
         <div class="flex flex-wrap items-center gap-3">
+          <UButton v-if="gtm" size="sm" color="neutral" variant="subtle" class="rounded-xl" icon="i-pixelarticons-sliders" :label="t('cookies.change')" @click="change" />
           <UButton size="sm" color="neutral" variant="subtle" class="rounded-xl" icon="i-pixelarticons-eraser" :label="t('cookies.clear')" @click="clearLocal" />
-          <span v-if="cleared" class="text-sm text-primary">{{ t('cookies.cleared') }}</span>
+          <span v-if="cleared || changed" class="text-sm text-primary" role="status">{{ t(cleared ? 'cookies.cleared' : 'cookies.changed') }}</span>
         </div>
       </div>
     </section>

@@ -93,6 +93,8 @@ export default defineNuxtConfig({
       catalogPublic: CATALOG_PUBLIC,
       umamiSrc: process.env.NUXT_PUBLIC_UMAMI_SRC || '',
       umamiId: process.env.NUXT_PUBLIC_UMAMI_ID || '',
+      // Google Tag Manager, loaded only after a visitor accepts analytics cookies. Empty turns it off.
+      gtmId: process.env.NUXT_PUBLIC_GTM_ID ?? 'GTM-ND7N4PDZ',
       controller: process.env.NUXT_PUBLIC_CONTROLLER || '',
       contactEmail: process.env.NUXT_PUBLIC_CONTACT_EMAIL || '',
       // NUXT_PUBLIC_DECORATION_SALES=true puts priced decorations on sale. Off, every

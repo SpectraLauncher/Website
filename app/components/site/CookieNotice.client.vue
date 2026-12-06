@@ -2,27 +2,13 @@
 
 const localePath = useLocalePath()
 const { t } = useI18n()
+const { choice, decide } = useCookieConsent()
 
-const KEY = 'spectra_cookie_notice'
-
-const seen = ref(true)
-
+// The old notice only informed; drop its leftover now that there is a real choice.
 onMounted(() => {
-  try {
-    seen.value = localStorage.getItem(KEY) === '1'
-  }
-  catch {
-    seen.value = true
-  }
+  try { localStorage.removeItem('spectra_cookie_notice') }
+  catch { /* nothing stored */ }
 })
-
-function dismiss() {
-  seen.value = true
-  try {
-    localStorage.setItem(KEY, '1')
-  }
-  catch { /* nie ma gdzie zapisac, trudno */ }
-}
 </script>
 
 <template>
@@ -33,7 +19,9 @@ function dismiss() {
     leave-to-class="translate-y-4 opacity-0"
   >
     <div
-      v-if="!seen"
+      v-if="choice === null"
+      role="region"
+      :aria-label="t('cookieNotice.label')"
       class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-zinc-600/50 bg-black/80 p-4 backdrop-blur-md sm:inset-x-6"
     >
       <div class="flex flex-wrap items-center gap-4">
@@ -46,7 +34,10 @@ function dismiss() {
           </NuxtLink>
         </p>
 
-        <UButton size="sm" color="neutral" class="rounded-xl" :label="t('cookieNotice.ok')" @click="dismiss" />
+        <div class="flex gap-2">
+          <UButton size="sm" color="neutral" variant="subtle" class="rounded-xl" :label="t('cookieNotice.reject')" @click="decide('denied')" />
+          <UButton size="sm" color="neutral" variant="subtle" class="rounded-xl" :label="t('cookieNotice.accept')" @click="decide('granted')" />
+        </div>
       </div>
     </div>
   </Transition>

@@ -94,7 +94,7 @@ describe.each(LOCALES)('%s', (loc) => {
 
     expect(names.length).toBeGreaterThan(0)
     for (const name of names) {
-      expect(dict.cookies?.why?.[name.replace(/[.-]/g, '_')], name).toBeTruthy()
+      expect(dict.cookies?.why?.[name.replace(/[^a-z0-9]/gi, '_')], name).toBeTruthy()
     }
   })
 })

@@ -2690,7 +2690,7 @@
   "privacy": {
     "title": "Polityka prywatności",
     "intro": "Co zbieramy, po co, komu to przekazujemy i co możesz z tym zrobić. Bez ogólników — poniżej jest lista konkretnych danych, które przetwarza ta strona i launcher.",
-    "updated": "Ostatnia aktualizacja: 5 grudnia 2026",
+    "updated": "Ostatnia aktualizacja: 6 grudnia 2026",
     "sections": [
       {
         "title": "Kto odpowiada za dane",
@@ -2818,7 +2818,9 @@
           "Do liczenia odwiedzin używamy Umami — narzędzia, które hostujemy na własnym serwerze pod adresem analytics.makoto.com.pl. Dane nie trafiają do żadnej firmy trzeciej.",
           "Umami nie zapisuje ciasteczek ani niczego innego na Twoim urządzeniu i nie tworzy identyfikatora pozwalającego śledzić Cię między witrynami. Zbiera zbiorcze informacje: adres odwiedzonej strony, skąd przyszedłeś, przybliżony kraj, rodzaj urządzenia i przeglądarki.",
           "Adres IP jest używany wyłącznie chwilowo do ustalenia kraju i nie jest przechowywany. Nie da się z tych danych ustalić, kim jesteś.",
-          "Zapisujemy też zdarzenia mówiące, z czego korzystasz — na przykład że kliknięto pobieranie launchera albo otwarto konkretne narzędzie. Są to liczniki bez powiązania z kontem."
+          "Zapisujemy też zdarzenia mówiące, z czego korzystasz — na przykład że kliknięto pobieranie launchera albo otwarto konkretne narzędzie. Są to liczniki bez powiązania z kontem.",
+        "Jeśli zgodzisz się na ciasteczka analityczne, używamy też Google Analytics przez Google Tag Manager, dostarczanych przez Google Ireland Limited. Zapisują one ciasteczka na Twoim urządzeniu i otrzymują adres odwiedzonej strony, skąd przyszedłeś, dane urządzenia i przeglądarki oraz identyfikator zapisany w tych ciasteczkach. Google może przetwarzać te dane poza EOG na podstawie EU–US Data Privacy Framework. Funkcje reklamowe są wyłączone.",
+        "Google Analytics działa wyłącznie za Twoją zgodą, którą w każdej chwili wycofasz na stronie o ciasteczkach."
         ]
       },
       {
@@ -2842,6 +2844,7 @@
           "Dane konta i funkcji społecznościowych przetwarzamy w celu wykonania umowy o świadczenie usługi (art. 6 ust. 1 lit. b RODO).",
           "Logi, ochronę przed nadużyciami i anonimową telemetrię przetwarzamy w oparciu o nasz uzasadniony interes (art. 6 ust. 1 lit. f RODO), którym jest utrzymanie i rozwój usługi.",
           "Podpięcie konta Minecraft i publiczne udostępnienie listy znajomych odbywa się na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO), którą możesz w każdej chwili wycofać.",
+        "Google Analytics działa na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO), wyrażonej na pasku o ciasteczkach i możliwej do wycofania na stronie o ciasteczkach.",
           "Publikowanie wykonujemy w ramach umowy o świadczenie usługi (art. 6 ust. 1 lit. b RODO). Zapisy moderacyjne, zgłoszenia nadużyć i skanowanie plików opierają się na naszym prawnie uzasadnionym interesie (art. 6 ust. 1 lit. f RODO) w utrzymaniu bezpieczeństwa platformy."
         ]
       },
@@ -2851,7 +2854,8 @@
           "Cloudflare — hosting, sieć dostarczania treści, ochrona przed botami i magazyn plików.",
           "Mojang Studios i Microsoft — gdy wyświetlamy skórkę lub pelerynę, odpytujemy ich serwery o publiczne dane profilu Minecraft.",
           "Dostawcy logowania zewnętrznego — Discord, Google, GitHub, Microsoft — wyłącznie w zakresie samego logowania.",
-          "Nie sprzedajemy danych i nie przekazujemy ich do celów reklamowych.",
+          "Google Ireland Limited — Google Analytics, tylko jeśli zgodzisz się na ciasteczka analityczne.",
+        "Nie sprzedajemy danych i nie przekazujemy ich do celów reklamowych.",
           "Serwer pocztowy skonfigurowany dla tego serwisu, przez który idą wysyłane przez nas e-maile."
         ]
       },
@@ -3090,8 +3094,8 @@
   },
   "cookies": {
     "title": "Pliki cookie",
-    "intro": "Ta strona nie prowadzi analityki ani reklamy. Używamy tylko tego, bez czego usługa nie zadziała, oraz jednego ciasteczka zapamiętującego język.",
-    "updated": "Ostatnia aktualizacja: 5 grudnia 2026",
+    "intro": "Używamy tego, bez czego usługa nie zadziała, jednego ciasteczka zapamiętującego język, a ciasteczek Google Analytics tylko wtedy, gdy się na nie zgodzisz. Żadnej reklamy.",
+    "updated": "Ostatnia aktualizacja: 6 grudnia 2026",
     "sections": [
       {
         "title": "Czym są pliki cookie",
@@ -3100,12 +3104,12 @@
         ]
       },
       {
-        "title": "Dlaczego nie pytamy o zgodę",
+        "title": "Analityka i Twoja zgoda",
         "body": [
-          "Zgody wymagają ciasteczka, które nie są niezbędne — przede wszystkim śledzące i reklamowe. My takich nie stawiamy.",
-          "Analityki też to dotyczy: używamy Umami na własnym serwerze, które nie zapisuje ciasteczek ani niczego innego na Twoim urządzeniu, więc nie ma tu czego akceptować ani odrzucać.",
-          "Pokazywanie okna zgody, które niczego nie włącza ani nie wyłącza, byłoby wprowadzaniem w błąd. Zamiast tego informujemy i pokazujemy pełną listę poniżej.",
-          "Gdyby kiedykolwiek pojawiło się narzędzie stawiające ciasteczka, dostaniesz prawdziwy wybór, zanim cokolwiek zostanie zapisane."
+          "Ciasteczka niezbędne do działania strony nie wymagają zgody. Analityczne wymagają, więc pytamy, zanim jakiekolwiek zapiszemy.",
+          "Odwiedziny liczymy Umami na własnym serwerze. Nie zapisuje niczego na Twoim urządzeniu, więc działa u wszystkich.",
+          "Jeśli się zgodzisz, ładujemy też Google Tag Manager i Google Analytics od Google Ireland Limited. Zapisują one wymienione niżej ciasteczka _ga, żeby pokazać, jak strona jest używana. Nic od Google nie ładuje się przed Twoją zgodą, a funkcje reklamowe są wyłączone.",
+          "Swoją odpowiedź zmienisz w każdej chwili przyciskiem na dole tej strony."
         ]
       },
       {
@@ -3125,28 +3129,34 @@
     "kind": {
       "essential": "Niezbędne",
       "functional": "Funkcjonalne",
-      "security": "Bezpieczeństwo"
+      "security": "Bezpieczeństwo",
+      "analytics": "Analityczne"
     },
     "life": {
       "session": "Do wylogowania",
       "year": "Rok",
       "cloudflare": "Ustalany przez Cloudflare",
-      "minutes": "Kilka minut"
+      "minutes": "Kilka minut",
+      "twoYears": "Dwa lata"
     },
     "why": {
       "better_auth_session_token": "Utrzymuje zalogowanie. Bez niego każde przejście na inną stronę wymagałoby ponownego logowania.",
       "spectra_lang": "Zapamiętuje wybrany język, żeby nie wracał do domyślnego przy każdej wizycie.",
       "cf_clearance": "Stawiane przez Cloudflare przy weryfikacji, że nie jesteś botem. Pojawia się tylko wtedy, gdy taka weryfikacja zostanie uruchomiona.",
-      "better_auth_two_factor": "Ustawiane tylko na czas potwierdzania drugiego składnika przy logowaniu i znika, gdy się skończy. Nie niesie żadnych danych konta."
+      "better_auth_two_factor": "Ustawiane tylko na czas potwierdzania drugiego składnika przy logowaniu i znika, gdy się skończy. Nie niesie żadnych danych konta.",
+      "_ga": "Stawiane przez Google Analytics, tylko jeśli zgodzisz się na ciasteczka analityczne. Odróżnia od siebie wizyty, żeby dało się je policzyć.",
+      "_ga__ID_": "Stawiane przez Google Analytics razem z _ga, tylko po Twojej zgodzie. Śledzi bieżącą wizytę."
     },
     "storageTitle": "Pamięć przeglądarki",
     "storage": {
-      "notice": "zapamiętuje, że pasek informacyjny o ciasteczkach został już zamknięty. Nie opuszcza Twojej przeglądarki."
+      "consent": "zapamiętuje, czy zgodziłeś się na ciasteczka analityczne, czy je odrzuciłeś. Nie opuszcza Twojej przeglądarki."
     },
     "manageTitle": "Zarządzanie",
-    "manageBody": "Ciasteczka usuniesz w ustawieniach przeglądarki — możesz też zablokować je dla tej strony, ale wtedy nie zadziała logowanie. Poniższy przycisk czyści to, co możemy wyczyścić sami: zapamiętany język i zamknięcie paska informacyjnego.",
+    "manageBody": "Ciasteczka usuniesz w ustawieniach przeglądarki — możesz też zablokować je dla tej strony, ale wtedy nie zadziała logowanie. Poniżej zmienisz odpowiedź w sprawie ciasteczek analitycznych albo wyczyścisz to, co możemy wyczyścić sami: zapamiętany język i Twój wybór ciasteczek.",
     "clear": "Wyczyść moje ustawienia",
-    "cleared": "Wyczyszczone."
+    "cleared": "Wyczyszczone.",
+    "change": "Zmień wybór ciasteczek",
+    "changed": "Wybierz ponownie na pasku na dole strony."
   },
   "footer": {
     "product": "Produkt",
@@ -3157,9 +3167,11 @@
     "disclaimer": "Spectra nie jest oficjalnym produktem Minecrafta. Nie jest zatwierdzona ani powiązana z Mojang Studios ani Microsoftem."
   },
   "cookieNotice": {
-    "body": "Używamy tylko ciasteczek niezbędnych do działania strony i jednego zapamiętującego język. Żadnej analityki ani reklam.",
+    "body": "Używamy ciasteczek niezbędnych do działania strony. Jeśli się zgodzisz, używamy też ciasteczek Google Analytics, żeby wiedzieć, jak strona jest używana. Żadnych reklam.",
     "more": "Szczegóły",
-    "ok": "Rozumiem"
+    "accept": "Akceptuję",
+    "reject": "Odrzucam",
+    "label": "Wybór ciasteczek"
   },
   "error": {
     "401": {
