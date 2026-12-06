@@ -86,7 +86,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
         <AeroRail v-if="collections.length" title="Sets" lede="Decorations made to be worn together." :columns="3">
           <template #more><AeroButton variant="ghost" size="sm" :to="{ path: localePath('/decorations'), query: { category: 'sets' } }">All sets</AeroButton></template>
           <AeroSetCard v-for="entry in collections" :key="entry.bundle.id" :to="setPath(entry.bundle.slug)" :title="entry.bundle.title" :items="entry.items.map(item => item.title)" :tint="COLLECTION_TINT[entry.tone]" badge="Set">
-            <template #image><DecorationsRender v-if="entry.artwork[0]" :item="entry.artwork[0]" :size="512" decorative /></template>
+            <template #image><DecorationsRender :bundle="entry.bundle" :size="512" decorative /></template>
           </AeroSetCard>
         </AeroRail>
         <AeroRail v-for="shelf in shelves" :key="shelf.key" :title="shelf.title" class="shelf">
@@ -111,7 +111,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
         <AeroSectionHead size="title">Sets<template #lede>Decorations made to be worn together.</template></AeroSectionHead>
         <ul v-if="shownSets.length" class="grid sets">
           <AeroSetCard v-for="entry in shownSets" :key="entry.bundle.id" :to="setPath(entry.bundle.slug)" :title="entry.bundle.title" :items="entry.items.map(item => item.title)" :tint="COLLECTION_TINT[entry.tone]" badge="Set">
-            <template #image><DecorationsRender v-if="entry.artwork[0]" :item="entry.artwork[0]" :size="512" decorative /></template>
+            <template #image><DecorationsRender :bundle="entry.bundle" :size="512" decorative /></template>
           </AeroSetCard>
         </ul>
         <AeroEmptyState v-else title="No sets found" text="Try a different name.">

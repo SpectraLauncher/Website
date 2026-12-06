@@ -26,21 +26,15 @@ describe('decoration collections', () => {
     expect(sources.map(entry => entry.slug)).toEqual(['stardust', 'arcana', 'christmas', 'crystal-and-glow'])
   })
 
-  it('uses only current members for artwork and promotes a back decoration without reordering the collection', () => {
+  it('keeps the set order', () => {
     const [collection] = decorationCollections(items, [bundle('crystal-and-glow', ['crystal_crown', 'moth_wings', 'wisp'])])
-    expect(collection?.artwork.map(item => item.id)).toEqual(['moth_wings', 'crystal_crown'])
     expect(collection?.items[0]?.id).toBe('crystal_crown')
   })
 
-  it('does not duplicate a single item in a collection illustration', () => {
-    expect(decorationCollections(items, [bundle('solo', ['wisp'])])[0]?.artwork.map(item => item.id)).toEqual(['wisp'])
-  })
-
-  it('updates the count and illustration when a member disappears', () => {
+  it('updates the count when a member disappears', () => {
     const source = bundle('crystal-and-glow', ['crystal_crown', 'moth_wings'])
     const [collection] = decorationCollections(items.filter(item => item.id !== 'moth_wings'), [source])
-    expect(collection?.items).toHaveLength(1)
-    expect(collection?.artwork.map(item => item.id)).toEqual(['crystal_crown'])
+    expect(collection?.items.map(item => item.id)).toEqual(['crystal_crown'])
   })
 
   it('supports empty catalogs and previously unknown collection slugs', () => {

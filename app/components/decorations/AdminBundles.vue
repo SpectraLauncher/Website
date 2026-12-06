@@ -69,9 +69,12 @@ const move = (index: number, by: -1 | 1) => run(() => $fetch('/api/admin/decorat
       <p class="mt-1 px-1 text-xs leading-relaxed text-muted">Each bundle is a shelf in the catalog, in this order. A bundle without published decorations stays hidden.</p>
       <ol class="mt-3 grid gap-1">
         <li v-for="(bundle, index) in bundles" :key="bundle.id" class="group flex items-center gap-1 rounded-lg border" :class="form.id === bundle.id ? 'border-[#285a68] bg-[#19333c]' : 'border-transparent hover:bg-white/5'">
-          <button type="button" class="min-w-0 flex-1 px-3 py-2 text-left" :aria-current="form.id === bundle.id || undefined" @click="edit(bundle)">
-            <span class="block truncate text-sm font-semibold" :class="form.id === bundle.id ? 'text-[#49d3ee]' : ''">{{ bundle.title }}</span>
-            <span class="mt-0.5 block text-xs text-muted">{{ bundle.items.length }} items · {{ bundle.priceMinor ? `${(bundle.priceMinor / 100).toFixed(2)} EUR` : 'not sold' }}<template v-if="!shownBundle(bundle)"> · hidden</template></span>
+          <button type="button" class="flex min-w-0 flex-1 items-center gap-3 px-2 py-2 text-left" :aria-current="form.id === bundle.id || undefined" @click="edit(bundle)">
+            <span class="size-11 shrink-0 overflow-hidden rounded-md bg-panel"><DecorationsRender :bundle="bundle" :size="256" decorative /></span>
+            <span class="min-w-0">
+              <span class="block truncate text-sm font-semibold" :class="form.id === bundle.id ? 'text-[#49d3ee]' : ''">{{ bundle.title }}</span>
+              <span class="mt-0.5 block text-xs text-muted">{{ bundle.items.length }} items · {{ bundle.priceMinor ? `${(bundle.priceMinor / 100).toFixed(2)} EUR` : 'not sold' }}<template v-if="!shownBundle(bundle)"> · hidden</template></span>
+            </span>
           </button>
           <span class="flex shrink-0 flex-col">
             <UButton color="neutral" variant="ghost" size="xs" icon="i-pixelarticons-chevron-up" :disabled="busy || index === 0" :aria-label="`Move ${bundle.title} up`" @click="move(index, -1)" />
@@ -88,12 +91,23 @@ const move = (index: number, by: -1 | 1) => run(() => $fetch('/api/admin/decorat
           <h2 class="text-lg font-semibold">{{ editing ? `Edit “${editing.title}”` : 'New bundle' }}</h2>
           <span v-if="dirty" class="text-xs text-muted">Unsaved changes</span>
         </div>
-        <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_140px]">
-          <UFormField label="Title" required><UInput v-model="form.title" maxlength="80" class="w-full" @update:model-value="followTitle" /></UFormField>
-          <UFormField label="Slug" required><UInput v-model="form.slug" maxlength="64" class="w-full" /></UFormField>
-          <UFormField label="Price" hint="0 = not sold"><UInput v-model="form.price" type="number" min="0" max="100" step="0.01" class="w-full"><template #trailing><span class="text-xs text-muted">EUR</span></template></UInput></UFormField>
+        <div class="grid gap-5 md:grid-cols-[180px_minmax(0,1fr)]">
+          <figure class="grid content-start gap-1.5">
+            <div class="aspect-square overflow-hidden rounded-lg bg-raised">
+              <DecorationsRender v-if="editing" :bundle="editing" :size="512" decorative />
+              <p v-else class="flex h-full items-center justify-center p-4 text-center text-xs text-muted">The set, worn together, shows here once it is saved.</p>
+            </div>
+            <figcaption v-if="editing" class="text-xs text-muted">{{ dirty ? 'Saved version. Save to update the picture.' : 'Every decoration, worn together.' }}</figcaption>
+          </figure>
+          <div class="grid content-start gap-4">
+            <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_140px]">
+              <UFormField label="Title" required><UInput v-model="form.title" maxlength="80" class="w-full" @update:model-value="followTitle" /></UFormField>
+              <UFormField label="Slug" required><UInput v-model="form.slug" maxlength="64" class="w-full" /></UFormField>
+              <UFormField label="Price" hint="0 = not sold"><UInput v-model="form.price" type="number" min="0" max="100" step="0.01" class="w-full"><template #trailing><span class="text-xs text-muted">EUR</span></template></UInput></UFormField>
+            </div>
+            <UFormField label="Summary"><UTextarea v-model="form.summary" :rows="3" maxlength="400" class="w-full" /></UFormField>
+          </div>
         </div>
-        <UFormField label="Summary"><UTextarea v-model="form.summary" :rows="2" maxlength="400" class="w-full" /></UFormField>
 
         <section>
           <div class="flex items-baseline justify-between gap-3">

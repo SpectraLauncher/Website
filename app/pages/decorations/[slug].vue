@@ -102,7 +102,7 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
       </AeroRail>
       <AeroRail v-if="sets.length" :title="sets.length === 1 ? 'The set it comes from' : 'Sets with this decoration'" lede="Decorations made to be worn together." :columns="3">
         <AeroSetCard v-for="entry in sets" :key="entry.bundle.id" :to="setPath(entry.bundle.slug)" :title="entry.bundle.title" :items="entry.items.map(member => member.title)" :tint="COLLECTION_TINT[entry.tone]" badge="Set">
-          <template #image><DecorationsRender v-if="entry.artwork[0]" :item="entry.artwork[0]" :size="512" decorative /></template>
+          <template #image><DecorationsRender :bundle="entry.bundle" :size="512" decorative /></template>
         </AeroSetCard>
       </AeroRail>
       <AeroRail v-if="related.more.length" title="You might also like">

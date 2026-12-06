@@ -1,7 +1,7 @@
 import { Euler, Matrix4, Quaternion, Vector3 } from 'three'
 import { renderSkin, type RenderFace, type SkinRenderResult, type Texture } from '../../utils/mc/skinRender'
 import { cameraFor, poseById, posedParts, type Pose, type PoseVec } from '../../utils/mc/skinPose'
-import { bakeTints, channelMap, parseAnimation, parseGeometry, PART_PIVOT, poseBone, type BedrockBone } from './bedrock'
+import { authoredSide, bakeTints, channelMap, parseAnimation, parseGeometry, PART_PIVOT, poseBone, type BedrockBone } from './bedrock'
 import { parseDecorationChannels, parseDecorationVariants } from '../../../shared/utils/decoration-options'
 import { compileMolang, type MolangContext } from './molang'
 import type { SkinModel } from '../../utils/mc/skin'
@@ -138,6 +138,32 @@ function particleFaces(source: CatalogRenderSource, pose: Pose): RenderFace[] {
 export function renderCatalogDecoration(skin: Texture, source: CatalogRenderSource, size = 512, alternate = false): SkinRenderResult {
   const pose = catalogPose(source.slot, alternate)
   return renderSkin({ skin, pose, crop: 'full', model: source.model ?? 'classic', size, light: 'studio', groundShadow: true, shadowLength: 0.18, margin: 0.84, hiddenParts: decorationHiddenParts(source.files['geometry.json']), cape: source.slot === 'cloak' ? source.textures['texture.png'] : source.slot === 'cape' ? previewCapeTexture() : null, faces: decorationRenderFaces(source, pose) })
+}
+
+const BACK_SLOTS = ['back', 'tail', 'cape', 'cloak']
+
+/**
+ * Every decoration of a set worn at once. One per slot (and side), first in the
+ * set's order wins; the camera faces whichever side most of them are on.
+ */
+export function renderCatalogOutfit(skin: Texture, sources: CatalogRenderSource[], size = 512, alternate = false): SkinRenderResult {
+  const seen = new Set<string>()
+  const worn = sources.filter(source => {
+    const key = `${source.slot}:${source.slot === 'companion' || source.slot === 'arms' ? authoredSide(source.files['geometry.json']) ?? '' : ''}`
+    return !seen.has(key) && seen.add(key)
+  })
+  const slots = worn.map(source => source.slot)
+  const back = slots.filter(slot => BACK_SLOTS.includes(slot)).length > slots.filter(slot => !BACK_SLOTS.includes(slot) && slot !== 'particles' && slot !== 'aura').length
+  const lead = ['pet', 'particles', 'companion', 'head'].find(slot => slots.includes(slot)) ?? 'default'
+  const pose = catalogPose(lead, alternate)
+  pose.camera.yaw = back !== alternate ? 210 : 28
+  const cloak = worn.find(source => source.slot === 'cloak')
+  return renderSkin({
+    skin, pose, crop: 'full', model: worn[0]?.model ?? 'classic', size, light: 'studio', groundShadow: true, shadowLength: 0.18, margin: 0.84,
+    hiddenParts: [...new Set(worn.flatMap(source => decorationHiddenParts(source.files['geometry.json'])))],
+    cape: cloak ? cloak.textures['texture.png'] : slots.includes('cape') ? previewCapeTexture() : null,
+    faces: worn.flatMap(source => decorationRenderFaces(source, pose)),
+  })
 }
 
 export function trimCatalogRender(result: SkinRenderResult): SkinRenderResult {

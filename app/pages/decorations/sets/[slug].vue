@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { decorationPrice, decorationRenderUrl, decorationWearable, DECORATION_CATEGORIES, type Decoration } from '~~/shared/utils/decorations'
+import { bundleRenderUrl, decorationPrice, decorationWearable, DECORATION_CATEGORIES, type Decoration } from '~~/shared/utils/decorations'
 import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
 import { COLLECTION_TINT, decorationCollections } from '../../../utils/decoration-collections'
 definePageMeta({ middleware: 'decorations' })
@@ -12,7 +12,7 @@ const set = computed(() => collections.value.find(entry => entry.bundle.slug ===
 if (!set.value) throw createError({ statusCode: 404 })
 const { t } = useI18n()
 useSeoMeta({ title: () => set.value?.bundle.title, description: () => set.value?.bundle.summary })
-defineOgImage('Entity', { title: () => set.value?.bundle.title, description: () => set.value?.bundle.summary, kind: () => t('og.set'), image: () => set.value?.items[0] ? decorationRenderUrl(set.value.items[0]) || undefined : undefined, portrait: true })
+defineOgImage('Entity', { title: () => set.value?.bundle.title, description: () => set.value?.bundle.summary, kind: () => t('og.set'), image: () => set.value ? bundleRenderUrl(set.value.bundle) : undefined, portrait: true })
 const spin = ref(false)
 const presentation = ref({ id: set.value.bundle.id, key: 1 })
 const owned = (item: Decoration) => Boolean(item.priceMinor && decorationWearable(item, data.value?.owned ?? []))
@@ -74,7 +74,7 @@ function replay() { if (set.value) presentation.value = { id: set.value.bundle.i
       <AeroRail v-if="others.length" title="Other sets" :columns="3">
         <template #more><AeroButton variant="ghost" size="sm" :to="{ path: localePath('/decorations'), query: { category: 'sets' } }">All sets</AeroButton></template>
         <AeroSetCard v-for="entry in others" :key="entry.bundle.id" :to="setPath(entry.bundle.slug)" :title="entry.bundle.title" :items="entry.items.map(item => item.title)" :tint="COLLECTION_TINT[entry.tone]" badge="Set">
-          <template #image><DecorationsRender v-if="entry.artwork[0]" :item="entry.artwork[0]" :size="512" decorative /></template>
+          <template #image><DecorationsRender :bundle="entry.bundle" :size="512" decorative /></template>
         </AeroSetCard>
       </AeroRail>
     </main>

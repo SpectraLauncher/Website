@@ -61,13 +61,19 @@ export function decorationTags(value: unknown): DecorationTag[] {
   return Array.isArray(value) ? DECORATION_TAGS.map(tag => tag.id).filter(id => value.includes(id)) : []
 }
 
-/** A set of decorations an administrator put together; `items` are project ids, in order. */
 /** The studio render of a decoration, or '' when it has no uploaded bundle. */
 export function decorationRenderUrl(item: Pick<Decoration, 'assetUrl'>, size: 256 | 512 | 768 = 512, alternate = false) {
   const hash = item.assetUrl?.match(/^\/api\/catalog\/decorations\/files\/([a-f0-9]{128})\/bundle\.spectra-cosmetic$/)?.[1]
   return hash ? `/api/catalog/decorations/renders/${hash}/${alternate ? 'alternate' : 'primary'}.png?v=5&size=${size}` : ''
 }
 
+/** Every decoration of a set worn together. `v` changes with the set's items, so an edited set loads a fresh picture. */
+export function bundleRenderUrl(bundle: Pick<CatalogBundle, 'id' | 'items'>, size: 256 | 512 | 768 = 512, alternate = false) {
+  const v = [...bundle.items.join()].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) | 0, 0) >>> 0
+  return `/api/catalog/decorations/sets/${encodeURIComponent(bundle.id)}/${alternate ? 'alternate' : 'primary'}.png?v=${v.toString(36)}&size=${size}`
+}
+
+/** A set of decorations an administrator put together; `items` are project ids, in order. */
 export interface CatalogBundle {
   id: string
   slug: string

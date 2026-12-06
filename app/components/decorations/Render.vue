@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { decorationRenderUrl, type Decoration } from '~~/shared/utils/decorations'
+import { bundleRenderUrl, decorationRenderUrl, type CatalogBundle, type Decoration } from '~~/shared/utils/decorations'
 
-const props = withDefaults(defineProps<{ item: Decoration, alternate?: boolean, size?: number, decorative?: boolean }>(), { alternate: false, size: 512, decorative: false })
+const props = withDefaults(defineProps<{ item?: Decoration, bundle?: CatalogBundle, alternate?: boolean, size?: number, decorative?: boolean }>(), { alternate: false, size: 512, decorative: false })
 const error = ref(false)
 const attempt = ref(0)
 const image = computed(() => {
-  const url = decorationRenderUrl(props.item, props.size as 256 | 512 | 768, props.alternate)
+  const size = props.size as 256 | 512 | 768
+  const url = props.bundle ? bundleRenderUrl(props.bundle, size, props.alternate) : props.item ? decorationRenderUrl(props.item, size, props.alternate) : ''
   return url && attempt.value ? `${url}&retry=${attempt.value}` : url
 })
 watch(image, () => { error.value = false })
@@ -13,7 +14,7 @@ watch(image, () => { error.value = false })
 
 <template>
   <div class="decoration-render" :aria-hidden="decorative || undefined">
-    <img v-if="image && !error" :src="image" :width="size" :height="size" :alt="decorative ? '' : `${item.title} on a character, with studio lighting and a soft shadow`" decoding="async" loading="lazy" draggable="false" @error="error = true" />
+    <img v-if="image && !error" :src="image" :width="size" :height="size" :alt="decorative ? '' : bundle ? `Every decoration of ${bundle.title} worn together` : `${item?.title} on a character, with studio lighting and a soft shadow`" decoding="async" loading="lazy" draggable="false" @error="error = true" />
     <div v-if="(error || !image) && !decorative" class="render-state" role="status">Render unavailable. <button type="button" @click="attempt++">Try again</button></div>
   </div>
 </template>

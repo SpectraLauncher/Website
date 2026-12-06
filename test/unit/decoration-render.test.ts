@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
-import { catalogPose, decorationRenderFaces, renderCatalogDecoration, trimCatalogRender, type CatalogRenderSource } from '../../app/lib/decorations/catalogRender'
+import { catalogPose, decorationRenderFaces, renderCatalogDecoration, renderCatalogOutfit, trimCatalogRender, type CatalogRenderSource } from '../../app/lib/decorations/catalogRender'
 import { renderSkin, type Texture } from '../../app/utils/mc/skinRender'
 import { BUILTIN_DECORATIONS } from '../../shared/utils/decorations'
 
@@ -22,6 +22,18 @@ async function source(id: string, slot: string): Promise<CatalogRenderSource> {
 const digest = (data: Uint8ClampedArray) => createHash('sha256').update(data).digest('hex')
 
 describe('decoration catalog renders', () => {
+  it('wears a whole set at once, one decoration per slot', async () => {
+    const skin = await texture('public/skins/steve.png')
+    const [crown, wings, tail, aura, trail] = await Promise.all([source('crystal_crown', 'head'), source('moth_wings', 'back'), source('fox_tail', 'tail'), source('stardust_aura', 'particles'), source('stardust_trail', 'particles')])
+    const outfit = renderCatalogOutfit(skin, [crown, wings, tail, aura], 256)
+    expect(digest(renderCatalogOutfit(skin, [crown, wings, tail, aura, trail], 256).data)).toBe(digest(outfit.data))
+    expect(digest(outfit.data)).not.toBe(digest(renderCatalogOutfit(skin, [crown, wings, aura], 256).data))
+    expect(digest(outfit.data)).not.toBe(digest(renderCatalogOutfit(skin, [crown, wings, tail, aura], 256, true).data))
+    if (process.env.OUTFIT_PREVIEW) {
+      const trimmed = trimCatalogRender(renderCatalogOutfit(skin, [crown, wings, tail, aura], 512))
+      writeFileSync(process.env.OUTFIT_PREVIEW, await sharp(Buffer.from(trimmed.data), { raw: { width: trimmed.width, height: trimmed.height, channels: 4 } }).png().toBuffer())
+    }
+  })
   it('moves only decoration geometry upward without changing texture coordinates', async () => {
     const assets = await source('moth_wings', 'back'), pose = catalogPose('back')
     const original = decorationRenderFaces(assets, pose)
