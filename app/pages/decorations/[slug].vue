@@ -84,6 +84,7 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
       </div>
       <p v-if="checkout.problem.value" class="note error" role="alert">{{ checkout.problem.value }}</p>
       <p v-else-if="item.priceMinor && !owned" class="note">{{ checkout.available ? 'Paid once, yours on your Spectra account. Paddle handles the payment as our reseller.' : 'This decoration will be for sale soon.' }}</p>
+      <p class="note">Works in game on a premium (bought) Minecraft account. On an offline account only you see your decorations, and you don’t see other players’.</p>
       <DecorationsPlayerPicker v-model="previewPlayer" :default-player="catalogPlayer" label="Try your Minecraft skin" class="block-sep" />
       <section v-if="configurable" class="block-sep" aria-labelledby="options-title">
         <h2 id="options-title" class="aero-label options-title">Make it yours</h2>

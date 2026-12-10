@@ -61,7 +61,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
         <div class="head-row">
           <div>
             <h1 class="aero-display head-title">Decorations</h1>
-            <p class="aero-lede">Wings, hats, pets and whole sets. Other Spectra players see them on you in game.</p>
+            <p class="aero-lede">Wings, hats, pets and whole sets. Other Spectra players see them on you in game. They need a premium (bought) Minecraft account: on an offline account only you see your own.</p>
           </div>
           <div class="head-tools">
             <label class="search">

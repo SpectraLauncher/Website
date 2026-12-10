@@ -68,6 +68,7 @@ function replay() { if (set.value) presentation.value = { id: set.value.bundle.i
       </div>
       <p v-if="checkout.problem.value" class="note error" role="alert">{{ checkout.problem.value }}</p>
       <p v-else-if="forSale" class="note">Paid once, every decoration in the set is yours on your Spectra account. Paddle handles the payment as our reseller.</p>
+      <p class="note">Works in game on a premium (bought) Minecraft account. On an offline account only you see your decorations, and you don’t see other players’.</p>
     </AeroShowroom>
 
     <main class="aero-wrap rails">
