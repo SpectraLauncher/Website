@@ -2695,7 +2695,7 @@
   "privacy": {
     "title": "Polityka prywatności",
     "intro": "Co zbieramy, po co, komu to przekazujemy i co możesz z tym zrobić. Bez ogólników — poniżej jest lista konkretnych danych, które przetwarza ta strona i launcher.",
-    "updated": "Ostatnia aktualizacja: 6 grudnia 2026",
+    "updated": "Ostatnia aktualizacja: 10 grudnia 2026",
     "sections": [
       {
         "title": "Kto odpowiada za dane",
@@ -2770,6 +2770,15 @@
         ]
       },
       {
+        "title": "Czat",
+        "body": [
+          "W Spectra Launcher możesz pisać do znajomych i do grup, w których jesteś. Przechowujemy wiadomości, odpowiedzi, reakcje i wysłane w nich paczki, kto i kiedy je wysłał oraz to, dokąd każdy przeczytał rozmowę.",
+          "Wiadomości, reakcje i nazwy grup są na naszych serwerach zaszyfrowane, więc sama kopia bazy danych ich nie ujawnia. Nie jest to szyfrowanie end-to-end: serwis odszyfrowuje je, żeby je dostarczyć, więc możemy je odczytać, gdy wymaga tego prawo albo żeby rozpatrzyć zgłoszenie nadużycia.",
+          "Wiadomość widzą osoby w rozmowie. Kto dołączy do grupy później, nie widzi tego, co napisano wcześniej, a wiadomości od osób, które zablokowałeś, są przed tobą ukryte.",
+          "Paczka wysłana na czacie trafia tam jako kod udostępnienia, więc każdy w rozmowie może ją zainstalować, dopóki kod nie wygaśnie."
+        ]
+      },
+      {
         "title": "Organizacje",
         "body": [
           "Organizacja zapisuje, kto do niej należy, jakie ma uprawnienia, kto go zaprosił i kiedy dołączył. Członkowie i ich role są publiczne, uprawnienia nie.",
@@ -2824,8 +2833,8 @@
           "Umami nie zapisuje ciasteczek ani niczego innego na Twoim urządzeniu i nie tworzy identyfikatora pozwalającego śledzić Cię między witrynami. Zbiera zbiorcze informacje: adres odwiedzonej strony, skąd przyszedłeś, przybliżony kraj, rodzaj urządzenia i przeglądarki.",
           "Adres IP jest używany wyłącznie chwilowo do ustalenia kraju i nie jest przechowywany. Nie da się z tych danych ustalić, kim jesteś.",
           "Zapisujemy też zdarzenia mówiące, z czego korzystasz — na przykład że kliknięto pobieranie launchera albo otwarto konkretne narzędzie. Są to liczniki bez powiązania z kontem.",
-        "Jeśli zgodzisz się na ciasteczka analityczne, używamy też Google Analytics przez Google Tag Manager, dostarczanych przez Google Ireland Limited. Zapisują one ciasteczka na Twoim urządzeniu i otrzymują adres odwiedzonej strony, skąd przyszedłeś, dane urządzenia i przeglądarki oraz identyfikator zapisany w tych ciasteczkach. Google może przetwarzać te dane poza EOG na podstawie EU–US Data Privacy Framework. Funkcje reklamowe są wyłączone.",
-        "Google Analytics działa wyłącznie za Twoją zgodą, którą w każdej chwili wycofasz na stronie o ciasteczkach."
+          "Jeśli zgodzisz się na ciasteczka analityczne, używamy też Google Analytics przez Google Tag Manager, dostarczanych przez Google Ireland Limited. Zapisują one ciasteczka na Twoim urządzeniu i otrzymują adres odwiedzonej strony, skąd przyszedłeś, dane urządzenia i przeglądarki oraz identyfikator zapisany w tych ciasteczkach. Google może przetwarzać te dane poza EOG na podstawie EU–US Data Privacy Framework. Funkcje reklamowe są wyłączone.",
+          "Google Analytics działa wyłącznie za Twoją zgodą, którą w każdej chwili wycofasz na stronie o ciasteczkach."
         ]
       },
       {
@@ -2849,8 +2858,9 @@
           "Dane konta i funkcji społecznościowych przetwarzamy w celu wykonania umowy o świadczenie usługi (art. 6 ust. 1 lit. b RODO).",
           "Logi, ochronę przed nadużyciami i anonimową telemetrię przetwarzamy w oparciu o nasz uzasadniony interes (art. 6 ust. 1 lit. f RODO), którym jest utrzymanie i rozwój usługi.",
           "Podpięcie konta Minecraft i publiczne udostępnienie listy znajomych odbywa się na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO), którą możesz w każdej chwili wycofać.",
-        "Google Analytics działa na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO), wyrażonej na pasku o ciasteczkach i możliwej do wycofania na stronie o ciasteczkach.",
-          "Publikowanie wykonujemy w ramach umowy o świadczenie usługi (art. 6 ust. 1 lit. b RODO). Zapisy moderacyjne, zgłoszenia nadużyć i skanowanie plików opierają się na naszym prawnie uzasadnionym interesie (art. 6 ust. 1 lit. f RODO) w utrzymaniu bezpieczeństwa platformy."
+          "Google Analytics działa na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO), wyrażonej na pasku o ciasteczkach i możliwej do wycofania na stronie o ciasteczkach.",
+          "Publikowanie wykonujemy w ramach umowy o świadczenie usługi (art. 6 ust. 1 lit. b RODO). Zapisy moderacyjne, zgłoszenia nadużyć i skanowanie plików opierają się na naszym prawnie uzasadnionym interesie (art. 6 ust. 1 lit. f RODO) w utrzymaniu bezpieczeństwa platformy.",
+          "Wiadomości na czacie przetwarzamy, żeby świadczyć usługę czatu, z której korzystasz (art. 6 ust. 1 lit. b RODO)."
         ]
       },
       {
@@ -2860,7 +2870,8 @@
           "Mojang Studios i Microsoft — gdy wyświetlamy skórkę lub pelerynę, odpytujemy ich serwery o publiczne dane profilu Minecraft.",
           "Dostawcy logowania zewnętrznego — Discord, Google, GitHub, Microsoft — wyłącznie w zakresie samego logowania.",
           "Google Ireland Limited — Google Analytics, tylko jeśli zgodzisz się na ciasteczka analityczne.",
-        "Nie sprzedajemy danych i nie przekazujemy ich do celów reklamowych.",
+          "Paddle.com, nasz pośrednik w sprzedaży płatnych dekoracji, który przy zakupie dostaje identyfikator konta i adres e-mail, jak opisano w części Zakupy.",
+          "Nie sprzedajemy danych i nie przekazujemy ich do celów reklamowych.",
           "Serwer pocztowy skonfigurowany dla tego serwisu, przez który idą wysyłane przez nas e-maile."
         ]
       },
@@ -2869,15 +2880,17 @@
         "body": [
           "Dane konta trzymamy do momentu jego usunięcia. Usunięcie konta kasuje profil, listę znajomych, powiadomienia, odznaki, aktywność, awatar i udostępnione paczki.",
           "Udostępnione paczki znikają wraz z wygaśnięciem kodu. Logi serwera i anonimowa telemetria są przechowywane przez ograniczony czas potrzebny do analizy problemów.",
-          "Decyzje moderacyjne i zgłoszenia trzymamy, dopóki istnieje konto."
+          "Decyzje moderacyjne i zgłoszenia trzymamy, dopóki istnieje konto.",
+          "Wiadomości na czacie trzymamy, dopóki autor ich nie usunie albo nie usunie konta. Zapisy zakupów trzymamy, dopóki istnieje konto."
         ]
       },
       {
         "title": "Usunięcie konta",
         "body": [
-          "Konto możesz usunąć samodzielnie na stronie konta. Usuwa to profil, znajomych, powiadomienia, odznaki, aktywność, awatar, udostępnione paczki, kolekcje, komentarze i tokeny.",
+          "Konto możesz usunąć samodzielnie na stronie konta. Usuwa to profil, znajomych, powiadomienia, odznaki, aktywność, awatar, udostępnione paczki, kolekcje, komentarze, wiadomości i reakcje na czacie, zapisy zakupów i tokeny.",
           "Trzy rzeczy to przetrwają i uczciwiej powiedzieć to teraz, niż żebyś odkrył to potem. Projekty, od których zależą inni, są przenoszone albo wycofywane zamiast znikać; zapis moderacyjny usuniętego projektu zostaje, bo inaczej usunięcie konta i założenie nowego by go kasowało; a linie księgi zostają tak długo, jak wymagają tego przepisy rachunkowe.",
-          "To, co zostaje, jest odłączane od ciebie tam, gdzie się da. Komentarz pozostawiony na miejscu pokazuje się jako od usuniętego konta."
+          "To, co zostaje, jest odłączane od ciebie tam, gdzie się da. Komentarz pozostawiony na miejscu pokazuje się jako od usuniętego konta.",
+          "Kupione dekoracje należą do konta, na którym je kupiono, więc odchodzą razem z nim. Paddle zachowuje własny zapis płatności."
         ]
       },
       {
@@ -2960,7 +2973,7 @@
   "terms": {
     "title": "Regulamin",
     "intro": "Zasady korzystania ze strony Spectra i ze Spectra Launchera.",
-    "updated": "Ostatnia aktualizacja: 5 grudnia 2026",
+    "updated": "Ostatnia aktualizacja: 10 grudnia 2026",
     "sections": [
       {
         "title": "Czego dotyczy regulamin",
@@ -2973,6 +2986,7 @@
         "title": "Czym jest Spectra",
         "body": [
           "Spectra Launcher to darmowy program uruchamiający Minecrafta i zarządzający modami. Nie sprzedajemy gry ani nie omijamy konieczności jej zakupu.",
+          "Strona i Spectra Launcher są darmowe. Część dekoracji postaci jest płatna; opisuje je część Płatne dekoracje.",
           "Do gry na serwerach wymagających konta premium potrzebujesz własnego, legalnie nabytego konta Minecraft.",
           "Spectra nie jest oficjalnym produktem Minecrafta i nie jest zatwierdzona ani powiązana z Mojang Studios."
         ]

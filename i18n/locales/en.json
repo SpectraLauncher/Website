@@ -2695,7 +2695,7 @@
   "privacy": {
     "title": "Privacy policy",
     "intro": "What we collect, why, who we pass it to and what you can do about it. No hand-waving — below is the actual list of data this site and the launcher process.",
-    "updated": "Last updated: 6 December 2026",
+    "updated": "Last updated: 10 December 2026",
     "sections": [
       {
         "title": "Who is responsible",
@@ -2770,6 +2770,15 @@
         ]
       },
       {
+        "title": "Chat",
+        "body": [
+          "In Spectra Launcher you can write to friends and to groups you are in. We store the messages, replies, reactions and packs sent in them, who sent them and when, and how far each person has read.",
+          "Messages, reactions and group names are encrypted on our servers, so a copy of the database alone does not reveal them. This is not end-to-end encryption: the service decrypts them to deliver them, so we can read them when the law requires it or to deal with a report of abuse.",
+          "A message is seen by the people in the conversation. Someone who joins a group later does not see what was written before, and messages from people you blocked are hidden from you.",
+          "A pack sent in a chat is sent as its share code, so anyone in the conversation can install it until the code expires."
+        ]
+      },
+      {
         "title": "Organisations",
         "body": [
           "An organisation records who is in it, what permissions each member holds, who invited them and when they joined. Members and their roles are public; permissions are not.",
@@ -2824,8 +2833,8 @@
           "Umami stores no cookies and nothing else on your device, and creates no identifier that could follow you between sites. It collects aggregate information: the page visited, where you came from, an approximate country, device type and browser.",
           "Your IP address is used only momentarily to derive the country and is not stored. These records cannot be traced back to you.",
           "We also record events describing what gets used — that the launcher download was clicked, or which tool was opened. They are counters, tied to no account.",
-        "If you accept analytics cookies, we also use Google Analytics through Google Tag Manager, provided by Google Ireland Limited. It sets cookies on your device and receives the page visited, where you came from, device and browser details, and the identifier stored in those cookies. Google may process this data outside the EEA under the EU–US Data Privacy Framework. Advertising features are off.",
-        "Google Analytics runs only with your consent, which you can withdraw at any time on the cookies page."
+          "If you accept analytics cookies, we also use Google Analytics through Google Tag Manager, provided by Google Ireland Limited. It sets cookies on your device and receives the page visited, where you came from, device and browser details, and the identifier stored in those cookies. Google may process this data outside the EEA under the EU–US Data Privacy Framework. Advertising features are off.",
+          "Google Analytics runs only with your consent, which you can withdraw at any time on the cookies page."
         ]
       },
       {
@@ -2849,8 +2858,9 @@
           "Account and social data are processed to perform the service agreement (Art. 6(1)(b) GDPR).",
           "Logs, abuse prevention and anonymous telemetry rest on our legitimate interest (Art. 6(1)(f) GDPR) in keeping the service running and improving it.",
           "Linking a Minecraft account and making your friend list public rest on your consent (Art. 6(1)(a) GDPR), which you may withdraw at any time.",
-        "Google Analytics rests on your consent (Art. 6(1)(a) GDPR), given in the cookie bar and withdrawable on the cookies page.",
-          "Publishing is performed under the service agreement (Art. 6(1)(b) GDPR). Moderation records, abuse reports and file scanning rest on our legitimate interest (Art. 6(1)(f) GDPR) in keeping the platform safe."
+          "Google Analytics rests on your consent (Art. 6(1)(a) GDPR), given in the cookie bar and withdrawable on the cookies page.",
+          "Publishing is performed under the service agreement (Art. 6(1)(b) GDPR). Moderation records, abuse reports and file scanning rest on our legitimate interest (Art. 6(1)(f) GDPR) in keeping the platform safe.",
+          "Chat messages are processed to provide the chat you use (Art. 6(1)(b) GDPR)."
         ]
       },
       {
@@ -2860,7 +2870,8 @@
           "Mojang Studios and Microsoft — when a skin or cape is displayed, we query their servers for public Minecraft profile data.",
           "External sign-in providers — Discord, Google, GitHub, Microsoft — strictly for signing in.",
           "Google Ireland Limited — Google Analytics, only if you accept analytics cookies.",
-        "We do not sell data and we do not pass it on for advertising.",
+          "Paddle.com, our reseller for paid decorations, which receives your account identifier and e-mail address when you buy something, as described under Purchases.",
+          "We do not sell data and we do not pass it on for advertising.",
           "The mail server configured for this site, which carries the e-mail we send."
         ]
       },
@@ -2869,15 +2880,17 @@
         "body": [
           "Account data is kept until the account is deleted. Deleting an account removes the profile, friends, notifications, badges, activity, avatar and shared packs.",
           "Shared packs disappear when their code expires. Server logs and anonymous telemetry are kept for the limited period needed to investigate problems.",
-          "Moderation decisions and reports are kept while the account exists."
+          "Moderation decisions and reports are kept while the account exists.",
+          "Chat messages are kept until their author deletes them or deletes the account. Purchase records are kept while the account exists."
         ]
       },
       {
         "title": "Deleting your account",
         "body": [
-          "You can delete your account yourself from the account page. It removes the profile, friends, notifications, badges, activity, avatar, shared packs, collections, comments and tokens.",
+          "You can delete your account yourself from the account page. It removes the profile, friends, notifications, badges, activity, avatar, shared packs, collections, comments, chat messages and reactions, purchase records and tokens.",
           "Three things survive it, and it is fairer to say so than to discover it later. Projects that other people depend on are transferred or retired rather than vanishing; the moderation record of a removed project is kept, because otherwise deleting and re-registering would erase it; and ledger lines are kept for as long as accounting law requires.",
-          "What survives is detached from you where it can be. A comment left in place is shown as from a deleted account."
+          "What survives is detached from you where it can be. A comment left in place is shown as from a deleted account.",
+          "Decorations bought on an account belong to that account, so they go with it. Paddle keeps its own record of the payment."
         ]
       },
       {
@@ -2960,7 +2973,7 @@
   "terms": {
     "title": "Terms of service",
     "intro": "The rules for using the Spectra site and Spectra Launcher.",
-    "updated": "Last updated: 5 December 2026",
+    "updated": "Last updated: 10 December 2026",
     "sections": [
       {
         "title": "What these terms cover",
@@ -2973,6 +2986,7 @@
         "title": "What Spectra is",
         "body": [
           "Spectra Launcher is a free program that starts Minecraft and manages mods. We do not sell the game and we do not get around having to buy it.",
+          "The site and Spectra Launcher are free to use. Some decorations for your character cost money; they are described under Paid decorations.",
           "To play on servers that require a premium account you need your own, legitimately purchased Minecraft account.",
           "Spectra is not an official Minecraft product and is not approved by or associated with Mojang Studios."
         ]
