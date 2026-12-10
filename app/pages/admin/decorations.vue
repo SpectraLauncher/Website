@@ -8,6 +8,7 @@ const tabs = [
   { value: 'list', label: 'Decorations', icon: 'i-pixelarticons-layout' },
   { value: 'import', label: 'Add', icon: 'i-pixelarticons-upload' },
   { value: 'bundles', label: 'Bundles', icon: 'i-pixelarticons-archive' },
+  { value: 'codes', label: 'Codes', icon: 'i-pixelarticons-gift' },
   { value: 'creators', label: 'Creators', icon: 'i-pixelarticons-users' },
 ]
 const tab = ref(tabs.some(entry => entry.value === route.query.tab) ? String(route.query.tab) : 'list')
@@ -31,7 +32,7 @@ async function approve(name: string, approved: boolean) {
 
 <template>
   <div>
-    <UiPageHeader title="Decorations" description="Publish decorations, set prices and tags, group them into bundles and choose who can create them." />
+    <UiPageHeader title="Decorations" description="Publish decorations, set prices and tags, group them into bundles, make promo codes and choose who can create them." />
     <UTabs v-model="tab" :items="tabs" :content="false" variant="link" class="mb-6" />
 
     <DecorationsAdminCatalog v-if="tab === 'list'" :decorations="decorations" @changed="refreshCatalog()" />
@@ -45,6 +46,8 @@ async function approve(name: string, approved: boolean) {
     </div>
 
     <DecorationsAdminBundles v-else-if="tab === 'bundles'" :decorations="decorations" />
+
+    <DecorationsAdminPromos v-else-if="tab === 'codes'" />
 
     <UiPanel v-else class="p-6">
       <h2 class="text-lg font-semibold">Approved creators</h2>

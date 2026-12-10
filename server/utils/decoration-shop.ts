@@ -41,15 +41,71 @@ export async function checkoutOffer(kind: unknown, ref: unknown) {
   return { kind, ref: bundle.id, title: bundle.title, items: covered, priceMinor: bundle.priceMinor }
 }
 
+const paddleHeaders = () => ({ 'authorization': `Bearer ${useRuntimeConfig().paddleApiKey}`, 'content-type': 'application/json' })
+
+/** A promotional code as typed: case and surrounding spaces do not matter. */
+export function promoCode(input: unknown) {
+  const code = typeof input === 'string' ? input.trim().toUpperCase() : ''
+  return /^[A-Z0-9]{3,32}$/.test(code) ? code : ''
+}
+
+// An unpaid free checkout is cancelled only once it has been open this long, so a
+// checkout still being filled in is not pulled away.
+const PROMO_HOLD_MS = 2 * 60_000
+
+/**
+ * Takes one of a code's free purchases for an account and its Minecraft profile.
+ * When all are taken, unpaid free checkouts of theirs are cancelled at Paddle first,
+ * so an abandoned checkout does not use one up, and one paid meanwhile keeps it.
+ */
+async function claimPromoSlot(code: string, userId: string, mcUuid: string): Promise<number> {
+  const promo = await one<{ free_purchases: number, expires: string | null, active: boolean }>('SELECT free_purchases, expires, active FROM decoration_promo WHERE code = $1', [code])
+  if (!promo || !promo.active || (promo.expires && Number(promo.expires) <= Date.now())) throw createError({ statusCode: 404, statusMessage: 'This code is not valid' })
+  const take = async () => {
+    for (let slot = 1; slot <= promo.free_purchases; slot++) {
+      if (await exec(`INSERT INTO decoration_promo_use (code, slot, user_id, mc_uuid, claimed) VALUES ($1, $2, $3, $4, $5)
+        ON CONFLICT DO NOTHING`, [code, slot, userId, mcUuid, Date.now()])) return slot
+    }
+    return 0
+  }
+  let slot = await take()
+  if (!slot) {
+    const unpaid = await q<{ user_id: string, slot: number, transaction_id: string | null }>(`SELECT u.user_id, u.slot, u.transaction_id
+      FROM decoration_promo_use u LEFT JOIN cosmetic_purchase p ON p.transaction_id = u.transaction_id
+      WHERE u.code = $1 AND (u.user_id = $2 OR u.mc_uuid = $3) AND u.claimed < $4 AND (u.transaction_id IS NULL OR p.status = 'pending')`,
+    [code, userId, mcUuid, Date.now() - PROMO_HOLD_MS])
+    for (const held of unpaid) {
+      if (held.transaction_id) {
+        const cancelled = await fetch(`${paddleApi()}/transactions/${held.transaction_id}`, {
+          method: 'PATCH', headers: paddleHeaders(), body: JSON.stringify({ status: 'canceled' }), signal: AbortSignal.timeout(10_000),
+        }).catch(() => null)
+        if (!cancelled?.ok) continue
+      }
+      await exec('DELETE FROM decoration_promo_use WHERE code = $1 AND user_id = $2 AND slot = $3', [code, held.user_id, held.slot])
+    }
+    if (unpaid.length) slot = await take()
+  }
+  if (!slot) throw createError({ statusCode: 409, statusMessage: 'You have already used this code' })
+  return slot
+}
+
 /** Opens a Paddle transaction for a signed-in account and records it as pending. */
-export async function createCheckout(user: { id: string, email?: string | null }, kind: unknown, ref: unknown) {
+export async function createCheckout(user: { id: string, email?: string | null }, kind: unknown, ref: unknown, promo?: unknown) {
   if (!paddleConfigured()) throw createError({ statusCode: 503, statusMessage: 'Purchases are not available yet' })
+  // Decorations are drawn in game only on premium accounts, so only they can buy.
+  // The profile is linked by the launcher with a session Minecraft accepted.
+  const mcUuid = (await one<{ mc: string | null }>('SELECT "mcUuid" AS mc FROM "user" WHERE id = $1', [user.id]))?.mc
+  if (!mcUuid) throw createError({ statusCode: 403, statusMessage: 'Buying decorations needs a premium Minecraft account. Sign in to Spectra Launcher with your Microsoft account to link it, then try again.' })
   const offer = await checkoutOffer(kind, ref)
   const owned = await ownedDecorations(user.id)
   if (offer.items.every(id => owned.includes(id))) throw createError({ statusCode: 409, statusMessage: 'You already own this' })
+  const code = promo === undefined || promo === '' ? '' : promoCode(promo)
+  if (promo !== undefined && promo !== '' && !code) throw createError({ statusCode: 404, statusMessage: 'This code is not valid' })
+  const slot = code ? await claimPromoSlot(code, user.id, mcUuid) : 0
+  const release = () => exec('DELETE FROM decoration_promo_use WHERE code = $1 AND user_id = $2 AND slot = $3', [code, user.id, slot])
   const response = await fetch(`${paddleApi()}/transactions`, {
     method: 'POST',
-    headers: { 'authorization': `Bearer ${useRuntimeConfig().paddleApiKey}`, 'content-type': 'application/json' },
+    headers: paddleHeaders(),
     body: JSON.stringify({
       items: [{ quantity: 1, price: {
         description: `Spectra ${offer.kind} ${offer.ref}`,
@@ -60,19 +116,23 @@ export async function createCheckout(user: { id: string, email?: string | null }
         product: { name: offer.title, tax_category: 'standard' },
       } }],
       currency_code: 'EUR',
-      custom_data: { shop: PADDLE_SHOP, userId: user.id, kind: offer.kind, ref: offer.ref },
+      // A code makes this one transaction free; the discount has no code of its own to reuse.
+      ...(code ? { discount: { description: `Spectra promo ${code}`, type: 'percentage', amount: '100' } } : {}),
+      custom_data: { shop: PADDLE_SHOP, userId: user.id, kind: offer.kind, ref: offer.ref, ...(code ? { promo: code } : {}) },
     }),
     signal: AbortSignal.timeout(10_000),
-  })
-  const body = await response.json().catch(() => null) as { data?: { id?: string } } | null
+  }).catch(() => null)
+  const body = await response?.json().catch(() => null) as { data?: { id?: string } } | null
   const transactionId = body?.data?.id
-  if (!response.ok || typeof transactionId !== 'string') {
-    console.error('[paddle] could not create a transaction', response.status, JSON.stringify(body)?.slice(0, 500))
+  if (!response?.ok || typeof transactionId !== 'string') {
+    if (slot) await release()
+    console.error('[paddle] could not create a transaction', response?.status, JSON.stringify(body)?.slice(0, 500))
     throw createError({ statusCode: 502, statusMessage: 'The payment provider did not answer. Try again in a moment.' })
   }
   const now = Date.now()
   await exec(`INSERT INTO cosmetic_purchase (transaction_id, user_id, kind, ref_id, items, amount_minor, currency, status, created, updated)
-    VALUES ($1, $2, $3, $4, $5, $6, 'EUR', 'pending', $7, $7)`, [transactionId, user.id, offer.kind, offer.ref, offer.items, offer.priceMinor, now])
+    VALUES ($1, $2, $3, $4, $5, $6, 'EUR', 'pending', $7, $7)`, [transactionId, user.id, offer.kind, offer.ref, offer.items, code ? 0 : offer.priceMinor, now])
+  if (slot) await exec('UPDATE decoration_promo_use SET transaction_id = $4 WHERE code = $1 AND user_id = $2 AND slot = $3', [code, user.id, slot, transactionId])
   return { transactionId, email: user.email || undefined }
 }
 

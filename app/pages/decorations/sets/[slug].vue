@@ -17,7 +17,8 @@ const spin = ref(false)
 const presentation = ref({ id: set.value.bundle.id, key: 1 })
 const owned = (item: Decoration) => Boolean(item.priceMinor && decorationWearable(item, data.value?.owned ?? []))
 const priceMinor = computed(() => set.value?.bundle.priceMinor ?? 0)
-const forSale = computed(() => Boolean(priceMinor.value && checkout.available && set.value?.items.some(item => !owned(item))))
+const onSale = computed(() => Boolean(priceMinor.value && checkout.available && set.value?.items.some(item => !owned(item))))
+const forSale = computed(() => onSale.value && !checkout.needsPremium.value)
 const price = computed(() => decorationPrice({ priceMinor: priceMinor.value, currency: 'EUR' }))
 const others = computed(() => collections.value.filter(entry => entry.bundle.id !== set.value?.bundle.id))
 const slotLabel = (item: Decoration) => DECORATION_CATEGORIES.find(category => category.id === item.slot)?.label ?? ''
@@ -66,7 +67,9 @@ function replay() { if (set.value) presentation.value = { id: set.value.bundle.i
         <AeroButton v-if="forSale" variant="violet" size="lg" block :disabled="!!checkout.busy.value" @click="checkout.buy('bundle', set.bundle.id)">{{ checkout.busy.value ? 'Opening checkout…' : `Buy the set for ${price}` }}</AeroButton>
         <AeroButton :to="localePath('/dashboard/decorations')" :variant="forSale ? 'ghost' : 'primary'" size="lg" block icon="i-pixelarticons-human">Open your wardrobe</AeroButton>
       </div>
+      <DecorationsPromoField v-if="forSale" v-model="checkout.promo.value" />
       <p v-if="checkout.problem.value" class="note error" role="alert">{{ checkout.problem.value }}</p>
+      <p v-else-if="onSale && checkout.needsPremium.value" class="note">Buying needs a premium Minecraft account. Sign in to Spectra Launcher with your Microsoft account and it is linked to this account.</p>
       <p v-else-if="forSale" class="note">Paid once, every decoration in the set is yours on your Spectra account. Paddle handles the payment as our reseller.</p>
       <p class="note">Works in game on a premium (bought) Minecraft account. On an offline account only you see your decorations, and you don’t see other players’.</p>
     </AeroShowroom>

@@ -125,7 +125,7 @@ async function reload() { await refresh(); discard(); failure.value = false }
                 <div class="slot-item">
                   <button type="button" class="slot-name" :title="`Show ${item.title}`" @click="present(item)">{{ item.title }}</button>
                   <span class="slot-actions">
-                    <button v-if="forSale(item) && checkout.available" type="button" class="slot-buy" :disabled="!!checkout.busy.value" @click="checkout.buy('item', item.id)">Buy {{ decorationPrice(item) }}</button>
+                    <button v-if="forSale(item) && checkout.available && !checkout.needsPremium.value" type="button" class="slot-buy" :disabled="!!checkout.busy.value" @click="checkout.buy('item', item.id)">Buy {{ decorationPrice(item) }}</button>
                     <button v-if="isConfigurable(item)" type="button" :aria-expanded="editing === item.id" :aria-controls="`options-${item.id}`" @click="editing = editing === item.id ? null : item.id"><UIcon name="i-pixelarticons-sliders" aria-hidden="true" /><span class="sr-only">Customize {{ item.title }}</span></button>
                     <button type="button" :aria-label="`Remove ${item.title}`" @click="remove(slot)"><UIcon name="i-pixelarticons-close" aria-hidden="true" /></button>
                   </span>
@@ -137,7 +137,7 @@ async function reload() { await refresh(); discard(); failure.value = false }
               <span v-if="!selected.some(entry => entry.slot === slot)" class="slot-empty">None</span>
             </li>
           </ul>
-          <p v-if="locked.length" class="locked-note">{{ checkout.available ? `Buy ${locked.map(item => item.title).join(' and ')} to save this outfit, or take ${locked.length === 1 ? 'it' : 'them'} off.` : `${locked.map(item => item.title).join(' and ')} can be tried on, but not saved yet.` }}</p>
+          <p v-if="locked.length" class="locked-note">{{ checkout.available && checkout.needsPremium.value ? `${locked.map(item => item.title).join(' and ')} can be tried on. Buying needs a premium Minecraft account: sign in to Spectra Launcher with your Microsoft account to link it.` : checkout.available ? `Buy ${locked.map(item => item.title).join(' and ')} to save this outfit, or take ${locked.length === 1 ? 'it' : 'them'} off.` : `${locked.map(item => item.title).join(' and ')} can be tried on, but not saved yet.` }}</p>
           <p v-if="checkout.problem.value" class="mt-2 text-sm text-red-300" role="alert">{{ checkout.problem.value }}</p>
           <button type="button" class="spectra-action save-outfit" :disabled="saving || !changed || locked.length > 0" @click="save">{{ saving ? 'Saving…' : 'Save outfit' }}</button>
           <button v-if="changed" type="button" class="reset-outfit" @click="discard">Discard changes</button>

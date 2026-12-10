@@ -351,6 +351,36 @@ export const MIGRATIONS: readonly Migration[] = [
       ALTER TABLE cosmetic_bundle DROP COLUMN IF EXISTS price_minor;
     `,
   },
+  {
+    // Promotional codes that make a number of decoration purchases free. Paddle can
+    // only limit a discount overall, so the per-account limit lives here: every free
+    // purchase takes a numbered slot, unique per account and per Minecraft profile,
+    // so two checkouts opened at once cannot both take the last one.
+    id: '008-decoration-promo-codes',
+    up: `
+      CREATE TABLE IF NOT EXISTS decoration_promo (
+        code           TEXT PRIMARY KEY,
+        free_purchases INTEGER NOT NULL CHECK (free_purchases BETWEEN 1 AND 20),
+        expires        BIGINT,
+        active         BOOLEAN NOT NULL DEFAULT TRUE,
+        created        BIGINT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS decoration_promo_use (
+        code           TEXT NOT NULL REFERENCES decoration_promo(code) ON DELETE CASCADE,
+        slot           INTEGER NOT NULL,
+        user_id        TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+        mc_uuid        TEXT NOT NULL,
+        transaction_id TEXT,
+        claimed        BIGINT NOT NULL,
+        PRIMARY KEY (code, user_id, slot),
+        UNIQUE (code, mc_uuid, slot)
+      );
+    `,
+    down: `
+      DROP TABLE IF EXISTS decoration_promo_use;
+      DROP TABLE IF EXISTS decoration_promo;
+    `,
+  },
 ]
 
 // Chosen once and never changed: two instances booting together must queue on

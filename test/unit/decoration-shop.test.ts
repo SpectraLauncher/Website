@@ -90,6 +90,7 @@ describe('checkout', () => {
     fetch.mockReset().mockResolvedValue({ ok: true, status: 201, json: async () => ({ data: { id: 'txn_new' } }) })
     db.exec.mockReset().mockResolvedValue(1)
     db.q.mockReset().mockResolvedValue([])
+    db.one.mockReset().mockImplementation(async (sql: string) => sql.includes('"mcUuid"') ? { mc: 'mc1' } : undefined)
   })
   afterEach(() => {
     vi.unstubAllGlobals()
@@ -140,5 +141,69 @@ describe('checkout', () => {
     ;(runtimeConfig.public as any).paddleEnv = 'production'
     await shop.createCheckout({ id: 'u1' }, 'item', 'lantern')
     expect(fetch.mock.calls[0]![0]).toBe('https://api.paddle.com/transactions')
+  })
+
+  it('sells only to accounts with a linked premium Minecraft profile', async () => {
+    db.one.mockResolvedValue({ mc: null })
+    await expect(shop.createCheckout({ id: 'u1' }, 'item', 'lantern')).rejects.toMatchObject({ statusCode: 403 })
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  describe('promo codes', () => {
+    const promo = { free_purchases: 2, expires: null, active: true }
+    const usePromo = (row: object | undefined) => db.one.mockImplementation(async (sql: string) => sql.includes('"mcUuid"') ? { mc: 'mc1' } : row)
+    const inserts = () => db.exec.mock.calls.filter(([sql]) => String(sql).startsWith('INSERT INTO decoration_promo_use'))
+
+    it('makes the transaction free and takes the first open slot for the account and its profile', async () => {
+      usePromo(promo)
+      db.exec.mockResolvedValueOnce(0).mockResolvedValue(1)
+      await shop.createCheckout({ id: 'u1' }, 'item', 'lantern', ' welcome2 ')
+      expect(inserts().map(([, args]) => args.slice(0, 4))).toEqual([['WELCOME2', 1, 'u1', 'mc1'], ['WELCOME2', 2, 'u1', 'mc1']])
+      const body = JSON.parse(fetch.mock.calls[0]![1].body)
+      expect(body.discount).toEqual({ description: 'Spectra promo WELCOME2', type: 'percentage', amount: '100' })
+      expect(body.custom_data.promo).toBe('WELCOME2')
+      const purchase = db.exec.mock.calls.find(([sql]) => String(sql).includes('INSERT INTO cosmetic_purchase'))!
+      expect(purchase[1][5]).toBe(0)
+      expect(db.exec.mock.calls.at(-1)![1]).toEqual(['WELCOME2', 'u1', 2, 'txn_new'])
+    })
+
+    it('refuses unknown, inactive, expired and malformed codes before Paddle', async () => {
+      for (const row of [undefined, { ...promo, active: false }, { ...promo, expires: String(Date.now() - 1) }]) {
+        usePromo(row)
+        await expect(shop.createCheckout({ id: 'u1' }, 'item', 'lantern', 'WELCOME2')).rejects.toMatchObject({ statusCode: 404 })
+      }
+      await expect(shop.createCheckout({ id: 'u1' }, 'item', 'lantern', 'no spaces!')).rejects.toMatchObject({ statusCode: 404 })
+      expect(fetch).not.toHaveBeenCalled()
+    })
+
+    it('refuses a code whose free purchases are used, keeping a paid one and an unpaid one Paddle would not cancel', async () => {
+      usePromo(promo)
+      db.exec.mockResolvedValue(0)
+      db.q.mockImplementation(async (sql: string) => sql.includes('decoration_promo_use') ? [{ user_id: 'u1', slot: 1, transaction_id: 'txn_open' }] : [])
+      fetch.mockResolvedValue({ ok: false, status: 400, json: async () => ({}) })
+      await expect(shop.createCheckout({ id: 'u1' }, 'item', 'lantern', 'WELCOME2')).rejects.toMatchObject({ statusCode: 409 })
+      expect(fetch.mock.calls.map(([url, init]) => [url, init.method])).toEqual([['https://sandbox-api.paddle.com/transactions/txn_open', 'PATCH']])
+      expect(db.exec.mock.calls.some(([sql]) => String(sql).startsWith('DELETE'))).toBe(false)
+    })
+
+    it('frees the slot of an abandoned free checkout once Paddle cancels it', async () => {
+      usePromo(promo)
+      db.exec.mockResolvedValueOnce(0).mockResolvedValueOnce(0).mockResolvedValue(1)
+      db.q.mockImplementation(async (sql: string) => sql.includes('decoration_promo_use') ? [{ user_id: 'u1', slot: 1, transaction_id: 'txn_open' }] : [])
+      fetch.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({}) })
+      await shop.createCheckout({ id: 'u1' }, 'item', 'lantern', 'WELCOME2')
+      expect(JSON.parse(fetch.mock.calls[0]![1].body)).toEqual({ status: 'canceled' })
+      expect(db.exec.mock.calls.find(([sql]) => String(sql).startsWith('DELETE'))![1]).toEqual(['WELCOME2', 'u1', 1])
+      expect(fetch.mock.calls[1]![0]).toBe('https://sandbox-api.paddle.com/transactions')
+    })
+
+    it('gives the slot back when Paddle does not open the transaction', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {})
+      usePromo(promo)
+      fetch.mockResolvedValue({ ok: false, status: 500, json: async () => ({}) })
+      await expect(shop.createCheckout({ id: 'u1' }, 'item', 'lantern', 'WELCOME2')).rejects.toMatchObject({ statusCode: 502 })
+      expect(db.exec.mock.calls.at(-1)![0]).toMatch(/^DELETE FROM decoration_promo_use/)
+      expect(db.exec.mock.calls.some(([sql]) => String(sql).includes('cosmetic_purchase'))).toBe(false)
+    })
   })
 })

@@ -2820,7 +2820,7 @@
         "title": "Zakupy",
         "gate": "decorations",
         "body": [
-          "Gdy kupujesz dekorację, zapisujemy numer transakcji w Paddle, co kupiłeś, cenę i walutę, stan zakupu (czeka na płatność, opłacony albo zwrócony) i czas ostatniej zmiany. Nie widzimy i nie przechowujemy numerów kart ani innych danych płatniczych.",
+          "Gdy kupujesz dekorację, zapisujemy numer transakcji w Paddle, co kupiłeś, cenę i walutę, stan zakupu (czeka na płatność, opłacony albo zwrócony) i czas ostatniej zmiany. Nie widzimy i nie przechowujemy numerów kart ani innych danych płatniczych. Jeśli użyłeś kodu promocyjnego, zapisujemy też kod i podpięty profil Minecraft, żeby każdy kod był użyty tylko tyle razy, ile pozwala.",
           "Sprzedawcą jest Paddle.com. Przetwarza twoje imię i nazwisko, adres e-mail, kraj i kod pocztowy rozliczenia, dane płatności i adres IP jako niezależny administrator, według własnej polityki prywatności pod adresem paddle.com/legal/privacy. Przekazujemy mu identyfikator konta i adres e-mail, żeby potwierdzenie i dekoracja trafiły na właściwe konto.",
           "Podstawą prawną jest wykonanie zakupu (art. 6 ust. 1 lit. b RODO). Paddle przechowuje dokumentację transakcji i faktur, której wymaga od niego prawo podatkowe (art. 6 ust. 1 lit. c RODO).",
           "Nasze zapisy zakupów trzymamy, dopóki istnieje konto, żeby to, co kupiłeś, zostało twoje, i usuwamy je razem z kontem. Paddle przechowuje własną dokumentację tak długo, jak wymaga tego prawo."
@@ -2870,7 +2870,6 @@
           "Mojang Studios i Microsoft — gdy wyświetlamy skórkę lub pelerynę, odpytujemy ich serwery o publiczne dane profilu Minecraft.",
           "Dostawcy logowania zewnętrznego — Discord, Google, GitHub, Microsoft — wyłącznie w zakresie samego logowania.",
           "Google Ireland Limited — Google Analytics, tylko jeśli zgodzisz się na ciasteczka analityczne.",
-          "Paddle.com, nasz pośrednik w sprzedaży płatnych dekoracji, który przy zakupie dostaje identyfikator konta i adres e-mail, jak opisano w części Zakupy.",
           "Nie sprzedajemy danych i nie przekazujemy ich do celów reklamowych.",
           "Serwer pocztowy skonfigurowany dla tego serwisu, przez który idą wysyłane przez nas e-maile."
         ]
@@ -2890,7 +2889,7 @@
           "Konto możesz usunąć samodzielnie na stronie konta. Usuwa to profil, znajomych, powiadomienia, odznaki, aktywność, awatar, udostępnione paczki, kolekcje, komentarze, wiadomości i reakcje na czacie, zapisy zakupów i tokeny.",
           "Trzy rzeczy to przetrwają i uczciwiej powiedzieć to teraz, niż żebyś odkrył to potem. Projekty, od których zależą inni, są przenoszone albo wycofywane zamiast znikać; zapis moderacyjny usuniętego projektu zostaje, bo inaczej usunięcie konta i założenie nowego by go kasowało; a linie księgi zostają tak długo, jak wymagają tego przepisy rachunkowe.",
           "To, co zostaje, jest odłączane od ciebie tam, gdzie się da. Komentarz pozostawiony na miejscu pokazuje się jako od usuniętego konta.",
-          "Kupione dekoracje należą do konta, na którym je kupiono, więc odchodzą razem z nim. Paddle zachowuje własny zapis płatności."
+          "Kupione dekoracje należą do konta, na którym je kupiono, więc odchodzą razem z nim. Operator płatności zachowuje własny zapis płatności."
         ]
       },
       {
@@ -3061,9 +3060,9 @@
         "gate": "decorations",
         "body": [
           "Serwis i launcher są darmowe. Niektóre dekoracje i ich zestawy są płatne. Ceny podajemy w euro, z VAT.",
-          "Zakupy obsługuje Paddle.com, nasz sprzedawca internetowy i Merchant of Record. Paddle przyjmuje płatność, wystawia potwierdzenie zakupu i zajmuje się podatkami, zwrotami oraz reklamacjami płatności, a do samej płatności stosuje się jego warunki dla kupujących (Buyer Terms).",
+          "Zakupy obsługuje Paddle.com, nasz sprzedawca internetowy i Merchant of Record. Paddle przyjmuje płatność, wystawia potwierdzenie zakupu i zajmuje się podatkami, zwrotami oraz reklamacjami płatności, a do samej płatności stosuje się jego warunki dla kupujących (Buyer Terms). Do zakupu konto Spectra musi mieć podpięte konto Minecraft premium. Spectra Launcher podpina je, gdy zalogujesz się w nim kontem Microsoft.",
           "Zakup daje ci osobistą, niezbywalną licencję na używanie dekoracji na twoim koncie Spectra: w garderobie na tej stronie, w Spectra Launcherze i w modzie Spectra Cosmetics. Nie przenosi praw do projektu, nie ma wartości pieniężnej i nie można go sprzedać, wymienić ani przenieść na inne konto. W grze działa tylko na koncie Minecraft premium (kupionym). Inni gracze widzą dekorację tylko wtedy, gdy też używają Spectra Cosmetics na koncie premium; na koncie offline swoje dekoracje widzisz tylko ty.",
-          "Dekoracja trafia na konto, gdy Paddle potwierdzi płatność, zwykle w ciągu kilku sekund. Zestaw daje wszystkie dekoracje, które zawiera w chwili zakupu.",
+          "Dekoracja trafia na konto, gdy Paddle potwierdzi płatność, zwykle w ciągu kilku sekund. Zestaw daje wszystkie dekoracje, które zawiera w chwili zakupu. Kod promocyjny sprawia, że podana w nim liczba zakupów jest darmowa, liczona raz na konto Spectra i raz na konto Minecraft; zestaw liczy się jako jeden zakup. Darmowy zakup też przechodzi przez kasę Paddle, za 0 €. Kod może wygasnąć albo zostać wyłączony w każdej chwili, a otrzymane już dzięki niemu dekoracje zostają twoje.",
           "Późniejsza zmiana ceny albo wycofanie dekoracji ze sprzedaży nie odbiera tego, co już kupiłeś. Zwrócona płatność albo płatność cofnięta przez bank odbiera dekorację; jeśli bank rozstrzygnie spór na naszą korzyść, dekoracja wraca. Zwroty opisuje polityka zwrotów.",
           "Jeśli kiedyś przestaniemy oferować dekoracje, ogłosimy to co najmniej 30 dni wcześniej. Konto usunięte za łamanie regulaminu traci dekoracje bez zwrotu pieniędzy, chyba że prawo wymaga zwrotu."
         ]

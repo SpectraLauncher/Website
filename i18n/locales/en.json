@@ -2820,7 +2820,7 @@
         "title": "Purchases",
         "gate": "decorations",
         "body": [
-          "When you buy a decoration we keep the Paddle transaction number, what you bought, the price and currency, the state of the purchase (waiting for payment, completed or refunded) and when it last changed. We never see or store card numbers or other payment details.",
+          "When you buy a decoration we keep the Paddle transaction number, what you bought, the price and currency, the state of the purchase (waiting for payment, completed or refunded) and when it last changed. We never see or store card numbers or other payment details. If you used a promotional code, we also keep the code and the linked Minecraft profile, so each code is used only as many times as it allows.",
           "Paddle.com is the seller of record. It processes your name, e-mail address, billing country and postcode, payment details and IP address as an independent controller, under its own privacy notice at paddle.com/legal/privacy. We pass it your account identifier and e-mail address, so that the receipt and the decoration reach the right account.",
           "The legal basis is performing the purchase (Art. 6(1)(b) GDPR). Paddle keeps the transaction and invoice records tax law requires of it (Art. 6(1)(c) GDPR).",
           "Our purchase records are kept while your account exists, so that what you bought stays yours, and they are deleted with the account. Paddle keeps its own records for as long as the law requires."
@@ -2870,7 +2870,6 @@
           "Mojang Studios and Microsoft — when a skin or cape is displayed, we query their servers for public Minecraft profile data.",
           "External sign-in providers — Discord, Google, GitHub, Microsoft — strictly for signing in.",
           "Google Ireland Limited — Google Analytics, only if you accept analytics cookies.",
-          "Paddle.com, our reseller for paid decorations, which receives your account identifier and e-mail address when you buy something, as described under Purchases.",
           "We do not sell data and we do not pass it on for advertising.",
           "The mail server configured for this site, which carries the e-mail we send."
         ]
@@ -2890,7 +2889,7 @@
           "You can delete your account yourself from the account page. It removes the profile, friends, notifications, badges, activity, avatar, shared packs, collections, comments, chat messages and reactions, purchase records and tokens.",
           "Three things survive it, and it is fairer to say so than to discover it later. Projects that other people depend on are transferred or retired rather than vanishing; the moderation record of a removed project is kept, because otherwise deleting and re-registering would erase it; and ledger lines are kept for as long as accounting law requires.",
           "What survives is detached from you where it can be. A comment left in place is shown as from a deleted account.",
-          "Decorations bought on an account belong to that account, so they go with it. Paddle keeps its own record of the payment."
+          "Decorations bought on an account belong to that account, so they go with it. The payment provider keeps its own record of the payment."
         ]
       },
       {
@@ -3061,9 +3060,9 @@
         "gate": "decorations",
         "body": [
           "The site and the launcher are free. Some decorations, and some sets of them, cost money. Prices are shown in euros and include VAT.",
-          "Purchases are processed by Paddle.com, our online reseller and Merchant of Record. Paddle takes the payment, issues the receipt and handles tax, refunds and disputes, and its Buyer Terms apply to the payment itself.",
+          "Purchases are processed by Paddle.com, our online reseller and Merchant of Record. Paddle takes the payment, issues the receipt and handles tax, refunds and disputes, and its Buyer Terms apply to the payment itself. To buy, your Spectra account needs a linked premium Minecraft account. Spectra Launcher links it when you sign in there with your Microsoft account.",
           "A purchase gives you a personal, non-transferable licence to use that decoration on your Spectra account: in the wardrobe on this site, in Spectra Launcher and in the Spectra Cosmetics mod. It is not ownership of the design, it has no cash value, and it cannot be sold, traded or moved to another account. It works in game only on a premium (bought) Minecraft account. Other players see it only if they also run Spectra Cosmetics on a premium account; on an offline account only you see your decorations.",
-          "A decoration is added to your account once Paddle confirms the payment, usually within seconds. A set gives you every decoration in it at the moment you buy it.",
+          "A decoration is added to your account once Paddle confirms the payment, usually within seconds. A set gives you every decoration in it at the moment you buy it. A promotional code makes the number of purchases it states free, counted once per Spectra account and per Minecraft account; a set counts as one purchase. A free purchase still goes through Paddle's checkout at 0 €. A code can end or be switched off at any time, and decorations already received with it stay yours.",
           "A later price change, or taking a decoration off sale, does not touch what you already bought. A refunded payment, or one your bank reverses, takes the decoration back; if the bank later decides in our favour, it returns. Refunds are described in the refund policy.",
           "If we ever stop offering decorations, we will announce it at least 30 days in advance. An account removed for breaking these terms loses its decorations without a refund, unless the law requires one."
         ]

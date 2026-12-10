@@ -5,7 +5,7 @@ interface PaddleEvent { name?: string }
 interface PaddleJs {
   Environment: { set: (env: string) => void }
   Initialize: (options: { token: string, eventCallback?: (event: PaddleEvent) => void }) => void
-  Checkout: { open: (options: { transactionId: string, customer?: { email: string } }) => void }
+  Checkout: { open: (options: { transactionId: string, customer?: { email: string }, settings?: { showAddDiscounts?: boolean, allowDiscountRemoval?: boolean } }) => void }
 }
 
 let ready: Promise<PaddleJs> | null = null
@@ -33,6 +33,11 @@ export function usePaddleCheckout(paid?: () => unknown) {
   const available = Boolean(config.paddleClientToken) && (config.decorationSales === true || config.decorationSales === 'true')
   const busy = ref('')
   const problem = ref('')
+  // A promotional code typed beside the Buy button; the server decides whether it applies.
+  const promo = ref('')
+  const session = useAuthSession()
+  // Only accounts with a linked premium Minecraft profile can buy; the server checks it too.
+  const needsPremium = computed(() => Boolean(session.value.data?.user) && !(session.value.data?.user as { mcUuid?: string | null } | undefined)?.mcUuid)
   const route = useRoute()
   const localePath = useLocalePath()
   const load = () => loadPaddle(String(config.paddleClientToken), String(config.paddleEnv))
@@ -50,9 +55,11 @@ export function usePaddleCheckout(paid?: () => unknown) {
     busy.value = `${kind}:${id}`
     problem.value = ''
     try {
-      const { transactionId, email } = await $fetch<{ transactionId: string, email?: string }>('/api/catalog/decorations/checkout', { method: 'POST', body: { kind, id } })
+      const { transactionId, email } = await $fetch<{ transactionId: string, email?: string }>('/api/catalog/decorations/checkout', { method: 'POST', body: { kind, id, promo: promo.value.trim() || undefined } })
       const paddle = await load()
-      paddle.Checkout.open({ transactionId, ...(email ? { customer: { email } } : {}) })
+      // Codes are taken on our page only: the Paddle account sells other products too,
+      // and their discount codes must not apply here.
+      paddle.Checkout.open({ transactionId, ...(email ? { customer: { email } } : {}), settings: { showAddDiscounts: false, allowDiscountRemoval: false } })
     }
     catch (error: any) {
       if (error?.statusCode === 401) return navigateTo({ path: localePath('/auth/login'), query: { next: route.fullPath } })
@@ -61,5 +68,5 @@ export function usePaddleCheckout(paid?: () => unknown) {
     finally { busy.value = '' }
   }
 
-  return { available, busy, problem, buy, load }
+  return { available, busy, problem, promo, needsPremium, buy, load }
 }
