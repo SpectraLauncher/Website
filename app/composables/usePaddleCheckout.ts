@@ -1,11 +1,14 @@
 // Paddle.js from Paddle's CDN, loaded on the first purchase rather than on every
 // page. The server opens the transaction and prices it; this only shows it.
 
+// Launcher payment links use Initialize defaults, the storefront opens checkout explicitly.
+// Only Spectra accepts promo codes. The Paddle account also sells unrelated products.
+const discountSettings = { showAddDiscounts: false, allowDiscountRemoval: false }
 interface PaddleEvent { name?: string }
 interface PaddleJs {
   Environment: { set: (env: string) => void }
-  Initialize: (options: { token: string, eventCallback?: (event: PaddleEvent) => void }) => void
-  Checkout: { open: (options: { transactionId: string, customer?: { email: string }, settings?: { showAddDiscounts?: boolean, allowDiscountRemoval?: boolean } }) => void }
+  Initialize: (options: { token: string, checkout: { settings: typeof discountSettings }, eventCallback?: (event: PaddleEvent) => void }) => void
+  Checkout: { open: (options: { transactionId: string, customer?: { email: string }, settings: typeof discountSettings }) => void }
 }
 
 let ready: Promise<PaddleJs> | null = null
@@ -18,7 +21,11 @@ function loadPaddle(token: string, env: string): Promise<PaddleJs> {
     script.onload = () => {
       const paddle = (window as unknown as { Paddle: PaddleJs }).Paddle
       if (env !== 'production') paddle.Environment.set('sandbox')
-      paddle.Initialize({ token, eventCallback: event => listeners.forEach(listener => listener(event)) })
+      paddle.Initialize({
+        token,
+        checkout: { settings: discountSettings },
+        eventCallback: event => listeners.forEach(listener => listener(event)),
+      })
       resolve(paddle)
     }
     script.onerror = () => { ready = null; reject(new Error('The checkout could not load. Check your connection and try again.')) }
@@ -57,9 +64,7 @@ export function usePaddleCheckout(paid?: () => unknown) {
     try {
       const { transactionId, email } = await $fetch<{ transactionId: string, email?: string }>('/api/catalog/decorations/checkout', { method: 'POST', body: { kind, id, promo: promo.value.trim() || undefined } })
       const paddle = await load()
-      // Codes are taken on our page only: the Paddle account sells other products too,
-      // and their discount codes must not apply here.
-      paddle.Checkout.open({ transactionId, ...(email ? { customer: { email } } : {}), settings: { showAddDiscounts: false, allowDiscountRemoval: false } })
+      paddle.Checkout.open({ transactionId, ...(email ? { customer: { email } } : {}), settings: discountSettings })
     }
     catch (error: any) {
       if (error?.statusCode === 401) return navigateTo({ path: localePath('/auth/login'), query: { next: route.fullPath } })
