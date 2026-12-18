@@ -4085,7 +4085,8 @@
     "favourites": "Favourites",
     "favourite": "Favourite",
     "favourited": "Favourited",
-    "createInline": "New collection…"
+    "createInline": "New collection…",
+    "onModrinth": "On Modrinth"
   },
   "reports": {
     "title": "Report",

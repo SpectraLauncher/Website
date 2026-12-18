@@ -16,5 +16,6 @@ export default defineEventHandler(async (event) => {
     owner,
     isOwner,
     projects: (await collectionProjects(collection.id, isOwner)).map(shortProject),
+    external: await collectionExternals(collection.id),
   }
 })

@@ -144,6 +144,37 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('importing from Mo
     })
   })
 
+  describe('collections', () => {
+    beforeEach(() => {
+      api[`/v3/collection/C${n}`] = { id: `C${n}`, user: 'mr-author', name: 'Tech', description: 'Mods I like', icon_url: null, status: 'listed', projects: [id, `X${n}`] }
+      api[`/v2/projects?ids=${encodeURIComponent(JSON.stringify([id, `X${n}`]))}`] = [remote(), { ...remote(), id: `X${n}`, slug: `elsewhere${n}`, title: 'Elsewhere', description: 'Not here' }]
+    })
+    const collect = () => importer.importCollection({ id: 'author' }, 'mro_token', `C${n}`)
+
+    it('keeps what is here and points at Modrinth for the rest, until that is imported too', async () => {
+      const { projectId } = await run()
+      await pool.query(`UPDATE project SET status = 'published' WHERE id = $1`, [projectId])
+      const result = await collect()
+      expect(result).toMatchObject({ status: 'imported', local: 1, external: 1 })
+      const collection = (result as { path: string }).path.split('/').pop()!
+      const { collectionProjects, collectionExternals } = await import('../../server/utils/collections')
+      expect((await collectionProjects(collection, true)).map(p => p.id)).toEqual([projectId])
+      expect(await collectionExternals(collection)).toEqual([{ id: `X${n}`, title: 'Elsewhere', summary: 'Not here', icon: `https://cdn.modrinth.com/data/${id}/icon.png`, url: `https://modrinth.com/project/elsewhere${n}` }])
+
+      const other = (await pool.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, meta, created, updated)
+        VALUES ($1, $1, 'mod', 'copier', 'Elsewhere', 's', 'd', 'published', '{}', 1, 1) RETURNING id`, [`elsewhere${n}`])).rows[0].id
+      await pool.query(`INSERT INTO modrinth_link (modrinth_id, project_id, created) VALUES ($1, $2, 1)`, [`X${n}`, other])
+      expect((await collectionProjects(collection, true)).map(p => p.id).sort()).toEqual([projectId, other].sort())
+      expect(await collectionExternals(collection)).toEqual([])
+      expect((await collect()).status).toBe('already')
+    })
+
+    it('refuses somebody else\'s collection', async () => {
+      api[`/v3/collection/C${n}`] = { ...api[`/v3/collection/C${n}`] as object, user: 'mr-friend' }
+      expect(await collect()).toMatchObject({ status: 'refused' })
+    })
+  })
+
   describe('versions', () => {
     it('takes the newest twenty, oldest first, or everything when asked', () => {
       const many = Array.from({ length: 25 }, (_, i) => version(`1.${i}`, 'x', `2026-01-${String(i + 1).padStart(2, '0')}T00:00:00Z`))

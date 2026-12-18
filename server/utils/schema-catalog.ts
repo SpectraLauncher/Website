@@ -514,6 +514,21 @@ export async function ensureCatalogSchema() {
       CONSTRAINT modrinth_link_one_target CHECK (num_nonnulls(project_id, org_id, collection_id) = 1)
     )
   `)
+  // A collection imported from Modrinth keeps the projects that are not here as
+  // pointers back to Modrinth; once one is imported, the link makes it local.
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS collection_external (
+      collection_id TEXT NOT NULL REFERENCES collection(id) ON DELETE CASCADE,
+      modrinth_id   TEXT NOT NULL,
+      slug          TEXT NOT NULL,
+      title         TEXT NOT NULL,
+      summary       TEXT NOT NULL DEFAULT '',
+      icon          TEXT,
+      added         BIGINT NOT NULL,
+      PRIMARY KEY (collection_id, modrinth_id)
+    )
+  `)
+
   // Members of an imported organization who had no Spectra account linked to
   // Modrinth yet. Linking one turns the row into an invitation.
   await pool.query(`

@@ -54,7 +54,8 @@ export async function collectionsOf(userId: string, viewerId: string | null) {
   // sql-safe: COLUMNS is a constant column list, prefixed with the alias
   const rows = await q<CollectionRow & { projects: number }>(
     `SELECT ${COLUMNS.split(', ').map(c => `c.${c}`).join(', ')},
-            (SELECT count(*)::int FROM collection_project cp WHERE cp.collection_id = c.id) AS projects
+            (SELECT count(*)::int FROM collection_project cp WHERE cp.collection_id = c.id)
+              + (SELECT count(*)::int FROM collection_external e WHERE e.collection_id = c.id) AS projects
      FROM collection c
      WHERE c.user_id = $1 AND ($2 OR c.visibility = 'listed')
      ORDER BY c.updated DESC`,
@@ -174,8 +175,14 @@ export async function collectionProjects(
   // sql-safe: projectColumns builds a constant column list, prefixed with the alias
   return await q<ProjectRow>(
     `SELECT ${projectColumns('p')}
-     FROM collection_project cp JOIN project p ON p.id = cp.project_id
-     WHERE cp.collection_id = $1 AND p.status = ANY($2)
+     FROM (
+       SELECT project_id, added FROM collection_project WHERE collection_id = $1
+       UNION
+       SELECT l.project_id, e.added FROM collection_external e
+       JOIN modrinth_link l ON l.modrinth_id = e.modrinth_id AND l.project_id IS NOT NULL
+       WHERE e.collection_id = $1
+     ) cp JOIN project p ON p.id = cp.project_id
+     WHERE p.status = ANY($2)
      ORDER BY cp.added DESC`,
     [collectionId, statuses],
   )
@@ -198,9 +205,22 @@ export async function addToCollection(collectionId: string, projectId: string) {
   await touch(collectionId)
 }
 
+/** The Modrinth projects a collection points at that nobody has imported yet. */
+export async function collectionExternals(collectionId: string) {
+  const rows = await q<{ modrinth_id: string, slug: string, title: string, summary: string, icon: string | null }>(
+    `SELECT e.modrinth_id, e.slug, e.title, e.summary, e.icon FROM collection_external e
+     WHERE e.collection_id = $1
+       AND NOT EXISTS (SELECT 1 FROM modrinth_link l WHERE l.modrinth_id = e.modrinth_id AND l.project_id IS NOT NULL)
+     ORDER BY e.added DESC`, [collectionId])
+  return rows.map(row => ({ id: row.modrinth_id, title: row.title, summary: row.summary, icon: row.icon, url: `https://modrinth.com/project/${row.slug}` }))
+}
+
 export async function removeFromCollection(collectionId: string, projectId: string) {
   await exec('DELETE FROM collection_project WHERE collection_id = $1 AND project_id = $2',
     [collectionId, projectId])
+  await exec(`DELETE FROM collection_external WHERE collection_id = $1
+    AND (modrinth_id = $2 OR modrinth_id IN (SELECT modrinth_id FROM modrinth_link WHERE project_id = $2))`,
+  [collectionId, projectId])
   await touch(collectionId)
 }
 

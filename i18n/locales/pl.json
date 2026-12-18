@@ -4085,7 +4085,8 @@
     "favourites": "Ulubione",
     "favourite": "Do ulubionych",
     "favourited": "W ulubionych",
-    "createInline": "Nowa kolekcja…"
+    "createInline": "Nowa kolekcja…",
+    "onModrinth": "Na Modrinth"
   },
   "reports": {
     "title": "Zgłoszenie",

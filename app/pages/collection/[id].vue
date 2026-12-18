@@ -28,6 +28,7 @@ const { data, error: loadError, refresh } = await useFetch<{
     type: string
     downloads: number
   }>
+  external: Array<{ id: string, title: string, summary: string, icon: string | null, url: string }>
 }>(() => `/api/catalog/collections/${id.value}`)
 
 const title = computed(() => {
@@ -94,7 +95,7 @@ async function remove(projectId: string) {
               >
                 {{ data.owner.name || data.owner.username }}
               </NuxtLink>
-              <span>· {{ t('collections.count', { n: data.projects.length }) }}</span>
+              <span>· {{ t('collections.count', { n: data.projects.length + data.external.length }) }}</span>
               <UBadge
                 v-if="data.isOwner"
                 size="sm"
@@ -104,7 +105,7 @@ async function remove(projectId: string) {
             </p>
           </div>
 
-          <ul v-if="data.projects.length" class="space-y-3">
+          <ul v-if="data.projects.length || data.external.length" class="space-y-3">
             <li
               v-for="project in data.projects"
               :key="project.id"
@@ -120,6 +121,28 @@ async function remove(projectId: string) {
                 <p class="truncate font-medium hover:underline">{{ project.title }}</p>
                 <p class="truncate text-sm text-muted">{{ project.summary }}</p>
               </NuxtLink>
+              <UButton
+                v-if="data.isOwner"
+                size="xs"
+                variant="ghost"
+                color="error"
+                icon="i-uil-times"
+                :loading="busy === project.id"
+                :aria-label="t('collections.remove')"
+                @click="remove(project.id)"
+              />
+            </li>
+            <li
+              v-for="project in data.external"
+              :key="project.id"
+              class="flex flex-wrap items-center gap-4 rounded-2xl border border-dashed border-white/10 p-4"
+            >
+              <img v-if="project.icon" :src="project.icon" alt="" class="size-12 shrink-0 rounded-xl object-cover">
+              <a :href="project.url" target="_blank" rel="noopener" class="min-w-0 flex-1">
+                <p class="truncate font-medium hover:underline">{{ project.title }}</p>
+                <p class="truncate text-sm text-muted">{{ project.summary }}</p>
+              </a>
+              <UBadge size="sm" variant="subtle" color="neutral" icon="i-simple-icons-modrinth" :label="t('collections.onModrinth')" />
               <UButton
                 v-if="data.isOwner"
                 size="xs"

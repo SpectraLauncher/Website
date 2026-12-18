@@ -6,6 +6,7 @@ import { requireHeadroom } from './account-limits'
 import { addGalleryImage, createProject, projectByIdOrSlug, projectBySlug, type ProjectInput } from './catalog'
 import { analyzeUpload, type UploadAnalysis } from './catalog-analyze'
 import { saveProjectImage } from './catalog-images'
+import { addToCollection, createCollection, MAX_PROJECTS } from './collections'
 import { AUTHORSHIP_TERMS } from './catalog-licensing'
 import { exec, one, q } from './db'
 import { MAX_CONTENT_BYTES, storeContent } from './content-store'
@@ -282,4 +283,54 @@ async function addModrinthDependencies(versionId: string, dependencies: Modrinth
     await exec(`INSERT INTO version_dependency (id, version_id, kind, project_id, external) VALUES ($1, $2, $3, $4, $5)`,
       [newId(), versionId, dep.dependency_type, here ?? null, here ? null : JSON.stringify({ source: 'modrinth', projectId: dep.project_id, ...(dep.version_id ? { versionId: dep.version_id } : {}) })])
   }
+}
+
+export type CollectionImport =
+  | { id: string, status: 'imported' | 'already', path: string, local: number, external: number }
+  | { id: string, status: 'already', path: string }
+  | { id: string, status: 'refused', reason: string }
+
+const COLLECTION_VISIBILITY: Record<string, 'listed' | 'unlisted' | 'private'> = { listed: 'listed', unlisted: 'unlisted' }
+
+/**
+ * A collection is mostly other people's projects, which are not ours to copy.
+ * Those stay pointers to Modrinth and turn into the local project the moment
+ * somebody imports it; collectionProjects() reads them through modrinth_link.
+ */
+export async function importCollection(user: { id: string }, token: string, modrinthId: string): Promise<CollectionImport> {
+  const collection = await modrinthGet<ModrinthCollection & { user: string }>(`/v3/collection/${encodeURIComponent(modrinthId)}`, token)
+  if (!collection) return { id: modrinthId, status: 'refused', reason: 'not found on Modrinth' }
+  const linked = (await linksFor([collection.id])).get(collection.id)
+  if (linked) return { id: collection.id, status: 'already', path: linked }
+
+  const me = await modrinthGet<{ id: string }>('/v2/user', token)
+  if (!me || collection.user !== me.id) return { id: collection.id, status: 'refused', reason: 'only its owner can import it' }
+
+  const created = await createCollection(user.id, {
+    title: collection.name,
+    summary: collection.description ?? '',
+    visibility: COLLECTION_VISIBILITY[collection.status] ?? 'private',
+  })
+  await link(collection.id, { collection: created.id }, user.id)
+
+  const ids = collection.projects.slice(0, MAX_PROJECTS)
+  const projects = ids.length ? await modrinthGet<ModrinthProject[]>(`/v2/projects?ids=${idsQuery(ids)}`, token) ?? [] : []
+  const here = new Map((await q<{ modrinth_id: string, project_id: string }>(
+    'SELECT modrinth_id, project_id FROM modrinth_link WHERE modrinth_id = ANY($1) AND project_id IS NOT NULL', [ids]))
+    .map(row => [row.modrinth_id, row.project_id]))
+
+  let local = 0
+  const now = Date.now()
+  for (const project of projects) {
+    const projectId = here.get(project.id)
+    if (projectId) {
+      await addToCollection(created.id, projectId)
+      local++
+      continue
+    }
+    await exec(`INSERT INTO collection_external (collection_id, modrinth_id, slug, title, summary, icon, added)
+      VALUES ($1, $2, $3, $4, $5, $6, $7) ON CONFLICT DO NOTHING`,
+    [created.id, project.id, project.slug, project.title.slice(0, 160), project.description.slice(0, 400), project.icon_url, now])
+  }
+  return { id: collection.id, status: 'imported', path: `/collection/${created.id}`, local, external: projects.length - local }
 }
