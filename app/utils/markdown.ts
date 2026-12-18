@@ -1,5 +1,5 @@
 import MarkdownIt from 'markdown-it'
-import { cleanHtml } from '../../shared/utils/html-clean'
+import { cleanHtml } from '~~/shared/utils/html-clean'
 
 // Authors may write the HTML Modrinth descriptions use (<center>, <details>,
 // <img align>...), so imported descriptions look the same here. Only the raw
