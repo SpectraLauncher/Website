@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { hoveredIndex } from '~/utils/timeChart'
+
 interface TimeSeries {
   key: string
   label: string
@@ -58,9 +60,7 @@ const at = ref<number | null>(null)
 
 function track(event: MouseEvent) {
   const box = (event.currentTarget as SVGElement).getBoundingClientRect()
-  const ratio = (event.clientX - box.left) / box.width
-  const i = Math.round(ratio * (props.days.length - 1))
-  at.value = Math.min(props.days.length - 1, Math.max(0, i))
+  at.value = hoveredIndex(event.clientX, box, { width: W, height: H, plotLeft: PAD.left, plotWidth: plotW }, props.days.length)
 }
 </script>
 
