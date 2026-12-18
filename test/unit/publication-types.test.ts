@@ -21,9 +21,11 @@ describe('publication types', () => {
     expect(isPublicationType('toString')).toBe(false)
   })
 
-  it('keeps upload closed: none of them is active yet', () => {
-    expect(ACTIVE_TYPES).toEqual(['addon', 'cosmetic'])
-    for (const type of SEVEN) expect(catalogTypeByPrefix(TYPE_PREFIX[type as never])).toBeNull()
+  it('opens every one of them, each under its own address', () => {
+    for (const type of SEVEN) {
+      expect(ACTIVE_TYPES, type).toContain(type)
+      expect(catalogTypeByPrefix(TYPE_PREFIX[type as never])?.type, type).toBe(type)
+    }
   })
 
   it('gives every type an address, categories, a listing and the strings they need', () => {

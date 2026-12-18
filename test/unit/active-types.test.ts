@@ -26,8 +26,8 @@ beforeEach(() => {
 })
 
 describe('ACTIVE_TYPES', () => {
-  it('otwiera addony i dekoracje', () => {
-    expect(ACTIVE_TYPES).toEqual(['addon', 'cosmetic'])
+  it('otwiera wszystkie typy', () => {
+    expect([...ACTIVE_TYPES].sort()).toEqual([...PROJECT_TYPES].sort())
   })
 
   it('zawiera wylacznie znane typy', () => {
@@ -45,16 +45,17 @@ describe('ACTIVE_TYPES', () => {
 
   it('straznik odrzuca stare typy i smieci', () => {
     expect(isActiveType('addon')).toBe(true)
-    for (const value of ['mod', 'plugin', 'schematic', 'nonsense', null, ['addon']]) {
+    expect(isActiveType('mod')).toBe(true)
+    for (const value of ['nonsense', 'toString', null, ['addon']]) {
       expect(isActiveType(value), String(value)).toBe(false)
     }
   })
 })
 
-describe('wylaczony typ nie istnieje dla nikogo', () => {
-  it('opublikowany mod jest niewidoczny nawet dla admina', async () => {
-    expect(await visibleProject(project('mod'), admin)).toBe(false)
-    expect(await visibleProject(project('mod'), null)).toBe(false)
+describe('nieznany typ nie istnieje dla nikogo', () => {
+  it('projekt nieznanego typu jest niewidoczny nawet dla admina, opublikowany mod widzi kazdy', async () => {
+    expect(await visibleProject(project('minigame'), admin)).toBe(false)
+    expect(await visibleProject(project('mod'), null)).toBe(true)
   })
 
   it('opublikowany addon jest widoczny', async () => {
@@ -85,8 +86,8 @@ describe('wylaczony typ nie istnieje dla nikogo', () => {
     }
   })
 
-  it('nie da sie zalozyc projektu wylaczonego typu', async () => {
-    await expect(catalog.createProject({ type: 'mod', title: 'x' }, 'u1'))
+  it('nie da sie zalozyc projektu nieznanego typu', async () => {
+    await expect(catalog.createProject({ type: 'minigame', title: 'x' } as never, 'u1'))
       .rejects.toMatchObject({ statusCode: 400 })
   })
 })

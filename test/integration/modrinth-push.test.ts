@@ -6,11 +6,6 @@ import * as roles from '../../shared/utils/staff-roles'
 import * as types from '../../shared/utils/catalog-types'
 import { testPostgres } from '../helpers/postgres'
 
-// Resource packs are open only on the dev server, and this suite has to run without one.
-vi.mock('../../shared/utils/catalog-types', async (original) => {
-  const real = await original<typeof import('../../shared/utils/catalog-types')>()
-  return { ...real, ACTIVE_TYPES: real.PROJECT_TYPES, isActiveType: real.isProjectType }
-})
 const contents = new Map<string, Uint8Array>()
 vi.mock('../../server/utils/content-store', () => ({ readContent: async (key: string) => contents.get(key) ?? null }))
 

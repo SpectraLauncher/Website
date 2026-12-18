@@ -11,11 +11,6 @@ process.env.BETTER_AUTH_SECRET ||= 'import-test'
 
 const published = vi.fn(async (_project: unknown, _user: string, _input: unknown, _files: unknown) => ({ version: { id: `v-${published.mock.calls.length}` } }))
 const enqueued = vi.fn(async () => {})
-// Mods are open only on the dev server, and this suite has to run without one.
-vi.mock('../../shared/utils/catalog-types', async (original) => {
-  const real = await original<typeof import('../../shared/utils/catalog-types')>()
-  return { ...real, ACTIVE_TYPES: real.PROJECT_TYPES, isActiveType: real.isProjectType }
-})
 vi.mock('../../server/utils/publish-version', () => ({ publishVersion: published }))
 vi.mock('../../server/utils/queue', () => ({ enqueue: enqueued }))
 vi.mock('../../server/utils/account-limits', () => ({ requireHeadroom: async () => {} }))

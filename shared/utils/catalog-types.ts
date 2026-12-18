@@ -4,10 +4,8 @@ export const PROJECT_TYPES = [
 ] as const
 export type ProjectType = typeof PROJECT_TYPES[number]
 
-// `nuxt dev` opens every type, so one still in the works can be tried end to
-// end before it ships. A production build never does: import.meta.dev is
-// replaced with false at build time, on the server and in the browser alike.
-export const ACTIVE_TYPES: readonly ProjectType[] = import.meta.dev ? PROJECT_TYPES : ['addon', 'cosmetic']
+// To hold a type back while it is in the works, leave it out of this list.
+export const ACTIVE_TYPES: readonly ProjectType[] = PROJECT_TYPES
 
 export const LAUNCHER_TYPES: readonly ProjectType[] = ['addon']
 
