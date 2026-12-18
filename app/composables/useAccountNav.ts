@@ -19,12 +19,15 @@ export function useAccountNav() {
     return flag === true || flag === 'true' || canModerate(user.value)
   })
 
+  const route = useRoute()
+  const { data: wardrobe } = useNuxtData<{ canPublish: boolean }>('account-wardrobe')
+  const onWardrobePage = computed(() => /\/dashboard(?:\/decorations)?\/?$/.test(route.path))
   const wardrobeAccess = ref<{ canPublish: boolean }>()
   let generation = 0
-  watch(() => [user.value?.username, catalogVisible.value], async () => {
+  watch(() => [user.value?.username, catalogVisible.value, onWardrobePage.value], async () => {
     const current = ++generation
     wardrobeAccess.value = undefined
-    if (import.meta.server || !user.value || !catalogVisible.value) return
+    if (import.meta.server || !user.value || !catalogVisible.value || isAdmin(user.value) || onWardrobePage.value) return
     try {
       const response = await fetch('/api/catalog/decorations/wardrobe', { credentials: 'same-origin' })
       if (!response.ok) return
@@ -39,9 +42,10 @@ export function useAccountNav() {
       signedIn: Boolean(user.value),
       username: user.value?.username,
       catalogVisible: catalogVisible.value,
-      canPublishDecorations: isAdmin(user.value) || wardrobeAccess.value?.canPublish === true,
+      canPublishDecorations: isAdmin(user.value) || (onWardrobePage.value ? wardrobe.value : wardrobeAccess.value)?.canPublish === true,
     }).map(entry => ({
       id: entry.id,
+      group: entry.group ? t(entry.group) : undefined,
       icon: entry.icon,
       label: t(entry.label),
       to: localePath(entry.path),

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui'
+import { usePublishMenu } from '~/composables/usePublishMenu'
+import type { DropdownMenuItem, NavigationMenuItem } from '@nuxt/ui'
 
 const localePath = useLocalePath()
 
@@ -25,25 +26,7 @@ const catalogVisible = computed(() =>
 // anything into it, and a button that always answers 404 is worse than none.
 const canPublish = computed(() => Boolean(me.value) && catalogVisible.value)
 
-const creating = useCreateFlows()
-
-const publishMenu = computed(() => [
-    {
-        label: t('create.project.title'),
-        icon: 'i-pixelarticons-package',
-        to: localePath('/create/project'),
-    },
-    {
-        label: t('create.organization.title'),
-        icon: 'i-pixelarticons-users',
-        onSelect: () => { creating.organization.value = true },
-    },
-    {
-        label: t('create.collection.title'),
-        icon: 'i-pixelarticons-bookmark',
-        onSelect: () => { creating.collection.value = true },
-    },
-])
+const publishMenu = usePublishMenu()
 
 const { unread, refresh: refreshNotifications } = useNotifications()
 
@@ -79,16 +62,16 @@ const accountNav = useAccountNav()
 
 // Above the divider: yourself, and the two places you go to change something
 // about yourself. Everything else is what you make here.
-const ACCOUNT_FIRST = new Set(['profile', 'notifications', 'settings'])
+const ACCOUNT_FIRST = new Set(['overview', 'profile', 'notifications', 'settings'])
 
 const accountMenu = computed(() => {
     if (!me.value) return []
 
-    const link = (item: SideNavItem) => ({ label: item.label, icon: item.icon, to: item.to })
+    const link = (item: SideNavItem) => ({ label: item.id === 'overview' ? t('workspace.dashboard') : item.label, icon: item.icon, to: item.to })
     const mine = accountNav.value.filter(item => ACCOUNT_FIRST.has(item.id)).map(link)
     const made = accountNav.value.filter(item => !ACCOUNT_FIRST.has(item.id)).map(link)
 
-    const out = [mine]
+    const out: DropdownMenuItem[][] = [mine]
     if (made.length) out.push(made)
     if (isAdmin.value) out.push([{ label: t('nav.account.admin'), icon: 'i-pixelarticons-shield', to: localePath('/admin') }])
     out.push([{ label: t('nav.account.signOut'), icon: 'i-pixelarticons-logout', onSelect: signOut }])

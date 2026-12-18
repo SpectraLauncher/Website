@@ -1,4 +1,4 @@
-import type { StaffRole } from '~~/shared/utils/staff-roles'
+import { atLeast, type StaffRole } from '~~/shared/utils/staff-roles'
 
 export interface AdminNavEntry {
   id: string
@@ -23,22 +23,20 @@ export interface AdminNavEntry {
  * the body of /admin.
  */
 export const ADMIN_NAV: readonly AdminNavEntry[] = [
-  { id: 'overview', icon: 'i-pixelarticons-dashboard', label: 'Overview', group: 'Platform', need: 'admin' },
-  { id: 'telemetry', icon: 'i-pixelarticons-chart-bar', label: 'Telemetry', group: 'Platform', need: 'admin' },
-  { id: 'audit', icon: 'i-pixelarticons-list', label: 'Audit log', group: 'Platform', to: '/admin/audit', need: 'admin' },
-  { id: 'settings', icon: 'i-pixelarticons-sliders', label: 'Settings', group: 'Platform', to: '/admin/settings', need: 'admin' },
-
-  { id: 'catalog', icon: 'i-pixelarticons-package', label: 'Catalog', group: 'Content', to: '/admin/catalog', need: 'moderator' },
-  { id: 'decorations', icon: 'i-pixelarticons-sparkles', label: 'Decorations', group: 'Content', to: '/admin/decorations', need: 'admin' },
-  { id: 'verification', icon: 'i-pixelarticons-check-double', label: 'Verification', group: 'Content', to: '/admin/verification', need: 'moderator' },
-  { id: 'shares', icon: 'i-pixelarticons-archive', label: 'Shared packs', group: 'Content', need: 'admin' },
-  { id: 'posts', icon: 'i-pixelarticons-article', label: 'Posts', group: 'Content', to: '/admin/posts', need: 'admin' },
-  { id: 'newsletter', icon: 'i-pixelarticons-mail', label: 'Newsletter', group: 'Content', to: '/admin/posts?kind=newsletter', need: 'admin' },
-
-  { id: 'users', icon: 'i-pixelarticons-users', label: 'Users', group: 'People', need: 'admin' },
-  { id: 'badges', icon: 'i-pixelarticons-trophy', label: 'Badges', group: 'People', need: 'admin' },
-
-  { id: 'discord', icon: 'i-simple-icons-discord', label: 'Discord', group: 'Integrations', need: 'admin' },
+  { id: 'overview', icon: 'i-pixelarticons-dashboard', label: 'workspace.staff.overview', group: 'workspace.staff.Administration', need: 'admin' },
+  { id: 'queue', icon: 'i-pixelarticons-list', label: 'workspace.staff.queue', group: 'workspace.staff.Administration', need: 'moderator' },
+  { id: 'users', icon: 'i-pixelarticons-users', label: 'workspace.staff.users', group: 'workspace.staff.Administration', need: 'admin' },
+  { id: 'catalog', icon: 'i-pixelarticons-package', label: 'workspace.staff.catalog', group: 'workspace.staff.Content', to: '/admin/catalog', need: 'moderator' },
+  { id: 'verification', icon: 'i-pixelarticons-check-double', label: 'workspace.staff.verification', group: 'workspace.staff.Content', to: '/admin/verification', need: 'moderator' },
+  { id: 'decorations', icon: 'i-pixelarticons-sparkles', label: 'workspace.staff.decorations', group: 'workspace.staff.Content', to: '/admin/decorations', need: 'admin' },
+  { id: 'shares', icon: 'i-pixelarticons-archive', label: 'workspace.staff.shares', group: 'workspace.staff.Content', need: 'admin' },
+  { id: 'posts', icon: 'i-pixelarticons-article', label: 'workspace.staff.posts', group: 'workspace.staff.Content', to: '/admin/posts', need: 'admin' },
+  { id: 'newsletter', icon: 'i-pixelarticons-mail', label: 'workspace.staff.newsletter', group: 'workspace.staff.Content', to: '/admin/posts?kind=newsletter', need: 'admin' },
+  { id: 'telemetry', icon: 'i-pixelarticons-chart-bar', label: 'workspace.staff.telemetry', group: 'workspace.staff.Platform', need: 'admin' },
+  { id: 'audit', icon: 'i-pixelarticons-list', label: 'workspace.staff.audit', group: 'workspace.staff.Platform', to: '/admin/audit', need: 'admin' },
+  { id: 'badges', icon: 'i-pixelarticons-trophy', label: 'workspace.staff.badges', group: 'workspace.staff.Platform', need: 'admin' },
+  { id: 'discord', icon: 'i-simple-icons-discord', label: 'workspace.staff.discord', group: 'workspace.staff.Platform', need: 'admin' },
+  { id: 'settings', icon: 'i-pixelarticons-sliders', label: 'workspace.staff.settings', group: 'workspace.staff.Platform', to: '/admin/settings', need: 'admin' },
 ]
 
 /** Which entry a path belongs to, so no page has to name itself twice. */
@@ -52,4 +50,9 @@ export function adminNavCurrent(path: string, query: Record<string, unknown> = {
   }
 
   return ADMIN_NAV.find(entry => entry.to && here.endsWith(entry.to.split('?')[0]!))?.id ?? ''
+}
+
+export function adminTab(role: string | null, requested: unknown): string {
+  const available = ADMIN_NAV.filter(item => !item.to && atLeast({ role }, item.need))
+  return (available.find(item => item.id === requested) ?? available[0])?.id ?? ''
 }

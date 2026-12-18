@@ -3,7 +3,7 @@ import { join, sep } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { ADMIN_NAV, adminNavCurrent } from '../../app/utils/adminNav'
+import { ADMIN_NAV, adminNavCurrent, adminTab } from '../../app/utils/adminNav'
 import { atLeast } from '../../shared/utils/staff-roles'
 
 const read = (file: string) => readFileSync(file, 'utf8')
@@ -65,7 +65,16 @@ describe('nawigacja panelu', () => {
       .filter(entry => atLeast({ role: 'moderator' }, entry.need))
       .map(entry => entry.id)
 
-    expect(forModerator.sort()).toEqual(['catalog', 'verification'])
+    expect(forModerator.sort()).toEqual(['catalog', 'queue', 'verification'])
+  })
+
+  it('otwiera pierwsza dostepna sekcje i odrzuca niedostepne zakladki', () => {
+    expect(adminTab('moderator', undefined)).toBe('queue')
+    expect(adminTab('moderator', 'users')).toBe('queue')
+    expect(adminTab('admin', 'queue')).toBe('queue')
+    expect(adminTab('admin', ['users'])).toBe('overview')
+    expect(adminTab('owner', 'verification')).toBe('overview')
+    expect(adminTab(null, 'queue')).toBe('')
   })
 
   it('wlasciciel widzi wszystko, co admin', () => {

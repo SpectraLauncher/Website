@@ -1,17 +1,16 @@
 <script setup lang="ts">
+import { adminTab } from '~/utils/adminNav'
 definePageMeta({ middleware: 'admin', layout: 'admin' })
 
 const localePath = useLocalePath()
 const route = useRoute()
-const router = useRouter()
-const auth = useAuthClient()
-const session = useAuthSession()
+const { t, locale } = useI18n()
 
 interface Bucket { label: string, value: number }
 
 interface Stats {
   generatedAt: number
-  overview: { totalInstalls: number, dau: number, wau: number, mau: number, launches30: number, crashes30: number }
+  overview: { accounts: number, totalInstalls: number, dau: number, wau: number, mau: number, launches30: number, crashes30: number }
   activeSeries: Bucket[]
   versions: Bucket[]
   os: Bucket[]
@@ -43,8 +42,6 @@ interface AdminUser {
   shares: number
 }
 
-const me = computed(() => session.value.data?.user as any)
-
 const ROLE_LABEL: Record<string, string> = {
   owner: 'owner',
   admin: 'admin',
@@ -52,29 +49,11 @@ const ROLE_LABEL: Record<string, string> = {
 }
 
 
-// Registry: one entry per section of the panel. An entry with `to` opens its
-// own page instead of switching the tab, so the whole panel reads from one
-// list. Adding a section is a line here plus a branch in the body below.
-const { data: staff } = await useFetch<{ role: string | null }>('/api/admin/session')
-const role = computed(() => staff.value?.role ?? null)
-
-// The sections without an address of their own are the tabs this page renders;
-// the sidebar in the layout links to them with ?tab=.
-// The sidebar is in the layout now and links here with ?tab=, so the address is
-// what picks the section — which also makes a tab linkable and survivable across
-// a refresh, neither of which a plain ref gave.
-const TABS = new Set(ADMIN_NAV.filter(entry => !entry.to).map(entry => entry.id))
-
-const tab = computed({
-  get: () => (TABS.has(String(route.query.tab)) ? String(route.query.tab) : 'overview'),
-  set: value => router.replace({ query: { ...route.query, tab: value } }),
-})
-
-const subtitle = computed(() => {
-  const email = me.value?.email || '—'
-  return stats.value
-    ? `${email} · dane z ${new Date(stats.value.generatedAt).toLocaleString('pl-PL')}`
-    : email
+const role = inject<Ref<string | null>>('workspace-role')!
+const tab = computed(() => adminTab(role.value, route.query.tab))
+const title = computed(() => {
+  if (tab.value === 'overview') return t('workspace.platform')
+  return t(ADMIN_NAV.find(entry => entry.id === tab.value)?.label ?? 'workspace.staff.Administration')
 })
 
 const busy = ref('')
@@ -110,6 +89,7 @@ async function run(key: string, fn: () => Promise<any>) {
 
 const stats = ref<Stats | null>(null)
 
+const review = ref<{ refresh: () => void }>()
 const loadStats = () => run('stats', async () => {
   try {
     stats.value = await $fetch<Stats>('/api/admin/stats')
@@ -304,23 +284,20 @@ const purgeTest = () => run('purge', async () => {
   await loadUsers()
 })
 
-onMounted(async () => {
-  await loadStats()
-  if (!denied.value) await loadUsers()
-})
-
-watch(tab, (to) => {
-  if (to === 'users' && !users.value.length) loadUsers()
-  if (to === 'badges' && !badges.value.length) loadBadges()
-})
-
-const signOut = async () => {
-  await auth.signOut()
-  await navigateTo(localePath('/'))
+function loadTab() {
+  if (tab.value === 'users') return loadUsers()
+  if (tab.value === 'badges') return loadBadges()
+  if (['overview', 'telemetry', 'shares'].includes(tab.value)) return loadStats()
 }
 
-const nf = new Intl.NumberFormat('pl-PL')
-const num = (n: number | null | undefined) => nf.format(n ?? 0)
+watch(tab, () => {
+  clearTimeout(searchTimer)
+  notice.value = ''
+  error.value = ''
+  if (import.meta.client) loadTab()
+}, { immediate: true })
+
+const num = (n: number | null | undefined) => (n ?? 0).toLocaleString(locale.value)
 
 function bytes(n: number) {
   if (!n) return '0 B'
@@ -330,7 +307,7 @@ function bytes(n: number) {
 }
 
 const date = (ms: number | null) =>
-  ms ? new Date(ms).toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: '2-digit' }) : '—'
+  ms ? new Date(ms).toLocaleDateString(locale.value, { day: '2-digit', month: '2-digit', year: '2-digit' }) : '—'
 
 const KEY_FIGURES = computed(() => {
   const o = stats.value?.overview
@@ -342,7 +319,7 @@ const KEY_FIGURES = computed(() => {
     { label: 'Monthly active users', value: num(o?.mau), icon: 'i-pixelarticons-calendar-range', hint: 'MAU' },
     { label: 'Game launches', value: num(o?.launches30), icon: 'i-pixelarticons-play', hint: '30 days' },
     { label: 'Crashes', value: num(o?.crashes30), icon: 'i-pixelarticons-warning-box', hint: '30 days' },
-    { label: 'Accounts', value: num(usersTotal.value), icon: 'i-pixelarticons-users', hint: 'total' },
+    { label: 'Accounts', value: num(o?.accounts), icon: 'i-pixelarticons-users', hint: 'total' },
     { label: 'Active packs', value: num(s?.active), icon: 'i-pixelarticons-package', hint: 'not expired' }
   ]
 })
@@ -350,73 +327,40 @@ const KEY_FIGURES = computed(() => {
 const peak = (series: Bucket[] | undefined) =>
   Math.max(1, ...(series ?? []).map(b => b.value))
 
-useHead({ meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
-useSeoMeta({ title: () => 'Administration', robots: 'noindex, nofollow' })
+useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
 </script>
 
 <template>
   <div class="min-w-0">
-    <UiPageHeader title="Panel" :description="subtitle">
-      <div class="flex flex-wrap gap-2 pb-1.5">
-        <UButton
-          variant="subtle"
-          color="neutral"
-          size="md"
-          icon="i-pixelarticons-reload"
-          :loading="busy === 'stats' || busy === 'users'"
-          label="Refresh"
-          @click="tab === 'users' ? loadUsers() : loadStats()"
-        />
-        <UButton
-          variant="ghost"
-          color="neutral"
-          size="md"
-          icon="i-pixelarticons-logout"
-          label="Sign out"
-          @click="signOut"
-        />
-      </div>
+    <UiPageHeader :title="title">
+      <UButton
+        v-if="tab && !['discord', 'queue'].includes(tab)"
+        variant="subtle"
+        color="neutral"
+        icon="i-pixelarticons-reload"
+        :loading="['stats', 'users', 'badges'].includes(busy)"
+        :label="t('catalog.admin.refresh')"
+        @click="loadTab(); review?.refresh()"
+      />
     </UiPageHeader>
 
     <UAlert v-if="error" color="error" variant="subtle" class="mb-4" icon="i-pixelarticons-alert" :description="error" />
     <UAlert v-if="notice" color="success" variant="subtle" class="mb-4" icon="i-pixelarticons-check" :description="notice" />
 
-    <UiPanel class="min-w-0 p-5 lg:p-6">
-        <template v-if="tab === 'overview'">
-          <h2 class="mb-6 text-lg font-semibold tracking-tight">Overview</h2>
-
-          <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <div
-              v-for="figure in KEY_FIGURES"
-              :key="figure.label"
-              class="rounded-2xl border border-raised-line bg-raised p-4"
-            >
-              <div class="mb-2 flex items-center gap-2 text-dimmed">
-                <UIcon :name="figure.icon" class="size-4" />
-                <span class="text-xs uppercase tracking-[0.1em]">{{ figure.hint }}</span>
-              </div>
-              <p class="font-mono text-2xl font-semibold">{{ figure.value }}</p>
-              <p class="text-xs text-muted">{{ figure.label }}</p>
+    <template v-if="tab === 'overview'">
+      <AdminActivity v-if="stats" :series="stats.activeSeries" :overview="stats.overview" :updated="stats.generatedAt" />
+      <USkeleton v-else-if="!error" class="mb-5 h-72 w-full" />
+      <AdminReviewQueue ref="review" compact />
+    </template>
+    <AdminReviewQueue v-else-if="tab === 'queue'" />
+    <UiPanel v-else-if="tab" class="min-w-0 p-5 lg:p-6">
+        <template v-if="tab === 'telemetry'">
+          <dl v-if="stats" class="mb-6 grid grid-cols-2 gap-4 border-b border-panel-line pb-5 lg:grid-cols-4">
+            <div v-for="figure in KEY_FIGURES" :key="figure.label">
+              <dt class="text-sm text-dimmed">{{ figure.label }} · {{ figure.hint }}</dt>
+              <dd class="mt-1 text-xl font-semibold text-highlighted">{{ figure.value }}</dd>
             </div>
-          </div>
-
-          <template v-if="stats?.activeSeries?.length">
-            <h3 class="mb-3 mt-8 text-sm font-semibold">Active installations — 30 days</h3>
-            <div class="flex h-32 items-end gap-1 rounded-2xl border border-raised-line bg-raised p-4">
-              <div
-                v-for="point in stats.activeSeries"
-                :key="point.label"
-                class="flex-1 rounded-t bg-primary/70 transition-colors hover:bg-primary"
-                :style="{ height: `${Math.max(2, (point.value / peak(stats.activeSeries)) * 100)}%` }"
-                :title="`${point.label}: ${point.value}`"
-              ></div>
-            </div>
-          </template>
-        </template>
-
-        <template v-else-if="tab === 'telemetry'">
-          <h2 class="mb-6 text-lg font-semibold tracking-tight">Telemetry</h2>
-
+          </dl>
           <div v-if="!stats" class="text-sm text-muted">No data yet.</div>
 
           <div v-else class="grid gap-4 md:grid-cols-2">
@@ -451,7 +395,6 @@ useSeoMeta({ title: () => 'Administration', robots: 'noindex, nofollow' })
         </template>
 
         <template v-else-if="tab === 'shares'">
-          <h2 class="mb-6 text-lg font-semibold tracking-tight">Shared packs</h2>
 
           <div v-if="!stats?.shares" class="text-sm text-muted">No shared pack data yet.</div>
 
@@ -500,7 +443,7 @@ useSeoMeta({ title: () => 'Administration', robots: 'noindex, nofollow' })
           </template>
         </template>
 
-                    <template v-else-if="tab === 'badges'">
+        <template v-else-if="tab === 'badges'">
           <div class="mb-6 flex items-center justify-between gap-3">
             <h2 class="text-lg font-semibold tracking-tight">Badges</h2>
             <UButton
@@ -675,11 +618,10 @@ useSeoMeta({ title: () => 'Administration', robots: 'noindex, nofollow' })
         </template>
 
         <template v-else-if="tab === 'discord'">
-          <h2 class="mb-6 text-lg font-semibold tracking-tight">Discord</h2>
           <AdminDiscord @unauthorized="denied = true" />
         </template>
 
-        <template v-else>
+        <template v-else-if="tab === 'users'">
           <AdminStaffInvites class="mb-6" :can-invite="isOwner({ role })" />
 
           <div class="mb-5 flex flex-wrap items-center justify-between gap-3">

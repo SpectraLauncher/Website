@@ -3,6 +3,7 @@ const { t, locale, locales } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 const { data: release } = useLauncherVersion()
 const route = useRoute()
+const inPanel = computed(() => ['account', 'admin'].includes(String(route.meta.layout)))
 const workspace = computed(() => String(route.name || '').split('___')[0] !== 'index')
 
 const siteUrl = String(useRuntimeConfig().public.siteUrl).replace(/\/$/, '')
@@ -24,12 +25,12 @@ const snowSeason = useState('snow-season', () => {
 useHead(() => ({
   htmlAttrs: {
     lang: locale.value,
-    class: [workspace.value ? 'dark spectra-workspace' : 'dark', snowSeason.value ? 'snow-season' : ''].join(' ').trim()
+    class: [workspace.value ? 'dark spectra-workspace' : 'dark', inPanel.value ? 'spectra-panels' : snowSeason.value ? 'snow-season' : ''].join(' ').trim()
   },
   link: [
     { rel: 'canonical', href: canonical.value },
     ...(locales.value as { code: string, language: string }[]).map(l => ({
-      rel: 'alternate',
+      rel: 'alternate' as const,
       hreflang: l.language,
       href: localeUrl(l.code)
     })),
@@ -89,7 +90,7 @@ useSeoMeta({
       <UiConfirmDialog />
       <SiteCookieNotice />
       <SiteAnalytics />
-      <SiteSnow v-if="snowSeason" />
+      <SiteSnow v-if="snowSeason && !inPanel" />
     </div>
   </UApp>
 </template>

@@ -2,6 +2,17 @@
 definePageMeta({ middleware: 'admin', layout: 'admin' })
 
 const localePath = useLocalePath()
+const route = useRoute()
+const role = inject<Ref<string | null>>('workspace-role')!
+const canEdit = computed(() => isAdmin({ role: role.value }))
+const editor = ref<HTMLElement>()
+const section = ref('queue')
+const sections = {
+  queue: 'catalog.admin.queue',
+  projects: 'workspace.projects',
+  reports: 'reports.queue',
+  operations: 'ops.title',
+}
 const { t } = useI18n()
 const { ask } = useConfirm()
 
@@ -58,6 +69,7 @@ interface HeldVersion {
 }
 
 interface FullProject extends ShortProject {
+  disclosures?: DisclosureMap
   orgId: string | null
   environment: string[]
   description: string
@@ -74,6 +86,7 @@ interface Warning {
 }
 
 interface Analysis {
+  packFiles?: unknown[]
   detected: string | null
   environment: string[]
   title: string | null
@@ -138,16 +151,19 @@ const queue = ref<QueueEntry[]>([])
 // gets bounced for something nobody asked for.
 const missingOf = (entry: QueueEntry) => REQUIRED.filter(item => !entry.checks?.[item])
 
-const claim = (entry: QueueEntry) => run(`claim:${entry.id}`, async () => {
-  const mine = entry.reviewer?.id === me.value?.id
+async function claim(entry: QueueEntry) {
+  busy.value = `claim:${entry.id}`
+  error.value = ''
+  try {
+    const mine = !!entry.reviewer && entry.reviewer.id === me.value?.id
+    const { reviewer } = await $fetch<{ reviewer: QueueEntry['reviewer'] }>(
+      `/api/admin/catalog/projects/${entry.id}/claim`,
+      { method: 'POST', body: { claim: !mine } },
+    )
+    entry.reviewer = reviewer
+  } catch (e) { fail(e) } finally { busy.value = '' }
+}
 
-  const { reviewer } = await $fetch<{ reviewer: QueueEntry['reviewer'] }>(
-    `/api/admin/catalog/projects/${entry.id}/claim`,
-    { method: 'POST', body: { claim: !mine } },
-  )
-
-  entry.reviewer = reviewer
-})
 const queueCounts = ref({ pending: 0, rejected: 0, draft: 0 })
 const queueStatus = ref('pending')
 
@@ -359,44 +375,6 @@ const saveDisclosures = async () => {
 const lockChoices = computed(() =>
   LOCK_STATES.map(value => ({ value, label: t(`disclosures.lock.${value}`) })))
 
-interface ReportEntry {
-  id: string
-  reason: string
-  itemType: string
-  body: string
-  status: string
-  created: number
-  target: { label: string, path: string } | null
-  reporter: { username: string | null, name: string | null } | null
-  sla: { remaining: number, late: boolean, soon: boolean }
-}
-
-const reports = ref<ReportEntry[]>([])
-const openReports = ref(0)
-const reportNote = ref<Record<string, string>>({})
-
-async function loadReports() {
-  busy.value = 'reports'
-  try {
-    const res = await $fetch<{ reports: ReportEntry[], open: number }>(
-      '/api/admin/catalog/reports')
-    reports.value = res.reports
-    openReports.value = res.open
-  } catch (e) { fail(e) } finally { busy.value = '' }
-}
-
-async function decideReport(report: ReportEntry, status: 'resolved' | 'dismissed') {
-  busy.value = report.id
-  try {
-    await $fetch(`/api/admin/catalog/reports/${report.id}`, {
-      method: 'PATCH',
-      body: { status, note: reportNote.value[report.id] ?? '' },
-    })
-    delete reportNote.value[report.id]
-    await loadReports()
-  } catch (e) { fail(e) } finally { busy.value = '' }
-}
-
 async function moderate(decision: 'approve' | 'reject' | 'remove') {
   if (!selected.value) return
   busy.value = decision
@@ -413,7 +391,17 @@ async function moderate(decision: 'approve' | 'reject' | 'remove') {
   } catch (e) { fail(e) } finally { busy.value = '' }
 }
 
+async function startProject() {
+  section.value = 'projects'
+  creating.value = true
+  selected.value = null
+  await nextTick()
+  editor.value?.focus()
+}
+
 async function open(id: string) {
+  section.value = 'projects'
+  creating.value = false
   busy.value = 'open'
   error.value = ''
   try {
@@ -421,8 +409,11 @@ async function open(id: string) {
       `/api/admin/catalog/projects/${id}`)
     selected.value = withAllLinks(res.project)
     addonReview.value = []
+    decisionNote.value = ''
     loadDisclosures(res.project)
     gallery.value = res.gallery ?? []
+    await nextTick()
+    editor.value?.focus()
   } catch (e) { fail(e) } finally { busy.value = '' }
 }
 
@@ -681,9 +672,12 @@ const materials = computed(() => {
 onMounted(() => {
   loadProjects()
   loadQueue()
-  loadReports()
-  loadGameVersions()
-  loadOrganizations()
+  if (canEdit.value) {
+    loadGameVersions()
+    loadOrganizations()
+  }
+  const id = route.query.project
+  if (typeof id === 'string' && /^[a-zA-Z0-9_-]+$/.test(id)) open(id)
 })
 
 useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
@@ -697,10 +691,11 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
     >
       <div class="flex flex-wrap gap-2 pb-1.5">
         <UButton
+          v-if="canEdit"
           size="lg"
           icon="i-pixelarticons-plus"
           :label="t('catalog.admin.newProject')"
-          @click="creating = true; selected = null"
+          @click="startProject"
         />
       </div>
     </UiPageHeader>
@@ -722,94 +717,22 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
       :description="notice"
     />
 
-    <div
-      v-if="reports.length"
-      class="mb-4 rounded-2xl border border-error/40 bg-error/5 p-6"
-    >
-      <div class="mb-4 flex flex-wrap items-center gap-3">
-        <UIcon name="i-pixelarticons-flag" class="size-5 text-error" />
-        <h2 class="text-lg font-semibold">{{ t('reports.queue') }}</h2>
-        <UBadge size="sm" color="error" variant="subtle" :label="String(openReports)" />
-        <span class="flex-1"></span>
-        <UButton
-          size="xs"
-          variant="ghost"
-          color="neutral"
-          icon="i-pixelarticons-refresh"
-          :loading="busy === 'reports'"
-          :aria-label="t('catalog.admin.refresh')"
-          @click="loadReports"
-        />
+    <div class="workspace-row mb-4">
+      <div class="workspace-tabs">
+        <button v-for="(label, id) in sections" :key="id" type="button" :aria-pressed="section === id" @click="section = id">{{ t(label) }}</button>
       </div>
-
-      <ul class="space-y-3">
-        <li
-          v-for="report in reports"
-          :key="report.id"
-          class="rounded-2xl border border-raised-line bg-raised p-4"
-        >
-          <div class="mb-2 flex flex-wrap items-center gap-2 text-sm">
-            <UBadge size="sm" variant="subtle" :label="t(`reports.reasons.${report.reason}`)" />
-            <UBadge size="sm" variant="subtle" color="neutral" :label="report.itemType" />
-            <NuxtLink
-              v-if="report.target"
-              :to="localePath(report.target.path)"
-              class="truncate font-medium text-primary hover:underline"
-            >
-              {{ report.target.label }}
-            </NuxtLink>
-            <span v-else class="text-dimmed">{{ t('reports.gone') }}</span>
-            <span class="flex-1"></span>
-            <UBadge
-              v-if="report.sla?.late || report.sla?.soon"
-              size="sm"
-              variant="subtle"
-              :color="report.sla.late ? 'error' : 'warning'"
-              :icon="report.sla.late ? 'i-pixelarticons-clock' : 'i-pixelarticons-hourglass'"
-              :label="t(report.sla.late ? 'catalog.admin.slaLate' : 'catalog.admin.slaSoon')"
-            />
-            <span class="text-xs text-dimmed">
-              {{ report.reporter?.username || t('notifications.someone') }}
-            </span>
-          </div>
-
-          <p class="mb-3 whitespace-pre-wrap break-words text-sm text-muted">{{ report.body }}</p>
-
-          <UInput
-            v-model="reportNote[report.id]"
-            size="sm"
-            class="w-full"
-            :placeholder="t('reports.note')"
-          />
-
-          <div class="mt-2 flex flex-wrap justify-end gap-2">
-            <UButton
-              size="xs"
-              variant="ghost"
-              color="neutral"
-              :loading="busy === report.id"
-              :label="t('reports.dismiss')"
-              @click="decideReport(report, 'dismissed')"
-            />
-            <UButton
-              size="xs"
-              color="error"
-              variant="soft"
-              :loading="busy === report.id"
-              :label="t('reports.resolve')"
-              @click="decideReport(report, 'resolved')"
-            />
-          </div>
-        </li>
-      </ul>
+      <NuxtLink v-if="route.query.project" class="workspace-link" :to="{ path: localePath('/admin'), query: { tab: 'queue', filter: route.query.filter } }">
+        <UIcon name="i-pixelarticons-arrow-left" />{{ t('workspace.goBack') }}
+      </NuxtLink>
     </div>
 
-    <div class="mb-4 rounded-2xl border border-panel-line bg-panel p-6">
-      <h2 class="mb-4 text-lg font-semibold">{{ t('ops.title') }}</h2>
-      <AdminOperations />
+    <AdminReviewQueue v-if="section === 'reports'" only="reports" />
+    <div v-if="section === 'operations'" class="workspace-panel">
+      <h2 class="mb-4">{{ t('ops.title') }}</h2>
+      <AdminOperations :can-edit="canEdit" />
     </div>
 
-    <div class="mb-4 rounded-2xl border border-panel-line bg-panel p-6">
+    <div v-if="section === 'queue'" class="workspace-panel">
       <div class="mb-4 flex flex-wrap items-center gap-3">
         <UIcon name="i-pixelarticons-inbox" class="size-5 text-muted" />
         <h2 class="text-lg font-semibold">{{ t('catalog.admin.queue') }}</h2>
@@ -897,6 +820,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
             :variant="entry.reviewer ? 'subtle' : 'ghost'"
             :color="entry.reviewer?.id === me?.id ? 'primary' : 'neutral'"
             :loading="busy === `claim:${entry.id}`"
+            :disabled="!me?.id"
             :icon="entry.reviewer ? 'i-pixelarticons-user' : 'i-pixelarticons-user-plus'"
             :label="entry.reviewer
               ? (entry.reviewer.id === me?.id ? t('catalog.admin.mine') : (entry.reviewer.username ?? '—'))
@@ -951,7 +875,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
       </template>
     </div>
 
-    <div class="grid gap-4 lg:grid-cols-[340px_1fr]">
+    <div v-show="section === 'projects'" class="grid gap-4 xl:grid-cols-[300px_minmax(0,1fr)]">
       <aside class="rounded-2xl border border-panel-line bg-panel p-4">
         <div class="flex gap-2">
           <UInput
@@ -1003,7 +927,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
         </ul>
       </aside>
 
-      <main class="space-y-4">
+      <div v-show="creating || selected" ref="editor" tabindex="-1" class="min-w-0 scroll-mt-24 space-y-4 focus:outline-none max-xl:order-first">
         <div v-if="creating" class="rounded-2xl border border-panel-line bg-panel p-6">
           <h2 class="mb-4 text-lg font-semibold">{{ t('catalog.admin.newProject') }}</h2>
           <div class="grid gap-3 sm:grid-cols-2">
@@ -1051,6 +975,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
                 class="hidden"
+                :disabled="!canEdit"
                 @change="uploadIcon"
               >
             </label>
@@ -1060,12 +985,14 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
               variant="ghost"
               color="error"
               icon="i-pixelarticons-trash"
+              v-if="canEdit"
               :loading="busy === 'delete'"
               @click="remove"
             />
-            <UButton :label="t('catalog.admin.save')" :loading="busy === 'save'" @click="save" />
+            <UButton v-if="canEdit" :label="t('catalog.admin.save')" :loading="busy === 'save'" @click="save" />
           </div>
 
+          <fieldset :disabled="!canEdit" class="min-w-0">
           <div class="grid gap-3 sm:grid-cols-2">
             <UInput v-model="selected.title" :placeholder="t('catalog.admin.projectTitle')" />
             <UInput v-model="selected.slug" placeholder="slug" />
@@ -1182,10 +1109,12 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
               color="neutral"
               :loading="busy === 'disclosures'"
               :label="t('account.save')"
+              v-if="canEdit"
               @click="saveDisclosures"
             />
           </div>
 
+          </fieldset>
           <p class="mt-3 text-xs text-dimmed">
             {{ t('catalog.admin.publicAddress', { path: selected.path }) }}
           </p>
@@ -1320,6 +1249,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
                 size="sm"
                 class="min-w-40 flex-1"
                 :placeholder="t('catalog.admin.imageTitle')"
+                :disabled="!canEdit"
                 @blur="saveImage(image)"
               />
               <UButton
@@ -1328,12 +1258,13 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
                 color="error"
                 icon="i-pixelarticons-trash"
                 :loading="busy === image.id"
+                v-if="canEdit"
                 @click="removeImage(image.id)"
               />
             </li>
           </ul>
 
-          <label class="flex cursor-pointer items-center gap-3 rounded-2xl border border-dashed border-white/15 p-4">
+          <label v-if="canEdit" class="flex cursor-pointer items-center gap-3 rounded-2xl border border-dashed border-white/15 p-4">
             <UIcon name="i-pixelarticons-image-plus" class="size-5 text-primary" />
             <span class="text-sm">{{ t('catalog.admin.addImage') }}</span>
             <input
@@ -1370,6 +1301,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
                   color="neutral"
                   size="xs"
                   icon="i-pixelarticons-pencil"
+                  v-if="canEdit"
                   @click="startVersionEdit(version)"
                 />
                 <UButton
@@ -1377,6 +1309,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
                   color="error"
                   size="xs"
                   icon="i-pixelarticons-trash"
+                  v-if="canEdit"
                   @click="removeVersion(version.id)"
                 />
               </div>
@@ -1432,14 +1365,14 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
             </li>
           </ul>
 
-          <p v-if="isLauncherType(selected.type)" class="text-sm text-muted">
+          <p v-if="canEdit && isLauncherType(selected.type)" class="text-sm text-muted">
             {{ t('catalog.admin.addonVersionsHere') }}
             <NuxtLink :to="localePath(`${selected.path}/settings/versions`)" class="text-primary hover:underline">
               {{ t('catalog.projectTabs.versions') }}
             </NuxtLink>
           </p>
 
-          <template v-else>
+          <template v-else-if="canEdit">
           <div class="rounded-2xl border border-dashed border-white/15 p-4">
             <label class="flex cursor-pointer items-center gap-3">
               <UIcon name="i-pixelarticons-upload" class="size-5 text-primary" />
@@ -1513,7 +1446,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
           <UIcon name="i-pixelarticons-package" class="mx-auto size-10 text-dimmed" />
           <p class="mt-3 text-sm text-muted">{{ t('catalog.admin.pickOne') }}</p>
         </div>
-      </main>
+      </div>
     </div>
   </div>
 </template>

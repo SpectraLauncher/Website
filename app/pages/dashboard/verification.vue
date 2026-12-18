@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ middleware: 'catalog' })
+definePageMeta({ middleware: 'catalog', layout: 'account' })
 
 const { t, locale } = useI18n()
 
@@ -40,8 +40,8 @@ const alreadyPartner = computed(() => data.value?.standing.partner === true)
 
 const openKinds = computed(() => {
   const pending = new Set(
-    (data.value?.requests ?? []).filter(r => r.status === 'pending')
-      .map(r => (r.kind === 'partner' ? 'partner' : `org:${r.orgId}`)))
+    (data.value?.requests ?? []).filter((r: Request) => r.status === 'pending')
+      .map((r: Request) => (r.kind === 'partner' ? 'partner' : `org:${r.orgId}`)))
   return pending
 })
 
@@ -104,116 +104,107 @@ useSeoMeta({ title: () => t('verification.title'), robots: 'noindex' })
 
 <template>
   <div>
-    <SiteNavbar />
+    <UiPageHeader :title="t('verification.title')" :description="t('verification.intro')" />
 
-    <div class="relative">
-      <AeroBand />
+    <UAlert
+      v-if="problem"
+      color="error"
+      variant="subtle"
+      class="mt-6 rounded-2xl"
+      icon="i-pixelarticons-warning-box"
+      :description="problem"
+    />
 
-      <section class="container mx-auto max-w-3xl px-4 pb-24 pt-40">
-        <h1 class="text-3xl font-semibold tracking-tight">{{ t('verification.title') }}</h1>
-        <p class="mt-3 text-base/relaxed text-muted">{{ t('verification.intro') }}</p>
-
-        <UAlert
-          v-if="problem"
-          color="error"
-          variant="subtle"
-          class="mt-6 rounded-2xl"
-          icon="i-pixelarticons-warning-box"
-          :description="problem"
-        />
-
-        <div
-          v-if="data?.requests.length"
-          class="mt-8 rounded-xl border border-zinc-600/50 bg-panel p-6 "
+    <div
+      v-if="data?.requests.length"
+      class="mt-8 rounded-xl border border-zinc-600/50 bg-panel p-6 "
+    >
+      <h2 class="text-lg font-semibold">{{ t('verification.yourApplications') }}</h2>
+      <ul class="mt-4 space-y-3">
+        <li
+          v-for="request in data.requests"
+          :key="request.id"
+          class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3"
         >
-          <h2 class="text-lg font-semibold">{{ t('verification.yourApplications') }}</h2>
-          <ul class="mt-4 space-y-3">
-            <li
-              v-for="request in data.requests"
-              :key="request.id"
-              class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3"
-            >
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-sm font-medium">{{ t(`verification.kinds.${request.kind}`) }}</span>
-                <UBadge
-                  variant="subtle"
-                  size="sm"
-                  :color="STATUS_COLOR[request.status] ?? 'neutral'"
-                  :label="t(`verification.statuses.${request.status}`)"
-                />
-                <span class="text-xs text-dimmed">{{ when(request.created) }}</span>
-                <span class="flex-1"></span>
-                <UButton
-                  v-if="request.status === 'pending'"
-                  size="xs"
-                  variant="ghost"
-                  color="neutral"
-                  :loading="busy === request.id"
-                  :label="t('verification.withdraw')"
-                  @click="withdraw(request.id)"
-                />
-              </div>
-              <p v-if="request.reviewNote" class="mt-2 text-sm text-muted">
-                {{ t('verification.moderatorNote') }}: {{ request.reviewNote }}
-              </p>
-            </li>
-          </ul>
-        </div>
-
-        <div class="mt-8 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
-          <h2 class="text-lg font-semibold">{{ t('verification.apply') }}</h2>
-
-          <div class="mt-4 space-y-3">
-            <USelect
-              v-model="form.kind"
-              :items="[
-                { value: 'partner', label: t('verification.kinds.partner'), disabled: !canApplyPartner },
-                { value: 'organization', label: t('verification.kinds.organization'), disabled: !orgs.length },
-              ]"
-              value-key="value"
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-medium">{{ t(`verification.kinds.${request.kind}`) }}</span>
+            <UBadge
+              variant="subtle"
+              size="sm"
+              :color="STATUS_COLOR[request.status] ?? 'neutral'"
+              :label="t(`verification.statuses.${request.status}`)"
             />
-
-            <USelect
-              v-if="form.kind === 'organization'"
-              v-model="form.orgSlug"
-              :items="orgs.map(org => ({ value: org.slug, label: org.name }))"
-              value-key="value"
-              :placeholder="t('verification.pickOrg')"
-            />
-
-            <UTextarea
-              v-model="form.body"
-              :rows="8"
-              class="w-full"
-              :placeholder="t('verification.bodyPlaceholder')"
-            />
-
-            <UTextarea
-              v-model="form.links"
-              :rows="4"
-              class="w-full font-mono text-sm"
-              :placeholder="t('verification.linksPlaceholder')"
+            <span class="text-xs text-dimmed">{{ when(request.created) }}</span>
+            <span class="flex-1"></span>
+            <UButton
+              v-if="request.status === 'pending'"
+              size="xs"
+              variant="ghost"
+              color="neutral"
+              :loading="busy === request.id"
+              :label="t('verification.withdraw')"
+              @click="withdraw(request.id)"
             />
           </div>
-
-          <p v-if="alreadyPartner" class="mt-3 text-sm text-success">
-            {{ t('verification.alreadyPartner') }}
+          <p v-if="request.reviewNote" class="mt-2 text-sm text-muted">
+            {{ t('verification.moderatorNote') }}: {{ request.reviewNote }}
           </p>
-          <p v-else-if="!orgs.length && form.kind === 'organization'" class="mt-3 text-sm text-dimmed">
-            {{ t('verification.needOwnedOrg') }}
-          </p>
+        </li>
+      </ul>
+    </div>
 
-          <UButton
-            class="mt-4"
-            :loading="busy === 'submit'"
-            :disabled="form.body.trim().length < 40
-              || (form.kind === 'organization' && !form.orgSlug)
-              || (form.kind === 'partner' && !canApplyPartner)"
-            :label="t('verification.submit')"
-            @click="submit"
-          />
-        </div>
-      </section>
+    <div class="mt-8 rounded-xl border border-zinc-600/50 bg-panel p-6 ">
+      <h2 class="text-lg font-semibold">{{ t('verification.apply') }}</h2>
+
+      <div class="mt-4 space-y-3">
+        <USelect
+          v-model="form.kind"
+          :items="[
+            { value: 'partner', label: t('verification.kinds.partner'), disabled: !canApplyPartner },
+            { value: 'organization', label: t('verification.kinds.organization'), disabled: !orgs.length },
+          ]"
+          value-key="value"
+        />
+
+        <USelect
+          v-if="form.kind === 'organization'"
+          v-model="form.orgSlug"
+          :items="orgs.map(org => ({ value: org.slug, label: org.name }))"
+          value-key="value"
+          :placeholder="t('verification.pickOrg')"
+        />
+
+        <UTextarea
+          v-model="form.body"
+          :rows="8"
+          class="w-full"
+          :placeholder="t('verification.bodyPlaceholder')"
+        />
+
+        <UTextarea
+          v-model="form.links"
+          :rows="4"
+          class="w-full font-mono text-sm"
+          :placeholder="t('verification.linksPlaceholder')"
+        />
+      </div>
+
+      <p v-if="alreadyPartner" class="mt-3 text-sm text-success">
+        {{ t('verification.alreadyPartner') }}
+      </p>
+      <p v-else-if="!orgs.length && form.kind === 'organization'" class="mt-3 text-sm text-dimmed">
+        {{ t('verification.needOwnedOrg') }}
+      </p>
+
+      <UButton
+        class="mt-4"
+        :loading="busy === 'submit'"
+        :disabled="form.body.trim().length < 40
+          || (form.kind === 'organization' && !form.orgSlug)
+          || (form.kind === 'partner' && !canApplyPartner)"
+        :label="t('verification.submit')"
+        @click="submit"
+      />
     </div>
   </div>
 </template>

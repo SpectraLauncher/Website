@@ -53,9 +53,12 @@ const TABS = [
 ] as const
 
 const route = useRoute()
-const requested = String(route.query.tab ?? '')
-const tab = ref<string>(
-  TABS.some(t => t.id === requested) ? requested : 'profile')
+const tab = computed(() => TABS.find(item => item.id === route.query.tab)?.id)
+const settingsGroups = [
+  { title: 'workspace.personal', ids: ['profile', 'privacy', 'notifications', 'language'] },
+  { title: 'workspace.access', ids: ['security', 'sessions', 'connected', 'apps', 'tokens'] },
+  { title: 'workspace.social', ids: ['friends', 'blocks'] },
+].map(group => ({ title: group.title, items: group.ids.map(id => TABS.find(item => item.id === id)!) }))
 
 const profile = reactive({ name: '', username: '', image: '', banner: '', bio: '' })
 const links = reactive<Record<string, string>>({})
@@ -345,7 +348,7 @@ const closure = ref<{
 const closeConfirm = ref('')
 
 async function loadClosure() {
-  closure.value = await $fetch('/api/me/close')
+  closure.value = await $fetch<typeof closure.value, '/api/me/close'>('/api/me/close')
 }
 
 const closeAccount = () => run('close', async () => {
@@ -411,7 +414,7 @@ async function loadPrefs() {
     '/api/me/notifications')
   prefs.value = res.prefs
   mailConfigured.value = res.mail
-  if (res.locale) chosenLocale.value = res.locale
+  if (res.locale === 'pl' || res.locale === 'en') chosenLocale.value = res.locale
   prefsLoaded.value = true
 }
 
@@ -462,6 +465,9 @@ async function loadSessions() {
 }
 
 watch(tab, (value) => {
+  if (import.meta.server) return
+  error.value = ''
+  notice.value = ''
   if (value === 'sessions' && !sessionsLoaded.value) loadSessions()
   if (value === 'security') loadPasskeys()
   if (value === 'notifications' && !prefsLoaded.value) loadPrefs()
@@ -653,7 +659,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
 
 <template>
   <div>
-    <UiPageHeader :title="t('account.title')" :description="t('account.settingsIntro')">
+    <UiPageHeader :title="t('nav.account.settings')" :description="tab ? undefined : t('account.settingsIntro')">
       <div class="flex flex-wrap gap-2 pb-1.5">
         <UButton
           v-if="profile.username"
@@ -675,7 +681,10 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
       </div>
     </UiPageHeader>
 
-    <UiPanel class="mb-4 overflow-hidden">
+    <NuxtLink v-if="tab" class="workspace-link mb-4" :to="localePath('/dashboard/settings')">
+      <UIcon name="i-pixelarticons-arrow-left" class="size-4" />{{ t('workspace.groups') }}
+    </NuxtLink>
+    <UiPanel v-if="tab === 'profile'" class="mb-4 overflow-hidden">
       <!-- Shown the way the profile shows it: a band across the top, with the
            avatar sitting over its lower edge. -->
       <button
@@ -797,34 +806,24 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
       </template>
     </UAlert>
 
-    <!-- The sub-sections of the account, one panel at a time. Eleven of them
-         open at once is the wall of switches this page used to be. -->
-    <div class="settings-content-grid">
-    <nav class="settings-navigation" aria-label="Settings sections">
-      <button
-        v-for="item in TABS"
-        :key="item.id"
-        type="button"
-        class="flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-sm transition-colors"
-        :class="tab === item.id
-          ? 'border-primary/40 bg-primary/10 font-bold text-primary'
-          : 'border-panel-line font-medium text-muted hover:border-zinc-600 hover:text-highlighted'"
-        :aria-current="tab === item.id ? 'page' : undefined"
-        @click="tab = item.id"
-      >
-        <UIcon :name="item.icon" class="size-4 shrink-0" />
-        {{ t(item.label) }}
-        <UBadge
-          v-if="item.id === 'friends' && pendingCount"
-          size="sm"
-          color="primary"
-          variant="subtle"
-          :label="String(pendingCount)"
-        />
-      </button>
+    <nav v-if="!tab" class="settings-groups" :aria-label="t('workspace.groups')">
+      <section v-for="group in settingsGroups" :key="group.title" class="workspace-panel">
+        <h2>{{ t(group.title) }}</h2>
+        <NuxtLink
+          v-for="item in group.items"
+          :key="item.id"
+          :to="{ path: route.path, query: { ...route.query, tab: item.id } }"
+          class="workspace-entry"
+        >
+          <UIcon :name="item.icon" class="size-5 shrink-0 text-muted" />
+          <span class="min-w-0 flex-1">{{ t(item.label) }}</span>
+          <UBadge v-if="item.id === 'friends' && pendingCount" size="sm" variant="subtle" :label="String(pendingCount)" />
+          <UIcon name="i-pixelarticons-chevron-right" class="size-4 shrink-0 text-dimmed" />
+        </NuxtLink>
+      </section>
     </nav>
 
-    <UiPanel class="min-w-0 p-5 lg:p-6">
+    <UiPanel v-else class="min-w-0 p-5 lg:p-6">
       <template v-if="tab === 'profile'">
         <h2 class="mb-1 text-lg font-semibold tracking-tight">{{ t('account.profile') }}</h2>
         <p class="mb-6 text-sm text-muted">{{ t('account.uploadHint') }}</p>
@@ -1645,7 +1644,6 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
       </template>
     </UiPanel>
 
-    </div>
     <UAlert
       v-if="error"
       color="error"
@@ -1667,8 +1665,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
 </template>
 
 <style scoped>
-.settings-content-grid { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: start; gap: 20px; margin-top: 24px; }
-.settings-navigation { display: flex; flex-direction: column; gap: 5px; position: sticky; top: 120px; }
-.settings-navigation > button { text-align: left; padding-top: 10px; padding-bottom: 10px; }
-@media (max-width: 1150px) { .settings-content-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }.settings-navigation { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 6px; } }
+.settings-groups { display: grid; gap: 20px; }
+.settings-groups a { font-size: .9375rem; font-weight: 550; }
+.settings-groups a:hover { color: var(--workspace-link); }
 </style>

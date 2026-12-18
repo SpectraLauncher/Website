@@ -21,7 +21,7 @@ const { data: list } = await useFetch<{
   confirmed: number
 }>('/api/admin/newsletter')
 
-const posts = computed(() => data.value?.posts ?? [])
+const posts = computed<AdminPost[]>(() => data.value?.posts ?? [])
 const openId = ref<string | null>(null)
 const open = computed(() => posts.value.find(post => post.id === openId.value) ?? null)
 
@@ -120,6 +120,10 @@ useSeoMeta({ title: () => t(`posts.${kind.value === 'article' ? 'articles' : 'ne
           v-for="post in posts"
           :key="post.id"
           class="flex cursor-pointer flex-col overflow-hidden text-left transition-colors hover:border-zinc-600"
+          role="button"
+          tabindex="0"
+          @keydown.enter.prevent="openId = post.id"
+          @keydown.space.prevent="openId = post.id"
           @click="openId = post.id"
         >
           <img

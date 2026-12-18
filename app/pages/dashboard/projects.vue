@@ -25,10 +25,10 @@ const { data } = await useFetch<{
 }>('/api/catalog/me/projects')
 
 const orgName = (id: string | null) =>
-  data.value?.organizations.find(org => org.id === id)?.name ?? null
+  data.value?.organizations.find((org: { id: string }) => org.id === id)?.name ?? null
 
 const totalDownloads = computed(() =>
-  data.value?.projects.reduce((sum, project) => sum + project.downloads, 0) ?? 0)
+  data.value?.projects.reduce((sum: number, project: Item) => sum + project.downloads, 0) ?? 0)
 
 const STATUS_COLOR: Record<string, 'success' | 'warning' | 'error' | 'neutral'> = {
   published: 'success',
@@ -46,6 +46,7 @@ useSeoMeta({ title: () => t('nav.account.projects'), robots: 'noindex' })
         <UiStat :label="t('catalog.org.projects')" :value="count(data.projects.length)" />
         <UiStat :label="t('catalog.downloadsLabel')" :value="count(totalDownloads)" />
       </div>
+      <UButton icon="i-pixelarticons-plus" :label="t('create.project.title')" :to="localePath('/create/project')" />
     </UiPageHeader>
 
     <UiPanel v-if="data?.projects.length" class="overflow-x-auto">

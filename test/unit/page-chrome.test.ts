@@ -10,7 +10,8 @@ import { expect, it } from 'vitest'
 //
 // A wrapper counts when rendering it is what puts the bar on the page:
 // UiPageShell, CatalogBrowse, LegalPage, AeroPage and AeroShell all render SiteNavbar themselves.
-const CHROME = ['<SiteNavbar', '<UiPageShell', '<CatalogBrowse', '<LegalPage', '<AeroPage', '<AeroShell']
+// UiWorkspace supplies its own header and both desktop and mobile navigation.
+const CHROME = ['<UiWorkspace', '<SiteNavbar', '<UiPageShell', '<CatalogBrowse', '<LegalPage', '<AeroPage', '<AeroShell']
 
 // Pages that legitimately render nothing. A redirect has no interface to frame.
 const BARE = ['app/pages/account.vue']

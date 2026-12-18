@@ -16,8 +16,8 @@ const PROVIDER_META: Record<string, { icon: string, label: string }> = {
 
 const providers = computed(() =>
   (config.value?.providers ?? [])
-    .filter(id => PROVIDER_META[id])
-    .map(id => ({ id, ...PROVIDER_META[id]! })))
+    .filter((id: string) => PROVIDER_META[id])
+    .map((id: string) => ({ id, ...PROVIDER_META[id]! })))
 
 type Mode = 'signin' | 'signup' | 'twofactor' | 'forgot' | 'verify'
 const mode = ref<Mode>(route.query.mode === 'signup' ? 'signup' : 'signin')
@@ -35,7 +35,8 @@ const captchaHeaders = computed(() =>
   captchaToken.value ? { 'x-captcha-response': captchaToken.value } : {})
 const blocked = computed(() => loading.value || (captchaOn.value && !captchaToken.value))
 
-const next = computed(() => safeNext(route.query.next, localePath('/account')))
+const defaultDestination = useCatalogOpen() ? '/dashboard' : '/account'
+const next = computed(() => safeNext(route.query.next, localePath(defaultDestination)))
 
 const isSignForm = computed(() => mode.value === 'signin' || mode.value === 'signup')
 

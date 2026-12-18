@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useWardrobeSkin } from '~/composables/useWardrobeSkin'
 import { decorationPrice, decorationWearable, DECORATION_CATEGORIES, DECORATION_SLOTS, type Decoration } from '~~/shared/utils/decorations'
 import { isConfigurable, readDecorationSettings, sameDecorationSettings, type DecorationSettings } from '~~/shared/utils/decoration-options'
 import { DEFAULT_DECORATION_PLAYER } from '~~/shared/utils/decoration-player'
@@ -8,7 +9,7 @@ useSeoMeta({ title: 'My wardrobe · Spectra' })
 const route = useRoute()
 const localePath = useLocalePath()
 const { data: catalog, error: catalogError, refresh: refreshCatalog, status: catalogStatus } = await useFetch('/api/catalog/decorations')
-const { data: wardrobe, error: loadError, refresh } = await useFetch('/api/catalog/decorations/wardrobe')
+const { data: wardrobe, error: loadError, refresh } = await useFetch('/api/catalog/decorations/wardrobe', { key: 'account-wardrobe' })
 if (loadError.value?.statusCode === 401) await navigateTo({ path: localePath('/auth/login'), query: { next: route.fullPath } })
 const checkout = usePaddleCheckout(() => refresh())
 const wear = ref<string[]>([...(wardrobe.value?.wear || [])])
@@ -16,23 +17,17 @@ const settings = ref<Record<string, DecorationSettings>>({ ...(wardrobe.value?.s
 const editing = ref<string | null>(null)
 const presentation = ref<{ id: string, key: number } | null>(null)
 const activeSlot = ref('all')
+watch(() => route.query.slot, (slot) => {
+  activeSlot.value = DECORATION_CATEGORIES.find(category => category.id === slot)?.id ?? 'all'
+}, { immediate: true })
 const spin = ref(false)
 const animation = ref<SkinAnimation>('none')
 const saving = ref(false)
 const message = ref('')
 const failure = ref(false)
-const skinUrl = ref(DEFAULT_DECORATION_PLAYER.skin)
 const capeDrafts = useCapeDrafts()
-const capeUrl = ref<string | null>()
-const skinModel = ref<'classic' | 'slim'>(DEFAULT_DECORATION_PLAYER.model)
-onMounted(async () => {
-  if (!wardrobe.value?.mcUsername) return
-  try {
-    const skin = await $fetch<{ skin: string | null, cape: string | null, model: 'classic' | 'slim' }>('/api/mc-skin', { query: { q: wardrobe.value.mcUsername } })
-    if (skin.skin) { skinUrl.value = skin.skin; skinModel.value = skin.model; capeUrl.value = skin.cape }
-  } catch {}
-})
-const items = computed(() => catalog.value?.items || [])
+const { skinUrl, skinModel, capeUrl } = useWardrobeSkin(() => wardrobe.value?.mcUsername)
+const items = computed<Decoration[]>(() => catalog.value?.items || [])
 const selected = computed(() => items.value.filter(item => wear.value.includes(item.id)))
 const worn = computed(() => selected.value.map(item => ({ ...item, settings: settings.value[item.id] })))
 const ownedIds = computed(() => wardrobe.value?.owned ?? [])
@@ -104,7 +99,7 @@ async function reload() { await refresh(); discard(); failure.value = false }
 
 <template>
   <div>
-    <UiPageHeader title="My wardrobe" description="Try a new look. Make it yours."><UButton :to="localePath('/decorations')" variant="subtle" color="neutral" label="Explore decorations" icon="i-pixelarticons-sparkles" /></UiPageHeader>
+    <UiPageHeader :title="$t('workspace.wardrobeTitle')"><UButton :to="localePath('/decorations')" variant="subtle" color="neutral" label="Explore decorations" icon="i-pixelarticons-sparkles" /></UiPageHeader>
     <div v-if="loadError" class="rounded-xl border border-panel-line bg-panel p-6"><p>Your wardrobe could not load.</p><UButton class="mt-4" label="Try again" @click="reload" /></div>
     <template v-else>
       <div class="wardrobe-workspace">
@@ -160,7 +155,7 @@ async function reload() { await refresh(); discard(); failure.value = false }
 
 <style scoped>
 .wardrobe-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: start; border: 1px solid var(--color-panel-line); border-radius: 12px; background: var(--color-panel); }
-.wardrobe-stage { position: sticky; top: 88px; min-width: 0; overflow: hidden; height: min(640px, calc(100vh - 112px)); min-height: 440px; }
+.wardrobe-stage { position: sticky; top: 16px; min-width: 0; overflow: hidden; height: min(640px, calc(100vh - 112px)); min-height: 440px; }
 .wardrobe-stage > :first-child { position: absolute; inset: 0; }
 .wardrobe-controls { display: flex; justify-content: center; gap: 8px; position: absolute; bottom: 20px; inset-inline: 16px; }
 .wardrobe-controls button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--color-raised); border: 1px solid var(--color-raised-line); border-radius: 7px; cursor: pointer; font-size: 12px; }

@@ -6,6 +6,16 @@ const ids = (viewer: Parameters<typeof accountEntries>[0]) =>
   accountEntries(viewer).map(entry => entry.id)
 
 describe('nawigacja konta', () => {
+  it('grupuje strony i daje twórcom dodatkową pozycję', () => {
+    const viewer = { signedIn: true, username: 'test', catalogVisible: true }
+    const items = accountEntries(viewer).filter(item => item.id !== 'profile')
+    expect(items[0]?.path).toBe('/dashboard')
+    expect([...new Set(items.map(item => item.group))]).toEqual(['workspace.dashboard', 'workspace.creator', 'workspace.account'])
+    expect(items.find(item => item.id === 'verification')?.path).toBe('/dashboard/verification')
+    expect(ids(viewer)).not.toContain('creator')
+    expect(ids({ ...viewer, canPublishDecorations: true })).toContain('creator')
+  })
+
   it('wylogowany nie dostaje nic', () => {
     expect(ids({ signedIn: false, username: 'makotopd', catalogVisible: true })).toEqual([])
   })

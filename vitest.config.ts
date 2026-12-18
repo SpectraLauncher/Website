@@ -7,12 +7,28 @@ import { defineConfig } from 'vitest/config'
 //
 // Deliberately plain vitest rather than defineVitestConfig from @nuxt/test-utils:
 // that one installs Nuxt aliases, which makes `useRuntimeConfig` resolve to the
-// app-side version and throw outside a Nuxt context. Component tests get their
-// own project with the 'nuxt' environment once there is a first component worth
-// testing — see stage 6.
+// app-side version and throw outside a Nuxt context.
 export default defineConfig({
-  // Only the root alias: app code imports shared/ through ~~ so that Vite never rewrites it into a broken relative path.
-  resolve: { alias: { '~~': fileURLToPath(new URL('.', import.meta.url)) } },
+  // Compile the actual SFC for isolated Vue tests. Loading Nuxt's full Vite
+  // plugins here would replace the Nitro globals used by the server tests.
+  plugins: [{
+    name: 'test-vue-sfc',
+    async transform(source, filename) {
+      if (!filename.endsWith('.vue')) return
+      const { parse, compileScript } = await import('vue/compiler-sfc')
+      const { transpileModule, ModuleKind, ScriptTarget } = await import('typescript')
+      const { descriptor, errors } = parse(source, { filename })
+      if (errors.length) throw errors[0]
+      const { content } = compileScript(descriptor, { id: 'test', inlineTemplate: true })
+      return transpileModule(content, {
+        compilerOptions: { module: ModuleKind.ESNext, target: ScriptTarget.ESNext },
+      }).outputText
+    },
+  }],
+  resolve: { alias: {
+    '~~': fileURLToPath(new URL('.', import.meta.url)),
+    '~': fileURLToPath(new URL('./app', import.meta.url)),
+  } },
   test: {
     environment: 'node',
     include: ['test/**/*.test.ts'],

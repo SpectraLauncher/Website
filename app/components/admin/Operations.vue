@@ -10,6 +10,7 @@ interface FlaggedFile {
   versionNumber: string
 }
 
+const props = defineProps<{ canEdit: boolean }>()
 const { t } = useI18n()
 
 const scans = ref<{ flagged: FlaggedFile[], unscanned: number } | null>(null)
@@ -25,12 +26,12 @@ async function load() {
   try {
     const [scan, image, job] = await Promise.all([
       $fetch<{ flagged: FlaggedFile[], unscanned: number }>('/api/admin/catalog/scans'),
-      $fetch<{ stats: typeof images.value }>('/api/admin/catalog/images'),
-      $fetch<{ queue: typeof jobs.value }>('/api/admin/catalog/jobs'),
+      props.canEdit ? $fetch<{ stats: typeof images.value }>('/api/admin/catalog/images') : null,
+      props.canEdit ? $fetch<{ queue: typeof jobs.value }>('/api/admin/catalog/jobs') : null,
     ])
     scans.value = scan
-    images.value = image.stats
-    jobs.value = job.queue
+    images.value = image?.stats ?? null
+    jobs.value = job?.queue ?? null
   }
   catch (e: any) {
     error.value = e?.data?.statusMessage || t('auth.genericError')
@@ -58,16 +59,16 @@ const act = async (key: string, run: () => Promise<unknown>) => {
 }
 
 const rescan = (id: string) =>
-  act('scan:' + id, () => $fetch(`/api/admin/catalog/scans/${id}`, { method: 'POST' }))
+  act('scan:' + id, () => $fetch<unknown, `/api/admin/catalog/scans/${string}`>(`/api/admin/catalog/scans/${id}`, { method: 'POST' }))
 
 const scanAll = () =>
-  act('scanAll', () => $fetch('/api/admin/catalog/scans', { method: 'POST' }))
+  act('scanAll', () => $fetch<unknown, '/api/admin/catalog/scans'>('/api/admin/catalog/scans', { method: 'POST' }))
 
 const sweep = () =>
-  act('sweep', () => $fetch('/api/admin/catalog/images', { method: 'POST' }))
+  act('sweep', () => $fetch<unknown, '/api/admin/catalog/images'>('/api/admin/catalog/images', { method: 'POST' }))
 
 const retry = () =>
-  act('retry', () => $fetch('/api/admin/catalog/jobs', { method: 'POST', body: {} }))
+  act('retry', () => $fetch<unknown, '/api/admin/catalog/jobs'>('/api/admin/catalog/jobs', { method: 'POST', body: {} }))
 
 const SEVERITY: Record<string, 'error' | 'warning' | 'neutral'> = {
   high: 'error',
@@ -87,12 +88,12 @@ const megabytes = (bytes: number) => (bytes / 1024 / 1024).toFixed(1)
         <p class="text-xs text-dimmed">{{ t('ops.unscanned') }}</p>
         <p class="text-2xl font-semibold">{{ scans?.unscanned ?? '—' }}</p>
       </div>
-      <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+      <div v-if="canEdit" class="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
         <p class="text-xs text-dimmed">{{ t('ops.orphaned') }}</p>
         <p class="text-2xl font-semibold">{{ images?.orphaned ?? '—' }}</p>
         <p v-if="images" class="text-xs text-dimmed">{{ megabytes(images.bytes) }} MB {{ t('ops.tracked') }}</p>
       </div>
-      <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+      <div v-if="canEdit" class="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
         <p class="text-xs text-dimmed">{{ t('ops.jobs') }}</p>
         <p class="text-2xl font-semibold">{{ jobs?.pending ?? '—' }}</p>
         <p v-if="jobs?.failed" class="text-xs text-error">{{ t('ops.failed', { n: jobs.failed }) }}</p>
@@ -123,6 +124,7 @@ const megabytes = (bytes: number) => (bytes / 1024 / 1024).toFixed(1)
         size="sm"
         variant="subtle"
         color="neutral"
+        v-if="canEdit"
         icon="i-pixelarticons-eraser"
         :disabled="!images?.orphaned"
         :loading="busy === 'sweep'"

@@ -97,7 +97,10 @@ describe('strona zakladania projektu', () => {
   })
 
   it('menu tworzenia prowadzi na te strone, stary modal zniknal', () => {
-    expect(readFileSync('app/components/site/Navbar.vue', 'utf8')).toContain("to: localePath('/create/project')")
+    for (const menu of ['site/Navbar', 'ui/Workspace']) {
+      expect(readFileSync(`app/components/${menu}.vue`, 'utf8')).toContain('usePublishMenu()')
+    }
+    expect(readFileSync('app/composables/usePublishMenu.ts', 'utf8')).toContain("to: localePath('/create/project')")
     expect(readFileSync('app/app.vue', 'utf8')).not.toContain('<CreateProject')
   })
 })

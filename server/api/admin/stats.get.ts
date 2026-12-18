@@ -53,6 +53,7 @@ async function buildStats() {
     (await one<{ n: number }>(sql, params))?.n ?? 0
 
   const overview = {
+    accounts: await count('SELECT count(*)::int AS n FROM "user"'),
     totalInstalls: await count('SELECT COUNT(DISTINCT install_id)::int AS n FROM events'),
     dau: await count('SELECT COUNT(DISTINCT install_id)::int AS n FROM events WHERE day = $1', [today]),
     wau: await count('SELECT COUNT(DISTINCT install_id)::int AS n FROM events WHERE day >= $1', [since(6)]),

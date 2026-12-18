@@ -3,6 +3,7 @@ definePageMeta({ middleware: 'catalog', layout: 'account' })
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
+const creating = useCreateFlows()
 
 const { data } = await useFetch<{
   organizations: Array<{
@@ -20,9 +21,11 @@ useSeoMeta({ title: () => t('nav.account.organizations'), robots: 'noindex' })
 
 <template>
   <div>
-    <UiPageHeader :title="t('nav.account.organizations')" :description="t('account.organizationsIntro')" />
+    <UiPageHeader :title="t('nav.account.organizations')" :description="t('account.organizationsIntro')">
+      <UButton icon="i-pixelarticons-plus" :label="t('create.organization.title')" @click="creating.organization.value = true" />
+    </UiPageHeader>
 
-    <ul v-if="data?.organizations.length" class="mt-8 space-y-3">
+    <ul v-if="data?.organizations.length" class="space-y-3">
       <li v-for="org in data.organizations" :key="org.id">
         <NuxtLink
           :to="localePath(`/org/${org.slug}`)"
