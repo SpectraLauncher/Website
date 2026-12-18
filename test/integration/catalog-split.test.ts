@@ -75,6 +75,22 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('decorations stay 
     expect((await catalog.heldVersions()).map(row => row.id)).toEqual(['va'])
   })
 
+  it('filters the queue by search and by who took the project', async () => {
+    await pool.query(`INSERT INTO "user"(id, username) VALUES ('mod-a', 'mod-a'), ('mod-b', 'mod-b')`)
+    await pool.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, meta, created, updated, reviewer_id) VALUES
+      ('boat', 'boat', 'addon', 'maker', 'Boat engines', 's', 'd', 'pending', '{}', 2, 2, 'mod-a'),
+      ('cart', 'cart', 'addon', 'maker', 'Cart rails', 's', 'd', 'pending', '{}', 3, 3, 'mod-b')`)
+    const ids = async (input: Partial<Parameters<typeof catalog.listProjects>[0]>) => (await catalog.listProjects({
+      types: types.PROJECT_CATALOG_TYPES, statuses: ['pending'], sort: 'created', direction: 'asc', ...input,
+    })).hits.map(row => row.id)
+    expect(await ids({ assigned: { to: 'me', me: 'mod-a' } })).toEqual(['boat'])
+    expect(await ids({ assigned: { to: 'others', me: 'mod-a' } })).toEqual(['cart'])
+    expect(await ids({ assigned: { to: 'nobody', me: 'mod-a' } })).toEqual(['addon1'])
+    expect(await ids({ query: 'boat' })).toEqual(['boat'])
+    expect(await ids({ query: 'rails' })).toEqual(['cart'])
+    await pool.query(`DELETE FROM project WHERE id IN ('boat', 'cart')`)
+  })
+
   it('splits reports between the catalog and decorations, wherever they point', async () => {
     const ids = async (scope: 'catalog' | 'decorations') => (await reports.listReports({ status: 'open', scope })).rows.map(row => row.id)
     expect(await ids('catalog')).toEqual(['r-addon', 'r-user'])

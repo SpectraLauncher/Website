@@ -3918,6 +3918,33 @@
     "decorations": {
       "title": "Decorations",
       "sub": "Find your next look. Explore character decorations and animated effects."
+    },
+    "case": {
+      "assigned": {
+        "anyone": "Anyone",
+        "me": "Assigned to me",
+        "nobody": "Unassigned",
+        "others": "Assigned to others"
+      },
+      "type": "Project type",
+      "assignment": "Assignment",
+      "project": "Project and author",
+      "checklist": "Checklist",
+      "versions": "Versions and scans",
+      "decision": "Decision",
+      "author": "Author",
+      "created": "Created",
+      "compatibility": "Loaders and game versions",
+      "requested": "Goes to: {status}",
+      "edit": "Edit in the catalog",
+      "open": "Open the review",
+      "noVersions": "No versions yet.",
+      "missing": "This project could not be found.",
+      "scan": {
+        "clean": "Clean",
+        "pending": "Not scanned yet",
+        "flagged": "Flagged: {verdict}"
+      }
     }
   },
   "verification": {

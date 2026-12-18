@@ -16,11 +16,6 @@ const sections = {
 const { t } = useI18n()
 const { ask } = useConfirm()
 
-// Whose claim is whose: the button reads "mine" for one person and their name
-// for everybody else.
-const session = useAuthSession()
-const me = computed(() => session.value.data?.user as { id?: string } | undefined)
-
 interface ShortProject {
   id: string
   slug: string
@@ -59,13 +54,6 @@ interface Version {
   meta: Record<string, unknown>
   held?: boolean
   files: VersionFile[]
-}
-
-interface HeldVersion {
-  id: string
-  number: string
-  asks: string[]
-  project: { id: string, slug: string, title: string, path: string }
 }
 
 interface FullProject extends ShortProject {
@@ -127,85 +115,6 @@ const STATUS_COLORS: Record<string, 'success' | 'warning' | 'error' | 'neutral'>
   pending: 'warning',
   unlisted: 'warning',
   rejected: 'error',
-}
-
-interface QueueEntry {
-  id: string
-  title: string
-  path: string
-  type: string
-  status: string
-  icon: string | null
-  waiting: number
-  owner: { kind: string, slug: string | null, name: string | null, image: string | null } | null
-  checks: Record<ChecklistItem, boolean>
-  /** Files a scan is unhappy about, or has not seen yet. */
-  flagged: number
-  reviewer: { id: string, username: string | null, at: number } | null
-}
-
-const queue = ref<QueueEntry[]>([])
-
-// The chips are the required half of the author's own checklist: a moderator
-// reading a different list from the one the author filled in is how a project
-// gets bounced for something nobody asked for.
-const missingOf = (entry: QueueEntry) => REQUIRED.filter(item => !entry.checks?.[item])
-
-async function claim(entry: QueueEntry) {
-  busy.value = `claim:${entry.id}`
-  error.value = ''
-  try {
-    const mine = !!entry.reviewer && entry.reviewer.id === me.value?.id
-    const { reviewer } = await $fetch<{ reviewer: QueueEntry['reviewer'] }>(
-      `/api/admin/catalog/projects/${entry.id}/claim`,
-      { method: 'POST', body: { claim: !mine } },
-    )
-    entry.reviewer = reviewer
-  } catch (e) { fail(e) } finally { busy.value = '' }
-}
-
-const queueCounts = ref({ pending: 0, rejected: 0, draft: 0 })
-const queueStatus = ref('pending')
-
-const held = ref<HeldVersion[]>([])
-const heldReview = ref<Record<string, string[]>>({})
-const heldNote = ref<Record<string, string>>({})
-
-async function loadQueue() {
-  busy.value = 'queue'
-  try {
-    const [res, waiting] = await Promise.all([
-      $fetch<{ hits: QueueEntry[], counts: typeof queueCounts.value }>(
-        '/api/admin/catalog/queue', { query: { status: queueStatus.value } }),
-      $fetch<{ versions: HeldVersion[] }>('/api/admin/catalog/versions/held'),
-    ])
-    queue.value = res.hits
-    queueCounts.value = res.counts
-    held.value = waiting.versions
-  } catch (e) { fail(e) } finally { busy.value = '' }
-}
-
-const asksOf = (versionId: string) => held.value.find(v => v.id === versionId)?.asks ?? []
-
-async function reviewVersion(version: Version, decision: 'approve' | 'reject') {
-  if (!selected.value) return
-  busy.value = `${decision}:${version.id}`
-  error.value = ''
-  try {
-    await $fetch(`/api/admin/catalog/versions/${version.id}/review`, {
-      method: 'POST',
-      body: { decision, review: heldReview.value[version.id] ?? [], body: heldNote.value[version.id] ?? '' },
-    })
-    delete heldNote.value[version.id]
-    announce(t('catalog.admin.saved'))
-    await Promise.all([open(selected.value.id), loadQueue()])
-  } catch (e) { fail(e) } finally { busy.value = '' }
-}
-
-// Days rather than a date: what matters in a queue is how long somebody has
-// been waiting, not when they pressed the button.
-function waitingDays(ms: number): number {
-  return Math.floor(ms / 86_400_000)
 }
 
 const CHANNELS = [
@@ -332,9 +241,6 @@ function withAllLinks(project: FullProject): FullProject {
   return { ...project, links }
 }
 
-const decisionNote = ref('')
-const addonReview = ref<string[]>([])
-
 const disclosures = ref<DisclosureMap>({})
 
 function loadDisclosures(project: FullProject) {
@@ -375,22 +281,6 @@ const saveDisclosures = async () => {
 const lockChoices = computed(() =>
   LOCK_STATES.map(value => ({ value, label: t(`disclosures.lock.${value}`) })))
 
-async function moderate(decision: 'approve' | 'reject' | 'remove') {
-  if (!selected.value) return
-  busy.value = decision
-  error.value = ''
-  try {
-    const res = await $fetch<{ project: FullProject }>(
-      `/api/admin/catalog/projects/${selected.value.id}/moderate`,
-      { method: 'POST', body: { decision, body: decisionNote.value, review: addonReview.value } },
-    )
-    selected.value = { ...withAllLinks(res.project), versions: selected.value.versions }
-    decisionNote.value = ''
-    announce(t('catalog.admin.saved'))
-    await Promise.all([loadProjects(), loadQueue()])
-  } catch (e) { fail(e) } finally { busy.value = '' }
-}
-
 async function startProject() {
   section.value = 'projects'
   creating.value = true
@@ -408,8 +298,6 @@ async function open(id: string) {
     const res = await $fetch<{ project: FullProject, gallery: GalleryImage[] }>(
       `/api/admin/catalog/projects/${id}`)
     selected.value = withAllLinks(res.project)
-    addonReview.value = []
-    decisionNote.value = ''
     loadDisclosures(res.project)
     gallery.value = res.gallery ?? []
     await nextTick()
@@ -671,7 +559,6 @@ const materials = computed(() => {
 
 onMounted(() => {
   loadProjects()
-  loadQueue()
   if (canEdit.value) {
     loadGameVersions()
     loadOrganizations()
@@ -732,148 +619,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
       <AdminOperations :can-edit="canEdit" />
     </div>
 
-    <div v-if="section === 'queue'" class="workspace-panel">
-      <div class="mb-4 flex flex-wrap items-center gap-3">
-        <UIcon name="i-uil-inbox" class="size-5 text-muted" />
-        <h2 class="text-lg font-semibold">{{ t('catalog.admin.queue') }}</h2>
-        <span class="flex-1"></span>
-        <UButton
-          v-for="entry in ([
-            { id: 'pending', n: queueCounts.pending },
-            { id: 'rejected', n: queueCounts.rejected },
-            { id: 'draft', n: queueCounts.draft },
-          ] as const)"
-          :key="entry.id"
-          size="xs"
-          :variant="queueStatus === entry.id ? 'solid' : 'ghost'"
-          color="neutral"
-          class="rounded-lg"
-          :label="`${t(`catalog.admin.statuses.${entry.id}`)} (${entry.n})`"
-          @click="queueStatus = entry.id; loadQueue()"
-        />
-        <UButton
-          size="xs"
-          variant="ghost"
-          color="neutral"
-          icon="i-uil-sync"
-          :loading="busy === 'queue'"
-          :aria-label="t('catalog.admin.refresh')"
-          @click="loadQueue"
-        />
-      </div>
-
-      <ul v-if="queue.length" class="space-y-2">
-        <li
-          v-for="entry in queue"
-          :key="entry.id"
-          class="flex flex-wrap items-center gap-3 rounded-2xl border border-raised-line bg-raised p-3"
-        >
-          <img
-            v-if="entry.icon"
-            :src="entry.icon"
-            alt=""
-            class="size-9 shrink-0 rounded-lg object-cover"
-          >
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium">{{ entry.title }}</p>
-            <p class="truncate text-xs text-dimmed">
-              {{ t(`catalog.admin.types.${entry.type}`) }}
-              <template v-if="entry.owner"> · {{ entry.owner.name || entry.owner.slug }}</template>
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <UBadge
-              v-if="entry.flagged"
-              variant="subtle"
-              size="sm"
-              color="error"
-              icon="i-uil-shield"
-              :label="t('catalog.admin.flagged', { n: entry.flagged })"
-            />
-            <UBadge
-              v-for="item in missingOf(entry)"
-              :key="item"
-              variant="subtle"
-              size="sm"
-              color="warning"
-              :label="t(`checklist.items.${item}.label`)"
-            />
-            <UBadge
-              v-if="!missingOf(entry).length && !entry.flagged"
-              variant="subtle"
-              size="sm"
-              color="success"
-              icon="i-uil-check"
-              :label="t('catalog.admin.checksPass')"
-            />
-          </div>
-
-          <UBadge
-            variant="subtle"
-            size="sm"
-            :color="waitingDays(entry.waiting) >= 7 ? 'error' : 'neutral'"
-            :label="t('catalog.admin.waiting', { days: waitingDays(entry.waiting) })"
-          />
-
-          <UButton
-            size="xs"
-            :variant="entry.reviewer ? 'subtle' : 'ghost'"
-            :color="entry.reviewer?.id === me?.id ? 'primary' : 'neutral'"
-            :loading="busy === `claim:${entry.id}`"
-            :disabled="!me?.id"
-            :icon="entry.reviewer ? 'i-uil-user' : 'i-uil-user-plus'"
-            :label="entry.reviewer
-              ? (entry.reviewer.id === me?.id ? t('catalog.admin.mine') : (entry.reviewer.username ?? '—'))
-              : t('catalog.admin.assignToMe')"
-            @click="claim(entry)"
-          />
-
-          <UButton
-            size="xs"
-            variant="subtle"
-            color="neutral"
-            :label="t('catalog.admin.review')"
-            @click="creating = false; open(entry.id)"
-          />
-        </li>
-      </ul>
-
-      <p v-else class="py-6 text-center text-sm text-dimmed">{{ t('catalog.admin.queueEmpty') }}</p>
-
-      <template v-if="held.length">
-        <h3 class="mt-6 mb-1 text-sm font-semibold">{{ t('catalog.admin.heldVersions') }}</h3>
-        <p class="mb-3 text-xs text-dimmed">{{ t('catalog.admin.heldHint') }}</p>
-        <ul class="space-y-2">
-          <li
-            v-for="version in held"
-            :key="version.id"
-            class="flex flex-wrap items-center gap-3 rounded-2xl border border-raised-line bg-raised p-3"
-          >
-            <div class="min-w-0 flex-1">
-              <p class="truncate text-sm font-medium">
-                {{ version.project.title }} <span class="font-mono text-xs text-dimmed">{{ version.number }}</span>
-              </p>
-            </div>
-            <UBadge
-              v-for="ask in version.asks"
-              :key="ask"
-              variant="subtle"
-              size="sm"
-              color="warning"
-              class="font-mono"
-              :label="ask"
-            />
-            <UButton
-              size="xs"
-              variant="subtle"
-              color="neutral"
-              :label="t('catalog.admin.review')"
-              @click="creating = false; open(version.project.id)"
-            />
-          </li>
-        </ul>
-      </template>
-    </div>
+    <AdminProjectQueue v-if="section === 'queue'" />
 
     <div v-show="section === 'projects'" class="grid gap-4 xl:grid-cols-[300px_minmax(0,1fr)]">
       <aside class="rounded-2xl border border-panel-line bg-panel p-4">
@@ -1124,111 +870,10 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
           v-if="selected"
           class="rounded-2xl border border-panel-line bg-panel p-6"
         >
-          <h2 class="mb-1 text-lg font-semibold">{{ t('catalog.moderation') }}</h2>
-          <p class="mb-4 text-xs text-dimmed">{{ t('catalog.admin.moderationHint') }}</p>
-
-          <AdminAddonReview
-            v-if="selected.type === 'addon' && !['published', 'unlisted', 'archived'].includes(selected.status)"
-            v-model="addonReview"
-            :version="selected.versions.find(v => !v.held) ?? selected.versions[0] ?? null"
-            class="mb-4"
-          />
-
-          <div
-            v-for="version in selected.versions.filter(v => v.held)"
-            :key="version.id"
-            class="mb-4 space-y-3 rounded-2xl border border-warning/40 p-3"
-          >
-            <p class="text-sm">
-              {{ t('catalog.admin.heldVersion', { version: version.number }) }}
-              <UBadge
-                v-for="ask in asksOf(version.id)"
-                :key="ask"
-                variant="subtle"
-                size="sm"
-                color="warning"
-                class="ml-1 font-mono"
-                :label="ask"
-              />
-            </p>
-            <AdminAddonReview
-              :model-value="heldReview[version.id] ?? []"
-              :version="version"
-              @update:model-value="heldReview[version.id] = $event"
-            />
-            <UTextarea
-              v-model="heldNote[version.id]"
-              :rows="2"
-              :maxlength="4000"
-              :placeholder="t('catalog.staffReplyPlaceholder')"
-              class="w-full"
-            />
-            <div class="flex flex-wrap gap-2">
-              <UButton
-                color="success"
-                variant="soft"
-                class="rounded-xl"
-                icon="i-uil-check-circle"
-                :disabled="!addonReviewDone(heldReview[version.id])"
-                :loading="busy === `approve:${version.id}`"
-                :label="t('catalog.admin.releaseVersion')"
-                @click="reviewVersion(version, 'approve')"
-              />
-              <UButton
-                color="error"
-                variant="soft"
-                class="rounded-xl"
-                icon="i-uil-times-square"
-                :disabled="!heldNote[version.id]?.trim()"
-                :loading="busy === `reject:${version.id}`"
-                :label="t('catalog.admin.rejectVersion')"
-                @click="reviewVersion(version, 'reject')"
-              />
-            </div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-lg font-semibold">{{ t('catalog.moderation') }}</h2>
+            <UButton color="neutral" variant="subtle" icon="i-uil-balance-scale" :to="{ path: localePath('/admin/review'), query: { project: selected.id } }" :label="t('catalog.case.open')" />
           </div>
-
-          <UTextarea
-            v-model="decisionNote"
-            :rows="3"
-            :maxlength="4000"
-            :placeholder="t('catalog.staffReplyPlaceholder')"
-            class="w-full"
-          />
-
-          <div class="mt-3 flex flex-wrap gap-2">
-            <UButton
-              color="success"
-              variant="soft"
-              class="rounded-xl"
-              icon="i-uil-check-circle"
-              :disabled="selected.type === 'addon' && !addonReviewDone(addonReview)"
-              :loading="busy === 'approve'"
-              :label="t('catalog.admin.approve')"
-              @click="moderate('approve')"
-            />
-            <UButton
-              color="error"
-              variant="soft"
-              class="rounded-xl"
-              icon="i-uil-times-square"
-              :disabled="!decisionNote.trim()"
-              :loading="busy === 'reject'"
-              :label="t('catalog.admin.reject')"
-              @click="moderate('reject')"
-            />
-            <UButton
-              color="error"
-              variant="soft"
-              class="rounded-xl"
-              icon="i-uil-trash-alt"
-              :disabled="!decisionNote.trim()"
-              :loading="busy === 'remove'"
-              :label="t('catalog.admin.remove')"
-              @click="moderate('remove')"
-            />
-          </div>
-
-          <ProjectModeration :key="selected.slug" :slug="selected.slug" />
         </div>
 
         <div

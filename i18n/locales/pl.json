@@ -3918,6 +3918,33 @@
     "decorations": {
       "title": "Decorations",
       "sub": "Find your next look. Explore character decorations and animated effects."
+    },
+    "case": {
+      "assigned": {
+        "anyone": "Wszyscy",
+        "me": "Przypisane do mnie",
+        "nobody": "Nieprzypisane",
+        "others": "Przypisane innym"
+      },
+      "type": "Typ projektu",
+      "assignment": "Przypisanie",
+      "project": "Projekt i autor",
+      "checklist": "Lista kontrolna",
+      "versions": "Wersje i skany",
+      "decision": "Decyzja",
+      "author": "Autor",
+      "created": "Utworzono",
+      "compatibility": "Loadery i wersje gry",
+      "requested": "Trafi do: {status}",
+      "edit": "Edytuj w katalogu",
+      "open": "Otwórz ocenę",
+      "noVersions": "Brak wersji.",
+      "missing": "Nie znaleziono tego projektu.",
+      "scan": {
+        "clean": "Czysty",
+        "pending": "Jeszcze nieprzeskanowany",
+        "flagged": "Oznaczony: {verdict}"
+      }
     }
   },
   "verification": {

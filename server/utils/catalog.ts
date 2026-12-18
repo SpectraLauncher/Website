@@ -613,6 +613,7 @@ export interface ListQuery {
   direction?: 'asc' | 'desc'
   offset?: number
   limit?: number
+  assigned?: { to: 'me' | 'others' | 'nobody', me: string }
 }
 
 export interface ListResult {
@@ -653,6 +654,9 @@ export async function listProjects(input: ListQuery): Promise<ListResult> {
   if (input.categories?.length) add('categories @> $?', input.categories)
   if (input.environment?.length) add('environment && $?', input.environment)
   if (input.licenses?.length) add('license = ANY($?)', input.licenses)
+  if (input.assigned?.to === 'me') add('reviewer_id = $?', input.assigned.me)
+  if (input.assigned?.to === 'others') add('reviewer_id IS NOT NULL AND reviewer_id <> $?', input.assigned.me)
+  if (input.assigned?.to === 'nobody') where.push('reviewer_id IS NULL')
 
   const search = (input.query ?? '').trim()
   let searchParam = 0

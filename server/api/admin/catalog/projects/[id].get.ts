@@ -8,6 +8,12 @@ export default defineEventHandler(async (event) => {
   const files = await filesForVersions(versions.map(v => v.id))
   const gallery = await galleryOf(project.id)
   const owner = await projectOwner(project.owner_id, project.org_id)
+  const [scans, reviewers] = await Promise.all([projectScans(project.id), reviewersOf([project.id])])
 
-  return { project: { ...fullProject(project, versions, files), owner }, gallery }
+  return {
+    project: { ...fullProject(project, versions, files), owner, requestedStatus: project.requested_status ?? null },
+    gallery,
+    scans,
+    reviewer: reviewers[project.id] ?? null,
+  }
 })

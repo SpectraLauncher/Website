@@ -128,7 +128,7 @@ const done = ref(false)
 function review(row: ReviewRow) {
   if (row.kind === 'projects' || row.kind === 'versions') {
     const project = row.kind === 'versions' ? row.item.project.id : row.item.id
-    return navigateTo({ path: localePath('/admin/catalog'), query: { project, filter: filter.value } })
+    return navigateTo({ path: localePath('/admin/review'), query: { project, from: 'inbox', filter: filter.value } })
   }
   active.value = row
   problem.value = ''

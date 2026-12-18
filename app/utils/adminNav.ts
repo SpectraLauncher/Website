@@ -45,6 +45,8 @@ export function adminNavCurrent(path: string, query: Record<string, unknown> = {
   if (here.endsWith('/admin')) return typeof query.tab === 'string' ? query.tab : 'overview'
 
   // /admin/posts serves both kinds; ?kind is what tells them apart.
+  if (here.endsWith('/admin/review')) return query.from === 'inbox' ? 'queue' : 'catalog'
+
   if (here.endsWith('/admin/posts')) {
     return query.kind === 'newsletter' ? 'newsletter' : 'posts'
   }

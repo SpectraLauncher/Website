@@ -84,6 +84,20 @@ export async function flaggedFiles(limit = 50): Promise<FlaggedFile[]> {
   }))
 }
 
+export async function projectScans(projectId: string) {
+  const rows = await q<{ id: string, scan_verdict: string | null, scan_findings: unknown, scanned_at: string | number | null }>(
+    `SELECT f.id, f.scan_verdict, f.scan_findings, f.scanned_at
+     FROM version_file f JOIN version v ON v.id = f.version_id
+     WHERE v.project_id = $1`,
+    [projectId],
+  )
+  return Object.fromEntries(rows.map(row => [row.id, {
+    verdict: row.scan_verdict,
+    findings: Array.isArray(row.scan_findings) ? row.scan_findings as FlaggedFile['findings'] : [],
+    scannedAt: row.scanned_at === null ? null : Number(row.scanned_at),
+  }]))
+}
+
 export async function unscannedCount(): Promise<number> {
   const row = await one<{ n: number }>(
     'SELECT count(*)::int AS n FROM version_file WHERE scan_verdict IS NULL')

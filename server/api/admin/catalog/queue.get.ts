@@ -1,11 +1,14 @@
 
+const ASSIGNED = ['me', 'others', 'nobody'] as const
+
 export default defineEventHandler(async (event) => {
-  await requireModeration(event)
+  const staff = await requireModeration(event)
 
   const query = getQuery(event)
   const status = typeof query.status === 'string' && isProjectStatus(query.status)
     ? [query.status]
     : QUEUED_STATUSES
+  const assigned = ASSIGNED.find(to => to === query.assigned)
 
   // Oldest first: a queue that shows the newest submission on top leaves the
   // person who has waited longest at the bottom of the page.
@@ -13,6 +16,8 @@ export default defineEventHandler(async (event) => {
     types: PROJECT_CATALOG_TYPES,
     type: typeof query.type === 'string' ? query.type : undefined,
     statuses: status,
+    query: typeof query.q === 'string' ? query.q.slice(0, 200) : undefined,
+    assigned: assigned && { to: assigned, me: staff.id },
     sort: 'created',
     direction: 'asc',
     offset: Number(query.offset) || 0,
