@@ -4843,6 +4843,7 @@
     "heading2": "Heading",
     "heading3": "Subheading",
     "codeBlock": "Code block",
+    "htmlBlock": "HTML block",
     "divider": "Divider",
     "undo": "Undo",
     "redo": "Redo",

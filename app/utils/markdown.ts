@@ -1,5 +1,5 @@
 import MarkdownIt from 'markdown-it'
-import xss from 'xss'
+import { cleanHtml } from '../../shared/utils/html-clean'
 
 // Authors may write the HTML Modrinth descriptions use (<center>, <details>,
 // <img align>...), so imported descriptions look the same here. Only the raw
@@ -53,46 +53,6 @@ const YOUTUBE = /^https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/|yo
 
 export function youtubeId(url: string): string | null {
   return YOUTUBE.exec(url.trim())?.[1] ?? null
-}
-
-const YOUTUBE_EMBED = /^https:\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{11})(\?(?:start|end)=\d+(?:&(?:start|end)=\d+)?)?$/
-
-// The tags and attributes the xss library allows by default, with the changes
-// Modrinth makes. To allow another tag: one entry here, and a test that its
-// attributes cannot carry a script.
-const { FilterXSS, safeAttrValue, whiteList } = xss
-
-const ALLOWED = {
-  ...whiteList,
-  a: ['href', 'title'],
-  img: ['src', 'alt', 'title', 'width', 'height', 'align', 'style'],
-  p: ['align'],
-  div: ['align'],
-  td: [...whiteList.td ?? [], 'style'],
-  th: [...whiteList.th ?? [], 'style'],
-  iframe: ['src', 'width', 'height', 'allowfullscreen', 'frameborder', 'title'],
-}
-
-const filter = new FilterXSS({
-  whiteList: ALLOWED,
-  css: { whiteList: { 'text-align': /^(?:center|left|right)$/, 'float': /^(?:left|right)$/, 'image-rendering': /^pixelated$/ } },
-  safeAttrValue(tag, name, value, cssFilter) {
-    if (tag === 'iframe' && name === 'src') {
-      const [, id, times = ''] = YOUTUBE_EMBED.exec(value.trim()) ?? []
-      return id ? `https://www.youtube-nocookie.com/embed/${id}${times.replace('&', '&amp;')}` : ''
-    }
-    return safeAttrValue(tag, name, value, cssFilter)
-  },
-})
-
-// What every link and picture an author writes gets, whatever they asked for:
-// the filter has already escaped every "<" inside a value, so "<a " here can
-// only be the start of a tag.
-function cleanHtml(html: string): string {
-  return filter.process(html)
-    .replace(/<a /g, '<a rel="nofollow ugc noopener noreferrer" target="_blank" ')
-    .replace(/<img /g, '<img loading="lazy" referrerpolicy="no-referrer" ')
-    .replace(/<iframe /g, '<iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" ')
 }
 
 md.core.ruler.push('clean_html', (state) => {

@@ -22,7 +22,7 @@ const dropping = ref(false)
 
 onMounted(() => {
   editor.value = new Editor({
-    extensions: [StarterKit, PostImage, Callout],
+    extensions: [StarterKit, PostImage, Callout, HtmlBlock],
     content: doc.value,
     editorProps: {
       attributes: {
@@ -84,6 +84,7 @@ const BLOCKS = [
   { id: 'orderedList', icon: 'i-uil-list-ol', run: () => chain().toggleOrderedList().run() },
   { id: 'blockquote', icon: 'i-uil-left-indent-alt', run: () => chain().toggleBlockquote().run() },
   { id: 'codeBlock', icon: 'i-uil-arrow', run: () => chain().toggleCodeBlock().run() },
+  { id: 'htmlBlock', icon: 'i-uil-brackets-curly', run: () => chain().toggleHtmlBlock().run() },
 ]
 
 const MARKS = [

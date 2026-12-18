@@ -1,3 +1,4 @@
+import { cleanHtml } from './html-clean'
 import { safeAssetUrl, safeUrl } from './links'
 
 /**
@@ -45,6 +46,10 @@ const NODES: Record<string, (node: PostNode, inner: string) => string> = {
   blockquote: (_n, inner) => `<blockquote>${inner}</blockquote>`,
   codeBlock: (_n, inner) => `<pre><code>${inner}</code></pre>`,
 
+  // The one node whose text is markup rather than words. It is cleaned here,
+  // with the allowlist project descriptions use, never trusted from the editor.
+  htmlBlock: node => cleanHtml(rawText(node)),
+
   // h1 belongs to the page, which prints the title. An author choosing it would
   // put two first-level headings on one document.
   heading: (node, inner) => {
@@ -70,6 +75,10 @@ const NODES: Record<string, (node: PostNode, inner: string) => string> = {
 }
 
 const CALLOUT_TONES = new Set(['info', 'warn', 'success'])
+
+function rawText(node: PostNode): string {
+  return (node.content ?? []).map(child => child.text ?? '').join('')
+}
 
 const MARKS: Record<string, (inner: string, attrs?: Record<string, unknown>) => string> = {
   bold: inner => `<strong>${inner}</strong>`,
@@ -124,7 +133,7 @@ export function postExcerpt(doc: unknown, max = 200): string {
 
   function walk(node: PostNode) {
     if (budget-- <= 0 || parts.join(' ').length > max * 2) return
-    if (node.text) parts.push(node.text)
+    if (node.text) parts.push(node.text.replace(/<[^>]*>/g, ' '))
     for (const child of node.content ?? []) walk(child)
   }
 

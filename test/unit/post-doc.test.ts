@@ -121,3 +121,32 @@ describe('obrazy w dokumencie', () => {
     expect(postImageUrls(doc({ type: 'image', attrs: { src: 'javascript:1' } }))).toEqual([])
   })
 })
+
+describe('blok HTML w poscie', () => {
+  const doc = (html: string) => ({ type: 'doc', content: [{ type: 'htmlBlock', content: [{ type: 'text', text: html }] }] })
+
+  it('renderuje tagi, ktore znaja opisy z Modrinth', () => {
+    const out = renderPostDoc(doc('<center><img src="https://cdn.modrinth.com/a.png" align="right" width="64"></center>\n<details><summary>More</summary>text<br/>next</details>'))
+    expect(out).toContain('<center><img loading="lazy" referrerpolicy="no-referrer" src="https://cdn.modrinth.com/a.png" align="right" width="64"></center>')
+    expect(out).toContain('<details><summary>More</summary>text<br />next</details>')
+  })
+
+  it('czysci go tym samym filtrem co opisy projektow', () => {
+    const out = renderPostDoc(doc('<script>alert(1)</script><img src=x onerror=alert(1)><a href="javascript:alert(1)">x</a><iframe src="//evil"></iframe><div class="fixed inset-0" style="position:fixed">x</div>'))
+    expect(out).not.toContain('<script')
+    expect(out.toLowerCase()).not.toMatch(/\son[a-z]+=/)
+    expect(out).not.toContain('javascript:')
+    expect(out).not.toContain('evil')
+    expect(out).not.toContain('class=')
+    expect(out).not.toContain('position')
+  })
+
+  it('link zawsze otwiera sie w nowej karcie bez dostepu do strony', () => {
+    expect(renderPostDoc(doc('<a href="https://x.com" target="_self">x</a>')))
+      .toBe('<a rel="nofollow ugc noopener noreferrer" target="_blank" href="https://x.com">x</a>')
+  })
+
+  it('wycinek pokazuje slowa, nie znaczniki', () => {
+    expect(postExcerpt(doc('<center><b>Big</b> news</center>'))).toBe('Big news')
+  })
+})
