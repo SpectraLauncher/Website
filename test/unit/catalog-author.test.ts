@@ -41,9 +41,9 @@ describe('zakladanie projektu przy zamknietym katalogu', () => {
     await expect(requireCatalogAuthor({} as never)).rejects.toMatchObject({ statusCode: 404 })
   })
 
-  it('anonim nie przechodzi', async () => {
+  it('anonim dostaje 404, nie prosbe o zalogowanie', async () => {
     anonymous()
-    await expect(requireCatalogAuthor({} as never)).rejects.toMatchObject({ statusCode: 401 })
+    await expect(requireCatalogAuthor({} as never)).rejects.toMatchObject({ statusCode: 404 })
   })
 
   it('zespol moze', async () => {

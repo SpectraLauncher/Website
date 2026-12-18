@@ -25,6 +25,7 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('owner hands out r
       if (!user) throw h3.createError({ statusCode: 401, statusMessage: 'sign in' })
       return user
     })
+    vi.stubGlobal('optionalUser', async (event: unknown) => (globalThis as any).requireUser(event).catch(() => null))
     const admin = await import('../../server/utils/admin')
     const invites = await import('../../server/utils/staff-invites')
     const audit = await import('../../server/utils/audit')
@@ -72,7 +73,7 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('owner hands out r
   const roleOf = async (id: string) => (await pool.query('SELECT role FROM "user" WHERE id = $1', [id])).rows[0]?.role ?? null
 
   it('answers 404 to everybody below the owner and changes nothing', async () => {
-    expect((await patch('player', 'admin')).status).toBe(401)
+    expect((await patch('player', 'admin')).status).toBe(404)
     for (const as of ['player', 'mod', 'admin']) expect((await patch('player', 'admin', as)).status, as).toBe(404)
     expect(await roleOf('player')).toBeNull()
   })

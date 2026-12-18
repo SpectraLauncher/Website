@@ -25,32 +25,32 @@ export function bootstrapAdminEmails(): string[] {
 // isOwner live in shared/utils/staff-roles, because the panel's navigation asks
 // the same questions in the browser.
 
-// 404 rather than 403 everywhere: 403 confirms the thing exists.
+// 404 rather than 403 everywhere: 403 confirms the thing exists. The same goes
+// for 401, so nobody is asked to sign in either: a stranger gets the answer a
+// mistyped address gets, and a suspended account counts as a stranger.
 const missing = () => createError({ statusCode: 404, statusMessage: 'not found' })
 
-export async function requireAdmin(event: H3Event) {
-  const user = await requireUser(event)
-  if (!isAdmin(user)) throw missing()
+async function staffMember(event: H3Event, allowed: (user: { role?: string | null }) => boolean) {
+  const user = await optionalUser(event)
+  if (!user || (user as { banned?: boolean }).banned || !allowed(user as { role?: string | null })) throw missing()
   return user
+}
+
+export function requireAdmin(event: H3Event) {
+  return staffMember(event, isAdmin)
 }
 
 /** Anyone on the team. Opens the panel; says nothing about what is inside it. */
-export async function requireStaff(event: H3Event) {
-  const user = await requireUser(event)
-  if (!isStaff(user)) throw missing()
-  return user
+export function requireStaff(event: H3Event) {
+  return staffMember(event, isStaff)
 }
 
 /** The queue, reports, verification and scans — a moderator's whole job. */
-export async function requireModeration(event: H3Event) {
-  const user = await requireUser(event)
-  if (!canModerate(user)) throw missing()
-  return user
+export function requireModeration(event: H3Event) {
+  return staffMember(event, canModerate)
 }
 
 /** Handing out roles, and nothing else so far. */
-export async function requireOwner(event: H3Event) {
-  const user = await requireUser(event)
-  if (!isOwner(user)) throw missing()
-  return user
+export function requireOwner(event: H3Event) {
+  return staffMember(event, isOwner)
 }

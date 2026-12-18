@@ -41,6 +41,7 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('ownership claims'
       return user
     }
     vi.stubGlobal('requireUser', requireUser)
+    vi.stubGlobal('optionalUser', async (event: unknown) => (globalThis as any).requireUser(event).catch(() => null))
     vi.stubGlobal('requireCatalogRead', async (event: unknown) => requireUser(event))
     vi.stubGlobal('visibleProject', async () => true)
     vi.stubGlobal('rateLimit', () => {})
@@ -116,7 +117,7 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('ownership claims'
   it('lets only an admin transfer: nobody, a player and a moderator get nothing', async () => {
     proofPage.text = claimCode('author', project)
     const { body: { report } } = await claim('author')
-    expect((await call('POST', `/admin/reports/${report.id}/transfer`, null, {})).status).toBe(401)
+    expect((await call('POST', `/admin/reports/${report.id}/transfer`, null, {})).status).toBe(404)
     expect((await call('POST', `/admin/reports/${report.id}/transfer`, 'author', {})).status).toBe(404)
     expect((await call('POST', `/admin/reports/${report.id}/transfer`, 'mod', {})).status).toBe(404)
     expect((await call('POST', `/admin/reports/${report.id}/check`, 'author')).status).toBe(404)

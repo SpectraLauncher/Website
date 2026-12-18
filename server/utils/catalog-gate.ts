@@ -28,8 +28,11 @@ export function catalogIsPublic(): boolean {
 export async function requireCatalogRead(event: H3Event) {
   if (catalogIsPublic()) return await optionalUser(event)
 
-  const user = await requireUser(event)
-  if (!canModerate(user)) throw createError({ statusCode: 404, statusMessage: 'not found' })
+  // Not requireUser: a 401 would tell a stranger the address is real.
+  const user = await optionalUser(event)
+  if (!user || (user as { banned?: boolean }).banned || !canModerate(user)) {
+    throw createError({ statusCode: 404, statusMessage: 'not found' })
+  }
   return user
 }
 

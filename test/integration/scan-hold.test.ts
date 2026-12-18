@@ -54,6 +54,7 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
       if (!user) throw h3.createError({ statusCode: 401 })
       return user
     })
+    vi.stubGlobal('optionalUser', async (event: unknown) => (globalThis as any).requireUser(event).catch(() => null))
     const admin = await import('../../server/utils/admin')
     for (const [name, fn] of Object.entries({ ...admin, ...catalog, ...scans })) vi.stubGlobal(name, fn)
     vi.stubGlobal('recordStaffAction', vi.fn())
@@ -188,10 +189,10 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
     }
     const keys = async () => Object.values(await scans.projectScans('p1')).flatMap(scan => scan.findings).filter(f => f.carries).map(f => f.key)
 
-    it('answers 401 to nobody and 404 to a player, and changes nothing', async () => {
+    it('answers 404 to nobody and to a player, and changes nothing', async () => {
       await upload()
       const [key] = await keys()
-      expect((await decide(null, key!, 'safe')).status).toBe(401)
+      expect((await decide(null, key!, 'safe')).status).toBe(404)
       expect((await decide('maker', key!, 'safe')).status).toBe(404)
       expect((await pool.query('SELECT count(*)::int AS n FROM scan_finding_verdict')).rows[0].n).toBe(0)
     })

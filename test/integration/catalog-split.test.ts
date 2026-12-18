@@ -35,6 +35,7 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('decorations stay 
     await (await import('../../server/utils/schema-catalog')).ensureCatalogSchema()
     catalog = await import('../../server/utils/catalog')
     reports = await import('../../server/utils/reports')
+    vi.stubGlobal('optionalUser', async (event: unknown) => (globalThis as any).requireUser(event).catch(() => null))
     const admin = await import('../../server/utils/admin')
     for (const [name, fn] of Object.entries({ ...admin, ...reports })) vi.stubGlobal(name, fn)
 
@@ -107,7 +108,7 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('decorations stay 
     await pool.query(`INSERT INTO "user"(id, role) VALUES ('mod', 'moderator'), ('admin', 'admin'), ('fan', 'user') ON CONFLICT DO NOTHING`)
     const get = (as: string, scope = '') => fetch(`${base}/reports${scope && `?scope=${scope}`}`, { headers: { 'x-user': as } })
     expect((await get('fan', 'decorations')).status).toBe(404)
-    expect((await get('nobody', 'decorations')).status).toBe(401)
+    expect((await get('nobody', 'decorations')).status).toBe(404)
     expect((await (await get('mod')).json()).reports.map((row: any) => row.id)).toEqual(['r-addon', 'r-user'])
     for (const as of ['mod', 'admin']) {
       const body = await (await get(as, 'decorations')).json()
