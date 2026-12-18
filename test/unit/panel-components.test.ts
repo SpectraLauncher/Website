@@ -50,8 +50,9 @@ function render(component: vue.Component, props: Record<string, unknown> = {}, r
   Object.assign(app.config.globalProperties, roles)
   for (const [name, fn] of Object.entries(roles)) vi.stubGlobal(name, fn)
   app.component('UiPanel', (_, { slots }) => slots.default?.())
+  app.component('UAlert', (_, { attrs }) => vue.h('div', { role: 'note' }, String(attrs.description ?? '')))
   app.component('USelect', (_, { attrs }) => vue.h('select', { 'aria-label': attrs['aria-label'], 'data-value': attrs['model-value'] ?? attrs.modelValue }))
-  for (const name of ['AdminActivity', 'AdminDiscord', 'AdminStaffInvites', 'UAlert', 'UBadge', 'UInput', 'UiPageHeader', 'UiUploadHint', 'UIcon', 'UAvatar', 'USkeleton', 'UButton', 'USlideover', 'UTextarea', 'DecorationsRender', 'AccountNotifications', 'ClientOnly']) {
+  for (const name of ['AdminActivity', 'AdminDiscord', 'AdminStaffInvites', 'UBadge', 'UInput', 'UiPageHeader', 'UiUploadHint', 'UIcon', 'UAvatar', 'USkeleton', 'UButton', 'USlideover', 'UTextarea', 'DecorationsRender', 'AccountNotifications', 'ClientOnly']) {
     app.component(name, { render: () => null })
   }
   return renderToString(app)
@@ -112,6 +113,16 @@ describe('panel components', () => {
     expect(await render(Admin, {}, 'moderator')).toContain('full queue')
     vi.stubGlobal('useRoute', () => ({ query: {} }))
     expect(await render(Admin)).toContain('compact queue')
+  })
+
+  it('tells an admin on the users list that only the owner hands out roles', async () => {
+    vi.stubGlobal('definePageMeta', vi.fn())
+    vi.stubGlobal('useSeoMeta', vi.fn())
+    vi.stubGlobal('onBeforeUnmount', vue.onBeforeUnmount)
+    vi.stubGlobal('ADMIN_NAV', ADMIN_NAV)
+    vi.stubGlobal('useRoute', () => ({ query: { tab: 'users' } }))
+    expect(await render(Admin, {}, 'admin')).toContain('Only the owner can grant, change or take away staff roles. This account is admin.')
+    expect(await render(Admin, {}, 'owner')).not.toContain('Only the owner can grant')
   })
 
   it('gives only the owner a role picker, and never on another owner', async () => {

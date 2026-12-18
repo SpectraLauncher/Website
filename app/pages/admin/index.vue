@@ -626,6 +626,14 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
 
         <template v-else-if="tab === 'users'">
           <AdminStaffInvites class="mb-6" :can-invite="isOwner({ role })" />
+          <UAlert
+            v-if="!isOwner({ role })"
+            class="mb-6 rounded-2xl"
+            color="neutral"
+            variant="subtle"
+            icon="i-uil-award"
+            :description="`Only the owner can grant, change or take away staff roles. This account is ${role ?? 'not staff'}.`"
+          />
 
           <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h2 class="text-lg font-semibold tracking-tight">
