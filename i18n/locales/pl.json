@@ -3676,6 +3676,9 @@
       "animation": "Animations"
     },
     "follows": "Obserwujących: {n}",
+    "follow": "Obserwuj",
+    "following": "Obserwujesz",
+    "noReleaseYet": "Nie ma jeszcze wydanej wersji",
     "gallery": "Galeria",
     "plugins": {
       "title": "Pluginy",

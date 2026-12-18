@@ -72,7 +72,8 @@ describe('instalacja addonu z katalogu', () => {
   it('strona addonu daje przycisk instalacji, a panel pokazuje dostep', () => {
     const page = readFileSync('app/components/catalog/Project.vue', 'utf8')
     const sidebar = readFileSync('app/components/project/Sidebar.vue', 'utf8')
-    expect(page).toContain(`v-if="project.type === 'addon' && primaryFile"`)
+    expect(page).toContain(`v-if="project.type === 'addon'"`)
+    expect(page).toContain(':disabled="!primaryFile"')
     expect(page).toContain('addonInstallLink(project.slug)')
     expect(sidebar).toContain("props.project.type === 'addon'")
     expect(sidebar).toContain('addonAccess(latest.value.meta)')

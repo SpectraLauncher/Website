@@ -137,27 +137,23 @@ async function toggleFollow() {
               <UIcon name="i-uil-download-alt" class="size-4" />
               {{ t('catalog.downloads', { n: count(project.downloads) }) }}
             </span>
-            <button
-              class="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-highlighted"
-              :disabled="followBusy"
-              :aria-pressed="following"
-              @click="toggleFollow"
-            >
-              <UIcon name="i-uil-heart" class="size-4" :class="following ? 'text-primary' : ''" />
+            <span class="inline-flex items-center gap-1.5">
+              <UIcon name="i-uil-heart" class="size-4" />
               {{ t('catalog.follows', { n: count(followCount) }) }}
-            </button>
+            </span>
             <ProjectReportButton item-type="project" :item-id="project.id" size="xs" />
           </div>
         </div>
 
         <div class="flex flex-wrap gap-2">
           <UButton
-            v-if="project.type === 'addon' && primaryFile"
+            v-if="project.type === 'addon'"
             size="lg"
             color="primary"
             icon="i-uil-download-alt"
             :label="t('catalog.installInSpectra')"
-            :to="addonInstallLink(project.slug)"
+            :to="primaryFile ? addonInstallLink(project.slug) : undefined"
+            :disabled="!primaryFile"
             external
           />
           <!-- A project that ships for several game versions or loaders offers
@@ -167,6 +163,26 @@ async function toggleFollow() {
             :versions="project.versions"
             :path="project.path"
             :fallback-file-id="primaryFile.id"
+          />
+          <UTooltip v-else :text="t('catalog.noReleaseYet')">
+            <UButton
+              size="lg"
+              color="primary"
+              variant="subtle"
+              icon="i-uil-download-alt"
+              :label="t('catalog.download')"
+              disabled
+            />
+          </UTooltip>
+          <UButton
+            size="lg"
+            :variant="following ? 'subtle' : 'outline'"
+            :color="following ? 'primary' : 'neutral'"
+            icon="i-uil-heart"
+            :label="t(following ? 'catalog.following' : 'catalog.follow')"
+            :loading="followBusy"
+            :aria-pressed="following"
+            @click="toggleFollow"
           />
           <UButton
             v-if="canEdit"
