@@ -309,6 +309,8 @@ export function useAuth() {
     },
     socialProviders: socialProviders(),
     account: {
+      // A Modrinth token reads a creator's drafts; it should not sit in the database as plain text.
+      encryptOAuthTokens: true,
       accountLinking: { enabled: true, trustedProviders: ['discord', 'google', 'github', 'microsoft'] },
     },
     plugins: [

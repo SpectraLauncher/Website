@@ -1,8 +1,8 @@
 import type { GenericOAuthConfig, GenericOAuthUserInfo } from 'better-auth/plugins'
 
+import { MODRINTH_USER_AGENT as USER_AGENT } from './modrinth-api'
+
 const API = 'https://api.modrinth.com/v2'
-// Modrinth asks every client to name itself; a generic agent can be rate limited harder.
-const USER_AGENT = 'MakotoPD/spectra-web (usespectra.app)'
 
 interface ModrinthUser {
   id: string
@@ -34,7 +34,9 @@ export function modrinthProvider(): GenericOAuthConfig | null {
     clientId,
     clientSecret,
     authorizationUrl: 'https://modrinth.com/auth/authorize',
-    scopes: ['USER_READ', 'USER_READ_EMAIL'],
+    // The read scopes are asked for at sign-in so that importing never needs a
+    // second consent screen; Modrinth treats a missing one as anonymous, silently.
+    scopes: ['USER_READ', 'USER_READ_EMAIL', 'PROJECT_READ', 'VERSION_READ', 'COLLECTION_READ', 'ORGANIZATION_READ'],
     // Modrinth documents neither PKCE nor a verifier on the token request.
     pkce: false,
     // Modrinth wants the bare secret in Authorization, which neither "basic" nor "post" sends.

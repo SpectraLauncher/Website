@@ -501,6 +501,20 @@ export async function ensureCatalogSchema() {
       WHERE type = 'addon' AND meta ? 'addonId'
   `)
 
+  // What came from Modrinth and where it lives here. One row per Modrinth id, so
+  // a project, organization or collection can be imported once and is found again.
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS modrinth_link (
+      modrinth_id   TEXT PRIMARY KEY,
+      project_id    TEXT UNIQUE REFERENCES project(id) ON DELETE CASCADE,
+      org_id        TEXT UNIQUE REFERENCES organization(id) ON DELETE CASCADE,
+      collection_id TEXT UNIQUE REFERENCES collection(id) ON DELETE CASCADE,
+      imported_by   TEXT REFERENCES "user"(id) ON DELETE SET NULL,
+      created       BIGINT NOT NULL,
+      CONSTRAINT modrinth_link_one_target CHECK (num_nonnulls(project_id, org_id, collection_id) = 1)
+    )
+  `)
+
   // pg_trgm needs privileges the application role may not have. Search works
   // without it, just without typo tolerance — not a reason to refuse to boot.
   try {
