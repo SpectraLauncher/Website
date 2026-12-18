@@ -9,6 +9,8 @@ import {
   canModerate,
   isAdmin,
   isOwner,
+  staffRolesGrantedBy,
+  mayChangeRole,
   isStaff,
   isStaffRole,
   staffRank,
@@ -48,8 +50,26 @@ describe('drabina rol', () => {
     expect(isOwner({ role: 'moderator' })).toBe(false)
   })
 
-  it('admin nie rozdaje rol', () => {
+  it('admin rozdaje i odbiera tylko moderatora', () => {
     expect(isOwner({ role: 'admin' })).toBe(false)
+    expect(staffRolesGrantedBy({ role: 'admin' })).toEqual(['moderator'])
+    const admin = { role: 'admin' }
+    expect(mayChangeRole(admin, null, 'moderator')).toBe(true)
+    expect(mayChangeRole(admin, 'moderator', null)).toBe(true)
+    expect(mayChangeRole(admin, null, 'admin')).toBe(false)
+    expect(mayChangeRole(admin, 'moderator', 'admin')).toBe(false)
+    expect(mayChangeRole(admin, 'admin', null)).toBe(false)
+    expect(mayChangeRole(admin, 'admin', 'moderator')).toBe(false)
+    expect(mayChangeRole(admin, 'owner', null)).toBe(false)
+  })
+
+  it('owner rusza kazda role, moderator i gracz zadnej', () => {
+    expect(mayChangeRole({ role: 'owner' }, 'moderator', 'admin')).toBe(true)
+    expect(mayChangeRole({ role: 'owner' }, 'admin', null)).toBe(true)
+    for (const role of ['moderator', null, 'superadmin']) {
+      expect(staffRolesGrantedBy({ role }), String(role)).toEqual([])
+      expect(mayChangeRole({ role }, null, 'moderator'), String(role)).toBe(false)
+    }
   })
 
   it('nieznane i podszywajace sie role nie daja nic', () => {
@@ -101,10 +121,11 @@ describe('bramy po stronie serwera', () => {
     ])
   })
 
-  it('rozdawanie rol jest tylko dla wlasciciela', () => {
+  it('role rozdaje owner, a admin tylko moderatora', () => {
     const source = read('server/api/admin/users/[id]/role.patch.ts')
 
-    expect(source).toMatch(/requireOwner\(event\)/)
+    expect(source).toMatch(/requireAdmin\(event\)/)
+    expect(source).toMatch(/mayChangeRole\(staff, target\.role, role\)/)
     // the two rules that keep the ladder from losing its top
     expect(source).toMatch(/an owner can only be stepped down by themselves/)
     expect(source).toMatch(/the last owner cannot step down/)

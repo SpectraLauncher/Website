@@ -1,13 +1,14 @@
 /**
  * Hand somebody a role, or take it away.
  *
- * Owner only, and two things it refuses even then: the last owner cannot be
- * demoted, and an owner cannot be demoted by anybody but themselves. Between
- * them those keep the ladder from losing its top — an empty owner slot cannot
- * be refilled from inside the panel.
+ * The owner moves anyone; an admin only between no role and moderator. Two
+ * things are refused even to the owner: the last owner cannot be demoted, and
+ * an owner cannot be demoted by anybody but themselves. Between them those keep
+ * the ladder from losing its top — an empty owner slot cannot be refilled from
+ * inside the panel.
  */
 export default defineEventHandler(async (event) => {
-  const staff = await requireOwner(event)
+  const staff = await requireAdmin(event)
 
   const id = String(getRouterParam(event, 'id') ?? '')
   const body = await readBody<{ role?: unknown }>(event) ?? {}
@@ -21,6 +22,10 @@ export default defineEventHandler(async (event) => {
   const target = await one<{ id: string, username: string | null, role: string | null }>(
     'SELECT id, username, role FROM "user" WHERE id = $1', [id])
   if (!target) throw createError({ statusCode: 404, statusMessage: 'no such user' })
+
+  if (!mayChangeRole(staff, target.role, role)) {
+    throw createError({ statusCode: 404, statusMessage: 'not found' })
+  }
 
   if (target.role === role) return { user: { id: target.id, role } }
 

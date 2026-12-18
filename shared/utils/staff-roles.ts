@@ -56,11 +56,27 @@ export function isAdmin(user: WithRole | null | undefined): boolean {
 }
 
 /**
- * Who may hand out roles.
+ * Who sits at the top of the ladder.
  *
  * Kept to one person on purpose: an admin who can promote can promote
  * themselves, and then the ladder has no top.
  */
 export function isOwner(user: WithRole | null | undefined): boolean {
   return atLeast(user, 'owner')
+}
+
+/**
+ * The roles an account may hand out or take away. An admin only ever moves an
+ * account between nothing and moderator, so no admin can reach their own rank
+ * or anything above it.
+ */
+export function staffRolesGrantedBy(user: WithRole | null | undefined): readonly StaffRole[] {
+  if (isOwner(user)) return STAFF_ROLES
+  if (isAdmin(user)) return ['moderator']
+  return []
+}
+
+export function mayChangeRole(actor: WithRole | null | undefined, from: string | null, to: string | null): boolean {
+  const roles: readonly string[] = staffRolesGrantedBy(actor)
+  return roles.length > 0 && [from, to].every(role => role === null || roles.includes(role))
 }

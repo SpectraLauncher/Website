@@ -77,6 +77,22 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('owner hands out r
     expect(await roleOf('player')).toBeNull()
   })
 
+  it('lets an admin give and take away moderator, and nothing above it', async () => {
+    for (const as of ['player', 'mod']) expect((await patch('player', 'moderator', as)).status, as).toBe(404)
+    expect((await patch('player', 'moderator', 'admin')).status).toBe(200)
+    expect(await roleOf('player')).toBe('moderator')
+    expect((await patch('player', 'admin', 'admin')).status).toBe(404)
+    expect((await patch('mod', null, 'admin')).status).toBe(200)
+    expect(await roleOf('mod')).toBeNull()
+    for (const [target, role] of [['admin', null], ['admin', 'moderator'], ['owner', 'moderator'], ['player', 'owner']] as const) {
+      expect((await patch(target, role, 'admin')).status, `${target} -> ${role}`).toBe(404)
+    }
+    expect([await roleOf('admin'), await roleOf('owner'), await roleOf('player')]).toEqual(['admin', 'owner', 'moderator'])
+    expect((await pool.query(`SELECT action, actor_id FROM staff_action ORDER BY created, action`)).rows).toEqual([
+      { action: 'role.grant', actor_id: 'admin' }, { action: 'role.revoke', actor_id: 'admin' },
+    ])
+  })
+
   it('grants a role, logs it and closes an open invitation that would overwrite it', async () => {
     await pool.query(`INSERT INTO staff_invite(id, user_id, role, inviter, created, expires) VALUES ('i1', 'player', 'admin', 'owner', 1, $1)`, [Date.now() + 60_000])
     expect((await patch('player', 'moderator', 'owner')).status).toBe(200)

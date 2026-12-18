@@ -632,7 +632,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
             color="neutral"
             variant="subtle"
             icon="i-uil-award"
-            :description="`Only the owner can grant, change or take away staff roles. This account is ${role ?? 'not staff'}.`"
+            description="As an admin you can give and take away the moderator role. Admin and owner roles are changed only by the owner."
           />
 
           <div class="mb-5 flex flex-wrap items-center justify-between gap-3">

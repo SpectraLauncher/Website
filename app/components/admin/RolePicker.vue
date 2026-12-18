@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ROLE_CHOICES, changeStaffRole, type RoleTarget } from '~/utils/staffRole'
+import { changeStaffRole, roleChoicesFor, type RoleTarget } from '~/utils/staffRole'
 
 const props = defineProps<{ user: RoleTarget, viewer: string | null }>()
 const emit = defineEmits<{ changed: [], failed: [message: string] }>()
@@ -22,9 +22,9 @@ async function pick(choice: unknown) {
 
 <template>
   <USelect
-    v-if="isOwner({ role: viewer }) && !isOwner(user)"
+    v-if="!isOwner(user) && mayChangeRole({ role: viewer }, user.role, null)"
     :model-value="user.role ?? 'none'"
-    :items="ROLE_CHOICES"
+    :items="roleChoicesFor(viewer)"
     size="xs"
     class="w-32"
     :loading="busy"

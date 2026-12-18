@@ -1,5 +1,5 @@
 import type { ConfirmRequest } from '~/composables/useConfirm'
-import { staffRank } from '../../shared/utils/staff-roles'
+import { staffRolesGrantedBy, staffRank } from '../../shared/utils/staff-roles'
 
 export interface RoleTarget {
   id: string
@@ -14,6 +14,11 @@ export const ROLE_CHOICES = [
   { label: 'moderator', value: 'moderator' },
   { label: 'admin', value: 'admin' },
 ]
+
+export function roleChoicesFor(viewer: string | null) {
+  const roles: readonly string[] = staffRolesGrantedBy({ role: viewer })
+  return ROLE_CHOICES.filter(choice => choice.value === 'none' || roles.includes(choice.value))
+}
 
 const roleName = (value: string | null) => value ?? 'no role'
 

@@ -51,7 +51,11 @@ function render(component: vue.Component, props: Record<string, unknown> = {}, r
   for (const [name, fn] of Object.entries(roles)) vi.stubGlobal(name, fn)
   app.component('UiPanel', (_, { slots }) => slots.default?.())
   app.component('UAlert', (_, { attrs }) => vue.h('div', { role: 'note' }, String(attrs.description ?? '')))
-  app.component('USelect', (_, { attrs }) => vue.h('select', { 'aria-label': attrs['aria-label'], 'data-value': attrs['model-value'] ?? attrs.modelValue }))
+  app.component('USelect', (_, { attrs }) => vue.h('select', {
+    'aria-label': attrs['aria-label'],
+    'data-value': attrs['model-value'] ?? attrs.modelValue,
+    'data-items': (attrs.items as Array<{ value: string }> | undefined)?.map(item => item.value).join(','),
+  }))
   for (const name of ['AdminActivity', 'AdminDiscord', 'AdminStaffInvites', 'UBadge', 'UInput', 'UiPageHeader', 'UiUploadHint', 'UIcon', 'UAvatar', 'USkeleton', 'UButton', 'USlideover', 'UTextarea', 'DecorationsRender', 'AccountNotifications', 'ClientOnly']) {
     app.component(name, { render: () => null })
   }
@@ -115,24 +119,30 @@ describe('panel components', () => {
     expect(await render(Admin)).toContain('compact queue')
   })
 
-  it('tells an admin on the users list that only the owner hands out roles', async () => {
+  it('tells an admin on the users list which roles they may change', async () => {
     vi.stubGlobal('definePageMeta', vi.fn())
     vi.stubGlobal('useSeoMeta', vi.fn())
     vi.stubGlobal('onBeforeUnmount', vue.onBeforeUnmount)
     vi.stubGlobal('ADMIN_NAV', ADMIN_NAV)
     vi.stubGlobal('useRoute', () => ({ query: { tab: 'users' } }))
-    expect(await render(Admin, {}, 'admin')).toContain('Only the owner can grant, change or take away staff roles. This account is admin.')
-    expect(await render(Admin, {}, 'owner')).not.toContain('Only the owner can grant')
+    expect(await render(Admin, {}, 'admin')).toContain('As an admin you can give and take away the moderator role.')
+    expect(await render(Admin, {}, 'owner')).not.toContain('As an admin')
   })
 
-  it('gives only the owner a role picker, and never on another owner', async () => {
+  it('gives the owner every role, an admin only moderator, and nobody a picker on an owner', async () => {
     const user = (role: string | null) => ({ id: role ?? 'none', username: `u-${role}`, role })
     const owner = await render(RolePicker, { user: user('moderator'), viewer: 'owner' })
-    expect(owner).toContain('aria-label="Role of u-moderator" data-value="moderator"')
+    expect(owner).toContain('aria-label="Role of u-moderator" data-value="moderator" data-items="none,moderator,admin"')
     expect(await render(RolePicker, { user: user(null), viewer: 'owner' })).toContain('data-value="none"')
     expect(await render(RolePicker, { user: user('owner'), viewer: 'owner' })).not.toContain('<select')
-    for (const viewer of ['admin', 'moderator', null]) {
-      expect(await render(RolePicker, { user: user('moderator'), viewer })).not.toContain('<select')
+    for (const target of [null, 'moderator']) {
+      expect(await render(RolePicker, { user: user(target), viewer: 'admin' })).toContain('data-items="none,moderator"')
+    }
+    for (const target of ['admin', 'owner']) {
+      expect(await render(RolePicker, { user: user(target), viewer: 'admin' }), target).not.toContain('<select')
+    }
+    for (const viewer of ['moderator', null]) {
+      expect(await render(RolePicker, { user: user(null), viewer })).not.toContain('<select')
     }
   })
 
