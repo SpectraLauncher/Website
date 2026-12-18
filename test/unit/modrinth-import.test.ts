@@ -38,10 +38,16 @@ describe('lista do importu', () => {
   it('zbiera projekty, organizacje i kolekcje jednym tokenem i przedstawia sie Modrinthowi', async () => {
     const answers: Record<string, unknown> = {
       '/v2/user': { id: 'me', username: 'maker' },
-      '/v3/user/me/all-projects': { projects: [{ id: 'P1' }], organizations: [] },
+      '/v3/user/me/all-projects': {
+        projects: [{ id: 'P1' }, { id: 'P2' }],
+        organizations: { O1: { id: 'O1', slug: 'studio', name: 'Studio', icon_url: null, members: [{ user: { id: 'me' }, role: 'Owner', is_owner: true }] } },
+      },
       '/v3/user/me/collections': [{ id: 'C1', name: 'Favs', icon_url: null, status: 'listed', projects: ['P1', 'X'] }],
-      [`/v2/projects?ids=${encodeURIComponent('["P1"]')}`]: [{ id: 'P1', slug: 'thing', title: 'Thing', description: 's', project_type: 'mod', loaders: ['fabric'], status: 'draft', versions: ['v1', 'v2'], team: 'T1', icon_url: null }],
-      [`/v3/teams?ids=${encodeURIComponent('["T1"]')}`]: [[{ user: { id: 'me' }, is_owner: true }]],
+      [`/v2/projects?ids=${encodeURIComponent('["P1","P2"]')}`]: [
+        { id: 'P1', slug: 'thing', title: 'Thing', description: 's', project_type: 'mod', loaders: ['fabric'], status: 'draft', versions: ['v1', 'v2'], team: 'T1', icon_url: null },
+        { id: 'P2', slug: 'shared', title: 'Shared', description: 's', project_type: 'mod', loaders: ['fabric'], status: 'approved', versions: [], team: 'T2', organization: 'O1', icon_url: null },
+      ],
+      [`/v3/teams?ids=${encodeURIComponent('["T1","T2"]')}`]: [[{ user: { id: 'me' }, is_owner: true }], [{ user: { id: 'other' }, is_owner: true }]],
     }
     const fetch = vi.fn(async (url: string) => {
       const path = url.replace('https://api.modrinth.com', '')
@@ -55,7 +61,11 @@ describe('lista do importu', () => {
 
     const result = await list('mro_token')
     expect(result.account.username).toBe('maker')
-    expect(result.projects).toEqual([expect.objectContaining({ id: 'P1', type: 'mod', owned: true, versions: 2, local: null })])
+    expect(result.projects).toEqual([
+      expect.objectContaining({ id: 'P1', type: 'mod', owned: true, versions: 2, local: null }),
+      expect.objectContaining({ id: 'P2', organization: 'O1', owned: true }),
+    ])
+    expect(result.organizations).toEqual([{ id: 'O1', slug: 'studio', name: 'Studio', icon: null, owned: true, local: null }])
     expect(result.collections).toEqual([expect.objectContaining({ id: 'C1', projects: 2 })])
     for (const call of fetch.mock.calls as unknown as [string, RequestInit][]) {
       expect(call[1].headers).toMatchObject({ authorization: 'mro_token', 'user-agent': expect.any(String) })

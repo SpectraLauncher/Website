@@ -40,10 +40,11 @@ export async function importableFor(token: string) {
   if (!me) throw createError({ statusCode: 409, statusMessage: 'connect your Modrinth account again' })
 
   const [all, collections] = await Promise.all([
-    modrinthGet<{ projects: { id: string }[], organizations: ModrinthOrganization[] }>(`/v3/user/${me.id}/all-projects`, token),
+    modrinthGet<{ projects: { id: string }[], organizations: Record<string, ModrinthOrganization> }>(`/v3/user/${me.id}/all-projects`, token),
     modrinthGet<ModrinthCollection[]>(`/v3/user/${me.id}/collections`, token),
   ])
-  const orgs = all?.organizations ?? []
+  // Labrinth sends the organizations keyed by id, not as a list.
+  const orgs = Object.values(all?.organizations ?? {})
   const ids = (all?.projects ?? []).map(project => project.id)
   const projects = ids.length ? await modrinthGet<WithTeam[]>(`/v2/projects?ids=${idsQuery(ids)}`, token) ?? [] : []
   const teamIds = [...new Set(projects.map(project => project.team))]

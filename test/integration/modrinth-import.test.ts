@@ -147,7 +147,7 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('importing from Mo
       catalog = await import('../../server/utils/catalog')
     })
     beforeEach(() => {
-      api[`/v3/user/mr-author/all-projects`] = { projects: [{ id }], organizations: [] }
+      api[`/v3/user/mr-author/all-projects`] = { projects: [{ id }], organizations: {} }
       api[`/v3/user/mr-author/collections`] = []
       api[`/v2/projects?ids=${encodeURIComponent(JSON.stringify([id]))}`] = [remote()]
     })
