@@ -46,6 +46,7 @@ export default defineEventHandler(async (event) => {
     if (!await contentExists(file.key, file.size)) {
       throw createError({ statusCode: 409, statusMessage: 'upload the file again' })
     }
+    await refuseFileOfAnotherProject(project.id, file.sha512)
   }
 
   // A modpack's file list is what the launcher downloads, so it comes from the

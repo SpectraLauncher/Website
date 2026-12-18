@@ -108,6 +108,14 @@ describe('kiedy wersja trafia do przegladu', () => {
     expect(route).toMatch(/if \(held\)[^\n]*notifyStaff[\s\S]*else if \(!awaitingScan\) await notifyFollowers/)
   })
 
+  it('plik innego projektu jest odrzucany, zanim powstanie wiersz wersji', () => {
+    expect(route.indexOf('refuseFileOfAnotherProject(project.id, file.sha512)')).toBeGreaterThan(0)
+    expect(route.indexOf('refuseFileOfAnotherProject(')).toBeLessThan(route.indexOf('createVersion('))
+    const admin = read('server/api/admin/catalog/versions/[id]/files.post.ts')
+    expect(admin.indexOf('refuseFileOfAnotherProject(version.project_id, sha512)')).toBeGreaterThan(0)
+    expect(admin.indexOf('refuseFileOfAnotherProject(')).toBeLessThan(admin.indexOf('attachFile('))
+  })
+
   it('wersja zywego projektu czeka na skan, a skan rusza dopiero po dolaczeniu wszystkich plikow', () => {
     expect(route).toContain('project.approved !== null && (await platformPolicy()).scanGate')
     expect(route.indexOf('attached.push(await attachFile(')).toBeLessThan(route.indexOf('queueScan('))

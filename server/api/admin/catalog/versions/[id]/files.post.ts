@@ -40,6 +40,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 409, statusMessage: 'upload the file first' })
   }
 
+  await refuseFileOfAnotherProject(version.project_id, sha512)
+
   const primary = body.primary !== false
   const packFiles = primary ? await readModpackFile(key) : null
   if (primary && !packFiles && (await projectByIdOrSlug(version.project_id))?.type === 'modpack') {

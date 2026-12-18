@@ -575,6 +575,19 @@ export interface FileInput {
   primary?: boolean
 }
 
+// One file, one project. Launchers identify an unknown file by its hash, so a
+// second project carrying the same bytes makes that answer ambiguous, and lets
+// a copy of somebody's mod pose as a project of its own. The other project is
+// not named: it may be one the uploader is not allowed to see.
+export async function refuseFileOfAnotherProject(projectId: string, sha512: string) {
+  const other = await one<{ id: string }>(
+    `SELECT f.id FROM version_file f JOIN version v ON v.id = f.version_id
+     WHERE f.sha512 = $1 AND v.project_id <> $2 LIMIT 1`, [sha512, projectId])
+  if (other) {
+    throw createError({ statusCode: 409, statusMessage: 'this exact file is already published in another project' })
+  }
+}
+
 export async function attachFile(versionId: string | number, file: FileInput): Promise<FileRow> {
   // sql-safe: FILE_COLUMNS is a constant column list
   const row = await one<FileRow>(

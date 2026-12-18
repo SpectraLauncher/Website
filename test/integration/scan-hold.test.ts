@@ -220,4 +220,19 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
       expect((await decide('mod', (await keys())[0]!, 'maybe')).status).toBe(400)
     })
   })
+
+  describe('one file, one project', () => {
+    it('refuses the same bytes in another project, and keeps them welcome in their own', async () => {
+      await pool.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, meta, created, updated)
+        VALUES ('p2', 'p2', 'addon', 'maker', 'p2', 's', 'd', 'draft', '{}', 1, 1)`)
+      const { files } = await release(['clean'], null)
+      const sha512 = (await pool.query('SELECT sha512 FROM version_file WHERE id = $1', [files[0]])).rows[0].sha512
+
+      await expect(catalog.refuseFileOfAnotherProject('p2', sha512)).rejects.toMatchObject({
+        statusCode: 409, statusMessage: 'this exact file is already published in another project',
+      })
+      await expect(catalog.refuseFileOfAnotherProject('p1', sha512)).resolves.toBeUndefined()
+      await expect(catalog.refuseFileOfAnotherProject('p2', 'f'.repeat(128))).resolves.toBeUndefined()
+    })
+  })
 })
