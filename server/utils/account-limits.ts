@@ -1,4 +1,5 @@
 
+import { DECORATION_TYPES } from '../../shared/utils/catalog-types'
 import { one } from './db'
 import {
   ACCOUNT_LIMITS,
@@ -18,10 +19,11 @@ async function ceiling(userId: string, limit: AccountLimit): Promise<number> {
 
 const COUNTS: Record<AccountLimit, (userId: string) => Promise<number>> = {
   // A project owned through an organization counts against the organization,
-  // not against every member of it.
+  // not against every member of it. Decorations are the platform's, published by
+  // staff, and are not what this limit is about.
   projects: async (userId) => {
     const row = await one<{ n: number }>(
-      'SELECT count(*)::int AS n FROM project WHERE owner_id = $1', [userId])
+      'SELECT count(*)::int AS n FROM project WHERE owner_id = $1 AND NOT type = ANY($2)', [userId, DECORATION_TYPES])
     return row?.n ?? 0
   },
 
