@@ -21,13 +21,15 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('catalog filters',
     catalog = await import('../../server/utils/catalog')
 
     await pool.query(`INSERT INTO "user"(id, username) VALUES ('maker', 'maker')`)
-    const project = (id: string, fields: { loaders: string[], categories: string[], license: string | null, disclosures?: object }) =>
+    const project = (id: string, fields: { loaders: string[], categories: string[], license: string | null, disclosures?: object, type?: string }) =>
       pool.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, loaders, categories, license, disclosures, created, updated)
-        VALUES ($1, $1, 'mod', 'maker', $1, 's', 'd', 'published', $2, $3, $4, $5, 1, 1)`,
-      [id, fields.loaders, fields.categories, fields.license, fields.disclosures ?? {}])
+        VALUES ($1, $1, $6, 'maker', $1, 's', 'd', 'published', $2, $3, $4, $5, 1, 1)`,
+      [id, fields.loaders, fields.categories, fields.license, fields.disclosures ?? {}, fields.type ?? 'mod'])
     await project('lib', { loaders: ['fabric'], categories: ['library'], license: 'MIT' })
     await project('fab', { loaders: ['fabric'], categories: ['magic', '16x'], license: 'ARR', disclosures: { ai_content: { note: '', options: [], lock: 'open' } } })
     await project('frg', { loaders: ['forge'], categories: ['magic', '32x'], license: null })
+    await project('pack', { type: 'modpack', loaders: ['fabric'], categories: [], license: 'MIT' })
+    await project('both', { type: 'plugin', loaders: ['paper', 'fabric'], categories: ['social'], license: 'ARR' })
     await pool.query(`INSERT INTO version (id, project_id, number, name, channel, created) VALUES
       ('v-lib', 'lib', '1', '1', 'release', 1), ('v-fab', 'fab', '1', '1', 'release', 1), ('v-frg', 'frg', '1', '1', 'release', 1)`)
     await pool.query(`INSERT INTO version_dependency (id, version_id, kind, project_id, depends_on) VALUES
@@ -39,9 +41,15 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('catalog filters',
     await close()
   })
 
+  it('lists a plugin carrying a mod loader among mods, but never a modpack', async () => {
+    expect(await ids({})).toEqual(['both', 'fab', 'frg', 'lib'])
+    expect(await ids({ type: 'modpack' })).toEqual(['pack'])
+    expect((await catalog.catalogFacets('mod')).loaders).toEqual(expect.arrayContaining([{ value: 'fabric', count: 3 }]))
+  })
+
   it('leaves out excluded loaders and categories', async () => {
-    expect(await ids({ notLoaders: ['forge'] })).toEqual(['fab', 'lib'])
-    expect(await ids({ notCategories: ['library'] })).toEqual(['fab', 'frg'])
+    expect(await ids({ notLoaders: ['forge'] })).toEqual(['both', 'fab', 'lib'])
+    expect(await ids({ notCategories: ['library', 'social'] })).toEqual(['fab', 'frg'])
   })
 
   it('matches any of the picked resolutions', async () => {
@@ -55,10 +63,10 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('catalog filters',
 
   it('splits open source from the rest, unlicensed included', async () => {
     expect(await ids({ openSource: true })).toEqual(['lib'])
-    expect(await ids({ openSource: false })).toEqual(['fab', 'frg'])
+    expect(await ids({ openSource: false })).toEqual(['both', 'fab', 'frg'])
   })
 
   it('leaves out projects carrying an excluded disclosure', async () => {
-    expect(await ids({ notDisclosures: ['ai_content'] })).toEqual(['frg', 'lib'])
+    expect(await ids({ notDisclosures: ['ai_content'] })).toEqual(['both', 'frg', 'lib'])
   })
 })

@@ -98,8 +98,8 @@ describe('lista addonow nie lapie innych typow', () => {
     await catalog.listProjects({ type: 'addon' })
     const [sql, params] = vi.mocked(db.one).mock.calls[0]!
     const typeAt = (params as unknown[]).indexOf('addon') + 1
-    expect(sql).toContain(`(type = $${typeAt} OR loaders && $${typeAt + 1})`)
-    expect((params as unknown[])[typeAt]).toEqual([])
+    expect(sql).toContain(`(type = $${typeAt} OR (type = ANY($${typeAt + 1}) AND loaders && $${typeAt + 2}))`)
+    expect((params as unknown[])[typeAt + 1]).toEqual([])
   })
 
   it('mody i pluginy dalej dziela sie loaderami', async () => {
@@ -107,14 +107,15 @@ describe('lista addonow nie lapie innych typow', () => {
     await catalog.listProjects({ type: 'mod' })
     const [, params] = vi.mocked(db.one).mock.calls[0]!
     const typeAt = (params as unknown[]).indexOf('mod') + 1
-    expect((params as unknown[])[typeAt]).toContain('fabric')
+    expect((params as unknown[])[typeAt]).toEqual(['mod', 'plugin', 'datapack'])
+    expect((params as unknown[])[typeAt + 1]).toContain('fabric')
   })
 
   it('liczniki filtrow dla addonow tez', async () => {
     await catalog.catalogFacets('addon')
     expect(vi.mocked(db.q)).toHaveBeenCalled()
     for (const [, params] of vi.mocked(db.q).mock.calls) {
-      expect(params).toEqual([expect.anything(), ACTIVE_TYPES, 'addon', []])
+      expect(params).toEqual([expect.anything(), ACTIVE_TYPES, 'addon', expect.anything(), []])
     }
   })
 })

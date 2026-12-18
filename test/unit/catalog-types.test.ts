@@ -4,6 +4,7 @@ import {
   LICENSES,
   PROJECT_TYPES,
   TYPE_PREFIX,
+  crossListedLoaders,
   isLicense,
   isProjectType,
   isVersionChannel,
@@ -70,6 +71,13 @@ describe('przynaleznosc do listy wg loadera', () => {
     }
     for (const loader of ['paper', 'velocity']) {
       expect(loadersForType('mod'), loader).not.toContain(loader)
+    }
+  })
+
+  it('miedzy listami przechodza tylko jary: mod, plugin, datapack', () => {
+    expect(crossListedLoaders('mod')).toContain('fabric')
+    for (const type of ['modpack', 'shader', 'resourcepack', 'schematic', 'addon', 'cosmetic'] as const) {
+      expect(crossListedLoaders(type), type).toEqual([])
     }
   })
 

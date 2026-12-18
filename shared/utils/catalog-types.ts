@@ -360,6 +360,10 @@ export function loadersForType(type: ProjectType): string[] {
     .map(([loader]) => loader)
 }
 
+// Only jars move between listings: a mod that also ships a Paper descriptor is
+// a plugin too. A modpack or a shader naming Fabric is still not a mod.
+export const CROSS_LISTED_TYPES: readonly ProjectType[] = ['mod', 'plugin', 'datapack']
+
 export function crossListedLoaders(type: ProjectType): string[] {
-  return type === 'addon' ? [] : loadersForType(type)
+  return CROSS_LISTED_TYPES.includes(type) ? loadersForType(type) : []
 }

@@ -16,6 +16,7 @@ import {
   applyVisibility,
   approvalAfter,
   categoriesFor,
+  CROSS_LISTED_TYPES,
   crossListedLoaders,
   initialStatus,
   isActiveType,
@@ -676,9 +677,8 @@ export async function listProjects(input: ListQuery): Promise<ListResult> {
   // because it carries a loader belonging to that type, so a jar built for
   // Fabric and for Paper is found under both.
   if (input.type && isProjectType(input.type)) {
-    const kin = crossListedLoaders(input.type)
-    params.push(input.type, kin)
-    where.push(`(type = $${params.length - 1} OR loaders && $${params.length})`) // sql-safe: placeholder numbers only
+    params.push(input.type, CROSS_LISTED_TYPES, crossListedLoaders(input.type))
+    where.push(`(type = $${params.length - 2} OR (type = ANY($${params.length - 1}) AND loaders && $${params.length}))`) // sql-safe: placeholder numbers only
   }
   // Absent means the listed set, never "everything" — a listing that forgets to
   // pass a status must not start showing drafts.
@@ -774,8 +774,8 @@ export interface Facets {
 // way past where this catalog will ever get.
 export async function catalogFacets(type?: string): Promise<Facets> {
   const params: unknown[] = [LISTED_STATUSES, ACTIVE_TYPES]
-  const scope = type ? 'AND p.type = ANY($2) AND (p.type = $3 OR p.loaders && $4)' : 'AND p.type = ANY($2)'
-  if (type) params.push(type, isProjectType(type) ? crossListedLoaders(type) : [])
+  const scope = type ? 'AND p.type = ANY($2) AND (p.type = $3 OR (p.type = ANY($4) AND p.loaders && $5))' : 'AND p.type = ANY($2)'
+  if (type) params.push(type, CROSS_LISTED_TYPES, isProjectType(type) ? crossListedLoaders(type) : [])
 
   const spread = async (column: string) => {
     // sql-safe: `column` and `scope` are constants chosen here, never request text
