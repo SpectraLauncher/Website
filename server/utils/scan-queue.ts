@@ -1,5 +1,15 @@
 
-import { carriesVerdict, type Finding, findingKey, type FindingVerdict, judge, scanArchive, type ScanVerdict } from './file-scan'
+import {
+  carriesVerdict,
+  decisionOf,
+  type Finding,
+  findingKey,
+  type FindingVerdict,
+  globalFindingKey,
+  judge,
+  scanArchive,
+  type ScanVerdict,
+} from './file-scan'
 import { exec, one, q } from './db'
 import { enqueue } from './queue'
 import { readContent } from './content-store'
@@ -50,17 +60,39 @@ export async function scanFile(fileId: string): Promise<void> {
 
 export async function findingDecisions(projectId: string): Promise<Map<string, FindingVerdict>> {
   const rows = await q<{ finding_key: string, verdict: FindingVerdict }>(
-    'SELECT finding_key, verdict FROM scan_finding_verdict WHERE project_id = $1', [projectId])
+    `SELECT finding_key, verdict FROM scan_finding_verdict WHERE project_id = $1
+     UNION ALL
+     SELECT finding_key, verdict FROM scan_finding_verdict_global`, [projectId])
   return new Map(rows.map(row => [row.finding_key, row.verdict]))
 }
 
+export type VerdictScope = 'project' | 'global'
+
 /**
- * Record a moderator's verdict on a finding (null takes it back) and judge the
- * project's scanned files again from their stored findings. No file is read
- * twice: the findings are already on the row.
+ * Record a moderator's verdict on a finding and judge again, from their stored
+ * findings, every file it can change: the project's for a project verdict, any
+ * project's that carries the same bytes for a global one. Null takes back both.
+ * No file is read twice: the findings are already on the row.
  */
-export async function decideFinding(projectId: string, key: string, verdict: FindingVerdict | null, by: string) {
-  if (verdict) {
+export async function decideFinding(
+  projectId: string,
+  finding: Finding,
+  verdict: FindingVerdict | null,
+  by: string,
+  scope: VerdictScope = 'project',
+) {
+  const key = findingKey(finding)
+  const global = globalFindingKey(finding)
+
+  if (verdict && scope === 'global' && global) {
+    await exec(
+      `INSERT INTO scan_finding_verdict_global (finding_key, verdict, decided_by, decided_at)
+       VALUES ($1, $2, $3, $4)
+       ON CONFLICT (finding_key)
+       DO UPDATE SET verdict = EXCLUDED.verdict, decided_by = EXCLUDED.decided_by, decided_at = EXCLUDED.decided_at`,
+      [global, verdict, by, Date.now()])
+  }
+  else if (verdict) {
     await exec(
       `INSERT INTO scan_finding_verdict (project_id, finding_key, verdict, decided_by, decided_at)
        VALUES ($1, $2, $3, $4, $5)
@@ -70,17 +102,21 @@ export async function decideFinding(projectId: string, key: string, verdict: Fin
   }
   else {
     await exec('DELETE FROM scan_finding_verdict WHERE project_id = $1 AND finding_key = $2', [projectId, key])
+    if (global) await exec('DELETE FROM scan_finding_verdict_global WHERE finding_key = $1', [global])
   }
 
-  const decisions = await findingDecisions(projectId)
-  const files = await q<{ id: string, scan_verdict: ScanVerdict, scan_findings: unknown }>(
-    `SELECT f.id, f.scan_verdict, f.scan_findings
+  const files = await q<{ id: string, project_id: string, scan_verdict: ScanVerdict, scan_findings: unknown }>(
+    `SELECT f.id, v.project_id, f.scan_verdict, f.scan_findings
      FROM version_file f JOIN version v ON v.id = f.version_id
-     WHERE v.project_id = $1 AND f.scan_verdict IN ('clean', 'flagged')`, [projectId])
+     WHERE f.scan_verdict IN ('clean', 'flagged')
+       AND (v.project_id = $1 OR ($2::text IS NOT NULL AND f.scan_findings @> jsonb_build_array(jsonb_build_object('sha1', $2::text))))`,
+    [projectId, global ? finding.sha1 : null])
 
+  const decisions = new Map<string, Map<string, FindingVerdict>>()
   for (const file of files) {
+    if (!decisions.has(file.project_id)) decisions.set(file.project_id, await findingDecisions(file.project_id))
     const findings = Array.isArray(file.scan_findings) ? file.scan_findings as Finding[] : []
-    const next = judge('flagged', findings, decisions)
+    const next = judge('flagged', findings, decisions.get(file.project_id)!)
     if (next === file.scan_verdict) continue
     await exec('UPDATE version_file SET scan_verdict = $2 WHERE id = $1', [file.id, next])
     await settleVersion(file.id)
@@ -187,12 +223,17 @@ export async function projectScans(projectId: string) {
   const decisions = await findingDecisions(projectId)
   return Object.fromEntries(rows.map(row => [row.id, {
     verdict: row.scan_verdict,
-    findings: (Array.isArray(row.scan_findings) ? row.scan_findings as Finding[] : []).map(finding => ({
-      ...finding,
-      key: findingKey(finding),
-      carries: carriesVerdict(finding),
-      decision: carriesVerdict(finding) ? decisions.get(findingKey(finding)) ?? null : null,
-    })),
+    findings: (Array.isArray(row.scan_findings) ? row.scan_findings as Finding[] : []).map((finding) => {
+      const global = globalFindingKey(finding)
+      return {
+        ...finding,
+        key: findingKey(finding),
+        carries: carriesVerdict(finding),
+        canDecideGlobally: global !== null,
+        decision: decisionOf(finding, decisions) ?? null,
+        decidedGlobally: global !== null && decisions.has(global),
+      }
+    }),
     scannedAt: row.scanned_at === null ? null : Number(row.scanned_at),
   }]))
 }

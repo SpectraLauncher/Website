@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { fixture, hasFixtures } from '../fixtures'
 
-import { judge, scanArchive, worstSeverity } from '../../server/utils/file-scan'
+import { globalFindingKey, judge, scanArchive, worstSeverity } from '../../server/utils/file-scan'
 import { writeZip } from '../../server/utils/zip'
 
 const scan = (name: string) => scanArchive(fixture(name))
@@ -160,5 +160,25 @@ describe('werdykty moderatora', () => {
   it('werdykt nie dotyczy znalezisk o jednym pliku ani nieczytelnego archiwum', () => {
     expect(judge('flagged', [incomplete], new Map([['scan_incomplete:stopped', 'safe']]))).toBe('flagged')
     expect(judge('unreadable', [], new Map())).toBe('unreadable')
+  })
+})
+
+describe('werdykty dla wszystkich projektow', () => {
+  const host = { code: 'suspicious_host', severity: 'medium' as const, detail: 'a/B.class contacts pastebin.com', sha1: 'aa' }
+
+  it('ida za bajtami, nie za sciezka', () => {
+    expect(globalFindingKey(host)).toBe('suspicious_host@aa')
+    expect(judge('flagged', [host], new Map([['suspicious_host@aa', 'safe']]))).toBe('clean')
+    expect(judge('flagged', [{ ...host, sha1: 'bb' }], new Map([['suspicious_host@aa', 'safe']]))).toBe('flagged')
+  })
+
+  it('zlosliwe gdziekolwiek wygrywa z bezpiecznym w projekcie', () => {
+    const decisions = new Map([['suspicious_host:a/B.class contacts pastebin.com', 'safe' as const], ['suspicious_host@aa', 'unsafe' as const]])
+    expect(judge('flagged', [host], decisions)).toBe('flagged')
+  })
+
+  it('znalezisko bez odczytanych bajtow albo o jednym pliku nie ma klucza globalnego', () => {
+    expect(globalFindingKey({ code: 'executable_entry', severity: 'high', detail: 'x.exe' })).toBeNull()
+    expect(globalFindingKey({ code: 'scan_incomplete', severity: 'medium', detail: 'stopped', sha1: 'aa' })).toBeNull()
   })
 })

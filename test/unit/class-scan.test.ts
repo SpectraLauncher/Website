@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+
 import { describe, expect, it } from 'vitest'
 
 import { capabilitiesOf, classFindings, readClassPool } from '../../server/utils/class-scan'
@@ -88,11 +90,13 @@ describe('w skanerze', () => {
   const fabric = { name: 'fabric.mod.json', data: Buffer.from('{"schemaVersion":1,"id":"x","version":"1"}') }
 
   it('stealer schowany w bibliotece moda trafia do czlowieka ze wskazaniem klasy', () => {
-    const lib = writeZip([{ name: 'a/Grab.class', data: classFile([['java/net/URL', 'openConnection']], ['Local Storage\\leveldb']) }])
+    const grab = classFile([['java/net/URL', 'openConnection']], ['Local Storage\\leveldb'])
+    const lib = writeZip([{ name: 'a/Grab.class', data: grab }])
     const result = scanArchive(writeZip([fabric, { name: 'META-INF/jars/lib.jar', data: lib }]))
     expect(result.verdict).toBe('flagged')
     expect(result.findings).toContainEqual({
       code: 'credential_access', severity: 'high', detail: 'META-INF/jars/lib.jar!/a/Grab.class refers to Local Storage\\leveldb',
+      sha1: createHash('sha1').update(grab).digest('hex'),
     })
   })
 
@@ -103,6 +107,9 @@ describe('w skanerze', () => {
       { name: 'a/Again.class', data: classFile([['java/lang/Runtime', 'exec']]) },
     ]))
     expect(result.verdict).toBe('clean')
-    expect(result.findings).toEqual([{ code: 'capability', severity: 'low', detail: 'exec, first in a/Open.class' }])
+    expect(result.findings).toEqual([{
+      code: 'capability', severity: 'low', detail: 'exec, first in a/Open.class',
+      sha1: createHash('sha1').update(classFile([['java/lang/Runtime', 'exec']])).digest('hex'),
+    }])
   })
 })

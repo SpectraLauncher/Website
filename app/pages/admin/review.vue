@@ -54,7 +54,9 @@ interface ScanFinding {
   detail: string
   key: string
   carries: boolean
+  canDecideGlobally: boolean
   decision: 'safe' | 'unsafe' | null
+  decidedGlobally: boolean
 }
 
 interface Scan {
@@ -136,12 +138,12 @@ function scanOf(file: CaseFile) {
   return { color: 'error' as const, label: t('catalog.case.scan.flagged', { verdict: scan.verdict }), findings: scan.findings }
 }
 
-async function decideFinding(finding: ScanFinding, verdict: 'safe' | 'unsafe' | null) {
+async function decideFinding(finding: ScanFinding, verdict: 'safe' | 'unsafe' | null, scope: 'project' | 'global' = 'project') {
   if (!data.value) return
   busy.value = `finding:${finding.key}`
   try {
     const res = await $fetch<{ scans: CaseData['scans'] }>('/api/admin/catalog/scans/verdicts', {
-      method: 'POST', body: { projectId: data.value.project.id, key: finding.key, verdict },
+      method: 'POST', body: { projectId: data.value.project.id, key: finding.key, verdict, scope },
     })
     data.value.scans = res.scans
   } catch { error.value = t('workspace.updateError') } finally { busy.value = '' }
@@ -284,10 +286,11 @@ useSeoMeta({ title: () => project.value?.title ?? t('catalog.admin.review'), rob
                 <li v-for="(finding, i) in scanOf(file).findings" :key="i">
                   <span class="font-mono">{{ finding.code }}</span> — {{ finding.detail }}
                   <span v-if="finding.carries" class="ml-1 inline-flex items-center gap-1 align-middle" :title="t('catalog.case.scan.decisionHint')">
-                    <UBadge v-if="finding.decision" variant="subtle" size="sm" :color="finding.decision === 'safe' ? 'success' : 'error'" :label="t(`catalog.case.scan.decision.${finding.decision}`)" />
+                    <UBadge v-if="finding.decision" variant="subtle" size="sm" :color="finding.decision === 'safe' ? 'success' : 'error'" :label="t(`catalog.case.scan.decision.${finding.decision}${finding.decidedGlobally ? 'Global' : ''}`)" />
                     <template v-if="!finding.decision">
                       <UButton size="xs" variant="ghost" color="success" :loading="busy === `finding:${finding.key}`" :label="t('catalog.case.scan.markSafe')" @click="decideFinding(finding, 'safe')" />
-                      <UButton size="xs" variant="ghost" color="error" :loading="busy === `finding:${finding.key}`" :label="t('catalog.case.scan.markUnsafe')" @click="decideFinding(finding, 'unsafe')" />
+                      <UButton v-if="finding.canDecideGlobally" size="xs" variant="ghost" color="success" :loading="busy === `finding:${finding.key}`" :label="t('catalog.case.scan.markSafeGlobal')" @click="decideFinding(finding, 'safe', 'global')" />
+                      <UButton size="xs" variant="ghost" color="error" :loading="busy === `finding:${finding.key}`" :label="t('catalog.case.scan.markUnsafe')" @click="decideFinding(finding, 'unsafe', finding.canDecideGlobally ? 'global' : 'project')" />
                     </template>
                     <UButton v-else size="xs" variant="ghost" color="neutral" :loading="busy === `finding:${finding.key}`" :label="t('catalog.case.scan.undecide')" @click="decideFinding(finding, null)" />
                   </span>

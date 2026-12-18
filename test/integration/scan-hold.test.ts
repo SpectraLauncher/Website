@@ -223,6 +223,43 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
       expect((await pool.query('SELECT count(*)::int AS n FROM scan_finding_verdict WHERE finding_key = $1', [key])).rows[0].n).toBe(0)
     })
 
+    it('a verdict for every project follows the same bytes into another project, and only them', async () => {
+      await pool.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, meta, created, updated, approved)
+        VALUES ('other', 'other', 'addon', 'maker', 'other', 's', 'd', 'published', '{}', 1, 1, 1)`)
+      const paste = (text: string) => writeZip([
+        { name: 'fabric.mod.json', data: Buffer.from('{"schemaVersion":1,"id":"x","version":"1"}') },
+        { name: 'a/Net.class', data: Buffer.from(text) },
+      ])
+      async function uploadTo(project: string, body: Uint8Array) {
+        const version = await catalog.createVersion(project, { number: `g${++n}` }, 'scan')
+        const id = `${version.id}-g`
+        await pool.query(`INSERT INTO version_file (id, version_id, filename, size, sha1, sha512, object_key, is_primary, created)
+          VALUES ($1, $2, 'x.jar', 1, $1, $1, $1, TRUE, 1)`, [id, version.id])
+        contents.set(id, body)
+        await scans.scanFile(id)
+        return id
+      }
+
+      const here = await uploadTo('p1', paste('posts logs to pastebin.com'))
+      const there = await uploadTo('other', paste('posts logs to pastebin.com'))
+      const elsewhere = await uploadTo('other', paste('posts crash reports to pastebin.com'))
+      expect([await verdictOf(here), await verdictOf(there), await verdictOf(elsewhere)]).toEqual(['flagged', 'flagged', 'flagged'])
+
+      const finding = Object.values(await scans.projectScans('p1'))
+        .flatMap(scan => scan.findings)
+        .find(f => f.code === 'suspicious_host' && f.canDecideGlobally)!
+      const res = await fetch(`${base}/verdicts`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-user': 'mod' },
+        body: JSON.stringify({ projectId: 'p1', key: finding.key, verdict: 'safe', scope: 'global' }),
+      })
+      expect(res.status).toBe(200)
+      expect([await verdictOf(here), await verdictOf(there), await verdictOf(elsewhere)]).toEqual(['clean', 'clean', 'flagged'])
+
+      expect((await decide('mod', finding.key, null)).status).toBe(200)
+      expect([await verdictOf(here), await verdictOf(there)]).toEqual(['flagged', 'flagged'])
+    })
+
     it('a version held for review stays held for a person, whatever the scan says', async () => {
       const { id, files } = await release([null], 'review')
       contents.set(files[0]!, exe())

@@ -3961,9 +3961,12 @@
         "undecide": "Cofnij",
         "decision": {
           "safe": "Oznaczone jako bezpieczne",
-          "unsafe": "Oznaczone jako złośliwe"
+          "unsafe": "Oznaczone jako złośliwe",
+          "safeGlobal": "Oznaczone jako bezpieczne wszędzie",
+          "unsafeGlobal": "Oznaczone jako złośliwe wszędzie"
         },
-        "decisionHint": "Werdykt obowiązuje każdą kolejną wersję tego projektu z tym samym znaleziskiem."
+        "decisionHint": "Werdykt obowiązuje każdą kolejną wersję tego projektu z tym samym znaleziskiem. „Wszędzie” idzie za tymi samymi bajtami do każdego projektu.",
+        "markSafeGlobal": "Bezpieczne wszędzie"
       },
       "focusTitle": "Przy tym typie sprawdź też",
       "focus": {

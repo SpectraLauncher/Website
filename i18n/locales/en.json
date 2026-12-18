@@ -3961,9 +3961,12 @@
         "undecide": "Undo",
         "decision": {
           "safe": "Marked safe",
-          "unsafe": "Marked malicious"
+          "unsafe": "Marked malicious",
+          "safeGlobal": "Marked safe everywhere",
+          "unsafeGlobal": "Marked malicious everywhere"
         },
-        "decisionHint": "A verdict holds for every later version of this project that carries the same finding."
+        "decisionHint": "A verdict holds for every later version of this project that carries the same finding. \"Everywhere\" follows these exact bytes into any project.",
+        "markSafeGlobal": "Safe everywhere"
       },
       "focusTitle": "Also check for this type",
       "focus": {

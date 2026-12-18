@@ -340,6 +340,17 @@ export async function ensureCatalogSchema() {
     )
   `)
 
+  // The same, for every project: kept under the hash of the class or entry,
+  // so it follows those exact bytes into any upload that bundles them.
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS scan_finding_verdict_global (
+      finding_key TEXT PRIMARY KEY,
+      verdict     TEXT NOT NULL CHECK (verdict IN ('safe', 'unsafe')),
+      decided_by  TEXT,
+      decided_at  BIGINT NOT NULL
+    )
+  `)
+
   // Knobs that have to move without a deploy. One row of JSON per subject rather
   // than a column per number, so changing one is an UPDATE and not a migration.
   await pool.query(`

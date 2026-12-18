@@ -1,4 +1,6 @@
 
+import { createHash } from 'node:crypto'
+
 import { type Capability, capabilitiesOf, classFindings, readClassPool } from './class-scan'
 import { openZip, unsafeEntryName, type Zip, ZIP_LIMITS, ZipError, type ZipLimits } from './zip'
 
@@ -15,6 +17,8 @@ export interface Finding {
   code: string
   severity: FindingSeverity
   detail: string
+  /** sha1 of the entry the finding was read from, when it was read at all. */
+  sha1?: string
 }
 
 export interface ScanResult {
@@ -99,12 +103,12 @@ function magicOf(body: Buffer): string | null {
 }
 
 interface Walk {
-  add: (code: string, severity: FindingSeverity, detail: string) => void
+  add: (code: string, severity: FindingSeverity, detail: string, sha1?: string) => void
   bytes: number
   entries: number
   scanned: number
   exhausted: boolean
-  capabilities: Map<Capability, string>
+  capabilities: Map<Capability, { where: string, sha1: string }>
 }
 
 function walk(zip: Zip, path: string, depth: number, run: Walk) {
@@ -180,28 +184,29 @@ function walk(zip: Zip, path: string, depth: number, run: Walk) {
     }
 
     run.scanned++
+    const sha1 = createHash('sha1').update(content).digest('hex')
 
     // A class file starts with CAFEBABE, so it never matches these.
     const disguised = magicOf(content)
     if (disguised) {
-      run.add('disguised_executable', 'high', `${where} looks like a ${disguised}`)
+      run.add('disguised_executable', 'high', `${where} looks like a ${disguised}`, sha1)
     }
 
     const text = content.subarray(0, STRING_SCAN_BYTES).toString('latin1')
 
     for (const host of SUSPICIOUS_HOSTS) {
-      if (text.includes(host)) run.add('suspicious_host', 'medium', `${where} contacts ${host}`)
+      if (text.includes(host)) run.add('suspicious_host', 'medium', `${where} contacts ${host}`, sha1)
     }
 
     for (const marker of KNOWN_MARKERS) {
-      if (text.includes(marker)) run.add('known_marker', 'high', `${where} carries ${marker}`)
+      if (text.includes(marker)) run.add('known_marker', 'high', `${where} carries ${marker}`, sha1)
     }
 
     const pool = entry.name.endsWith('.class') ? readClassPool(content) : null
     if (pool) {
-      for (const finding of classFindings(pool, where)) run.add(finding.code, finding.severity, finding.detail)
+      for (const finding of classFindings(pool, where)) run.add(finding.code, finding.severity, finding.detail, sha1)
       for (const capability of capabilitiesOf(pool)) {
-        if (!run.capabilities.has(capability)) run.capabilities.set(capability, where)
+        if (!run.capabilities.has(capability)) run.capabilities.set(capability, { where, sha1 })
       }
     }
   }
@@ -209,8 +214,8 @@ function walk(zip: Zip, path: string, depth: number, run: Walk) {
 
 export function scanArchive(body: Uint8Array): ScanResult {
   const findings: Finding[] = []
-  const add = (code: string, severity: FindingSeverity, detail: string) =>
-    findings.push({ code, severity, detail })
+  const add = (code: string, severity: FindingSeverity, detail: string, sha1?: string) =>
+    findings.push(sha1 ? { code, severity, detail, sha1 } : { code, severity, detail })
 
   let zip
   try {
@@ -235,8 +240,8 @@ export function scanArchive(body: Uint8Array): ScanResult {
 
   // Once per file, not per class: what the code is able to do is context for
   // whoever reviews it, and a hundred lines of it would bury the findings.
-  for (const [capability, where] of run.capabilities) {
-    add('capability', 'low', `${capability}, first in ${where}`)
+  for (const [capability, { where, sha1 }] of run.capabilities) {
+    add('capability', 'low', `${capability}, first in ${where}`, sha1)
   }
 
   if (run.exhausted) {
@@ -276,14 +281,30 @@ export function findingKey(finding: Finding): string {
   return `${finding.code}:${finding.detail}`
 }
 
+// The key a verdict for every project is kept under. It names the bytes, not
+// the path: a path is the uploader's to choose, so a verdict on a path would let
+// anyone name a stealer after a class somebody once cleared.
+export function globalFindingKey(finding: Finding): string | null {
+  return finding.sha1 && carriesVerdict(finding) ? `${finding.code}@${finding.sha1}` : null
+}
+
 export function carriesVerdict(finding: Finding): boolean {
   return !PER_FILE_CODES.includes(finding.code)
 }
 
+/** Unsafe anywhere wins over safe anywhere: either scope can take a file down. */
+export function decisionOf(finding: Finding, decisions: ReadonlyMap<string, FindingVerdict>): FindingVerdict | undefined {
+  if (!carriesVerdict(finding)) return undefined
+  const global = globalFindingKey(finding)
+  const found = [decisions.get(findingKey(finding)), global ? decisions.get(global) : undefined]
+  if (found.includes('unsafe')) return 'unsafe'
+  return found.includes('safe') ? 'safe' : undefined
+}
+
 /**
- * The verdict once moderators' earlier decisions on this project are counted:
- * a finding marked safe no longer decides anything, one marked unsafe always
- * does, whatever its severity.
+ * The verdict once moderators' earlier decisions are counted, this project's
+ * and those for every project: a finding marked safe no longer decides
+ * anything, one marked unsafe always does, whatever its severity.
  */
 export function judge(
   verdict: ScanVerdict,
@@ -293,7 +314,7 @@ export function judge(
   if (verdict === 'unreadable') return verdict
 
   const open = findings.some((finding) => {
-    const decision = carriesVerdict(finding) ? decisions.get(findingKey(finding)) : undefined
+    const decision = decisionOf(finding, decisions)
     if (decision === 'unsafe') return true
     return finding.severity !== 'low' && decision !== 'safe'
   })
