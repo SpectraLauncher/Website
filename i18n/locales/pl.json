@@ -4057,7 +4057,8 @@
     "report_received": "Nowe zgłoszenie czeka na sprawdzenie",
     "report_closed": "Twoje zgłoszenie zostało rozpatrzone",
     "project_updated": "{project} wydał {version}",
-    "staff_invite": "{actor} zaprosił cię do zespołu moderacji"
+    "staff_invite": "{actor} zaprosił cię do zespołu moderacji",
+    "project_transferred": "{project} ma nowego właściciela po zgłoszeniu o własność"
   },
   "collections": {
     "create": "Nowa kolekcja",
@@ -4098,7 +4099,8 @@
       "inappropriate": "Nieodpowiednia treść",
       "malicious": "Złośliwy plik",
       "name_squatting": "Zajmowanie nazwy",
-      "other": "Coś innego"
+      "other": "Coś innego",
+      "ownership": "To mój projekt"
     },
     "queue": "Zgłoszenia",
     "decorationQueue": "Zgłoszenia dekoracji",
@@ -4116,6 +4118,22 @@
       "open": "Otwarte",
       "resolved": "Podjęto działanie",
       "dismissed": "Bez działania"
+    },
+    "claim": {
+      "intro": "Umieść ten kod na oryginale — w opisie na Modrinth albo w README repozytorium — i podaj link do tej strony. Sprawdzimy, czy kod tam jest; admin przeniesie projekt na Ciebie, gdy się pojawi.",
+      "code": "Twój kod",
+      "copy": "Kopiuj kod",
+      "proof": "Oryginalny projekt",
+      "proofHosts": "Modrinth, GitHub albo GitLab",
+      "found": "Znaleźliśmy Twój kod na podanej stronie. Admin przejrzy zgłoszenie.",
+      "notFound": "Nie znaleźliśmy jeszcze Twojego kodu na podanej stronie. Dodaj go tam; moderator może sprawdzić ponownie.",
+      "statusFound": "Kod znaleziony",
+      "statusMissing": "Kodu nie ma",
+      "statusUnread": "Nie udało się odczytać strony",
+      "check": "Sprawdź ponownie",
+      "transfer": "Przenieś na zgłaszającego",
+      "transferAnyway": "Przenieś mimo to",
+      "adminOnly": "Projekt może przenieść tylko admin."
     }
   },
   "tokens": {

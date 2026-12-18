@@ -35,6 +35,7 @@ export const NOTIFICATION_ICONS: Record<string, string> = {
   project_approved: 'i-uil-check-circle',
   project_rejected: 'i-uil-times-square',
   project_removed: 'i-uil-trash-alt',
+  project_transferred: 'i-uil-exchange',
   project_message: 'i-uil-balance-scale',
   project_comment: 'i-uil-comment',
   project_updated: 'i-uil-arrow-circle-up',

@@ -9,8 +9,12 @@ export const REPORT_REASONS = [
   'inappropriate',
   'malicious',
   'name_squatting',
+  'ownership',
   'other',
 ] as const
+
+// "This is mine": a claim, not a complaint, and only about a project.
+export const CLAIM_REASON = 'ownership'
 
 export type ReportReason = typeof REPORT_REASONS[number]
 

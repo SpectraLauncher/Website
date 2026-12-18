@@ -61,6 +61,7 @@ export const API_ENDPOINTS: ApiEndpoint[] = [
   { route: 'DELETE /api/catalog/project/{slug}/banner', group: 'catalog', auth: 'session', summary: 'Take it off again' },
   { route: 'POST /api/catalog/project/{slug}/icon', group: 'projects', auth: 'session', summary: 'Replace the project icon' },
   { route: 'POST /api/catalog/project/{slug}/image', group: 'projects', auth: 'session', summary: 'Upload an image for the description' },
+  { route: 'GET /api/catalog/project/{slug}/claim-code', group: 'projects', auth: 'session', summary: 'The code that proves you wrote a project somebody else published' },
   { route: 'POST /api/catalog/project/{slug}/transfer', group: 'projects', auth: 'session', summary: 'Hand a project to an organization' },
   { route: 'PATCH /api/catalog/project/{slug}/disclosures', group: 'projects', auth: 'session', summary: 'Answer the project declarations' },
   { route: 'POST /api/catalog/project/{slug}/gallery', group: 'projects', auth: 'session', summary: 'Add a gallery image' },

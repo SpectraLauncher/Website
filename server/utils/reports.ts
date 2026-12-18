@@ -4,6 +4,7 @@ import { canModerate } from '../../shared/utils/staff-roles'
 import { DECORATION_TYPES, projectPath } from '../../shared/utils/catalog-types'
 import { exec, one, q } from './db'
 import { newId } from './ids'
+import { claimCode } from './ownership-claim'
 
 export interface ReportRow {
   id: string
@@ -17,10 +18,13 @@ export interface ReportRow {
   reviewed_by: string | null
   reviewed_at: string | number | null
   created: string | number
+  claim_url: string | null
+  claim_found: boolean | null
+  claim_checked_at: string | number | null
 }
 
 const COLUMNS = `id, reason, item_type, item_id, reporter_id, body, status, note,
-  reviewed_by, reviewed_at, created`
+  reviewed_by, reviewed_at, created, claim_url, claim_found, claim_checked_at`
 
 export async function reportById(id: string): Promise<ReportRow | undefined> {
   // sql-safe: COLUMNS is a constant column list
@@ -52,17 +56,18 @@ export async function createReport(input: {
   itemId: string
   reporterId: string
   body: string
+  claimUrl?: string | null
 }): Promise<ReportRow> {
   const id = newId()
 
   // sql-safe: COLUMNS is a constant column list
   const row = await one<ReportRow>(
-    `INSERT INTO report (id, reason, item_type, item_id, reporter_id, body, created)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)
+    `INSERT INTO report (id, reason, item_type, item_id, reporter_id, body, created, claim_url)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
      ON CONFLICT (reporter_id, item_type, item_id) WHERE status = 'open' AND reporter_id IS NOT NULL
      DO NOTHING
      RETURNING ${COLUMNS}`,
-    [id, input.reason, input.itemType, input.itemId, input.reporterId, input.body, Date.now()],
+    [id, input.reason, input.itemType, input.itemId, input.reporterId, input.body, Date.now(), input.claimUrl ?? null],
   )
 
   if (!row) {
@@ -211,7 +216,24 @@ export function publicReport(row: ReportRow, target: { label: string, path: stri
     created: Number(row.created),
     reviewedAt: row.reviewed_at === null ? null : Number(row.reviewed_at),
     target,
+    claim: row.claim_url && row.reporter_id
+      ? {
+          url: row.claim_url,
+          code: claimCode(row.reporter_id, row.item_id),
+          found: row.claim_found,
+          checkedAt: row.claim_checked_at === null ? null : Number(row.claim_checked_at),
+        }
+      : null,
   }
+}
+
+export async function recordClaimCheck(id: string, found: boolean | null): Promise<ReportRow> {
+  // sql-safe: COLUMNS is a constant column list
+  const row = await one<ReportRow>(
+    `UPDATE report SET claim_found = $2, claim_checked_at = $3 WHERE id = $1 RETURNING ${COLUMNS}`,
+    [id, found, Date.now()])
+  if (!row) throw createError({ statusCode: 404, statusMessage: 'no such report' })
+  return row
 }
 
 export function deleteReport(id: string) {

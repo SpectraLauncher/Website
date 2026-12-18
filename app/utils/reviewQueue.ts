@@ -7,6 +7,7 @@ export interface ReviewReport {
   target: { path: string, label: string } | null
   reporter: { username: string | null, name: string | null } | null
   sla: { late: boolean, soon: boolean }
+  claim: { url: string, code: string, found: boolean | null, checkedAt: number | null } | null
 }
 
 export interface ReviewApplication {

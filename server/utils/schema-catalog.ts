@@ -308,6 +308,13 @@ export async function ensureCatalogSchema() {
   // One open report per person per thing. Without this the queue is trivially
   // flooded by resubmitting the same complaint, and a moderator cannot tell
   // whether ten rows are ten people or one person ten times.
+  // An ownership claim carries where its proof is and what we last saw there.
+  await pool.query(`
+    ALTER TABLE report ADD COLUMN IF NOT EXISTS claim_url TEXT;
+    ALTER TABLE report ADD COLUMN IF NOT EXISTS claim_found BOOLEAN;
+    ALTER TABLE report ADD COLUMN IF NOT EXISTS claim_checked_at BIGINT;
+  `)
+
   await pool.query(`
     CREATE UNIQUE INDEX IF NOT EXISTS uniq_report_open
       ON report (reporter_id, item_type, item_id)

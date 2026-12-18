@@ -7,6 +7,8 @@ const localePath = useLocalePath()
 const route = useRoute()
 const router = useRouter()
 const badge = inject<Ref<number | undefined>>('workspace-queue-total')
+const session = useAuthSession()
+const admin = computed(() => isAdmin(session.value.data?.user as { role?: string } | undefined))
 const filter = computed(() => props.only ?? reviewFilter(route.query.filter))
 const pageSize = 20
 const limit = ref(props.compact ? 3 : pageSize)
@@ -135,6 +137,37 @@ function review(row: ReviewRow) {
   done.value = false
   show.value = true
 }
+type ReportItem = ReviewSources['reports'][number]
+function replaceReport(next: ReportItem) {
+  const index = sources.reports.findIndex(item => item.id === next.id)
+  if (index >= 0) sources.reports[index] = { ...sources.reports[index]!, ...next }
+  if (active.value?.kind === 'reports' && active.value.item.id === next.id) active.value = { kind: 'reports', item: { ...active.value.item, ...next } }
+}
+async function checkClaim() {
+  const row = active.value
+  if (row?.kind !== 'reports' || saving.value) return
+  saving.value = true
+  problem.value = ''
+  try {
+    const res = await $fetch<{ report: ReportItem }>(`/api/admin/catalog/reports/${row.item.id}/check`, { method: 'POST' })
+    replaceReport(res.report)
+  } catch { problem.value = t('workspace.updateError') } finally { saving.value = false }
+}
+async function transferClaim() {
+  const row = active.value
+  if (row?.kind !== 'reports' || !row.item.claim || saving.value) return
+  saving.value = true
+  problem.value = ''
+  try {
+    await $fetch(`/api/admin/catalog/reports/${row.item.id}/transfer`, {
+      method: 'POST', body: { note: note.value, force: row.item.claim.found !== true },
+    })
+    delete drafts[draftKey.value]
+    show.value = false
+    done.value = true
+    await load()
+  } catch (e: any) { problem.value = e?.data?.statusMessage || t('workspace.updateError') } finally { saving.value = false }
+}
 async function decide(approve: boolean) {
   const row = active.value
   if (!row || saving.value) return
@@ -213,6 +246,16 @@ async function decide(approve: boolean) {
           <template v-if="active.kind === 'reports'">
             <p>{{ active.item.reporter?.username || active.item.reporter?.name || t('notifications.someone') }} · {{ active.item.itemType }}</p>
             <NuxtLink v-if="active.item.target" :to="localePath(active.item.target.path)" target="_blank" class="workspace-link">{{ active.item.target.label }} <UIcon name="i-uil-external-link-alt" /></NuxtLink>
+            <div v-if="active.item.claim" class="grid gap-2 rounded-lg border border-default p-3 text-sm">
+              <a :href="active.item.claim.url" target="_blank" rel="nofollow ugc noopener noreferrer" class="workspace-link">{{ t('reports.claim.proof') }} · {{ active.item.claim.url }}</a>
+              <p>{{ t('reports.claim.code') }}: <span class="font-mono">{{ active.item.claim.code }}</span></p>
+              <UBadge class="w-fit" variant="subtle" :color="active.item.claim.found ? 'success' : active.item.claim.found === false ? 'error' : 'warning'" :label="t(active.item.claim.found ? 'reports.claim.statusFound' : active.item.claim.found === false ? 'reports.claim.statusMissing' : 'reports.claim.statusUnread')" />
+              <div class="flex flex-wrap gap-2">
+                <UButton size="sm" color="neutral" variant="subtle" icon="i-uil-sync" :loading="saving" :label="t('reports.claim.check')" @click="checkClaim" />
+                <UButton v-if="admin" size="sm" :color="active.item.claim.found ? 'primary' : 'warning'" icon="i-uil-exchange" :loading="saving" :label="t(active.item.claim.found ? 'reports.claim.transfer' : 'reports.claim.transferAnyway')" @click="transferClaim" />
+              </div>
+              <p v-if="!admin" class="text-muted">{{ t('reports.claim.adminOnly') }}</p>
+            </div>
           </template>
           <template v-else>
             <NuxtLink v-if="active.item.subject.slug" :to="localePath((active.item.kind === 'partner' ? '/u/' : '/org/') + active.item.subject.slug)" target="_blank" class="workspace-link">

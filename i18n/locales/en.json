@@ -4057,7 +4057,8 @@
     "report_received": "A new report needs review",
     "report_closed": "Your report has been reviewed",
     "project_updated": "{project} released {version}",
-    "staff_invite": "{actor} invited you to the moderation team"
+    "staff_invite": "{actor} invited you to the moderation team",
+    "project_transferred": "{project} has a new owner after an ownership claim"
   },
   "collections": {
     "create": "New collection",
@@ -4098,7 +4099,8 @@
       "inappropriate": "Inappropriate content",
       "malicious": "Malicious file",
       "name_squatting": "Name squatting",
-      "other": "Something else"
+      "other": "Something else",
+      "ownership": "This is my project"
     },
     "queue": "Reports",
     "decorationQueue": "Decoration reports",
@@ -4116,6 +4118,22 @@
       "open": "Open",
       "resolved": "Acted on",
       "dismissed": "No action"
+    },
+    "claim": {
+      "intro": "Put this code on the original — its Modrinth description or its repository README — and link that page. We check the page for the code; an admin moves the project to you once it is there.",
+      "code": "Your code",
+      "copy": "Copy code",
+      "proof": "Original project",
+      "proofHosts": "Modrinth, GitHub or GitLab",
+      "found": "We found your code on the linked page. An admin will look at the claim.",
+      "notFound": "We could not find your code on the linked page yet. Add it there; a moderator can check again.",
+      "statusFound": "Code found",
+      "statusMissing": "Code not found",
+      "statusUnread": "Page could not be read",
+      "check": "Check again",
+      "transfer": "Transfer to claimant",
+      "transferAnyway": "Transfer anyway",
+      "adminOnly": "Only an admin can transfer the project."
     }
   },
   "tokens": {

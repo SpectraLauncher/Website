@@ -10,7 +10,7 @@ export type NotificationChannel = typeof NOTIFICATION_CHANNELS[number]
 export const NOTIFICATION_GROUPS = {
   social: ['friend_request', 'friend_accepted'],
   packs: ['instance_invite', 'instance_update', 'instance_collab'],
-  projects: ['project_approved', 'project_rejected', 'project_removed', 'project_message'],
+  projects: ['project_approved', 'project_rejected', 'project_removed', 'project_message', 'project_transferred'],
   comments: ['project_comment', 'comment_reply'],
   follows: ['project_updated'],
   moderation: ['report_received', 'report_closed'],

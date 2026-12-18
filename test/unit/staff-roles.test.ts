@@ -110,6 +110,7 @@ describe('bramy po stronie serwera', () => {
       'server/api/admin/catalog/queue.get.ts',
       'server/api/admin/catalog/reports.get.ts',
       'server/api/admin/catalog/reports/[id].patch.ts',
+      'server/api/admin/catalog/reports/[id]/check.post.ts',
       'server/api/admin/catalog/scans.get.ts',
       'server/api/admin/catalog/scans.post.ts',
       'server/api/admin/catalog/scans/[id].post.ts',

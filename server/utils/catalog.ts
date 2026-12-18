@@ -444,6 +444,13 @@ export async function removeObjects(keys: string[]) {
   }
 }
 
+// The old team goes with the old owner: they were let in by somebody who, it
+// turns out, was not the author.
+export async function transferProjectToUser(id: string, userId: string): Promise<void> {
+  await exec('UPDATE project SET owner_id = $2, org_id = NULL, updated = $3 WHERE id = $1', [id, userId, Date.now()])
+  await exec('DELETE FROM project_member WHERE project_id = $1', [id])
+}
+
 export async function deleteProject(id: string | number) {
   const project = await one<{ type: string, icon: string | null, banner: string | null }>(
     'SELECT type, icon, banner FROM project WHERE id = $1', [id])

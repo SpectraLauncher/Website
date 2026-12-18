@@ -6,7 +6,7 @@ export type FriendStatus = 'pending' | 'accepted' | 'blocked'
 // and an icon in NOTIFICATION_ICONS on the client.
 export type NotificationKind =
   | 'friend_request' | 'friend_accepted' | 'instance_invite' | 'instance_update' | 'instance_collab'
-  | 'project_approved' | 'project_rejected' | 'project_removed' | 'project_message'
+  | 'project_approved' | 'project_rejected' | 'project_removed' | 'project_message' | 'project_transferred'
   | 'project_comment' | 'comment_reply' | 'project_updated'
   | 'report_received' | 'report_closed'
   | 'staff_invite'

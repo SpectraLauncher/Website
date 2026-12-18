@@ -12,6 +12,7 @@ export default defineEventHandler(async (event) => {
     itemType?: unknown
     itemId?: unknown
     body?: unknown
+    proofUrl?: unknown
   }>(event) ?? {}
 
   if (!isReportReason(body.reason)) {
@@ -31,13 +32,28 @@ export default defineEventHandler(async (event) => {
   const text = String(body.body ?? '').trim().slice(0, MAX_REPORT_BODY)
   if (!text) throw createError({ statusCode: 400, statusMessage: 'say what is wrong' })
 
-  const report = await createReport({
+  const claim = body.reason === CLAIM_REASON
+  const proofUrl = String(body.proofUrl ?? '').trim()
+  if (claim) {
+    if (body.itemType !== 'project') throw createError({ statusCode: 400, statusMessage: 'only a project can be claimed' })
+    if ((await projectByIdOrSlug(itemId))?.owner_id === user.id) {
+      throw createError({ statusCode: 400, statusMessage: 'this project is already yours' })
+    }
+    if (!proofSource(proofUrl)) {
+      throw createError({ statusCode: 400, statusMessage: 'link the original on Modrinth, GitHub or GitLab' })
+    }
+  }
+
+  let report = await createReport({
     reason: body.reason,
     itemType: body.itemType,
     itemId,
     reporterId: user.id,
     body: text,
+    claimUrl: claim ? proofUrl : null,
   })
+
+  if (claim) report = await recordClaimCheck(report.id, await checkProof(proofUrl, claimCode(user.id, itemId)))
 
   await notifyStaff({ kind: 'report_received', actorId: user.id })
 
