@@ -87,13 +87,17 @@ describe('strona zakladania projektu', () => {
     expect(page).not.toMatch(/useFetch|useAsyncData/)
   })
 
-  it('akceptacja idzie raz, po utworzeniu i pierwszej wersji', () => {
-    const create = page.indexOf("'/api/catalog/projects'")
-    const version = page.indexOf('/versions`')
-    const submit = page.indexOf('/submit`')
-    expect(create).toBeGreaterThan(-1)
-    expect(create).toBeLessThan(version)
-    expect(version).toBeLessThan(submit)
+  it('pyta tylko o to, czego projekt potrzebuje, zeby powstac, i prowadzi do ustawien', () => {
+    expect(page).toContain("'/api/catalog/projects'")
+    for (const field of ['type:', 'title:', 'slug:', 'orgId:', 'visibility:', 'summary:', 'authorship: true']) expect(page).toContain(field)
+    for (const later of ['license:', 'description:', 'categories:', '/versions`', '/submit`']) expect(page).not.toContain(later)
+    expect(page).toContain('/icon`')
+    expect(page).toContain('/settings`')
+  })
+
+  it('wlasciciel ma awatar: konto albo logo organizacji', () => {
+    expect(page).toMatch(/avatar: \{ src: me\.value\?\.image/)
+    expect(page).toMatch(/avatar: \{ src: org\.logo/)
   })
 
   it('menu tworzenia prowadzi na te strone, stary modal zniknal', () => {

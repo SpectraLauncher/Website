@@ -74,8 +74,14 @@ describe('regula licencji wszedzie tam, gdzie autor ja zmienia', () => {
     expect(readFileSync(file, 'utf8')).toContain('requireLicense(')
   })
 
-  it('zalozenie projektu sprawdza licencje zanim cokolwiek zapisze', () => {
+  it('zalozenie projektu sprawdza licencje, jesli ja podano, zanim cokolwiek zapisze', () => {
     const source = readFileSync('server/api/catalog/projects.post.ts', 'utf8')
+    expect(source).toMatch(/if \(body\.license !== undefined && body\.license !== null\) \{\s*requireLicense\(/)
     expect(source.indexOf('requireLicense(')).toBeLessThan(source.indexOf('createProject('))
+  })
+
+  it('bez licencji projekt nie trafi do przegladu', () => {
+    const submit = readFileSync('server/api/catalog/project/[slug]/submit.post.ts', 'utf8')
+    expect(submit.indexOf('requireLicense(')).toBeLessThan(submit.indexOf("status: 'pending'"))
   })
 })

@@ -21,7 +21,12 @@ export default defineEventHandler(async (event) => {
     authorship?: unknown
   }>(event) ?? {}
 
-  requireLicense({ license: body.license, licenseUrl: body.licenseUrl, links: cleanLinks(body.links) })
+  // The license may wait for the project settings: submitting for review checks
+  // it, and a private project is never shown to anyone it could mislead. One
+  // that is given now still has to hold up.
+  if (body.license !== undefined && body.license !== null) {
+    requireLicense({ license: body.license, licenseUrl: body.licenseUrl, links: cleanLinks(body.links) })
+  }
 
   rateLimit(event, { key: `create-project:${user.id}`, limit: 10, windowMs: 3_600_000 })
 
