@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { DECORATION_CATEGORIES, DECORATION_TAGS, type Decoration, type DecorationTag } from '~~/shared/utils/decorations'
 
-const props = defineProps<{ decorations: Decoration[] }>()
+const props = defineProps<{ decorations: Decoration[], initialStatus?: 'draft' }>()
 const emit = defineEmits<{ changed: [] }>()
 const localePath = useLocalePath()
 const salesOpen = [true, 'true'].includes(useRuntimeConfig().public.decorationSales as boolean | string)
 const search = ref('')
-const status = ref<'all' | 'published' | 'draft'>('all')
+const status = ref<'all' | 'published' | 'draft'>(props.initialStatus ?? 'all')
 const category = ref('all')
 const saving = ref('')
 const problem = ref('')

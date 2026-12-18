@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('../../server/utils/db', () => ({ exec: vi.fn(), one: vi.fn(), q: vi.fn(), usePool: vi.fn() }))
@@ -80,7 +81,7 @@ describe('wylaczony typ nie istnieje dla nikogo', () => {
     await catalog.queueCounts()
     for (const [sql, params] of vi.mocked(db.q).mock.calls) {
       expect(sql).toMatch(/type = ANY\(\$\d+\)/)
-      expect(params).toContainEqual(ACTIVE_TYPES)
+      expect((params as unknown[]).some(value => Array.isArray(value) && value.length > 0 && value.every(isActiveType)), sql).toBe(true)
     }
   })
 
@@ -113,6 +114,24 @@ describe('lista addonow nie lapie innych typow', () => {
     expect(vi.mocked(db.q)).toHaveBeenCalled()
     for (const [, params] of vi.mocked(db.q).mock.calls) {
       expect(params).toEqual([expect.anything(), ACTIVE_TYPES, 'addon', []])
+    }
+  })
+})
+
+describe('decorations apart from the catalog', async () => {
+  const { PROJECT_CATALOG_TYPES, DECORATION_TYPES, isDecorationType } = await import('../../shared/utils/catalog-types')
+
+  it('the catalog never holds a decoration and decorations hold nothing else', () => {
+    expect(DECORATION_TYPES).toEqual(['cosmetic'])
+    expect(PROJECT_CATALOG_TYPES).not.toContain('cosmetic')
+    expect(PROJECT_CATALOG_TYPES).toContain('addon')
+    expect([...PROJECT_CATALOG_TYPES, ...DECORATION_TYPES].sort()).toEqual([...ACTIVE_TYPES].sort())
+    expect(isDecorationType('addon')).toBe(false)
+  })
+
+  it('admin catalog lists ask for catalog types only', () => {
+    for (const route of ['server/api/admin/catalog/projects.get.ts', 'server/api/admin/catalog/queue.get.ts']) {
+      expect(readFileSync(route, 'utf8'), route).toContain('types: PROJECT_CATALOG_TYPES')
     }
   })
 })

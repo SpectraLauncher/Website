@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { REVIEW_FILTERS, reviewFilter, reviewRows, type ReviewFilter, type ReviewRow, type ReviewSources } from '~/utils/reviewQueue'
 
-const props = defineProps<{ compact?: boolean, only?: 'reports' | 'verification' }>()
+const props = defineProps<{ compact?: boolean, only?: 'reports' | 'verification', scope?: 'decorations' }>()
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
@@ -57,7 +57,7 @@ const when = (ms: number) => new Date(ms).toLocaleDateString(locale.value, { day
 
 async function fetchReports(offset: number) {
   const result = await $fetch<{ reports: ReviewSources['reports'], total: number }, '/api/admin/catalog/reports'>('/api/admin/catalog/reports', {
-    query: { limit: pageSize, offset },
+    query: { limit: pageSize, offset, scope: props.scope },
   })
   sources.reports.splice(offset, sources.reports.length, ...result.reports)
   reportTotal.value = result.total

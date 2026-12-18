@@ -25,7 +25,7 @@ const localePath = useLocalePath()
 const STEPS = ['basics', 'license', 'description', 'file', 'review'] as const
 const step = ref(0)
 
-const type = ref<string>(ACTIVE_TYPES[0]!)
+const type = ref<string>(PROJECT_CATALOG_TYPES[0]!)
 const title = ref('')
 const slug = ref('')
 const slugField = useTemplateRef('slugField')
@@ -62,7 +62,7 @@ onMounted(async () => {
   catch { organizations.value = [] }
 })
 
-const typeOptions = computed(() => ACTIVE_TYPES.filter(value => value !== 'cosmetic').map(value => ({ value, label: t(`catalog.admin.types.${value}`) })))
+const typeOptions = computed(() => PROJECT_CATALOG_TYPES.map(value => ({ value, label: t(`catalog.admin.types.${value}`) })))
 const ownerOptions = computed(() => [
   { value: 'me', label: t('create.project.ownerSelf') },
   ...organizations.value.map(org => ({ value: org.id, label: org.name })),

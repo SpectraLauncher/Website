@@ -10,6 +10,7 @@ export default defineEventHandler(async (event) => {
   // Oldest first: a queue that shows the newest submission on top leaves the
   // person who has waited longest at the bottom of the page.
   const list = await listProjects({
+    types: PROJECT_CATALOG_TYPES,
     type: typeof query.type === 'string' ? query.type : undefined,
     statuses: status,
     sort: 'created',

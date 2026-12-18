@@ -9,6 +9,7 @@ import { previewKey } from './schematic-voxels'
 import { isPublicId } from '../../shared/utils/ids'
 import {
   ACTIVE_TYPES,
+  PROJECT_CATALOG_TYPES,
   LISTED_STATUSES,
   MAX_FEATURED_CATEGORIES,
   VISIBILITY_STATUS,
@@ -152,7 +153,7 @@ export async function heldVersions(): Promise<Array<VersionRow & { title: string
     `SELECT ${VERSION_COLUMNS.split(',').map(c => `v.${c.trim()}`).join(', ')}, p.title, p.slug, p.type
      FROM version v JOIN project p ON p.id = v.project_id
      WHERE v.held AND p.type = ANY($1)
-     ORDER BY v.created`, [ACTIVE_TYPES])
+     ORDER BY v.created`, [PROJECT_CATALOG_TYPES])
 }
 
 export async function releaseVersion(id: string | number) {
@@ -599,6 +600,8 @@ export async function attachFile(versionId: string | number, file: FileInput): P
 export interface ListQuery {
   ownerId?: string
   type?: string
+  /** Which project types the listing may hold at all. Defaults to every active one. */
+  types?: readonly ProjectType[]
   statuses?: readonly string[]
   query?: string
   gameVersions?: string[]
@@ -632,7 +635,7 @@ export async function listProjects(input: ListQuery): Promise<ListResult> {
   }
 
   if (input.ownerId) add('owner_id = $?', input.ownerId)
-  add('type = ANY($?)', ACTIVE_TYPES)
+  add('type = ANY($?)', input.types ?? ACTIVE_TYPES)
 
   // A project belongs to a listing either because that is its own type or
   // because it carries a loader belonging to that type, so a jar built for
@@ -849,7 +852,7 @@ export async function queueCounts(): Promise<QueueCounts> {
   const rows = await q<{ status: string, n: number }>(
     `SELECT status, count(*)::int AS n FROM project
      WHERE status = ANY($1) AND type = ANY($2) GROUP BY status`,
-    [['pending', 'rejected', 'draft'], ACTIVE_TYPES],
+    [['pending', 'rejected', 'draft'], PROJECT_CATALOG_TYPES],
   )
 
   const by = new Map(rows.map(row => [row.status, row.n]))

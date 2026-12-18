@@ -1,12 +1,16 @@
 
 export default defineEventHandler(async (event) => {
-  await requireModeration(event)
+  const staff = await requireModeration(event)
 
   const query = getQuery(event)
   const status = isReportStatus(query.status) ? query.status : 'open'
+  // Decoration reports live in the decorations section, which is the admins'.
+  const scope = query.scope === 'decorations' ? 'decorations' : 'catalog'
+  if (scope === 'decorations' && !isAdmin(staff)) throw createError({ statusCode: 404, statusMessage: 'not found' })
 
   const list = await listReports({
     status,
+    scope,
     limit: Number(query.limit) || 50,
     offset: Number(query.offset) || 0,
   })
@@ -27,6 +31,6 @@ export default defineEventHandler(async (event) => {
       sla: slaState(row.reason, Number(row.created)),
     })),
     total: list.total,
-    open: await openReportCount(),
+    open: await openReportCount(scope),
   }
 })

@@ -8,6 +8,16 @@ export const ACTIVE_TYPES: readonly ProjectType[] = ['addon', 'cosmetic']
 
 export const LAUNCHER_TYPES: readonly ProjectType[] = ['addon']
 
+// Decorations are projects in the database but have their own catalog, review
+// and admin section. The main catalog, its queue and its reports never list them,
+// and nothing else ever reaches the decoration lists.
+export const DECORATION_TYPES: readonly ProjectType[] = ['cosmetic']
+export const PROJECT_CATALOG_TYPES: readonly ProjectType[] = ACTIVE_TYPES.filter(type => !DECORATION_TYPES.includes(type))
+
+export function isDecorationType(value: unknown): boolean {
+  return DECORATION_TYPES.includes(value as ProjectType)
+}
+
 export function isActiveType(value: unknown): value is ProjectType {
   return ACTIVE_TYPES.includes(value as ProjectType)
 }

@@ -6,6 +6,7 @@ const route = useRoute()
 const router = useRouter()
 const tabs = [
   { value: 'list', label: 'Decorations', icon: 'i-uil-web-grid' },
+  { value: 'review', label: 'Review', icon: 'i-uil-check-circle' },
   { value: 'import', label: 'Add', icon: 'i-uil-upload' },
   { value: 'bundles', label: 'Bundles', icon: 'i-uil-archive' },
   { value: 'codes', label: 'Codes', icon: 'i-uil-gift' },
@@ -36,6 +37,15 @@ async function approve(name: string, approved: boolean) {
     <UTabs v-model="tab" :items="tabs" :content="false" variant="link" class="mb-6" />
 
     <DecorationsAdminCatalog v-if="tab === 'list'" :decorations="decorations" @changed="refreshCatalog()" />
+
+    <div v-else-if="tab === 'review'" class="grid gap-8">
+      <section>
+        <h2 class="mb-1 text-lg font-semibold">Reports about decorations</h2>
+        <p class="mb-4 text-sm text-muted">Only decorations land here; reports about catalog projects stay in the catalog queue.</p>
+        <AdminReviewQueue only="reports" scope="decorations" />
+      </section>
+      <DecorationsAdminCatalog :decorations="decorations" initial-status="draft" @changed="refreshCatalog()" />
+    </div>
 
     <div v-else-if="tab === 'import'" class="grid gap-8">
       <DecorationsAdminImport :existing="decorations.map(item => item.slug)" @changed="refreshCatalog()" />

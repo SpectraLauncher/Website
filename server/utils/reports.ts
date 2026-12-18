@@ -1,7 +1,7 @@
 
 import type { H3Event } from 'h3'
 import { canModerate } from '../../shared/utils/staff-roles'
-import { projectPath } from '../../shared/utils/catalog-types'
+import { DECORATION_TYPES, projectPath } from '../../shared/utils/catalog-types'
 import { exec, one, q } from './db'
 import { newId } from './ids'
 
@@ -71,9 +71,28 @@ export async function createReport(input: {
   return row
 }
 
+/** Which queue a report belongs to: decorations have their own, everything else is the catalog's. */
+export type ReportScope = 'catalog' | 'decorations'
+
+// A report is about a decoration when the project it points at, directly or
+// through a version or a comment, is one. $D takes DECORATION_TYPES.
+const ABOUT_DECORATION = `EXISTS (SELECT 1 FROM project dp WHERE dp.type = ANY($D) AND dp.id = CASE report.item_type
+    WHEN 'project' THEN report.item_id
+    WHEN 'version' THEN (SELECT v.project_id FROM version v WHERE v.id = report.item_id)
+    WHEN 'comment' THEN (SELECT c.project_id FROM project_comment c WHERE c.id = report.item_id)
+  END)`
+
+function scopeClause(scope: ReportScope, params: unknown[]): string {
+  params.push(DECORATION_TYPES)
+  // sql-safe: only the placeholder number is substituted
+  const about = ABOUT_DECORATION.replace('$D', `$${params.length}`)
+  return scope === 'decorations' ? about : `NOT ${about}`
+}
+
 export interface ReportQuery {
   status?: string
   reporterId?: string
+  scope?: ReportScope
   limit?: number
   offset?: number
 }
@@ -90,6 +109,7 @@ export async function listReports(input: ReportQuery) {
     params.push(input.reporterId)
     where.push(`reporter_id = $${params.length}`) // sql-safe: placeholder number only
   }
+  if (input.scope) where.push(scopeClause(input.scope, params))
 
   // sql-safe: every fragment was written here and carries only $n placeholders
   const clause = where.length ? `WHERE ${where.join(' AND ')}` : ''
@@ -127,9 +147,11 @@ export async function closeReport(input: {
   return row
 }
 
-export async function openReportCount(): Promise<number> {
+export async function openReportCount(scope: ReportScope = 'catalog'): Promise<number> {
+  const params: unknown[] = []
+  // sql-safe: scopeClause writes only placeholders
   const row = await one<{ n: number }>(
-    `SELECT count(*)::int AS n FROM report WHERE status = 'open'`)
+    `SELECT count(*)::int AS n FROM report WHERE status = 'open' AND ${scopeClause(scope, params)}`, params)
   return row?.n ?? 0
 }
 
