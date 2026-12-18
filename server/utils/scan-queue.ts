@@ -13,7 +13,7 @@ import {
 } from './file-scan'
 import { exec, one, q } from './db'
 import { enqueue } from './queue'
-import { readContent } from './content-store'
+import { contentKey, dropContent, moveContent, quarantineKey, readContent } from './content-store'
 import { projectByIdOrSlug, refreshProjectFacets } from './catalog'
 import { platformPolicy } from './platform-policy'
 import { notifyFollowers, notifyStaff } from './project-notify'
@@ -120,11 +120,8 @@ export async function decideFinding(
     const findings = Array.isArray(file.scan_findings) ? file.scan_findings as Finding[] : []
     const next = judge('flagged', findings, decisions.get(file.project_id)!)
     const malicious = isMalicious(findings, decisions.get(file.project_id)!)
-    if (malicious !== file.malicious) {
-      await exec('UPDATE version_file SET malicious = $2 WHERE id = $1', [file.id, malicious])
-    }
-    if (next === file.scan_verdict) continue
-    await exec('UPDATE version_file SET scan_verdict = $2 WHERE id = $1', [file.id, next])
+    if (malicious === file.malicious && next === file.scan_verdict) continue
+    await exec('UPDATE version_file SET scan_verdict = $2, malicious = $3 WHERE id = $1', [file.id, next, malicious])
     await settleVersion(file.id)
   }
 }
@@ -137,6 +134,11 @@ export async function decideFinding(
  * out: a rescan that flags it takes it back down.
  */
 export async function settleVersion(fileId: string): Promise<void> {
+  const versionId = await holdOrRelease(fileId)
+  if (versionId) await placeVersion(versionId)
+}
+
+async function holdOrRelease(fileId: string): Promise<string | null> {
   const state = await one<{ id: string, project_id: string, pending: number, dirty: number }>(
     `SELECT v.id, v.project_id,
             count(*) FILTER (WHERE f.scan_verdict IS NULL)::int AS pending,
@@ -144,7 +146,7 @@ export async function settleVersion(fileId: string): Promise<void> {
      FROM version v JOIN version_file f ON f.version_id = v.id
      WHERE v.id = (SELECT version_id FROM version_file WHERE id = $1)
      GROUP BY v.id`, [fileId])
-  if (!state) return
+  if (!state) return null
 
   const gate = (await platformPolicy()).scanGate
 
@@ -153,14 +155,14 @@ export async function settleVersion(fileId: string): Promise<void> {
       `UPDATE version SET held = TRUE, awaiting_scan = FALSE,
               scan_held = CASE WHEN awaiting_scan THEN 'unannounced' ELSE 'announced' END
        WHERE id = $1 AND (awaiting_scan OR NOT held) RETURNING id`, [state.id])
-    if (!held) return
+    if (!held) return state.id
     await refreshProjectFacets(state.project_id)
     const project = await projectByIdOrSlug(state.project_id)
     if (project) await notifyStaff({ kind: 'project_message', actorId: project.owner_id ?? '', projectId: project.id })
-    return
+    return state.id
   }
 
-  if (gate && state.pending) return
+  if (gate && state.pending) return state.id
 
   // The condition is what makes this safe to run from two scans finishing at
   // once: only the one that flips the row tells the followers. The joined copy
@@ -170,11 +172,43 @@ export async function settleVersion(fileId: string): Promise<void> {
      FROM version was
      WHERE was.id = v.id AND v.id = $1 AND (v.awaiting_scan OR v.scan_held IS NOT NULL)
      RETURNING v.number, (was.awaiting_scan OR was.scan_held = 'unannounced') AS announce`, [state.id])
-  if (!released) return
+  if (!released) return state.id
   await refreshProjectFacets(state.project_id)
-  if (!released.announce) return
+  if (!released.announce) return state.id
   const project = await projectByIdOrSlug(state.project_id)
   if (project) await notifyFollowers(project, { actorId: project.owner_id ?? '', version: released.number })
+  return state.id
+}
+
+/**
+ * Move each of the version's files to where it belongs now. A file is public
+ * once it scanned clean, or once a moderator let its version out of an approved
+ * project with the scan in view; never while a moderator holds it malicious.
+ * Rows that share an object share its fate, so the question is asked per object.
+ */
+export async function placeVersion(versionId: string): Promise<void> {
+  const objects = await q<{ object_key: string, sha512: string, public: boolean }>(
+    `SELECT f.object_key, min(f.sha512) AS sha512,
+            bool_or(f.scan_verdict = 'clean' OR (NOT v.held AND p.approved IS NOT NULL))
+              AND NOT bool_or(f.malicious) AS public
+     FROM version_file f JOIN version v ON v.id = f.version_id JOIN project p ON p.id = v.project_id
+     WHERE f.object_key IN (SELECT object_key FROM version_file WHERE version_id = $1)
+       AND (f.object_key LIKE 'content/%' OR f.object_key LIKE 'quarantine/%')
+     GROUP BY f.object_key`, [versionId])
+
+  for (const object of objects) {
+    const filename = object.object_key.split('/').pop()!
+    const target = object.public ? contentKey(object.sha512, filename) : quarantineKey(object.sha512, filename)
+    if (target === object.object_key) continue
+    if (!await moveContent(object.object_key, target)) continue
+    await exec('UPDATE version_file SET object_key = $2 WHERE object_key = $1', [object.object_key, target])
+    await dropContent(object.object_key)
+  }
+}
+
+export async function placeProject(projectId: string): Promise<void> {
+  const versions = await q<{ id: string }>('SELECT id FROM version WHERE project_id = $1', [projectId])
+  for (const version of versions) await placeVersion(version.id)
 }
 
 function store(fileId: string, verdict: string, findings: unknown, malicious: boolean) {

@@ -50,6 +50,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const updated = await updateProject(project.id, { status })
+  if (decision === 'approve') await placeProject(project.id)
 
   if (message) {
     await postMessage({

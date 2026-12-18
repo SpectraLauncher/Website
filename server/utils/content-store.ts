@@ -1,7 +1,7 @@
 
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 
-import { type R2Config, r2Put, r2Size, useR2 } from './r2'
+import { type R2Config, r2Delete, r2ObjectUrl, r2Put, r2SignedGet, r2Size, useR2 } from './r2'
 
 // What the Cloudflare proxy lets through, and what the legacy share.post.ts
 // route already accepts.
@@ -69,6 +69,22 @@ export function contentType(filename: string): string | null {
 // what the Minecraft ecosystem identifies files by.
 export function contentKey(sha512: string, filename: string): string {
   return `content/${sha512.slice(0, 2)}/${sha512}/${safeFilename(filename)}`
+}
+
+const QUARANTINE = 'quarantine/'
+const PRIVATE_CACHE = 'private, no-store'
+
+// Uploads land here first and move to contentKey() once they scan clean or a
+// moderator lets them out. The bucket is served whole from the public domain,
+// so what keeps an uploader from handing out our link to a file nobody has
+// checked is a name only the server can work out.
+export function quarantineKey(sha512: string, filename: string): string {
+  const name = createHmac('sha256', uploadSecret()).update(`quarantine:${sha512}`).digest('hex')
+  return `${QUARANTINE}${name}/${safeFilename(filename)}`
+}
+
+export function isQuarantined(key: string): boolean {
+  return key.startsWith(QUARANTINE)
 }
 
 export function contentUrl(cfg: R2Config, key: string): string {
@@ -141,11 +157,44 @@ export async function storeContent(body: Uint8Array, filename: string): Promise<
   const r2 = useR2()
   if (!r2) throw createError({ statusCode: 501, statusMessage: 'content storage is not configured' })
 
-  if (await r2Size(r2, stored.key) === null) {
-    await r2Put(r2, stored.key, body, type)
+  // Bytes already public were let out once; a second upload of them changes nothing.
+  if (await r2Size(r2, stored.key) === stored.size) return stored
+
+  const key = quarantineKey(stored.sha512, stored.filename)
+  if (await r2Size(r2, key) === null) {
+    await r2Put(r2, key, body, type, PRIVATE_CACHE)
   }
 
-  return stored
+  return { ...stored, key }
+}
+
+/** Where an uploaded file is now: its public address, its quarantine, or nowhere. */
+export async function locateContent(sha512: string, filename: string, size: number): Promise<string | null> {
+  for (const key of [contentKey(sha512, filename), quarantineKey(sha512, filename)]) {
+    if (await contentExists(key, size)) return key
+  }
+  return null
+}
+
+/** Copy, then drop the old object: a failed copy leaves the file where it was. */
+export async function moveContent(from: string, to: string): Promise<boolean> {
+  const r2 = useR2()
+  if (!r2) return false
+  const body = await readContent(from)
+  if (!body) return false
+  await r2Put(r2, to, body, contentType(to) ?? 'application/octet-stream', isQuarantined(to) ? PRIVATE_CACHE : undefined)
+  return true
+}
+
+export async function dropContent(key: string): Promise<void> {
+  const r2 = useR2()
+  if (r2) await r2Delete(r2, key)
+}
+
+/** A short-lived link for a moderator to fetch a file that is not public yet. */
+export async function privateContentUrl(key: string): Promise<string | null> {
+  const r2 = useR2()
+  return r2 ? r2SignedGet(r2, key) : null
 }
 
 export async function contentExists(key: string, size: number): Promise<boolean> {
@@ -155,6 +204,7 @@ export async function contentExists(key: string, size: number): Promise<boolean>
 }
 
 export function publicContentUrl(key: string): string | null {
+  if (isQuarantined(key)) return null
   const r2 = useR2()
   return r2 ? contentUrl(r2, key) : null
 }

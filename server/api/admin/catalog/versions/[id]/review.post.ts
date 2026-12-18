@@ -19,7 +19,10 @@ export default defineEventHandler(async (event) => {
     ? String(body.body ?? '').trim().slice(0, MAX_BODY)
     : cleanBody(body.body)
 
-  if (decision === 'approve') await releaseVersion(version.id)
+  if (decision === 'approve') {
+    await releaseVersion(version.id)
+    await placeVersion(version.id)
+  }
   else await deleteVersion(version.id)
 
   if (message) {

@@ -14,7 +14,17 @@ const policy = { scanGate: true }
 vi.mock('../../server/utils/project-notify', () => ({ notifyFollowers, notifyStaff }))
 vi.mock('../../server/utils/platform-policy', () => ({ platformPolicy: async () => policy }))
 const contents = new Map<string, Uint8Array>()
-vi.mock('../../server/utils/content-store', () => ({ readContent: async (key: string) => contents.get(key) ?? null }))
+const moved: Array<[string, string]> = []
+vi.mock('../../server/utils/content-store', () => ({
+  readContent: async (key: string) => contents.get(key) ?? null,
+  contentKey: (sha512: string, name: string) => `content/${sha512}/${name}`,
+  quarantineKey: (sha512: string, name: string) => `quarantine/secret-${sha512}/${name}`,
+  moveContent: async (from: string, to: string) => {
+    moved.push([from, to])
+    return true
+  },
+  dropContent: async () => {},
+}))
 
 describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits for its malware scan', () => {
   let pool: pg.Pool
@@ -357,5 +367,49 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
     await scans.scanFile('deco-f')
     expect((await pool.query(`SELECT scan_verdict FROM version_file WHERE id = 'deco-f'`)).rows[0].scan_verdict).toBeNull()
     expect(await scans.blockingScanIssues('deco')).toBe(0)
+  })
+
+  describe('where a file is kept', () => {
+    async function upload(project: string, verdict: string | null, hold: 'scan' | 'review' | null) {
+      const version = await catalog.createVersion(project, { number: `q${++n}` }, hold)
+      const sha = `sha-${version.id}`
+      await pool.query(`INSERT INTO version_file (id, version_id, filename, size, sha1, sha512, object_key, is_primary, scan_verdict, created)
+        VALUES ($1, $2, 'm.jar', 1, $1, $3, $4, TRUE, $5, 1)`, [`${version.id}-q`, version.id, sha, `quarantine/secret-${sha}/m.jar`, verdict])
+      return { version: version.id, file: `${version.id}-q`, sha }
+    }
+    const keyOf = async (file: string) => (await pool.query('SELECT object_key FROM version_file WHERE id = $1', [file])).rows[0].object_key
+
+    it('stays out of the public bucket until it scans clean', async () => {
+      const { version, file, sha } = await upload('p1', null, 'scan')
+      await scans.placeVersion(version)
+      expect(await keyOf(file)).toBe(`quarantine/secret-${sha}/m.jar`)
+
+      await pool.query(`UPDATE version_file SET scan_verdict = 'clean' WHERE id = $1`, [file])
+      await scans.settleVersion(file)
+      expect(await keyOf(file)).toBe(`content/${sha}/m.jar`)
+      expect(moved).toContainEqual([`quarantine/secret-${sha}/m.jar`, `content/${sha}/m.jar`])
+    })
+
+    it('stays out while flagged, and goes out when a moderator approves the project anyway', async () => {
+      await pool.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, meta, created, updated)
+        VALUES ('fresh', 'fresh', 'addon', 'maker', 'fresh', 's', 'd', 'pending', '{}', 1, 1)`)
+      const { version, file, sha } = await upload('fresh', 'flagged', null)
+      await scans.placeVersion(version)
+      expect(await keyOf(file)).toBe(`quarantine/secret-${sha}/m.jar`)
+
+      await pool.query(`UPDATE project SET approved = 1, status = 'published' WHERE id = 'fresh'`)
+      await scans.placeProject('fresh')
+      expect(await keyOf(file)).toBe(`content/${sha}/m.jar`)
+    })
+
+    it('goes back in when a moderator calls it malicious', async () => {
+      const { version, file, sha } = await upload('p1', 'clean', null)
+      await scans.placeVersion(version)
+      expect(await keyOf(file)).toBe(`content/${sha}/m.jar`)
+
+      await pool.query('UPDATE version_file SET malicious = TRUE WHERE id = $1', [file])
+      await scans.placeVersion(version)
+      expect(await keyOf(file)).toBe(`quarantine/secret-${sha}/m.jar`)
+    })
   })
 })

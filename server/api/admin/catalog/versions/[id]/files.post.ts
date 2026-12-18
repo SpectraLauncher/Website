@@ -27,7 +27,6 @@ export default defineEventHandler(async (event) => {
   }
 
   const filename = safeFilename(String(body.filename ?? ''))
-  const key = contentKey(sha512, filename)
 
   // The object has to already be in storage, put there by the analyze route.
   // Size is checked with it, so a descriptor cannot point at a different file
@@ -36,9 +35,8 @@ export default defineEventHandler(async (event) => {
   // sha1 is taken on the caller's word because recomputing it means
   // pulling the object back out of R2. Fine while writes are admin-only; the
   // open-upload stage has to hash server-side instead.
-  if (!await contentExists(key, size)) {
-    throw createError({ statusCode: 409, statusMessage: 'upload the file first' })
-  }
+  const key = await locateContent(sha512, filename, size)
+  if (!key) throw createError({ statusCode: 409, statusMessage: 'upload the file first' })
 
   await refuseFileOfAnotherProject(version.project_id, sha512)
 

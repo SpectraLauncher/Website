@@ -38,15 +38,15 @@ export default defineEventHandler(async (event) => {
     return {
       ...descriptor,
       primary: upload.primary !== false,
-      key: contentKey(descriptor.sha512, descriptor.filename),
+      key: '',
     }
   })
 
   // Everything that can still say no says it before the version row exists.
   for (const file of files) {
-    if (!await contentExists(file.key, file.size)) {
-      throw createError({ statusCode: 409, statusMessage: 'upload the file again' })
-    }
+    const key = await locateContent(file.sha512, file.filename, file.size)
+    if (!key) throw createError({ statusCode: 409, statusMessage: 'upload the file again' })
+    file.key = key
     await refuseFileOfAnotherProject(project.id, file.sha512)
   }
 
