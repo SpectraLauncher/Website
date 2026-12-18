@@ -76,6 +76,12 @@ export async function requireHeadroom(
 ): Promise<void> {
   const state = await limitState(subjectId, limit, ownerId)
   if (state.current >= state.max) {
+    if (limit === 'versionsPerDay') {
+      throw createError({
+        statusCode: 429,
+        statusMessage: `this project has published ${state.max} versions in the last 24 hours, try again later`,
+      })
+    }
     throw createError({
       statusCode: 409,
       statusMessage: `you have reached the limit of ${state.max}`,

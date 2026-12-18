@@ -247,7 +247,9 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
       for (let i = 0; i < 20; i++) await catalog.createVersion('p3', { number: `d${i}` })
 
       expect(await limits.limitState('p3', 'versionsPerDay', 'maker')).toEqual({ current: 20, max: 20 })
-      await expect(limits.requireHeadroom('p3', 'versionsPerDay', 'maker')).rejects.toMatchObject({ statusCode: 409 })
+      await expect(limits.requireHeadroom('p3', 'versionsPerDay', 'maker')).rejects.toMatchObject({
+        statusCode: 429, statusMessage: 'this project has published 20 versions in the last 24 hours, try again later',
+      })
 
       await pool.query(`UPDATE "user" SET limits = '{"versionsPerDay": 40}' WHERE id = 'maker'`)
       await expect(limits.requireHeadroom('p3', 'versionsPerDay', 'maker')).resolves.toBeUndefined()
