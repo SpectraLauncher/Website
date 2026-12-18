@@ -4807,7 +4807,7 @@
       "links": "Podlinkuj źródła albo zgłoszenia (opcjonalne)",
       "linksHint": "Gdzie trafia błąd i gdzie leży kod, jeśli jest otwarty.",
       "disclosures": "Sprawdź deklaracje",
-      "disclosureHint": "Telemetria, reklamy, AI, płatne elementy — wszystko, o czym czytelnik chce wiedzieć najpierw."
+      "disclosuresHint": "Telemetria, reklamy, AI, płatne elementy — wszystko, o czym czytelnik chce wiedzieć najpierw."
     },
     "required": "Wymagane",
     "blocked": "Najpierw uzupełnij to, co oznaczone jako wymagane."

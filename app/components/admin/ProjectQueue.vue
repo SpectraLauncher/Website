@@ -125,7 +125,7 @@ const days = (ms: number) => Math.floor(ms / 86_400_000)
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <UBadge v-if="entry.flagged" variant="subtle" size="sm" color="error" icon="i-uil-shield" :label="t('catalog.admin.flagged', { n: entry.flagged })" />
-          <UBadge v-for="item in missingOf(entry)" :key="item" variant="subtle" size="sm" color="warning" :label="t(`checklist.items.${item}.label`)" />
+          <UBadge v-for="item in missingOf(entry)" :key="item" variant="subtle" size="sm" color="warning" :label="t(`checklist.items.${item}`)" />
           <UBadge v-if="!missingOf(entry).length && !entry.flagged" variant="subtle" size="sm" color="success" icon="i-uil-check" :label="t('catalog.admin.checksPass')" />
         </div>
         <UBadge variant="subtle" size="sm" :color="days(entry.waiting) >= 7 ? 'error' : 'neutral'" :label="t('catalog.admin.waiting', { days: days(entry.waiting) })" />

@@ -4807,7 +4807,7 @@
       "links": "Link the source or the issues (optional)",
       "linksHint": "Where a bug goes, and where the code lives if it is open.",
       "disclosures": "Check the declarations",
-      "disclosureHint": "Telemetry, advertisements, AI, paid parts — anything a reader would want to know first."
+      "disclosuresHint": "Telemetry, advertisements, AI, paid parts — anything a reader would want to know first."
     },
     "required": "Required",
     "blocked": "Fill in what is marked required first."

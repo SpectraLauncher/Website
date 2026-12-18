@@ -252,7 +252,7 @@ useSeoMeta({ title: () => project.value?.title ?? t('catalog.admin.review'), rob
         <ul class="grid gap-2 sm:grid-cols-2">
           <li v-for="item in CHECKLIST_ITEMS" :key="item" class="flex items-center gap-2 text-sm">
             <UIcon :name="checks?.[item] ? 'i-uil-check-circle' : 'i-uil-times-circle'" :class="checks?.[item] ? 'text-success' : REQUIRED.includes(item) ? 'text-error' : 'text-warning'" class="size-5 shrink-0" />
-            {{ t(`checklist.items.${item}.label`) }}
+            {{ t(`checklist.items.${item}`) }}
             <span v-if="REQUIRED.includes(item)" class="text-xs text-dimmed">{{ t('checklist.required') }}</span>
           </li>
         </ul>
