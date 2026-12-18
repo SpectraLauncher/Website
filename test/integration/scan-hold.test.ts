@@ -292,4 +292,16 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
       await pool.query(`UPDATE "user" SET limits = NULL WHERE id = 'maker'`)
     })
   })
+
+  it('leaves decorations to the eye: no scan, no gate', async () => {
+    await pool.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, meta, created, updated)
+      VALUES ('deco', 'deco', 'cosmetic', 'maker', 'deco', 's', 'd', 'pending', '{}', 1, 1)`)
+    const version = await catalog.createVersion('deco', { number: '1' })
+    await pool.query(`INSERT INTO version_file (id, version_id, filename, size, sha1, sha512, object_key, is_primary, created)
+      VALUES ('deco-f', $1, 'hat.png', 1, 'deco', 'deco', 'deco-f', TRUE, 1)`, [version.id])
+
+    await scans.scanFile('deco-f')
+    expect((await pool.query(`SELECT scan_verdict FROM version_file WHERE id = 'deco-f'`)).rows[0].scan_verdict).toBeNull()
+    expect(await scans.blockingScanIssues('deco')).toBe(0)
+  })
 })

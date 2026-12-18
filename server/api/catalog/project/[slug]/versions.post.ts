@@ -74,7 +74,8 @@ export default defineEventHandler(async (event) => {
 
   // A live project's release stays out of sight until its files scan clean;
   // settleVersion() lets it out then, or hands it to a moderator.
-  const awaitingScan = !held && project.approved !== null && (await platformPolicy()).scanGate
+  const awaitingScan = !held && project.approved !== null && !isDecorationType(project.type)
+    && (await platformPolicy()).scanGate
   const version = await createVersion(project.id, body, held ? 'review' : awaitingScan ? 'scan' : null)
   if (packFiles) await replaceDependencies(version.id, packFiles)
 

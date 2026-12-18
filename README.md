@@ -199,6 +199,14 @@ included.
 - **Admin returns 404, not 403.** The panel does not confirm its own existence
   to accounts that cannot use it.
 
+## TODO
+
+- **Malware scan: code that hides its calls.** The scanner reads each class's
+  constant pool, so a mod that builds class and method names from strings at
+  run time (reflection) or ships obfuscated bytecode slips past the rules in
+  `server/utils/class-scan.ts`. Closing that needs decompilation or an external
+  scanner in the spirit of Modrinth's Delphi.
+
 ## Licence
 
 AGPL-3.0-only, see `LICENCE`.

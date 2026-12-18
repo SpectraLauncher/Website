@@ -117,7 +117,7 @@ describe('kiedy wersja trafia do przegladu', () => {
   })
 
   it('wersja zywego projektu czeka na skan, a skan rusza dopiero po dolaczeniu wszystkich plikow', () => {
-    expect(route).toContain('project.approved !== null && (await platformPolicy()).scanGate')
+    expect(route).toContain('project.approved !== null && !isDecorationType(project.type)\n    && (await platformPolicy()).scanGate')
     expect(route.indexOf('attached.push(await attachFile(')).toBeLessThan(route.indexOf('queueScan('))
   })
 

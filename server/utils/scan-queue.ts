@@ -6,6 +6,11 @@ import { readContent } from './content-store'
 import { projectByIdOrSlug, refreshProjectFacets } from './catalog'
 import { platformPolicy } from './platform-policy'
 import { notifyFollowers, notifyStaff } from './project-notify'
+import { DECORATION_TYPES } from '../../shared/utils/catalog-types'
+
+// Decorations are images and models the team checks by eye, not code a game
+// runs, so the scanner and its gate leave them alone.
+const UNSCANNED_TYPES = DECORATION_TYPES
 
 export interface FlaggedFile {
   id: string
@@ -27,8 +32,9 @@ export function queueScan(fileId: string) {
 export async function scanFile(fileId: string): Promise<void> {
   const file = await one<{ id: string, object_key: string, project_id: string }>(
     `SELECT f.id, f.object_key, v.project_id
-     FROM version_file f JOIN version v ON v.id = f.version_id WHERE f.id = $1`,
-    [fileId],
+     FROM version_file f JOIN version v ON v.id = f.version_id JOIN project p ON p.id = v.project_id
+     WHERE f.id = $1 AND p.type <> ALL($2)`,
+    [fileId, UNSCANNED_TYPES],
   )
   if (!file) return
 
@@ -202,9 +208,9 @@ export async function unscannedCount(): Promise<number> {
 export async function blockingScanIssues(projectId: string): Promise<number> {
   const row = await one<{ n: number }>(
     `SELECT count(*)::int AS n
-     FROM version_file f JOIN version v ON v.id = f.version_id
-     WHERE v.project_id = $1 AND (f.scan_verdict IS NULL OR f.scan_verdict <> 'clean')`,
-    [projectId],
+     FROM version_file f JOIN version v ON v.id = f.version_id JOIN project p ON p.id = v.project_id
+     WHERE v.project_id = $1 AND p.type <> ALL($2) AND (f.scan_verdict IS NULL OR f.scan_verdict <> 'clean')`,
+    [projectId, UNSCANNED_TYPES],
   )
   return row?.n ?? 0
 }
@@ -215,8 +221,9 @@ export async function blockingScanIssues(projectId: string): Promise<number> {
 // the deploy fail for no visible reason.
 export async function queueUnscanned(limit = 500): Promise<number> {
   const rows = await q<{ id: string }>(
-    'SELECT id FROM version_file WHERE scan_verdict IS NULL LIMIT $1',
-    [limit],
+    `SELECT f.id FROM version_file f JOIN version v ON v.id = f.version_id JOIN project p ON p.id = v.project_id
+     WHERE f.scan_verdict IS NULL AND p.type <> ALL($2) LIMIT $1`,
+    [limit, UNSCANNED_TYPES],
   )
 
   for (const row of rows) await queueScan(row.id)
