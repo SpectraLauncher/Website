@@ -10,6 +10,7 @@ import { isAdmin } from '../../shared/utils/staff-roles'
 import { catalogIsPublic } from './catalog-gate'
 import { usePool } from './db'
 import { modrinthProvider } from './modrinth-oauth'
+import { inviteWaiting } from './modrinth-orgs'
 import { uniqueUsername } from './username'
 
 let auth: ReturnType<typeof betterAuth> | null = null
@@ -303,6 +304,15 @@ export function useAuth() {
             catch (e) {
               console.error('[badges] sync after signup:', e)
             }
+          },
+        },
+      },
+      account: {
+        create: {
+          async after(account) {
+            if (account.providerId !== 'modrinth') return
+            await inviteWaiting(account.accountId, account.userId)
+              .catch(e => console.error('[modrinth] invitations after linking:', e))
           },
         },
       },

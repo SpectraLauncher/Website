@@ -514,6 +514,17 @@ export async function ensureCatalogSchema() {
       CONSTRAINT modrinth_link_one_target CHECK (num_nonnulls(project_id, org_id, collection_id) = 1)
     )
   `)
+  // Members of an imported organization who had no Spectra account linked to
+  // Modrinth yet. Linking one turns the row into an invitation.
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS modrinth_org_member (
+      org_id           TEXT NOT NULL REFERENCES organization(id) ON DELETE CASCADE,
+      modrinth_user_id TEXT NOT NULL,
+      role             TEXT NOT NULL,
+      inviter_id       TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+      PRIMARY KEY (org_id, modrinth_user_id)
+    )
+  `)
 
   // pg_trgm needs privileges the application role may not have. Search works
   // without it, just without typo tolerance — not a reason to refuse to boot.
