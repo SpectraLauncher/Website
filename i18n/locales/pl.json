@@ -4672,6 +4672,31 @@
     ]
   },
   "create": {
+    "modrinth": {
+      "open": "Importuj z Modrinth",
+      "title": "Import z Modrinth",
+      "loading": "Czytam Twoje konto Modrinth…",
+      "connectHint": "Najpierw połącz konto Modrinth. Spectra czyta tylko to, co wybierzesz do przeniesienia.",
+      "connect": "Połącz Modrinth",
+      "intro": "Na Modrinth jesteś zalogowany jako {username}. Wybierz, co przenieść; wersje dojdą w tle i przejdą ten sam skan co zwykłe wgranie.",
+      "organizations": "Organizacje",
+      "projects": "Projekty",
+      "collections": "Kolekcje",
+      "none": "Nie masz nic na Modrinth.",
+      "already": "Już jest tutaj",
+      "notOwner": "Importować może tylko właściciel",
+      "unsupported": "Jeszcze nieotwarte na Spectrze",
+      "versions": "Brak wersji | 1 wersja | {n} wersje | {n} wersji",
+      "allVersions": "Przenieś wszystkie wersje. Bez tego przyjdzie tylko 20 najnowszych.",
+      "submit": "Importuj | Importuj 1 pozycję | Importuj {n} pozycje | Importuj {n} pozycji",
+      "status": {
+        "imported": "Zaimportowano",
+        "linked": "Połączono",
+        "already": "Już jest tutaj",
+        "claimed": "Zgłoszenie trafiło do admina",
+        "refused": "Nie zaimportowano"
+      }
+    },
     "visibility": {
       "public": "Publiczny",
       "unlisted": "Niepubliczny",

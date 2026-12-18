@@ -19,7 +19,9 @@ interface Item {
   orgId: string | null
 }
 
-const { data } = await useFetch<{
+const importing = ref(false)
+
+const { data, refresh } = await useFetch<{
   projects: Item[]
   organizations: Array<{ id: string, name: string }>
 }>('/api/catalog/me/projects')
@@ -46,8 +48,11 @@ useSeoMeta({ title: () => t('nav.account.projects'), robots: 'noindex' })
         <UiStat :label="t('catalog.org.projects')" :value="count(data.projects.length)" />
         <UiStat :label="t('catalog.downloadsLabel')" :value="count(totalDownloads)" />
       </div>
+      <UButton icon="i-simple-icons-modrinth" color="neutral" variant="subtle" :label="t('create.modrinth.open')" @click="importing = true" />
       <UButton icon="i-uil-plus" :label="t('create.project.title')" :to="localePath('/create/project')" />
     </UiPageHeader>
+
+    <CatalogModrinthImport v-model:open="importing" @imported="refresh" />
 
     <UiPanel v-if="data?.projects.length" class="overflow-x-auto">
       <div class="min-w-[680px]">

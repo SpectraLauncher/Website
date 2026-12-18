@@ -4672,6 +4672,31 @@
     ]
   },
   "create": {
+    "modrinth": {
+      "open": "Import from Modrinth",
+      "title": "Import from Modrinth",
+      "loading": "Reading your Modrinth account…",
+      "connectHint": "Connect your Modrinth account first. Spectra only reads what you choose to bring over.",
+      "connect": "Connect Modrinth",
+      "intro": "Signed in on Modrinth as {username}. Pick what to bring over; versions follow in the background and go through the same scan as an upload.",
+      "organizations": "Organizations",
+      "projects": "Projects",
+      "collections": "Collections",
+      "none": "Nothing of yours on Modrinth.",
+      "already": "Already here",
+      "notOwner": "Only the owner can import",
+      "unsupported": "Not open on Spectra yet",
+      "versions": "No versions | 1 version | {n} versions",
+      "allVersions": "Bring every version. Without this, only the newest 20 come over.",
+      "submit": "Import | Import 1 item | Import {n} items",
+      "status": {
+        "imported": "Imported",
+        "linked": "Linked",
+        "already": "Already here",
+        "claimed": "Claim sent to an admin",
+        "refused": "Not imported"
+      }
+    },
     "visibility": {
       "public": "Public",
       "unlisted": "Unlisted",

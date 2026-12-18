@@ -3,7 +3,8 @@ export default defineEventHandler(async (event) => {
   const user = await requireCatalogAuthor(event)
   rateLimit(event, { key: `modrinth-import:${user.id}`, limit: 5, windowMs: 3_600_000 })
 
-  const body = await readBody<{ ids?: unknown, allVersions?: unknown }>(event)
+  const body = await readBody<{ ids?: unknown, allVersions?: unknown, authorship?: unknown }>(event)
+  if (body?.authorship !== true) throw createError({ statusCode: 400, statusMessage: 'confirm that you made these projects' })
   const ids = Array.isArray(body?.ids) ? [...new Set(body.ids.filter((id): id is string => typeof id === 'string' && /^[A-Za-z0-9]{1,16}$/.test(id)))] : []
   if (!ids.length || ids.length > 50) throw createError({ statusCode: 400, statusMessage: 'choose between 1 and 50 projects' })
 
