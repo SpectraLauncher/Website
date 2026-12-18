@@ -40,14 +40,21 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 409, statusMessage: 'upload the file first' })
   }
 
+  const primary = body.primary !== false
+  const packFiles = primary ? await readModpackFile(key) : null
+  if (primary && !packFiles && (await projectByIdOrSlug(version.project_id))?.type === 'modpack') {
+    throw createError({ statusCode: 400, statusMessage: 'a modpack version needs its .mrpack file' })
+  }
+
   const file = await attachFile(version.id, {
     filename,
     size,
     sha1,
     sha512,
     key,
-    primary: body.primary !== false,
+    primary,
   })
+  if (packFiles) await replaceDependencies(version.id, packFiles)
 
   // The bytes are already in storage, so the scan reads them back off the
   // request path rather than making the upload wait on it.

@@ -1,7 +1,6 @@
 
 import { AUTHORSHIP_TERMS } from './catalog-licensing'
 import { exec, one, q, usePool } from './db'
-import { replaceDependencies } from './dependencies'
 import { newId } from './ids'
 import { dropStoredImage, forgetImage, keyFromUrl } from './images'
 import { r2Delete, useR2 } from './r2'
@@ -472,7 +471,6 @@ export async function deleteProject(id: string | number) {
 }
 
 export interface VersionInput {
-  packFiles?: unknown
   number?: unknown
   name?: unknown
   changelog?: unknown
@@ -511,10 +509,6 @@ export async function createVersion(
       hold === 'scan',
     ],
   )
-
-  if (Array.isArray(input.packFiles) && input.packFiles.length) {
-    await replaceDependencies(row!.id, input.packFiles as never)
-  }
 
   await refreshProjectFacets(projectId)
   return row!

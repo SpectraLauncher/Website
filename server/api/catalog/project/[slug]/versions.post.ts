@@ -48,9 +48,16 @@ export default defineEventHandler(async (event) => {
     }
   }
 
+  // A modpack's file list is what the launcher downloads, so it comes from the
+  // pack itself and is checked here, never from the request body.
+  const primary = files.find(file => file.primary) ?? files[0]
+  const packFiles = primary ? await readModpackFile(primary.key) : null
+  if (project.type === 'modpack' && !packFiles) {
+    throw createError({ statusCode: 400, statusMessage: 'a modpack version needs its .mrpack file' })
+  }
+
   let held = false
   if (project.type === 'addon') {
-    const primary = files.find(file => file.primary) ?? files[0]
     if (!primary) throw createError({ statusCode: 400, statusMessage: 'an addon version needs its file' })
 
     const manifest = await readAddonFile(primary.key)
@@ -67,6 +74,7 @@ export default defineEventHandler(async (event) => {
   // settleVersion() lets it out then, or hands it to a moderator.
   const awaitingScan = !held && project.approved !== null && (await platformPolicy()).scanGate
   const version = await createVersion(project.id, body, held ? 'review' : awaitingScan ? 'scan' : null)
+  if (packFiles) await replaceDependencies(version.id, packFiles)
 
   const attached = []
   for (const file of files) attached.push(await attachFile(version.id, file))

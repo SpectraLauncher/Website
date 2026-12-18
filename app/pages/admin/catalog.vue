@@ -74,7 +74,6 @@ interface Warning {
 }
 
 interface Analysis {
-  packFiles?: unknown[]
   detected: string | null
   environment: string[]
   title: string | null
@@ -481,7 +480,6 @@ async function addVersion() {
           gameVersions: versionDraft.gameVersions,
           loaders: versionDraft.loaders,
           meta: analysis.value?.meta ?? {},
-          packFiles: analysis.value?.packFiles ?? [],
         },
       })
 
