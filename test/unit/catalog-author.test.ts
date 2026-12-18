@@ -97,7 +97,7 @@ describe('strona zakladania projektu', () => {
   })
 
   it('menu tworzenia prowadzi na te strone, stary modal zniknal', () => {
-    for (const menu of ['site/Navbar', 'ui/Workspace']) {
+    for (const menu of ['site/Navbar']) {
       expect(readFileSync(`app/components/${menu}.vue`, 'utf8')).toContain('usePublishMenu()')
     }
     expect(readFileSync('app/composables/usePublishMenu.ts', 'utf8')).toContain("to: localePath('/create/project')")

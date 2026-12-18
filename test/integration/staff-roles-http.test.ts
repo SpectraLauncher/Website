@@ -5,7 +5,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import * as roles from '../../shared/utils/staff-roles'
 import { testPostgres } from '../helpers/postgres'
 
-describe('owner hands out roles over HTTP', () => {
+describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('owner hands out roles over HTTP', () => {
   const server = createServer()
   let base = ''
   let pool: pg.Pool
