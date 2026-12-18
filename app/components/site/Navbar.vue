@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { usePublishMenu } from '~/composables/usePublishMenu'
-import { contentMenu } from '~/utils/contentMenu'
+import { COMPACT_MENU_UI, contentMenu, launcherMenu } from '~/utils/contentMenu'
 import type { DropdownMenuItem, NavigationMenuItem } from '@nuxt/ui'
 
 const localePath = useLocalePath()
@@ -85,14 +85,11 @@ async function signOut() {
 }
 
 const localized = computed<NavigationMenuItem[]>(() => [
-    { label: 'Launcher', icon: 'i-uil-home', to: localePath('/launcher') },
+    catalogVisible.value
+        ? { label: 'Launcher', icon: 'i-uil-home', children: launcherMenu(localePath, t), ui: COMPACT_MENU_UI }
+        : { label: 'Launcher', icon: 'i-uil-home', to: localePath('/launcher') },
     ...(catalogVisible.value ? [{ label: 'Decorations', icon: 'i-uil-star', to: localePath('/decorations') }] : []),
-    ...(catalogVisible.value ? [{
-        label: t('nav.content'),
-        icon: 'i-uil-apps',
-        children: contentMenu(localePath, t),
-        ui: { content: 'min-w-56', childList: 'gap-0.5 p-1.5', childLink: 'items-center gap-3 px-3 py-2', childLinkIcon: 'size-5', childLinkLabel: 'font-semibold' },
-    }] : []),
+    ...(catalogVisible.value ? [{ label: t('nav.content'), icon: 'i-uil-apps', children: contentMenu(localePath, t), ui: COMPACT_MENU_UI }] : []),
     { label: 'Tools', icon: 'i-uil-sliders-v', to: localePath('/tools') },
     { ...tr(items.value).at(-1)!, label: 'Community', icon: 'i-uil-users-alt' },
 ])
