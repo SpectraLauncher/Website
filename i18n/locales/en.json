@@ -4895,7 +4895,13 @@
     "uploadCover": "Upload a cover",
     "state": "State",
     "allPosts": "All ({n})",
-    "sentBadge": "Sent"
+    "sentBadge": "Sent",
+    "preview": "Preview",
+    "previewNote": "Preview of the draft. It follows your edits in the editor, including ones not saved yet. Readers do not see it until it is published.",
+    "more": "More",
+    "titlePlaceholder": "Title",
+    "summaryPlaceholder": "One or two sentences about the article",
+    "replaceCover": "Replace cover"
   },
   "news": {
     "title": "News",

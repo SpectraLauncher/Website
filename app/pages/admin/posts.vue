@@ -82,8 +82,17 @@ useSeoMeta({ title: () => t(`posts.${kind.value === 'article' ? 'articles' : 'ne
     <!-- Writing gets the whole width. The list is one click away rather than a
          column permanently taking a third of the page — at 300px of editor an
          article could not be written at all. -->
-    <template v-if="open">
-      <div class="mb-4 flex flex-wrap items-center gap-3">
+    <!-- Writing gets the whole width. The list is one click away rather than a
+         column permanently taking a third of the page. -->
+    <AdminPostEditor
+      v-if="open"
+      :key="open.id"
+      :post="open"
+      :recipient-count="list?.confirmed ?? 0"
+      @saved="saved"
+      @removed="removed"
+    >
+      <template #nav>
         <UButton
           color="neutral"
           variant="subtle"
@@ -101,18 +110,8 @@ useSeoMeta({ title: () => t(`posts.${kind.value === 'article' ? 'articles' : 'ne
           class="min-w-56"
           @update:model-value="openId = String($event)"
         />
-      </div>
-
-      <UiPanel class="p-5 sm:p-6">
-        <AdminPostEditor
-          :key="open.id"
-          :post="open"
-          :recipient-count="list?.confirmed ?? 0"
-          @saved="saved"
-          @removed="removed"
-        />
-      </UiPanel>
-    </template>
+      </template>
+    </AdminPostEditor>
 
     <template v-else>
       <div v-if="posts.length" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">

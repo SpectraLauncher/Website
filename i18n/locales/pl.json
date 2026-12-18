@@ -4895,7 +4895,13 @@
     "uploadCover": "Wgraj okładkę",
     "state": "Stan",
     "allPosts": "Wszystkie ({n})",
-    "sentBadge": "Wysłane"
+    "sentBadge": "Wysłane",
+    "preview": "Podgląd",
+    "previewNote": "Podgląd szkicu. Nadąża za zmianami w edytorze, także niezapisanymi. Czytelnicy zobaczą wpis dopiero po publikacji.",
+    "more": "Więcej",
+    "titlePlaceholder": "Tytuł",
+    "summaryPlaceholder": "Jedno lub dwa zdania o wpisie",
+    "replaceCover": "Zmień okładkę"
   },
   "news": {
     "title": "Aktualności",

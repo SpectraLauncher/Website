@@ -25,8 +25,11 @@ onMounted(() => {
     extensions: [StarterKit, PostImage, Callout, HtmlBlock],
     content: doc.value,
     editorProps: {
+      // An inline style, not a min-h-[...] class: Tailwind only generates the
+      // classes it finds written out, so a height built at runtime never existed.
       attributes: {
-        class: `prose prose-invert max-w-none px-4 py-3 focus:outline-none min-h-[${(props.rows ?? 12) * 1.6}rem]`,
+        class: 'prose prose-invert max-w-none px-5 py-4 focus:outline-none',
+        style: `min-height: ${(props.rows ?? 12) * 1.6}rem`,
       },
     },
     onUpdate: ({ editor }) => { doc.value = editor.getJSON() },
@@ -146,13 +149,16 @@ const active = (id: string) => Boolean(editor.value?.isActive(id))
 
 <template>
   <div
-    class="overflow-hidden rounded-xl border transition-colors"
+    class="overflow-clip rounded-xl border transition-colors"
     :class="dropping ? 'border-primary bg-primary/5' : 'border-raised-line bg-raised'"
     @dragover.prevent="dropping = true"
     @dragleave.prevent="dropping = false"
     @drop.prevent="drop"
   >
-    <div class="flex flex-wrap items-center gap-0.5 border-b border-raised-line p-1.5">
+    <!-- Stays under the site bar while a long article scrolls, so formatting is
+         never a trip back to the top. overflow-clip above keeps this possible:
+         overflow-hidden would make the box a scroller and pin nothing. -->
+    <div class="sticky top-[72px] z-10 flex flex-wrap items-center gap-0.5 border-b border-raised-line bg-raised p-1.5">
       <UButton
         v-for="mark in MARKS"
         :key="mark.id"

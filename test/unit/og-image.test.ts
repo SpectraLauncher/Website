@@ -72,8 +72,9 @@ describe('favicona strony', () => {
 // the top and bottom off anything taller than 3:1.
 describe('okladka artykulu', () => {
   it('na stronie artykulu ma wlasna wysokosc', () => {
-    const page = readFileSync('app/pages/news/[slug].vue', 'utf8')
-    const cover = /<img[\s\S]*?article\.cover[\s\S]*?>/.exec(page)?.[0] ?? ''
+    expect(readFileSync('app/pages/news/[slug].vue', 'utf8')).toContain('<NewsArticle')
+    const page = readFileSync('app/components/news/Article.vue', 'utf8')
+    const cover = /<img[\s\S]*?"cover"[\s\S]*?>/.exec(page)?.[0] ?? ''
 
     expect(cover).toContain('h-auto')
     expect(cover).not.toContain('object-cover')
