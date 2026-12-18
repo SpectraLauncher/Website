@@ -194,7 +194,10 @@ function walk(zip: Zip, path: string, depth: number, run: Walk) {
 
     const text = content.subarray(0, STRING_SCAN_BYTES).toString('latin1')
 
-    for (const host of SUSPICIOUS_HOSTS) {
+    // Only in code. A host named in a language file or a readme is advice to
+    // the player (WorldEdit tells French players to paste logs there), and
+    // nothing in a resource can open a connection by itself.
+    for (const host of entry.name.endsWith('.class') ? SUSPICIOUS_HOSTS : []) {
       if (text.includes(host)) run.add('suspicious_host', 'medium', `${where} contacts ${host}`, sha1)
     }
 

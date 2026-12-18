@@ -60,6 +60,14 @@ describe('lapie to, po co powstal', () => {
       .toContain('pastebin.com')
   })
 
+  it('adres w zasobie, a nie w kodzie, to rada dla gracza', () => {
+    const result = scanArchive(writeZip([
+      { name: 'fabric.mod.json', data: Buffer.from('{"schemaVersion":1,"id":"x","version":"1"}') },
+      { name: 'lang/fr/strings.json', data: Buffer.from('{"help":"collez le log sur pastebin.com"}') },
+    ]))
+    expect(result.findings.map(f => f.code)).not.toContain('suspicious_host')
+  })
+
   it('zip bomba nie przechodzi jako czysta', () => {
     expect(scan('zip-bomb.zip').verdict).not.toBe('clean')
   })
