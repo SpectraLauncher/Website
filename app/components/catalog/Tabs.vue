@@ -4,7 +4,7 @@ defineProps<{ current: string }>()
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-// One row of links rather than a router-driven tab widget: switching type is a
+// Plain links rather than a router-driven tab widget: switching type is a
 // navigation, and treating it as one keeps every entry a real link that opens
 // in a new tab and reads correctly to a crawler.
 //
@@ -13,8 +13,8 @@ const localePath = useLocalePath()
 </script>
 
 <template>
-  <nav class="-mx-4 overflow-x-auto border-b border-panel-line px-4">
-    <ul class="flex w-max min-w-full gap-1.5 pb-4">
+  <nav class="border-b border-panel-line">
+    <ul class="flex flex-wrap gap-1.5 pb-4">
       <li v-for="tab in ACTIVE_CATALOG_TYPES" :key="tab.type">
         <NuxtLink
           :to="localePath(`/${tab.prefix}`)"
