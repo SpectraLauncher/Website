@@ -2,13 +2,14 @@
 import type { H3Event } from 'h3'
 import { passkey } from '@better-auth/passkey'
 import { betterAuth } from 'better-auth'
-import { bearer, captcha, oneTimeToken, organization, twoFactor, username } from 'better-auth/plugins'
+import { bearer, captcha, genericOAuth, oneTimeToken, organization, twoFactor, username } from 'better-auth/plugins'
 import { defaultAc, defaultRoles, memberAc } from 'better-auth/plugins/organization/access'
 import { createTransport } from 'nodemailer'
 
 import { isAdmin } from '../../shared/utils/staff-roles'
 import { catalogIsPublic } from './catalog-gate'
 import { usePool } from './db'
+import { modrinthProvider } from './modrinth-oauth'
 import { uniqueUsername } from './username'
 
 let auth: ReturnType<typeof betterAuth> | null = null
@@ -25,7 +26,7 @@ function socialProviders() {
 }
 
 export function enabledProviders(): string[] {
-  return Object.keys(socialProviders())
+  return [...Object.keys(socialProviders()), ...(modrinthProvider() ? ['modrinth'] : [])]
 }
 
 export function siteOrigin(): string {
@@ -311,6 +312,7 @@ export function useAuth() {
       accountLinking: { enabled: true, trustedProviders: ['discord', 'google', 'github', 'microsoft'] },
     },
     plugins: [
+      ...(modrinthProvider() ? [genericOAuth({ config: [modrinthProvider()!] })] : []),
       passkey({ rpID: relyingPartyId(), rpName: 'Spectra' }),
       username(),
       twoFactor({ issuer: 'Spectra Launcher' }),

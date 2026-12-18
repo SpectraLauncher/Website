@@ -11,7 +11,8 @@ const PROVIDER_META: Record<string, { icon: string, label: string }> = {
   discord: { icon: 'i-simple-icons-discord', label: 'Discord' },
   google: { icon: 'i-simple-icons-google', label: 'Google' },
   github: { icon: 'i-simple-icons-github', label: 'GitHub' },
-  microsoft: { icon: 'i-simple-icons-microsoft', label: 'Microsoft' }
+  microsoft: { icon: 'i-simple-icons-microsoft', label: 'Microsoft' },
+  modrinth: { icon: 'i-simple-icons-modrinth', label: 'Modrinth' }
 }
 
 const providers = computed(() =>
