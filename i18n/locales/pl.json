@@ -3693,7 +3693,20 @@
       "tail": "Tails",
       "companion": "Companions",
       "particles": "Particles",
-      "animation": "Animations"
+      "animation": "Animations",
+      "8x-": "8x lub mniej",
+      "16x": "16x",
+      "32x": "32x",
+      "48x": "48x",
+      "64x": "64x",
+      "128x": "128x",
+      "256x": "256x",
+      "512x+": "512x lub więcej",
+      "potato": "Ziemniak",
+      "low": "Niski",
+      "medium": "Średni",
+      "high": "Wysoki",
+      "screenshot": "Do screenshotów"
     },
     "follows": "Obserwujących: {n}",
     "follow": "Obserwuj",
@@ -4019,6 +4032,31 @@
         "packFormat": "Brak pack_format",
         "file": "Zły typ pliku"
       }
+    },
+    "filter": {
+      "gameVersion": "Wersja gry",
+      "loader": "Loader",
+      "platform": "Platforma",
+      "format": "Format",
+      "groups": {
+        "categories": "Kategorie",
+        "features": "Funkcje",
+        "resolutions": "Rozdzielczość",
+        "performance": "Wpływ na wydajność"
+      },
+      "dependsOn": "Zależy od",
+      "includedContent": "Zawartość paczki",
+      "searchProject": "Szukaj projektu…",
+      "advanced": "Zaawansowane",
+      "projectDetails": "Szczegóły projektu",
+      "open_source": "Licencja open source",
+      "disclosures": "Deklaracje",
+      "exclude": "Wyklucz {option}",
+      "more": "Więcej",
+      "less": "Mniej",
+      "moreCount": "{n} więcej",
+      "showAllVersions": "Pokaż wszystkie wersje",
+      "clear": "Wyczyść"
     }
   },
   "verification": {

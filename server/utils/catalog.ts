@@ -11,6 +11,7 @@ import {
   PROJECT_CATALOG_TYPES,
   LISTED_STATUSES,
   MAX_FEATURED_CATEGORIES,
+  OSI_LICENSES,
   VISIBILITY_STATUS,
   applyVisibility,
   approvalAfter,
@@ -636,6 +637,12 @@ export interface ListQuery {
   categories?: string[]
   environment?: string[]
   licenses?: string[]
+  notLoaders?: string[]
+  notCategories?: string[]
+  anyCategories?: string[]
+  dependsOn?: string[]
+  openSource?: boolean
+  notDisclosures?: string[]
   sort?: 'downloads' | 'updated' | 'created' | 'relevance'
   direction?: 'asc' | 'desc'
   offset?: number
@@ -681,6 +688,24 @@ export async function listProjects(input: ListQuery): Promise<ListResult> {
   if (input.categories?.length) add('categories @> $?', input.categories)
   if (input.environment?.length) add('environment && $?', input.environment)
   if (input.licenses?.length) add('license = ANY($?)', input.licenses)
+  if (input.notLoaders?.length) add('NOT (loaders && $?)', input.notLoaders)
+  if (input.notCategories?.length) add('NOT (categories && $?)', input.notCategories)
+  if (input.anyCategories?.length) add('categories && $?', input.anyCategories)
+  if (input.openSource !== undefined) {
+    add(input.openSource ? 'license = ANY($?)' : '(license IS NULL OR NOT (license = ANY($?)))', OSI_LICENSES)
+  }
+  if (input.notDisclosures?.length) add('NOT (disclosures ?| $?::text[])', input.notDisclosures)
+  // Every named project has to be needed by some version, the way Modrinth
+  // ANDs its "depends on" picks; a dependency can point at a project or at one
+  // of its versions.
+  for (const slug of input.dependsOn?.slice(0, 5) ?? []) {
+    add(`EXISTS (
+      SELECT 1 FROM version v
+      JOIN version_dependency d ON d.version_id = v.id
+      LEFT JOIN version dv ON dv.id = d.depends_on
+      WHERE v.project_id = project.id
+        AND COALESCE(d.project_id, dv.project_id) = (SELECT id FROM project WHERE slug = $?))`, slug)
+  }
   if (input.assigned?.to === 'me') add('reviewer_id = $?', input.assigned.me)
   if (input.assigned?.to === 'others') add('reviewer_id IS NOT NULL AND reviewer_id <> $?', input.assigned.me)
   if (input.assigned?.to === 'nobody') where.push('reviewer_id IS NULL')

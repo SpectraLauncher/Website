@@ -1,0 +1,64 @@
+import type pg from 'pg'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import * as types from '../../shared/utils/catalog-types'
+import { testPostgres } from '../helpers/postgres'
+
+describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('catalog filters', () => {
+  let pool: pg.Pool
+  let close = async () => {}
+  let catalog: typeof import('../../server/utils/catalog')
+
+  const ids = async (query: Parameters<typeof catalog.listProjects>[0]) =>
+    (await catalog.listProjects({ type: 'mod', ...query })).hits.map(row => row.id).sort()
+
+  beforeAll(async () => {
+    ({ pool, close } = await testPostgres())
+    const db = await import('../../server/utils/db')
+    for (const [name, fn] of Object.entries({ ...types, ...db })) vi.stubGlobal(name, fn)
+    await pool.query(`CREATE TABLE "user" (id TEXT PRIMARY KEY, username TEXT, name TEXT, image TEXT, role TEXT, banned BOOLEAN);
+      CREATE TABLE notification (id TEXT PRIMARY KEY); CREATE TABLE organization (id TEXT PRIMARY KEY); CREATE TABLE member (id TEXT PRIMARY KEY)`)
+    await (await import('../../server/utils/schema-catalog')).ensureCatalogSchema()
+    catalog = await import('../../server/utils/catalog')
+
+    await pool.query(`INSERT INTO "user"(id, username) VALUES ('maker', 'maker')`)
+    const project = (id: string, fields: { loaders: string[], categories: string[], license: string | null, disclosures?: object }) =>
+      pool.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, loaders, categories, license, disclosures, created, updated)
+        VALUES ($1, $1, 'mod', 'maker', $1, 's', 'd', 'published', $2, $3, $4, $5, 1, 1)`,
+      [id, fields.loaders, fields.categories, fields.license, fields.disclosures ?? {}])
+    await project('lib', { loaders: ['fabric'], categories: ['library'], license: 'MIT' })
+    await project('fab', { loaders: ['fabric'], categories: ['magic', '16x'], license: 'ARR', disclosures: { ai_content: { note: '', options: [], lock: 'open' } } })
+    await project('frg', { loaders: ['forge'], categories: ['magic', '32x'], license: null })
+    await pool.query(`INSERT INTO version (id, project_id, number, name, channel, created) VALUES
+      ('v-lib', 'lib', '1', '1', 'release', 1), ('v-fab', 'fab', '1', '1', 'release', 1), ('v-frg', 'frg', '1', '1', 'release', 1)`)
+    await pool.query(`INSERT INTO version_dependency (id, version_id, kind, project_id, depends_on) VALUES
+      ('d1', 'v-fab', 'required', 'lib', NULL), ('d2', 'v-frg', 'required', NULL, 'v-lib')`)
+  }, 60_000)
+
+  afterAll(async () => {
+    vi.unstubAllGlobals()
+    await close()
+  })
+
+  it('leaves out excluded loaders and categories', async () => {
+    expect(await ids({ notLoaders: ['forge'] })).toEqual(['fab', 'lib'])
+    expect(await ids({ notCategories: ['library'] })).toEqual(['fab', 'frg'])
+  })
+
+  it('matches any of the picked resolutions', async () => {
+    expect(await ids({ anyCategories: ['16x', '32x'] })).toEqual(['fab', 'frg'])
+  })
+
+  it('finds what depends on a project, by project or by one of its versions', async () => {
+    expect(await ids({ dependsOn: ['lib'] })).toEqual(['fab', 'frg'])
+    expect(await ids({ dependsOn: ['lib', 'fab'] })).toEqual([])
+  })
+
+  it('splits open source from the rest, unlicensed included', async () => {
+    expect(await ids({ openSource: true })).toEqual(['lib'])
+    expect(await ids({ openSource: false })).toEqual(['fab', 'frg'])
+  })
+
+  it('leaves out projects carrying an excluded disclosure', async () => {
+    expect(await ids({ notDisclosures: ['ai_content'] })).toEqual(['frg', 'lib'])
+  })
+})

@@ -55,6 +55,15 @@ const ICONS: Record<string, string> = {
   'tweaks': 'i-uil-slider-h',
   'vanilla-like': 'i-uil-flower',
 
+  '8x-': 'i-uil-image-resize-square',
+  '16x': 'i-uil-image-resize-square',
+  '32x': 'i-uil-image-resize-square',
+  '48x': 'i-uil-image-resize-square',
+  '64x': 'i-uil-image-resize-square',
+  '128x': 'i-uil-image-resize-square',
+  '256x': 'i-uil-image-resize-square',
+  '512x+': 'i-uil-image-resize-square',
+
   // shader
   'atmosphere': 'i-uil-cloud',
   'bloom': 'i-uil-brightness',
@@ -65,6 +74,11 @@ const ICONS: Record<string, string> = {
   'path-tracing': 'i-uil-bolt',
   'pbr': 'i-uil-tear',
   'performance': 'i-uil-tachometer-fast',
+  'potato': 'i-uil-battery-empty',
+  'low': 'i-uil-signal',
+  'medium': 'i-uil-signal-alt',
+  'high': 'i-uil-signal-alt-3',
+  'screenshot': 'i-uil-camera',
   'reflections': 'i-uil-image',
   'semi-realistic': 'i-uil-camera',
   'shadows': 'i-uil-moon',

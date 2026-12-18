@@ -192,6 +192,13 @@ export const LICENSES = [
 ] as const
 export type License = typeof LICENSES[number]
 
+// What the "open source" filter means: licences the OSI has approved. The
+// Creative Commons ones are open but not software licences, so they stay out.
+export const OSI_LICENSES: readonly License[] = [
+  'MIT', 'Apache-2.0', 'LGPL-3.0-only', 'LGPL-2.1-only', 'GPL-3.0-only',
+  'MPL-2.0', 'BSD-3-Clause', 'ISC', 'Zlib', 'Unlicense',
+]
+
 export function isProjectType(value: unknown): value is ProjectType {
   return PROJECT_TYPES.includes(value as ProjectType)
 }
@@ -255,8 +262,27 @@ export const MAX_FEATURED_CATEGORIES = 3
 export const ENVIRONMENTS = ['client', 'server'] as const
 export type Environment = typeof ENVIRONMENTS[number]
 
+// Registry: types whose categories the catalog filters show under several
+// headings, the way Modrinth splits them. A group listed here is also what the
+// type offers in CATEGORIES. To add a heading: a key here and a
+// catalog.filter.groups.<key> string per locale.
+export const CATEGORY_GROUPS: Partial<Record<ProjectType, Record<string, readonly string[]>>> = {
+  resourcepack: {
+    categories: ['combat', 'decoration', 'realistic', 'simplistic', 'themed', 'tweaks', 'vanilla-like'],
+    features: ['audio', 'blocks', 'entities', 'environment', 'equipment', 'fonts', 'gui', 'items', 'locale', 'models'],
+    resolutions: ['8x-', '16x', '32x', '48x', '64x', '128x', '256x', '512x+'],
+  },
+  shader: {
+    categories: ['cartoon', 'fantasy', 'realistic', 'semi-realistic', 'vanilla-like'],
+    features: ['atmosphere', 'bloom', 'colored-lighting', 'foliage', 'path-tracing', 'pbr', 'performance', 'reflections', 'shadows'],
+    performance: ['potato', 'low', 'medium', 'high', 'screenshot'],
+  },
+}
+
+const grouped = (type: ProjectType) => Object.values(CATEGORY_GROUPS[type] ?? {}).flat()
+
 // Registry: the categories offered per project type. Adding one is a line here
-// plus a translation under catalog.categoryNames; nothing else reads the list.
+// (or in CATEGORY_GROUPS) plus a translation under catalog.categoryNames.
 export const CATEGORIES: Record<ProjectType, readonly string[]> = {
   cosmetic: ['head', 'back', 'tail', 'companion', 'particles', 'animation'],
   mod: [
@@ -268,16 +294,8 @@ export const CATEGORIES: Record<ProjectType, readonly string[]> = {
     'adventure', 'challenging', 'combat', 'kitchen-sink', 'lightweight',
     'magic', 'multiplayer', 'optimization', 'quests', 'technology',
   ],
-  resourcepack: [
-    'audio', 'blocks', 'combat', 'decoration', 'entities', 'environment',
-    'equipment', 'fonts', 'gui', 'items', 'locale', 'models', 'realistic',
-    'simplistic', 'themed', 'tweaks', 'vanilla-like',
-  ],
-  shader: [
-    'atmosphere', 'bloom', 'cartoon', 'colored-lighting', 'fantasy', 'foliage',
-    'path-tracing', 'pbr', 'performance', 'realistic', 'reflections',
-    'semi-realistic', 'shadows', 'vanilla-like',
-  ],
+  resourcepack: grouped('resourcepack'),
+  shader: grouped('shader'),
   datapack: [
     'adventure', 'decoration', 'equipment', 'game-mechanics', 'magic', 'minigame',
     'mobs', 'technology', 'tweaks', 'utility', 'worldgen',

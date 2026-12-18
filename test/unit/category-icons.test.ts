@@ -10,7 +10,7 @@ import { CATEGORIES } from '../../shared/utils/catalog-types'
 const source = readFileSync('app/components/icon/Category.vue', 'utf8')
 const registry = source.slice(source.indexOf('const ICONS'), source.indexOf('const icon ='))
 
-const mapped = new Set([...registry.matchAll(/^\s*'([a-z-]+)':/gm)].map(match => match[1]!))
+const mapped = new Set([...registry.matchAll(/^\s*'([a-z0-9+-]+)':/gm)].map(match => match[1]!))
 
 describe('ikony kategorii', () => {
   it('kazda kategoria z rejestru ma swoja ikone', () => {
