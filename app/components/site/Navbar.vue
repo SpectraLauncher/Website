@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { usePublishMenu } from '~/composables/usePublishMenu'
+import { contentMenu } from '~/utils/contentMenu'
 import type { DropdownMenuItem, NavigationMenuItem } from '@nuxt/ui'
 
 const localePath = useLocalePath()
@@ -40,7 +41,6 @@ const items = computed<NavigationMenuItem[]>(() => [
     {
         label: 'nav.community',
         children: [
-            ...(catalogVisible.value ? [{ label: 'Launcher addons', icon: 'i-uil-plus-square', to: localePath('/addon'), description: 'Extend your launcher with community addons.' }] : []),
             { label: 'Badges', icon: 'i-uil-trophy', to: localePath('/badges'), description: 'nav.badgesDesc' },
             { label: 'GitHub', icon: 'i-simple-icons-github', target: '_blank', to: 'https://github.com/SpectraLauncher', description: 'nav.githubDesc' },
             { label: 'Discord', icon: 'i-simple-icons-discord', target: '_blank', to: DISCORD_INVITE, description: 'nav.discordDesc' },
@@ -52,6 +52,7 @@ const tr = (list: NavigationMenuItem[]): NavigationMenuItem[] => list.map(i => (
     ...i,
     label: i.label?.startsWith('nav.') ? t(i.label) : i.label,
     ...(i.description?.startsWith('nav.') && { description: t(i.description) }),
+    ...(typeof i.badge === 'string' && i.badge.startsWith('nav.') && { badge: t(i.badge) }),
     ...(i.children && { children: tr(i.children as NavigationMenuItem[]) })
 }))
 
@@ -86,6 +87,7 @@ async function signOut() {
 const localized = computed<NavigationMenuItem[]>(() => [
     { label: 'Launcher', icon: 'i-uil-home', to: localePath('/launcher') },
     ...(catalogVisible.value ? [{ label: 'Decorations', icon: 'i-uil-star', to: localePath('/decorations') }] : []),
+    ...(catalogVisible.value ? [{ label: t('nav.content'), icon: 'i-uil-apps', children: contentMenu(localePath, t) }] : []),
     { label: 'Tools', icon: 'i-uil-sliders-v', to: localePath('/tools') },
     { ...tr(items.value).at(-1)!, label: 'Community', icon: 'i-uil-users-alt' },
 ])

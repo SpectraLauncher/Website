@@ -89,6 +89,8 @@
   },
   "nav": {
     "launcher": "Launcher",
+    "content": "Content",
+    "soon": "Soon",
     "tools": "Tools",
     "community": "Social",
     "login": "Login",
