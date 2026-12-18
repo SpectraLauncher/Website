@@ -12,11 +12,13 @@ import { decorationSalesOpen, listDecorationBundles, listDecorations } from './d
  * the launcher and the game all read ownership through this.
  */
 export function ownedItemsSql(user: string) {
+  // sql-safe: callers pass a placeholder or a column name, never a value
   return `SELECT unnest(items) FROM cosmetic_purchase WHERE user_id = ${user} AND status = 'completed'
     UNION SELECT item_id FROM cosmetic_grant WHERE user_id = ${user}`
 }
 
 export async function ownedDecorations(userId: string): Promise<string[]> {
+  // sql-safe: the fragment carries only the $1 placeholder
   const rows = await q<{ id: string }>(`SELECT id FROM (${ownedItemsSql('$1')}) owned(id)`, [userId])
   return rows.map(row => row.id)
 }

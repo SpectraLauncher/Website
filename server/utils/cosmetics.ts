@@ -111,6 +111,7 @@ export function cosmeticModels(ids: Iterable<string>, items: Decoration[]) {
   return models
 }
 
+// sql-safe: ownedItemsSql gets a constant column name
 const OWNER_WARDROBE = `LEFT JOIN LATERAL (
     SELECT s.owner_id, w.wear, w.settings, ARRAY(${ownedItemsSql('s.owner_id')}) AS owned
     FROM cosmetic_session s LEFT JOIN cosmetic_wardrobe w ON w.user_id = s.owner_id
