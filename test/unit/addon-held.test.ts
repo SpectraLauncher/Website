@@ -95,7 +95,12 @@ describe('wersja czekajaca na przeglad nigdzie nie wycieka', () => {
 })
 
 describe('kiedy wersja trafia do przegladu', () => {
-  const route = read('server/api/catalog/project/[slug]/versions.post.ts')
+  const route = read('server/utils/publish-version.ts')
+
+  it('formularz i import z Modrinth przechodza przez te same sprawdzenia', () => {
+    expect(read('server/api/catalog/project/[slug]/versions.post.ts')).toContain('publishVersion(project, user.id, body, files)')
+    expect(read('server/utils/modrinth-import.ts')).toContain('publishVersion(project, userId,')
+  })
 
   it('tylko addon, tylko po akceptacji projektu i tylko gdy prosi o cos nowego', () => {
     expect(route).toContain("project.type === 'addon'")

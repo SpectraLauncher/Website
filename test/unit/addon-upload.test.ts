@@ -96,7 +96,7 @@ describe('id addonu', () => {
 })
 
 describe('trasy wersji', () => {
-  const author = readFileSync('server/api/catalog/project/[slug]/versions.post.ts', 'utf8')
+  const author = readFileSync('server/utils/publish-version.ts', 'utf8')
   const admin = readFileSync('server/api/admin/catalog/projects/[id]/versions.post.ts', 'utf8')
 
   it('autor: manifest jest czytany i przypiety, zanim powstanie wiersz wersji', () => {

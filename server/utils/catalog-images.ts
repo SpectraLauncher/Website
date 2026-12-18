@@ -32,6 +32,22 @@ export async function storeProjectImage(event: H3Event, options: {
 
   const body = await readRawBody(event, false)
   if (!body?.length) throw createError({ statusCode: 400, statusMessage: 'empty body' })
+  return await saveProjectImage(body, options)
+}
+
+/** The second half of storeProjectImage, for bytes that did not come in a request: an import. */
+export async function saveProjectImage(body: Uint8Array, options: {
+  key: string
+  size: number
+  maxBytes: number
+  fit?: 'cover' | 'contain' | 'inside'
+  animated?: boolean
+  context?: ImageContext
+  subjectId?: string | null
+  ownerId?: string | null
+}): Promise<string> {
+  const r2 = useR2()
+  if (!r2) throw createError({ statusCode: 501, statusMessage: 'image storage is not configured' })
   if (body.length > options.maxBytes) {
     throw createError({ statusCode: 413, statusMessage: 'image too large' })
   }

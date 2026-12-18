@@ -6,6 +6,8 @@ import { deliverNotificationMail } from './notification-copy'
 import { registerJob } from './queue'
 import { scanFile } from './scan-queue'
 import { cleanupDeletedCapes } from './decoration-capes'
+import type { ModrinthVersion } from './modrinth-api'
+import { importVersion } from './modrinth-import'
 
 // To add a kind: one entry here, one in JobKind, and enqueue it with a payload
 // that survives JSON.
@@ -46,4 +48,7 @@ export function registerJobHandlers() {
     await pruneViewSeen()
   })
   registerJob('cape-cleanup', async () => { await cleanupDeletedCapes() })
+  registerJob('modrinth-version', async (payload) => {
+    await importVersion(String(payload.projectId ?? ''), String(payload.userId ?? ''), payload.version as ModrinthVersion)
+  })
 }

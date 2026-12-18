@@ -92,3 +92,19 @@ export function importTypeOf(project: Pick<ModrinthProject, 'project_type' | 'lo
 
 /** The order Modrinth's API takes a list of ids in: a JSON array in the query string. */
 export const idsQuery = (ids: string[]) => encodeURIComponent(JSON.stringify(ids))
+
+const CDN_HOSTS = ['cdn.modrinth.com']
+
+/** Bytes from Modrinth's CDN, and from nowhere else: the URL comes from their API, not from us. */
+export async function modrinthDownload(url: string, maxBytes: number): Promise<Uint8Array> {
+  const parsed = new URL(url)
+  if (parsed.protocol !== 'https:' || !CDN_HOSTS.includes(parsed.hostname)) {
+    throw createError({ statusCode: 400, statusMessage: 'not a Modrinth file' })
+  }
+  const response = await fetch(parsed, { headers: { 'user-agent': MODRINTH_USER_AGENT }, redirect: 'error', signal: AbortSignal.timeout(120_000) })
+  if (!response.ok) throw createError({ statusCode: 502, statusMessage: `Modrinth's CDN answered ${response.status}` })
+  if (Number(response.headers.get('content-length')) > maxBytes) throw createError({ statusCode: 413, statusMessage: 'file too large' })
+  const body = new Uint8Array(await response.arrayBuffer())
+  if (body.length > maxBytes) throw createError({ statusCode: 413, statusMessage: 'file too large' })
+  return body
+}

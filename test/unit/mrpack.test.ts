@@ -141,7 +141,7 @@ describe('lista plikow modpacka pochodzi z samego pliku', () => {
   it('trasy nie przyjmuja listy plikow od klienta', () => {
     const catalog = readFileSync('server/utils/catalog.ts', 'utf8')
     expect(catalog).not.toContain('packFiles')
-    for (const route of ['server/api/catalog/project/[slug]/versions.post.ts', 'server/api/admin/catalog/versions/[id]/files.post.ts']) {
+    for (const route of ['server/utils/publish-version.ts', 'server/api/admin/catalog/versions/[id]/files.post.ts']) {
       const source = readFileSync(route, 'utf8')
       expect(source, route).toMatch(/packFiles = .*await readModpackFile\(/)
       expect(source, route).toContain('replaceDependencies(version.id, packFiles)')
