@@ -90,3 +90,24 @@ describe('publikacja wersji na Modrinth', () => {
     expect(pushVersion).not.toHaveBeenCalled()
   })
 })
+
+describe('laczenie istniejacego projektu z Modrinth', () => {
+  for (const file of ['modrinth.get', 'modrinth.post']) {
+    it(`${file}: anonim i zwykly uzytkownik dostaja 404`, async () => {
+      g.findMatch = vi.fn()
+      g.linkExisting = vi.fn()
+      g.requireCatalogRead = (await import('../../server/utils/catalog-gate')).requireCatalogRead
+      g.editableProject = (await import('../../server/utils/project-rights')).editableProject
+      g.getRouterParam = () => 'p1'
+      g.projectByIdOrSlug = async () => ({ id: 'p1', owner_id: 'owner' })
+      g.projectStanding = async () => ({ mask: 0 })
+      const route = (await import(`../../server/api/catalog/project/[slug]/${file}.ts`)).default as (event: unknown) => Promise<unknown>
+      user.mockReset()
+      await expect(route({})).rejects.toMatchObject({ statusCode: 404 })
+      user.mockReturnValue({ id: 'u1', role: null })
+      await expect(route({})).rejects.toMatchObject({ statusCode: 404 })
+      expect(g.findMatch).not.toHaveBeenCalled()
+      expect(g.linkExisting).not.toHaveBeenCalled()
+    })
+  }
+})

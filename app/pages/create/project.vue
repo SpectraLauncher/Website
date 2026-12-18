@@ -306,6 +306,7 @@ function next() {
       </div>
 
       <div v-else-if="STEPS[step] === 'file'" class="space-y-4">
+        <CatalogModrinthMatch v-if="created" :slug="created.slug" />
         <p class="text-sm text-muted">{{ t('create.wizard.fileHint') }}</p>
         <label
           v-if="!upload"

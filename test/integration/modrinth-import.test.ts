@@ -144,6 +144,52 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('importing from Mo
     })
   })
 
+  describe('linking a project made here', () => {
+    let match: typeof import('../../server/utils/modrinth-match')
+    let catalog: typeof import('../../server/utils/catalog')
+    beforeAll(async () => {
+      match = await import('../../server/utils/modrinth-match')
+      catalog = await import('../../server/utils/catalog')
+    })
+    beforeEach(() => {
+      api[`/v3/user/mr-author/all-projects`] = { projects: [{ id }], organizations: [] }
+      api[`/v3/user/mr-author/collections`] = []
+      api[`/v2/projects?ids=${encodeURIComponent(JSON.stringify([id]))}`] = [remote()]
+    })
+    const made = async (over: Partial<{ title: string, summary: string, links: string, categories: string, license: string | null }> = {}) => {
+      const row = { title: 'THING', summary: '', links: '{"discord":"https://discord.gg/mine"}', categories: '{}', license: 'MIT', ...over }
+      await pool.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, meta, created, updated, links, categories, license)
+        VALUES ($1, $1, 'mod', 'author', $2, $3, 'Written here', 'draft', '{}', 1, 1, $4, $5, $6)`, [`here${n}`, row.title, row.summary, row.links, row.categories, row.license])
+      return (await catalog.projectByIdOrSlug(`here${n}`))!
+    }
+
+    it('finds the author\'s project of the same name and offers only what is empty here', async () => {
+      const project = await made()
+      expect(await match.findMatch(project, 'mro_token')).toEqual({
+        id, slug: `thing${n}`, title: 'Thing', icon: `https://cdn.modrinth.com/data/${id}/icon.png`, url: `https://modrinth.com/project/thing${n}`,
+        fills: ['summary', 'icon', 'links', 'categories'],
+      })
+    })
+
+    it('links it and fills the gaps without touching what the author wrote', async () => {
+      const project = await made()
+      expect(await match.linkExisting(project, 'author', 'mro_token', id)).toEqual({ filled: ['summary', 'icon', 'links', 'categories'], path: `/mod/here${n}` })
+      const row = (await catalog.projectByIdOrSlug(`here${n}`))!
+      expect(row).toMatchObject({ title: 'THING', summary: 'Does things', description: 'Written here', categories: ['technology'], license: 'MIT', icon: `https://r2/catalog/icons/here${n}.webp` })
+      expect(row.links).toEqual({ source: 'https://github.com/a/b', discord: 'https://discord.gg/mine' })
+      expect((await local()).id).toBe(`here${n}`)
+      expect(await match.findMatch(row, 'mro_token')).toBeNull()
+      await expect(match.linkExisting(row, 'author', 'mro_token', id)).rejects.toMatchObject({ statusCode: 409 })
+    })
+
+    it('offers nothing for another name, and refuses a project its caller does not own there', async () => {
+      expect(await match.findMatch(await made({ title: 'Something else' }), 'mro_token')).toBeNull()
+      api[`/v3/teams?ids=${encodeURIComponent(JSON.stringify([`T${n}`]))}`] = [[{ user: { id: 'mr-author' }, is_owner: false }]]
+      await expect(match.linkExisting(await catalog.projectByIdOrSlug(`here${n}`) as never, 'author', 'mro_token', id)).rejects.toMatchObject({ statusCode: 403 })
+      expect(await local()).toBeUndefined()
+    })
+  })
+
   describe('collections', () => {
     beforeEach(() => {
       api[`/v3/collection/C${n}`] = { id: `C${n}`, user: 'mr-author', name: 'Tech', description: 'Mods I like', icon_url: null, status: 'listed', projects: [id, `X${n}`] }

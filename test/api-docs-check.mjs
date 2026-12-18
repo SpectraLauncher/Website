@@ -28,7 +28,7 @@ const PRIVATE = [
   /^\/api\/dev-cache$/,
   // Importing from and publishing to Modrinth run on the signed-in session's Modrinth link, never an API token.
   /^\/api\/catalog\/import\//,
-  /^\/api\/catalog\/project\/[^/]+\/versions\/[^/]+\/modrinth$/,
+  /^\/api\/catalog\/project\/[^/]+(\/versions\/[^/]+)?\/modrinth$/,
 ]
 
 function* walk(dir) {

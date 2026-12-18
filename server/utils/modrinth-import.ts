@@ -18,13 +18,21 @@ import { enqueue } from './queue'
 import { createReport, recordClaimCheck } from './reports'
 
 interface TeamMember { user: { id: string }, is_owner?: boolean, accepted?: boolean }
-type WithTeam = ModrinthProject & { team: string }
+export type WithTeam = ModrinthProject & { team: string }
 
 /** Only the owner of a project, or an owner of the organization holding it, may bring it over. */
 export function ownsProject(project: WithTeam, me: string, teams: Map<string, TeamMember[]>, orgs: ModrinthOrganization[]): boolean {
   if (teams.get(project.team)?.some(member => member.user.id === me && member.is_owner)) return true
   const org = project.organization ? orgs.find(entry => entry.id === project.organization) : null
   return Boolean(org?.members.some(member => member.user.id === me && member.is_owner))
+}
+
+/** Asked of Modrinth each time, never taken from the caller: owning it there is what makes it theirs here. */
+export async function ownedOnModrinth(project: WithTeam, token: string): Promise<boolean> {
+  const me = await modrinthGet<{ id: string }>('/v2/user', token)
+  const [team] = await modrinthGet<TeamMember[][]>(`/v3/teams?ids=${idsQuery([project.team])}`, token) ?? []
+  const org = project.organization ? await modrinthGet<ModrinthOrganization>(`/v3/organization/${project.organization}`, token) : null
+  return Boolean(me && ownsProject(project, me.id, new Map([[project.team, team ?? []]]), org ? [org] : []))
 }
 
 export async function importableFor(token: string) {
@@ -141,10 +149,7 @@ export async function importProject(user: { id: string }, token: string, modrint
   const linked = (await linksFor([project.id])).get(project.id)
   if (linked) return { result: { id: project.id, status: 'already', path: linked } }
 
-  const me = await modrinthGet<{ id: string }>('/v2/user', token)
-  const [team] = await modrinthGet<TeamMember[][]>(`/v3/teams?ids=${idsQuery([project.team])}`, token) ?? []
-  const org = project.organization ? await modrinthGet<ModrinthOrganization>(`/v3/organization/${project.organization}`, token) : null
-  if (!me || !ownsProject(project, me.id, new Map([[project.team, team ?? []]]), org ? [org] : [])) {
+  if (!await ownedOnModrinth(project, token)) {
     return { result: { id: project.id, status: 'refused', reason: 'only the owner on Modrinth can import it' } }
   }
 
@@ -196,9 +201,9 @@ export async function link(modrinthId: string, to: { project?: string, org?: str
 }
 
 // Pictures are the nice part of an import, not the point of it: one that fails leaves the project without it.
-async function importImages(projectId: string, project: ModrinthProject) {
+export async function importImages(projectId: string, project: ModrinthProject, only = { icon: true, gallery: true }) {
   try {
-    if (project.icon_url) {
+    if (only.icon && project.icon_url) {
       const icon = await saveProjectImage(await modrinthDownload(project.icon_url, 4 * 1024 * 1024), {
         key: `catalog/icons/${projectId}.webp`, size: 256, animated: true, maxBytes: 4 * 1024 * 1024, context: 'project', subjectId: projectId,
       })
@@ -207,7 +212,7 @@ async function importImages(projectId: string, project: ModrinthProject) {
   }
   catch (error) { console.warn('[modrinth import] icon', projectId, error) }
 
-  const gallery = [...project.gallery].sort((a, b) => a.ordering - b.ordering).slice(0, 20)
+  const gallery = only.gallery ? [...project.gallery].sort((a, b) => a.ordering - b.ordering).slice(0, 20) : []
   for (const [position, image] of gallery.entries()) {
     try {
       const id = newId()

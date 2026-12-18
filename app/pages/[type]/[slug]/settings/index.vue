@@ -148,6 +148,7 @@ async function uploadIcon(event: Event) {
 
 <template>
   <div>
+    <CatalogModrinthMatch v-if="project && may('edit_details')" :slug="project.slug" class="mb-4" @linked="refresh" />
     <div class="rounded-2xl border border-panel-line bg-panel p-6">
       <h2 class="mb-1 text-lg font-semibold">{{ t('catalog.projectTabs.general') }}</h2>
       <p class="mb-5 text-sm text-muted">{{ t('catalog.settingsHint.general') }}</p>

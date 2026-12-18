@@ -3294,6 +3294,26 @@
     }
   },
   "catalog": {
+    "modrinthMatch": {
+      "title": "Czy to {title} z Modrinth?",
+      "hint": "Masz na Modrinth projekt o tej samej nazwie. Połącz je, a nowe wersje opublikujesz tam jednym kliknięciem.",
+      "willFill": "Połączenie uzupełni też to, co jest tu puste: {fields}.",
+      "nothingToFill": "Niczego tu nie brakuje, więc nic się nie zmieni.",
+      "link": "Połącz",
+      "view": "Zobacz na Modrinth",
+      "dismiss": "Nie teraz",
+      "linked": "Połączono z Modrinth.",
+      "filled": "Uzupełniono z Modrinth: {fields}.",
+      "fields": {
+        "summary": "krótki opis",
+        "description": "opis",
+        "icon": "ikona",
+        "gallery": "galeria",
+        "links": "linki",
+        "categories": "kategorie",
+        "license": "licencja"
+      }
+    },
     "search": "Szukaj",
     "searchPlaceholder": "Szukaj po nazwie…",
     "results": "Wyników: {n}",
