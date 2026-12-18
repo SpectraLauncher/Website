@@ -21,7 +21,10 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('decorations stay 
     const h3 = createRequire(require.resolve('nuxt/package.json'))('h3')
     const db = await import('../../server/utils/db')
     for (const [name, fn] of Object.entries({ ...roles, ...types, ...reportRules, ...db })) vi.stubGlobal(name, fn)
-    for (const name of ['defineEventHandler', 'getQuery', 'createError', 'getHeader']) vi.stubGlobal(name, h3[name])
+    for (const name of ['defineEventHandler', 'getQuery', 'createError', 'getHeader', 'readBody', 'getRouterParam']) vi.stubGlobal(name, h3[name])
+    vi.stubGlobal('postMessage', vi.fn())
+    vi.stubGlobal('recordStaffAction', vi.fn())
+    vi.stubGlobal('notify', vi.fn())
     vi.stubGlobal('requireUser', async (event: unknown) => {
       const user = await db.one('SELECT id, role FROM "user" WHERE id = $1', [h3.getHeader(event, 'x-user') ?? ''])
       if (!user) throw h3.createError({ statusCode: 401 })
@@ -50,6 +53,7 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('decorations stay 
 
     const router = h3.createRouter()
     router.get('/reports', (await import('../../server/api/admin/catalog/reports.get')).default)
+    router.patch('/reports/:id', (await import('../../server/api/admin/catalog/reports/[id].patch')).default)
     const app = h3.createApp()
     app.use(router)
     server.on('request', h3.toNodeListener(app))
@@ -99,13 +103,21 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('decorations stay 
     expect(await reports.openReportCount('decorations')).toBe(3)
   })
 
-  it('shows decoration reports to admins only, still open for a decision', async () => {
-    await pool.query(`INSERT INTO "user"(id, role) VALUES ('mod', 'moderator'), ('admin', 'admin') ON CONFLICT DO NOTHING`)
+  it('shows decoration reports to moderators apart from the catalog ones, and lets them decide', async () => {
+    await pool.query(`INSERT INTO "user"(id, role) VALUES ('mod', 'moderator'), ('admin', 'admin'), ('fan', 'user') ON CONFLICT DO NOTHING`)
     const get = (as: string, scope = '') => fetch(`${base}/reports${scope && `?scope=${scope}`}`, { headers: { 'x-user': as } })
-    expect((await get('mod', 'decorations')).status).toBe(404)
+    expect((await get('fan', 'decorations')).status).toBe(404)
+    expect((await get('nobody', 'decorations')).status).toBe(401)
     expect((await (await get('mod')).json()).reports.map((row: any) => row.id)).toEqual(['r-addon', 'r-user'])
-    const body = await (await get('admin', 'decorations')).json()
-    expect(body.reports.map((row: any) => row.id)).toEqual(['r-hat', 'r-hat-version', 'r-hat-comment'])
-    expect(body.open).toBe(3)
+    for (const as of ['mod', 'admin']) {
+      const body = await (await get(as, 'decorations')).json()
+      expect(body.reports.map((row: any) => row.id)).toEqual(['r-hat', 'r-hat-version', 'r-hat-comment'])
+      expect(body.open).toBe(3)
+    }
+    const decided = await fetch(`${base}/reports/r-hat`, {
+      method: 'PATCH', headers: { 'x-user': 'mod', 'content-type': 'application/json' }, body: JSON.stringify({ status: 'resolved', note: '' }),
+    })
+    expect(decided.status).toBe(200)
+    expect((await (await get('mod', 'decorations')).json()).open).toBe(2)
   })
 })

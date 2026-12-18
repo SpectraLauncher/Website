@@ -4085,6 +4085,7 @@
       "other": "Something else"
     },
     "queue": "Reports",
+    "decorationQueue": "Decoration reports",
     "note": "Note for the reporter (optional)",
     "resolve": "Acted on it",
     "dismiss": "No action needed",

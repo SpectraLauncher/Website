@@ -1,12 +1,10 @@
 
 export default defineEventHandler(async (event) => {
-  const staff = await requireModeration(event)
+  await requireModeration(event)
 
   const query = getQuery(event)
   const status = isReportStatus(query.status) ? query.status : 'open'
-  // Decoration reports live in the decorations section, which is the admins'.
   const scope = query.scope === 'decorations' ? 'decorations' : 'catalog'
-  if (scope === 'decorations' && !isAdmin(staff)) throw createError({ statusCode: 404, statusMessage: 'not found' })
 
   const list = await listReports({
     status,

@@ -352,7 +352,10 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
       <USkeleton v-else-if="!error" class="mb-5 h-72 w-full" />
       <AdminReviewQueue ref="review" compact />
     </template>
-    <AdminReviewQueue v-else-if="tab === 'queue'" />
+    <div v-else-if="tab === 'queue'" class="grid gap-4">
+      <AdminReviewQueue />
+      <AdminReviewQueue only="reports" scope="decorations" />
+    </div>
     <UiPanel v-else-if="tab" class="min-w-0 p-5 lg:p-6">
         <template v-if="tab === 'telemetry'">
           <dl v-if="stats" class="mb-6 grid grid-cols-2 gap-4 border-b border-panel-line pb-5 lg:grid-cols-4">

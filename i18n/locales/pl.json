@@ -4085,6 +4085,7 @@
       "other": "Coś innego"
     },
     "queue": "Zgłoszenia",
+    "decorationQueue": "Zgłoszenia dekoracji",
     "note": "Notatka dla zgłaszającego (opcjonalna)",
     "resolve": "Podjęto działanie",
     "dismiss": "Bez działania",

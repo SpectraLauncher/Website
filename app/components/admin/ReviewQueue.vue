@@ -175,7 +175,7 @@ async function decide(approve: boolean) {
   <section class="workspace-panel" :aria-busy="loading">
     <div class="workspace-row">
       <div class="flex items-center gap-3">
-        <h2>{{ t(compact ? 'workspace.queue' : only === 'reports' ? 'reports.queue' : 'workspace.pendingItems') }}</h2>
+        <h2>{{ t(compact ? 'workspace.queue' : scope === 'decorations' ? 'reports.decorationQueue' : only === 'reports' ? 'reports.queue' : 'workspace.pendingItems') }}</h2>
         <span v-if="!loading && !failed" class="workspace-count">{{ counts.everything }}</span>
       </div>
       <NuxtLink v-if="compact" class="workspace-link" :to="{ path: localePath('/admin'), query: { tab: 'queue', filter } }">{{ t('workspace.all') }} <UIcon name="i-uil-arrow-right" /></NuxtLink>
