@@ -46,7 +46,7 @@ async function update(action: () => Promise<void>) {
     <div v-if="compact" class="workspace-row mb-1">
       <h2>{{ t('workspace.recent') }}</h2>
       <NuxtLink :to="localePath('/dashboard/notifications')" class="workspace-link">
-        {{ t('workspace.all') }} <UIcon name="i-pixelarticons-arrow-right" class="size-4" />
+        {{ t('workspace.all') }} <UIcon name="i-uil-arrow-right" class="size-4" />
       </NuxtLink>
     </div>
     <div v-else class="workspace-row mb-1">
@@ -54,7 +54,7 @@ async function update(action: () => Promise<void>) {
         <button type="button" :aria-pressed="!unreadOnly" @click="unreadOnly = false">{{ t('workspace.everything') }}</button>
         <button type="button" :aria-pressed="unreadOnly" @click="unreadOnly = true">{{ t('workspace.unread') }} ({{ unread }})</button>
       </div>
-      <UButton v-if="unread" color="neutral" variant="subtle" icon="i-pixelarticons-check-double" :label="t('notifications.markAll')" :disabled="busy" @click="update(() => markRead())" />
+      <UButton v-if="unread" color="neutral" variant="subtle" icon="i-uil-check-circle" :label="t('notifications.markAll')" :disabled="busy" @click="update(() => markRead())" />
     </div>
     <p v-if="problem" role="alert" class="mt-4 text-sm text-error">{{ t('workspace.updateError') }}</p>
     <div v-if="failed" role="alert" class="workspace-row mt-4 text-sm">
@@ -78,9 +78,9 @@ async function update(action: () => Promise<void>) {
             <time class="mt-1 block text-sm text-dimmed" :datetime="new Date(item.created).toISOString()">{{ new Date(item.created).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' }) }}</time>
           </span>
           <span v-if="!item.read" class="size-2 shrink-0 rounded-full bg-primary"><span class="sr-only">{{ t('workspace.unread') }}</span></span>
-          <UIcon v-if="compact && target(item)" name="i-pixelarticons-chevron-right" class="size-4 shrink-0 text-dimmed" />
+          <UIcon v-if="compact && target(item)" name="i-uil-angle-right" class="size-4 shrink-0 text-dimmed" />
         </component>
-        <UButton v-if="!compact" variant="ghost" color="neutral" icon="i-pixelarticons-close" :aria-label="t('notifications.dismiss')" :disabled="busy" @click="update(() => dismiss(item.id))" />
+        <UButton v-if="!compact" variant="ghost" color="neutral" icon="i-uil-times" :aria-label="t('notifications.dismiss')" :disabled="busy" @click="update(() => dismiss(item.id))" />
       </li>
     </ul>
     <p v-else-if="loaded && !failed" class="py-8 text-center text-sm text-dimmed">{{ t(unreadOnly ? 'workspace.caughtUp' : 'notifications.empty') }}</p>

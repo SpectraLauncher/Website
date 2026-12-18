@@ -31,7 +31,7 @@ async function apply(value: { image: string, width: number, height: number }) {
         <DecorationsCapeThumbnail :src="decorationCapeUrl(item, preset.id)!" :label="preset.label" /><span>{{ preset.label }}</span>
       </button>
       <button v-if="item.cape.custom" type="button" class="cape-choice upload-choice" :aria-pressed="!!upload" :disabled="busy" @click="input?.click()">
-        <DecorationsCapeThumbnail v-if="uploadedUrl" :src="uploadedUrl" label="Your image" /><UIcon v-else name="i-pixelarticons-image-plus" aria-hidden="true" /><span>{{ busy ? 'Preparing…' : upload ? 'Replace image' : 'Upload image' }}</span>
+        <DecorationsCapeThumbnail v-if="uploadedUrl" :src="uploadedUrl" label="Your image" /><UIcon v-else name="i-uil-image-plus" aria-hidden="true" /><span>{{ busy ? 'Preparing…' : upload ? 'Replace image' : 'Upload image' }}</span>
       </button>
     </div>
     <input ref="input" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" tabindex="-1" aria-label="Choose your cape image" @change="select">

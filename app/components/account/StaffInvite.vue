@@ -30,7 +30,7 @@ async function answer(accept: boolean) {
 
     toast.add({
       title: t(accept ? 'staff.accepted' : 'staff.declined'),
-      icon: accept ? 'i-pixelarticons-check' : 'i-pixelarticons-close',
+      icon: accept ? 'i-uil-check' : 'i-uil-times',
     })
 
     // The role decides what the navigation offers and is read once at load, so
@@ -48,7 +48,7 @@ async function answer(accept: boolean) {
   <UiPanel v-if="invite" class="border-primary/40 p-5 sm:p-6">
     <div class="flex flex-wrap items-start gap-4">
       <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-        <UIcon name="i-pixelarticons-shield" class="size-6" />
+        <UIcon name="i-uil-shield" class="size-6" />
       </span>
 
       <div class="min-w-0 flex-1">
@@ -64,7 +64,7 @@ async function answer(accept: boolean) {
 
         <div class="mt-4 flex flex-wrap gap-2">
           <UButton
-            icon="i-pixelarticons-check"
+            icon="i-uil-check"
             :loading="busy === 'accept'"
             :label="t('staff.accept')"
             @click="answer(true)"

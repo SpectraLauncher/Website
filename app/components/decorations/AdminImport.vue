@@ -78,7 +78,7 @@ async function upload() {
         </li>
       </ul>
       <UCheckbox v-model="authorship" class="mt-5" :disabled="busy" label="I created these files or have permission to publish them on Spectra." />
-      <UButton class="mt-4" icon="i-pixelarticons-upload" :loading="busy" :disabled="!chosen.length || !authorship" :label="`Save ${chosen.length} as ${chosen.length === 1 ? 'draft' : 'drafts'}`" @click="upload" />
+      <UButton class="mt-4" icon="i-uil-upload" :loading="busy" :disabled="!chosen.length || !authorship" :label="`Save ${chosen.length} as ${chosen.length === 1 ? 'draft' : 'drafts'}`" @click="upload" />
     </template>
   </UiPanel>
 </template>

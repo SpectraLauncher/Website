@@ -23,7 +23,7 @@ useSeoMeta({ title: () => t('news.unsubscribe'), robots: 'noindex' })
 <template>
   <UiPageShell width="max-w-lg">
     <UiPanel class="p-8 text-center">
-      <UIcon name="i-pixelarticons-mail" class="mx-auto size-10 text-dimmed" />
+      <UIcon name="i-uil-envelope" class="mx-auto size-10 text-dimmed" />
 
       <template v-if="state === 'done'">
         <h1 class="mt-4 text-xl font-bold text-highlighted">{{ t('news.unsubscribed') }}</h1>

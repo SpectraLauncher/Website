@@ -132,7 +132,7 @@ async function invite() {
       color="error"
       variant="subtle"
       class="rounded-2xl"
-      icon="i-pixelarticons-warning-box"
+      icon="i-uil-exclamation-triangle"
       :description="problem"
     />
 
@@ -149,7 +149,7 @@ async function invite() {
         />
         <UButton
           class="rounded-xl"
-          icon="i-pixelarticons-user-plus"
+          icon="i-uil-user-plus"
           :label="t('catalog.org.sendInvite')"
           :loading="busy === 'invite'"
           @click="invite"
@@ -170,7 +170,7 @@ async function invite() {
             >
               <span class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full border border-raised-line bg-raised">
                 <img v-if="member.image" :src="member.image" alt="" class="size-full object-cover">
-                <UIcon v-else name="i-pixelarticons-user" class="size-4 text-dimmed" />
+                <UIcon v-else name="i-uil-user" class="size-4 text-dimmed" />
               </span>
               <span class="min-w-0 flex-1 truncate text-sm font-medium">
                 {{ member.username || member.name || '—' }}
@@ -184,7 +184,7 @@ async function invite() {
               size="xs"
               variant="ghost"
               color="neutral"
-              icon="i-pixelarticons-settings-2"
+              icon="i-uil-setting"
               :aria-label="t('catalog.org.editMember')"
               @click="editing === member.userId ? editing = null : openMember(member)"
             />
@@ -193,7 +193,7 @@ async function invite() {
               size="xs"
               variant="ghost"
               color="error"
-              icon="i-pixelarticons-user-minus"
+              icon="i-uil-user-minus"
               :loading="busy === member.userId"
               :aria-label="t('catalog.org.removeMember')"
               @click="removeMember(member)"
@@ -252,7 +252,7 @@ async function invite() {
           variant="ghost"
           color="error"
           class="rounded-xl"
-          icon="i-pixelarticons-logout"
+          icon="i-uil-sign-out-alt"
           :loading="busy === 'leave'"
           :label="t('catalog.org.leave')"
           @click="leave"

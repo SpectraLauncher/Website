@@ -313,14 +313,14 @@ const KEY_FIGURES = computed(() => {
   const o = stats.value?.overview
   const s = stats.value?.shares?.overview
   return [
-    { label: 'Installations', value: num(o?.totalInstalls), icon: 'i-pixelarticons-download', hint: 'all time' },
-    { label: 'Daily active users', value: num(o?.dau), icon: 'i-pixelarticons-trending', hint: 'DAU' },
-    { label: 'Weekly active users', value: num(o?.wau), icon: 'i-pixelarticons-calendar-month', hint: 'WAU' },
-    { label: 'Monthly active users', value: num(o?.mau), icon: 'i-pixelarticons-calendar-range', hint: 'MAU' },
-    { label: 'Game launches', value: num(o?.launches30), icon: 'i-pixelarticons-play', hint: '30 days' },
-    { label: 'Crashes', value: num(o?.crashes30), icon: 'i-pixelarticons-warning-box', hint: '30 days' },
-    { label: 'Accounts', value: num(o?.accounts), icon: 'i-pixelarticons-users', hint: 'total' },
-    { label: 'Active packs', value: num(s?.active), icon: 'i-pixelarticons-package', hint: 'not expired' }
+    { label: 'Installations', value: num(o?.totalInstalls), icon: 'i-uil-download-alt', hint: 'all time' },
+    { label: 'Daily active users', value: num(o?.dau), icon: 'i-uil-arrow-growth', hint: 'DAU' },
+    { label: 'Weekly active users', value: num(o?.wau), icon: 'i-uil-calender', hint: 'WAU' },
+    { label: 'Monthly active users', value: num(o?.mau), icon: 'i-uil-calendar-alt', hint: 'MAU' },
+    { label: 'Game launches', value: num(o?.launches30), icon: 'i-uil-play', hint: '30 days' },
+    { label: 'Crashes', value: num(o?.crashes30), icon: 'i-uil-exclamation-triangle', hint: '30 days' },
+    { label: 'Accounts', value: num(o?.accounts), icon: 'i-uil-users-alt', hint: 'total' },
+    { label: 'Active packs', value: num(s?.active), icon: 'i-uil-package', hint: 'not expired' }
   ]
 })
 
@@ -337,15 +337,15 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
         v-if="tab && !['discord', 'queue'].includes(tab)"
         variant="subtle"
         color="neutral"
-        icon="i-pixelarticons-reload"
+        icon="i-uil-redo"
         :loading="['stats', 'users', 'badges'].includes(busy)"
         :label="t('catalog.admin.refresh')"
         @click="loadTab(); review?.refresh()"
       />
     </UiPageHeader>
 
-    <UAlert v-if="error" color="error" variant="subtle" class="mb-4" icon="i-pixelarticons-alert" :description="error" />
-    <UAlert v-if="notice" color="success" variant="subtle" class="mb-4" icon="i-pixelarticons-check" :description="notice" />
+    <UAlert v-if="error" color="error" variant="subtle" class="mb-4" icon="i-uil-exclamation-circle" :description="error" />
+    <UAlert v-if="notice" color="success" variant="subtle" class="mb-4" icon="i-uil-check" :description="notice" />
 
     <template v-if="tab === 'overview'">
       <AdminActivity v-if="stats" :series="stats.activeSeries" :overview="stats.overview" :updated="stats.generatedAt" />
@@ -450,7 +450,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
               size="xs"
               variant="ghost"
               color="neutral"
-              icon="i-pixelarticons-refresh"
+              icon="i-uil-sync"
               label="Przelicz"
               :loading="busy === 'badge-sync'"
               @click="recalcBadges"
@@ -466,7 +466,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
               >
                 <img v-if="badge.image" :src="badge.image" :alt="badge.name" class="size-10 shrink-0 rounded-xl object-contain">
                 <span v-else class="grid size-10 shrink-0 place-items-center rounded-xl border border-raised-line bg-raised">
-                  <UIcon name="i-pixelarticons-trophy" class="size-5 text-primary" />
+                  <UIcon name="i-uil-trophy" class="size-5 text-primary" />
                 </span>
 
                 <div class="min-w-0 flex-1">
@@ -479,12 +479,12 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
                   <p class="text-[11px] text-dimmed">{{ rules.find(r => r.id === badge.rule)?.label ?? badge.rule }}</p>
                 </div>
 
-                <UButton size="xs" variant="ghost" color="neutral" icon="i-pixelarticons-pencil" aria-label="Edit" @click="editBadge(badge)" />
+                <UButton size="xs" variant="ghost" color="neutral" icon="i-uil-pen" aria-label="Edit" @click="editBadge(badge)" />
                 <UButton
                   size="xs"
                   variant="ghost"
                   color="error"
-                  icon="i-pixelarticons-trash"
+                  icon="i-uil-trash-alt"
                   aria-label="Delete"
                   :loading="busy === `badge:${badge.slug}`"
                   @click="deleteBadge(badge.slug)"
@@ -510,7 +510,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
                       class="size-12 shrink-0 rounded-lg object-contain"
                     >
                     <span v-else class="grid size-12 shrink-0 place-items-center rounded-lg border border-raised-line bg-raised">
-                      <UIcon name="i-pixelarticons-image" class="size-5 text-dimmed" />
+                      <UIcon name="i-uil-image" class="size-5 text-dimmed" />
                     </span>
 
                     <div class="min-w-0 flex-1">
@@ -518,7 +518,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
                         size="xs"
                         variant="subtle"
                         color="neutral"
-                        icon="i-pixelarticons-upload"
+                        icon="i-uil-upload"
                         :loading="busy === 'badge-image'"
                         :disabled="!badgeForm.slug"
                         :label="badgeForm.image ? 'Change image' : 'Upload image'"
@@ -534,7 +534,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
                       size="xs"
                       variant="ghost"
                       color="neutral"
-                      icon="i-pixelarticons-close"
+                      icon="i-uil-times"
                       aria-label="Remove image"
                       @click="badgeForm.image = ''"
                     />
@@ -633,7 +633,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
               variant="ghost"
               color="error"
               size="sm"
-              icon="i-pixelarticons-trash"
+              icon="i-uil-trash-alt"
               :loading="busy === 'purge'"
               label="Delete test accounts"
               @click="purgeTest"
@@ -642,7 +642,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
 
           <UInput
             v-model="search"
-            icon="i-pixelarticons-search"
+            icon="i-uil-search"
             size="md"
             class="mb-4 w-full max-w-sm"
             placeholder="Username, email or Minecraft account"
@@ -682,7 +682,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
                           <span class="truncate font-medium">{{ user.name || user.username || '—' }}</span>
                           <UIcon
                             v-if="isOwner(user)"
-                            name="i-pixelarticons-crown"
+                            name="i-uil-award"
                             class="size-4 shrink-0 text-amber-400"
                             :title="ROLE_LABEL.owner"
                           />
@@ -693,7 +693,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
                             :color="isAdmin(user) ? 'primary' : 'neutral'"
                             :label="ROLE_LABEL[user.role] ?? user.role"
                           />
-                          <UIcon v-if="user.emailVerified" name="i-pixelarticons-check-double" class="size-3.5 shrink-0 text-primary" />
+                          <UIcon v-if="user.emailVerified" name="i-uil-check-circle" class="size-3.5 shrink-0 text-primary" />
                           <UBadge v-if="user.banned" size="sm" color="error" variant="subtle" label="ban" />
                         </div>
                         <p class="truncate text-xs text-dimmed">{{ user.email }}</p>
@@ -706,7 +706,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
                   <td class="px-4 py-3">
                     <UIcon
                       v-if="isOwner(user)"
-                      name="i-pixelarticons-crown"
+                      name="i-uil-award"
                       class="size-4 text-amber-400"
                       :title="ROLE_LABEL.owner"
                     />
@@ -744,18 +744,18 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
                           size="xs"
                           variant="ghost"
                           color="neutral"
-                          icon="i-pixelarticons-external-link"
+                          icon="i-uil-external-link-alt"
                           aria-label="Public profile"
                           title="Public profile"
                           target="_blank"
                           :to="localePath(`/u/${user.username}`)"
                         />
-                        <UButton size="xs" variant="ghost" color="neutral" icon="i-pixelarticons-pencil" aria-label="Edit" @click="startEdit(user)" />
+                        <UButton size="xs" variant="ghost" color="neutral" icon="i-uil-pen" aria-label="Edit" @click="startEdit(user)" />
                         <UButton
                           size="xs"
                           variant="ghost"
                           :color="user.banned ? 'success' : 'warning'"
-                          :icon="user.banned ? 'i-pixelarticons-contact' : 'i-pixelarticons-cancel'"
+                          :icon="user.banned ? 'i-uil-postcard' : 'i-uil-ban'"
                           :aria-label="user.banned ? 'Unban' : 'Ban'"
                           :loading="busy === `user:${user.id}`"
                           @click="toggleBan(user)"
@@ -764,7 +764,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
                           size="xs"
                           variant="ghost"
                           color="error"
-                          icon="i-pixelarticons-trash"
+                          icon="i-uil-trash-alt"
                           aria-label="Delete"
                           @click="confirmDelete = user.id"
                         />

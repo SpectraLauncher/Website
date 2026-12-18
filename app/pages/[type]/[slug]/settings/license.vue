@@ -54,7 +54,7 @@ const licenseOptions = computed(() => LICENSES.map(value => ({ value, label: val
       color="error"
       variant="subtle"
       class="mb-4 rounded-2xl"
-      icon="i-pixelarticons-warning-box"
+      icon="i-uil-exclamation-triangle"
       :description="problem"
     />
 

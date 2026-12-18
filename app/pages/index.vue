@@ -66,8 +66,8 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
           <AeroButton :to="localePath('/launcher')" variant="ghost" size="lg">{{ t('aero.home.seeLauncher') }}</AeroButton>
         </div>
         <ul class="trust">
-          <li><UIcon name="i-pixelarticons-check" aria-hidden="true" />{{ t('aero.home.trustFree') }}</li>
-          <li><UIcon name="i-pixelarticons-device-laptop" aria-hidden="true" />{{ t('aero.home.trustPlatforms') }}</li>
+          <li><UIcon name="i-uil-check" aria-hidden="true" />{{ t('aero.home.trustFree') }}</li>
+          <li><UIcon name="i-uil-laptop" aria-hidden="true" />{{ t('aero.home.trustPlatforms') }}</li>
           <li><UIcon name="i-simple-icons-github" aria-hidden="true" />{{ t('aero.home.trustOpen') }}</li>
         </ul>
       </div>
@@ -119,7 +119,7 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
               <li><b>{{ t('aero.home.howTint') }}</b><span>{{ t('aero.home.howTintText') }}</span></li>
               <li><b>{{ t('aero.home.howPlay') }}</b><span>{{ t('aero.home.howPlayText') }}</span></li>
             </ol>
-            <AeroButton :to="localePath('/decorations')" variant="violet" size="lg" icon="i-pixelarticons-sparkles">{{ t('aero.home.openDecorations') }}</AeroButton>
+            <AeroButton :to="localePath('/decorations')" variant="violet" size="lg" icon="i-uil-star">{{ t('aero.home.openDecorations') }}</AeroButton>
           </div>
           <div class="lineup" role="img" :aria-label="t('aero.home.lineupLabel')">
             <figure v-reveal="{ delay: 0.15 }"><img src="/img/aero/lineup-krzyhu.webp" :alt="t('aero.home.lineupKrzyhu')" width="537" height="548" loading="lazy"></figure>
@@ -147,7 +147,7 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
                 </NuxtLink>
               </li>
             </ul>
-            <NuxtLink :to="localePath('/tools')" class="more">{{ t('aero.home.toolsAll', { count: TOOLS.length }) }}<UIcon name="i-pixelarticons-chevron-right" aria-hidden="true" /></NuxtLink>
+            <NuxtLink :to="localePath('/tools')" class="more">{{ t('aero.home.toolsAll', { count: TOOLS.length }) }}<UIcon name="i-uil-angle-right" aria-hidden="true" /></NuxtLink>
           </div>
           <aside v-reveal="{ delay: 0.2 }" class="discord" aria-labelledby="discord-title">
             <UIcon name="i-simple-icons-discord" class="discord-mark" aria-hidden="true" />

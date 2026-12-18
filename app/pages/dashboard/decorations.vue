@@ -99,15 +99,15 @@ async function reload() { await refresh(); discard(); failure.value = false }
 
 <template>
   <div>
-    <UiPageHeader :title="$t('workspace.wardrobeTitle')"><UButton :to="localePath('/decorations')" variant="subtle" color="neutral" label="Explore decorations" icon="i-pixelarticons-sparkles" /></UiPageHeader>
+    <UiPageHeader :title="$t('workspace.wardrobeTitle')"><UButton :to="localePath('/decorations')" variant="subtle" color="neutral" label="Explore decorations" icon="i-uil-star" /></UiPageHeader>
     <div v-if="loadError" class="rounded-xl border border-panel-line bg-panel p-6"><p>Your wardrobe could not load.</p><UButton class="mt-4" label="Try again" @click="reload" /></div>
     <template v-else>
       <div class="wardrobe-workspace">
         <div class="wardrobe-stage">
           <ClientOnly><DecorationsPreview :cosmetics="worn" :skin-url="skinUrl" :player-name="wardrobe?.mcUsername || DEFAULT_DECORATION_PLAYER.name" :cape-url="capeUrl" :model="skinModel" :spin="spin" :animation="animation" :distance="49" :presentation="presentation" fit /></ClientOnly>
           <div class="wardrobe-controls">
-            <button type="button" :aria-pressed="spin" @click="spin = !spin"><UIcon name="i-pixelarticons-reload" /><span>Rotate</span></button>
-            <button type="button" :aria-pressed="animation === 'walk'" @click="animation = animation === 'walk' ? 'none' : 'walk'"><UIcon name="i-pixelarticons-play" /><span>Walk</span></button>
+            <button type="button" :aria-pressed="spin" @click="spin = !spin"><UIcon name="i-uil-redo" /><span>Rotate</span></button>
+            <button type="button" :aria-pressed="animation === 'walk'" @click="animation = animation === 'walk' ? 'none' : 'walk'"><UIcon name="i-uil-play" /><span>Walk</span></button>
           </div>
         </div>
         <aside class="wardrobe-inspector" aria-labelledby="outfit-title">
@@ -121,8 +121,8 @@ async function reload() { await refresh(); discard(); failure.value = false }
                   <button type="button" class="slot-name" :title="`Show ${item.title}`" @click="present(item)">{{ item.title }}</button>
                   <span class="slot-actions">
                     <button v-if="forSale(item) && checkout.available && !checkout.needsPremium.value" type="button" class="slot-buy" :disabled="!!checkout.busy.value" @click="checkout.buy('item', item.id)">Buy {{ decorationPrice(item) }}</button>
-                    <button v-if="isConfigurable(item)" type="button" :aria-expanded="editing === item.id" :aria-controls="`options-${item.id}`" @click="editing = editing === item.id ? null : item.id"><UIcon name="i-pixelarticons-sliders" aria-hidden="true" /><span class="sr-only">Customize {{ item.title }}</span></button>
-                    <button type="button" :aria-label="`Remove ${item.title}`" @click="remove(slot)"><UIcon name="i-pixelarticons-close" aria-hidden="true" /></button>
+                    <button v-if="isConfigurable(item)" type="button" :aria-expanded="editing === item.id" :aria-controls="`options-${item.id}`" @click="editing = editing === item.id ? null : item.id"><UIcon name="i-uil-sliders-v" aria-hidden="true" /><span class="sr-only">Customize {{ item.title }}</span></button>
+                    <button type="button" :aria-label="`Remove ${item.title}`" @click="remove(slot)"><UIcon name="i-uil-times" aria-hidden="true" /></button>
                   </span>
                 </div>
                 <div v-if="editing === item.id" :id="`options-${item.id}`" class="slot-options">
@@ -140,7 +140,7 @@ async function reload() { await refresh(); discard(); failure.value = false }
           <button v-if="failure" type="button" class="mt-3 text-sm text-primary underline" @click="reload">Reload saved outfit</button>
           <p v-if="selected.some(item => !item.builtinId)" class="sync-note">These custom decorations can be saved and previewed on the website. They are not available in the launcher yet.</p>
           <p v-else-if="customized" class="sync-note">Colors, styles and positions are saved to your Spectra account. When you wear the same decoration in Spectra Launcher, signed in to this account, the game draws it this way for you and for other players with Spectra Cosmetics 0.6.1.</p>
-          <NuxtLink v-if="wardrobe?.canPublish" :to="localePath('/dashboard/publish-decoration')" class="creator-link"><UIcon name="i-pixelarticons-upload" />Publish a decoration</NuxtLink>
+          <NuxtLink v-if="wardrobe?.canPublish" :to="localePath('/dashboard/publish-decoration')" class="creator-link"><UIcon name="i-uil-upload" />Publish a decoration</NuxtLink>
         </aside>
       </div>
       <section class="wardrobe-selection" aria-label="Choose decorations">

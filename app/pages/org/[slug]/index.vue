@@ -25,7 +25,7 @@ useSeoMeta({
       <UiPanel class="mb-5 flex flex-wrap items-start gap-6 p-5 sm:p-6">
         <span class="grid size-24 shrink-0 place-items-center overflow-hidden rounded-2xl border border-raised-line bg-raised">
           <img v-if="org.logo" :src="org.logo" alt="" class="size-full object-cover">
-          <UIcon v-else name="i-pixelarticons-users" class="size-10 text-dimmed" />
+          <UIcon v-else name="i-uil-users-alt" class="size-10 text-dimmed" />
         </span>
 
         <div class="min-w-0 flex-1 basis-72">
@@ -33,7 +33,7 @@ useSeoMeta({
             {{ org.name }}
             <UIcon
               v-if="org.verified"
-              name="i-pixelarticons-check-double"
+              name="i-uil-check-circle"
               class="size-6 shrink-0 text-primary"
               :title="t('verification.verifiedOrg')"
             />
@@ -56,7 +56,7 @@ useSeoMeta({
             variant="subtle"
             color="neutral"
             size="lg"
-            icon="i-pixelarticons-gear"
+            icon="i-uil-setting"
             :label="t('catalog.org.manage')"
             :to="localePath(`/org/${org.slug}/settings`)"
           />
@@ -79,7 +79,7 @@ useSeoMeta({
                   :to="localePath(project.path)"
                   class="flex h-full gap-3 rounded-xl border border-raised-line bg-raised p-4 transition-colors hover:border-zinc-600"
                 >
-                  <CatalogThumb :src="project.icon" fallback="i-pixelarticons-package" class="size-12" />
+                  <CatalogThumb :src="project.icon" fallback="i-uil-package" class="size-12" />
                   <span class="min-w-0 flex-1">
                     <span class="flex items-center gap-2">
                       <span class="min-w-0 flex-1 truncate text-sm font-semibold text-highlighted">{{ project.title }}</span>
@@ -114,7 +114,7 @@ useSeoMeta({
                 >
                   <span class="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full border border-raised-line bg-raised">
                     <img v-if="member.image" :src="member.image" alt="" class="size-full object-cover">
-                    <UIcon v-else name="i-pixelarticons-user" class="size-4 text-dimmed" />
+                    <UIcon v-else name="i-uil-user" class="size-4 text-dimmed" />
                   </span>
                   <span class="min-w-0 flex-1 truncate text-sm text-default">
                     {{ member.username || member.name || '—' }}
@@ -135,7 +135,7 @@ useSeoMeta({
                   rel="nofollow ugc noopener noreferrer"
                   class="inline-flex items-center gap-1.5 text-primary hover:underline"
                 >
-                  <UIcon name="i-pixelarticons-external-link" class="size-3.5" />
+                  <UIcon name="i-uil-external-link-alt" class="size-3.5" />
                   {{ name }}
                 </a>
               </li>
@@ -146,7 +146,7 @@ useSeoMeta({
     </template>
 
     <UiPanel v-else-if="error" class="mx-auto max-w-lg p-12 text-center">
-      <UIcon name="i-pixelarticons-users" class="mx-auto size-10 text-dimmed" />
+      <UIcon name="i-uil-users-alt" class="mx-auto size-10 text-dimmed" />
       <h1 class="mt-3 text-xl font-bold text-highlighted">{{ t('catalog.notFound') }}</h1>
     </UiPanel>
   </UiPageShell>

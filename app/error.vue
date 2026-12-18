@@ -43,13 +43,13 @@ const goHome = () => clearError({ redirect: localePath('/') })
         </p>
 
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <UButton size="lg" class="rounded-xl" icon="i-pixelarticons-home" :label="t('error.home')" @click="goHome" />
+          <UButton size="lg" class="rounded-xl" icon="i-uil-home" :label="t('error.home')" @click="goHome" />
           <UButton
             size="lg"
             variant="soft"
             color="neutral"
             class="rounded-xl"
-            icon="i-pixelarticons-arrow-left"
+            icon="i-uil-arrow-left"
             :label="t('error.back')"
             @click="$router.back()"
           />

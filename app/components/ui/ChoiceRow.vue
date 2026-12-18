@@ -17,7 +17,7 @@ const model = defineModel<string>({ required: true })
       :color="model === option.value ? 'primary' : 'neutral'"
       :variant="model === option.value ? 'subtle' : 'ghost'"
       class="rounded-xl"
-      :icon="model === option.value ? 'i-pixelarticons-check' : undefined"
+      :icon="model === option.value ? 'i-uil-check' : undefined"
       :label="option.label"
       :aria-pressed="model === option.value"
       @click="model = option.value"

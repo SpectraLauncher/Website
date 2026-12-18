@@ -48,12 +48,12 @@ export const MC_BEDROCK_COLORS = [
 ]
 
 export const MC_FORMATS: McFormat[] = [
-  { code: 'l', key: 'bold', icon: 'i-pixelarticons-letter-b' },
-  { code: 'o', key: 'italic', icon: 'i-pixelarticons-letter-i' },
-  { code: 'n', key: 'underline', icon: 'i-pixelarticons-letter-u' },
-  { code: 'm', key: 'strike', icon: 'i-pixelarticons-letter-s' },
-  { code: 'k', key: 'obfuscated', icon: 'i-pixelarticons-shuffle' },
-  { code: 'r', key: 'reset', icon: 'i-pixelarticons-reload' }
+  { code: 'l', key: 'bold', icon: 'i-uil-bold' },
+  { code: 'o', key: 'italic', icon: 'i-uil-italic' },
+  { code: 'n', key: 'underline', icon: 'i-uil-underline' },
+  { code: 'm', key: 'strike', icon: 'i-uil-text-strike-through' },
+  { code: 'k', key: 'obfuscated', icon: 'i-uil-shuffle' },
+  { code: 'r', key: 'reset', icon: 'i-uil-redo' }
 ]
 
 const BY_HEX = new Map(MC_COLORS.map(c => [c.hex.toLowerCase(), c]))

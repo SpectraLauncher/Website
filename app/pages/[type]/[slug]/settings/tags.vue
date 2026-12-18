@@ -78,7 +78,7 @@ async function save() {
       color="error"
       variant="subtle"
       class="mb-4 rounded-2xl"
-      icon="i-pixelarticons-warning-box"
+      icon="i-uil-exclamation-triangle"
       :description="problem"
     />
 
@@ -125,7 +125,7 @@ async function save() {
           class="rounded-xl"
           :color="featured.includes(category) ? 'primary' : 'neutral'"
           :variant="featured.includes(category) ? 'subtle' : 'ghost'"
-          :icon="featured.includes(category) ? 'i-pixelarticons-star' : undefined"
+          :icon="featured.includes(category) ? 'i-uil-star' : undefined"
           :disabled="!featured.includes(category) && full"
           :label="t(`catalog.categoryNames.${category}`)"
           @click="feature(category)"

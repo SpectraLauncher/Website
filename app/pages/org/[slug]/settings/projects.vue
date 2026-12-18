@@ -32,7 +32,7 @@ const STATUS_COLOR: Record<string, 'success' | 'warning' | 'error' | 'neutral'> 
         >
           <span class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-raised-line bg-raised">
             <img v-if="project.icon" :src="project.icon" alt="" class="size-full object-cover">
-            <UIcon v-else name="i-pixelarticons-package" class="size-4 text-dimmed" />
+            <UIcon v-else name="i-uil-package" class="size-4 text-dimmed" />
           </span>
 
           <span class="min-w-0 flex-1">

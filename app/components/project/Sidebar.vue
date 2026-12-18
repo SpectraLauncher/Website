@@ -99,15 +99,15 @@ const owner = computed(() => props.project.owner)
       <h2 class="mb-3 text-sm font-semibold">{{ t('catalog.addonAccess.title') }}</h2>
       <ul v-if="access.permissions.length || access.hosts.length || access.folders.length" class="space-y-1.5 text-sm">
         <li v-for="permission in access.permissions" :key="permission" class="flex items-start gap-2">
-          <UIcon name="i-pixelarticons-lock" class="mt-0.5 size-3.5 shrink-0 text-dimmed" />
+          <UIcon name="i-uil-lock" class="mt-0.5 size-3.5 shrink-0 text-dimmed" />
           {{ t(`catalog.addonAccess.permissions.${permissionKey(permission)}`) }}
         </li>
         <li v-for="host in access.hosts" :key="host" class="flex items-start gap-2">
-          <UIcon name="i-pixelarticons-globe" class="mt-0.5 size-3.5 shrink-0 text-dimmed" />
+          <UIcon name="i-uil-globe" class="mt-0.5 size-3.5 shrink-0 text-dimmed" />
           <span>{{ t('catalog.addonAccess.network') }} <span class="font-mono">{{ host }}</span></span>
         </li>
         <li v-for="entry in access.folders" :key="`${entry.folder}:${entry.write}`" class="flex items-start gap-2">
-          <UIcon name="i-pixelarticons-folder" class="mt-0.5 size-3.5 shrink-0 text-dimmed" />
+          <UIcon name="i-uil-folder" class="mt-0.5 size-3.5 shrink-0 text-dimmed" />
           <span>{{ t(entry.write ? 'catalog.addonAccess.filesWrite' : 'catalog.addonAccess.filesRead') }} <span class="font-mono">{{ entry.folder }}</span></span>
         </li>
       </ul>
@@ -125,7 +125,7 @@ const owner = computed(() => props.project.owner)
             rel="nofollow ugc noopener noreferrer"
             class="inline-flex items-center gap-1.5 text-primary hover:underline"
           >
-            <UIcon name="i-pixelarticons-external-link" class="size-3.5 shrink-0" />
+            <UIcon name="i-uil-external-link-alt" class="size-3.5 shrink-0" />
             {{ t(`links.${name}`) }}
           </a>
         </li>
@@ -164,7 +164,7 @@ const owner = computed(() => props.project.owner)
               <img v-if="owner.image" :src="owner.image" alt="" class="size-full object-cover">
               <UIcon
                 v-else
-                :name="owner.kind === 'organization' ? 'i-pixelarticons-users' : 'i-pixelarticons-user'"
+                :name="owner.kind === 'organization' ? 'i-uil-users-alt' : 'i-uil-user'"
                 class="size-3.5 text-dimmed"
               />
             </span>
@@ -184,7 +184,7 @@ const owner = computed(() => props.project.owner)
           >
             <span class="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-raised-line bg-raised">
               <img v-if="member.image" :src="member.image" alt="" class="size-full object-cover">
-              <UIcon v-else name="i-pixelarticons-user" class="size-3.5 text-dimmed" />
+              <UIcon v-else name="i-uil-user" class="size-3.5 text-dimmed" />
             </span>
             <span class="min-w-0 flex-1 truncate text-sm">
               {{ member.username || member.name || '—' }}

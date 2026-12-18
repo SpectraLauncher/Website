@@ -36,7 +36,7 @@ if (!article.value?.cover) defineOgImage('Spectra', { title: () => article.value
       :to="localePath('/news')"
       class="mb-6 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-default"
     >
-      <UIcon name="i-pixelarticons-arrow-left" class="size-4" />
+      <UIcon name="i-uil-arrow-left" class="size-4" />
       {{ t('news.title') }}
     </NuxtLink>
 

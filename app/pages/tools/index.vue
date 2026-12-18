@@ -76,7 +76,7 @@ const groups = computed(() =>
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <UInput
             v-model="query"
-            icon="i-pixelarticons-search"
+            icon="i-uil-search"
             size="md"
             :placeholder="t('toolsPage.searchPh')"
             class="w-full sm:w-80"
@@ -111,7 +111,7 @@ const groups = computed(() =>
         </div>
 
         <div v-else class="rounded-xl border border-zinc-600/50 bg-panel py-20 text-center ">
-          <UIcon name="i-pixelarticons-search" class="mx-auto mb-3 size-8 text-dimmed" />
+          <UIcon name="i-uil-search" class="mx-auto mb-3 size-8 text-dimmed" />
           <p class="text-muted">{{ t('toolsPage.empty') }}</p>
         </div>
       </section>

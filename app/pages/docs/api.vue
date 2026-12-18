@@ -59,7 +59,7 @@ const split = (route: string) => {
           :to="localePath('/docs')"
           class="mb-4 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-default"
         >
-          <UIcon name="i-pixelarticons-arrow-left" class="size-4" />
+          <UIcon name="i-uil-arrow-left" class="size-4" />
           {{ t('docs.title') }}
         </NuxtLink>
 
@@ -81,7 +81,7 @@ const split = (route: string) => {
           v-model="search"
           class="mt-8 w-full"
           size="lg"
-          icon="i-pixelarticons-search"
+          icon="i-uil-search"
           :placeholder="t('docs.api.search')"
         />
 

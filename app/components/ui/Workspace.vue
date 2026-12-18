@@ -26,19 +26,19 @@ const explore = computed(() => [
   { label: t('nav.tools'), to: localePath('/tools') },
 ])
 const community = computed(() => [
-  ...(visible.value ? [{ label: 'Launcher addons', to: localePath('/addon'), icon: 'i-pixelarticons-add-box' }] : []),
-  { label: t('badges.title'), to: localePath('/badges'), icon: 'i-pixelarticons-trophy' },
+  ...(visible.value ? [{ label: 'Launcher addons', to: localePath('/addon'), icon: 'i-uil-plus-square' }] : []),
+  { label: t('badges.title'), to: localePath('/badges'), icon: 'i-uil-trophy' },
   { label: 'GitHub', to: 'https://github.com/SpectraLauncher', target: '_blank', icon: 'i-simple-icons-github' },
   { label: 'Discord', to: DISCORD_INVITE, target: '_blank', icon: 'i-simple-icons-discord' },
 ])
 const account = computed(() => [
   [
-    ...(me.value?.username ? [{ label: t('nav.account.profile'), icon: 'i-pixelarticons-user', to: localePath(`/u/${me.value.username}`) }] : []),
-    { label: t('nav.account.notifications'), icon: 'i-pixelarticons-bell', to: localePath('/dashboard/notifications') },
-    { label: t('nav.account.settings'), icon: 'i-pixelarticons-gear', to: localePath('/dashboard/settings') },
+    ...(me.value?.username ? [{ label: t('nav.account.profile'), icon: 'i-uil-user', to: localePath(`/u/${me.value.username}`) }] : []),
+    { label: t('nav.account.notifications'), icon: 'i-uil-bell', to: localePath('/dashboard/notifications') },
+    { label: t('nav.account.settings'), icon: 'i-uil-setting', to: localePath('/dashboard/settings') },
   ],
   ...(visible.value ? [publishMenu.value] : []),
-  [{ label: t('nav.account.signOut'), icon: 'i-pixelarticons-logout', onSelect: async () => {
+  [{ label: t('nav.account.signOut'), icon: 'i-uil-sign-out-alt', onSelect: async () => {
     await auth.signOut()
     await navigateTo(localePath('/'))
   } }],
@@ -50,7 +50,7 @@ const account = computed(() => [
     <header class="workspace-header">
       <div class="workspace-wrap">
         <USlideover v-model:open="open" side="left" :title="t('workspace.navigation')" :description="t(admin ? 'workspace.admin' : 'workspace.dashboard')">
-          <UButton class="workspace-toggle" color="neutral" variant="ghost" size="lg" icon="i-pixelarticons-menu" :aria-label="t('nav.menu')" />
+          <UButton class="workspace-toggle" color="neutral" variant="ghost" size="lg" icon="i-uil-bars" :aria-label="t('nav.menu')" />
           <template #body>
             <UiWorkspaceMenu :items="items" :current="current" @select="open = false" />
             <nav class="mt-4 grid gap-1 border-t border-default pt-4" :aria-label="t('workspace.site')">
@@ -65,15 +65,15 @@ const account = computed(() => [
         <nav class="workspace-public" :aria-label="t('workspace.site')">
           <NuxtLink v-for="entry in explore" :key="entry.to" :to="entry.to">{{ entry.label }}</NuxtLink>
           <UDropdownMenu :items="community">
-            <button type="button">{{ t('nav.community') }} <UIcon name="i-pixelarticons-chevron-down" class="size-4" /></button>
+            <button type="button">{{ t('nav.community') }} <UIcon name="i-uil-angle-down" class="size-4" /></button>
           </UDropdownMenu>
         </nav>
         <nav class="workspace-switch" :aria-label="t('workspace.account')">
           <NuxtLink :class="{ chosen: !admin }" :to="localePath(visible ? '/dashboard' : '/dashboard/settings')">
-            <UIcon name="i-pixelarticons-dashboard" />{{ t('workspace.dashboard') }}
+            <UIcon name="i-uil-apps" />{{ t('workspace.dashboard') }}
           </NuxtLink>
           <NuxtLink v-if="admin || isStaff(me)" :class="{ chosen: admin }" :to="localePath('/admin')">
-            <UIcon name="i-pixelarticons-shield" />{{ t('workspace.admin') }}
+            <UIcon name="i-uil-shield" />{{ t('workspace.admin') }}
           </NuxtLink>
         </nav>
         <UDropdownMenu v-if="me" :items="account" :content="{ align: 'end' }" :ui="{ content: 'w-60' }">

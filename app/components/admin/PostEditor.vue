@@ -43,7 +43,7 @@ async function run(key: string, fn: () => Promise<unknown>) {
     toast.add({
       title: e?.data?.statusMessage || t('auth.genericError'),
       color: 'error',
-      icon: 'i-pixelarticons-warning-box',
+      icon: 'i-uil-exclamation-triangle',
     })
   }
   finally { busy.value = '' }
@@ -56,7 +56,7 @@ const save = (extra: Record<string, unknown> = {}) => run('save', async () => {
   })
 
   emit('saved', post)
-  toast.add({ title: t('posts.saved'), icon: 'i-pixelarticons-check' })
+  toast.add({ title: t('posts.saved'), icon: 'i-uil-check' })
 })
 
 // The cover goes through the same endpoint as a picture in the body, so the
@@ -90,7 +90,7 @@ const send = () => run('send', async () => {
   const { queued } = await $fetch<{ queued: number }>(
     `/api/admin/newsletter/${props.post.id}/send`, { method: 'POST' })
 
-  toast.add({ title: t('posts.sentTo', { n: queued }), icon: 'i-pixelarticons-check' })
+  toast.add({ title: t('posts.sentTo', { n: queued }), icon: 'i-uil-check' })
   emit('saved', { ...props.post, sent: Date.now(), recipients: queued })
 })
 </script>
@@ -160,7 +160,7 @@ const send = () => run('send', async () => {
 
         <div class="flex flex-wrap items-center gap-2">
       <UButton
-        icon="i-pixelarticons-check"
+        icon="i-uil-check"
         :loading="busy === 'save'"
         :label="t('posts.save')"
         @click="save()"
@@ -173,7 +173,7 @@ const send = () => run('send', async () => {
           v-if="post.status === 'draft'"
           color="neutral"
           variant="subtle"
-          icon="i-pixelarticons-upload"
+          icon="i-uil-upload"
           :loading="busy === 'save'"
           :label="t('posts.publish')"
           @click="save({ status: 'published' })"
@@ -182,7 +182,7 @@ const send = () => run('send', async () => {
           v-else
           color="neutral"
           variant="subtle"
-          icon="i-pixelarticons-draft"
+          icon="i-uil-file-edit-alt"
           :loading="busy === 'save'"
           :label="t('posts.unpublish')"
           @click="save({ status: 'draft' })"
@@ -193,7 +193,7 @@ const send = () => run('send', async () => {
       <UButton
         v-if="!isArticle && !post.sent"
         color="primary"
-        icon="i-pixelarticons-mail"
+        icon="i-uil-envelope"
         :loading="busy === 'send'"
         :label="t('posts.send', { n: recipientCount ?? 0 })"
         @click="send"
@@ -219,14 +219,14 @@ const send = () => run('send', async () => {
             v-else
             class="grid aspect-[16/9] w-full place-items-center rounded-xl border border-dashed border-raised-line text-dimmed"
           >
-            <UIcon name="i-pixelarticons-image" class="size-7" />
+            <UIcon name="i-uil-image" class="size-7" />
           </div>
 
           <UButton
             block
             color="neutral"
             variant="subtle"
-            icon="i-pixelarticons-image-plus"
+            icon="i-uil-image-plus"
             :loading="busy === 'cover'"
             :label="t('posts.uploadCover')"
             @click="cover?.click()"
@@ -247,7 +247,7 @@ const send = () => run('send', async () => {
         block
         color="error"
         variant="ghost"
-        icon="i-pixelarticons-trash"
+        icon="i-uil-trash-alt"
         :loading="busy === 'remove'"
         :label="t('posts.remove')"
         @click="remove"

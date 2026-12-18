@@ -30,12 +30,12 @@ export const SECONDARY_LINKS: readonly LinkKind[] =
   LINK_KINDS.filter(kind => !PRIMARY_LINKS.includes(kind))
 
 export const LINK_ICONS: Record<LinkKind, string> = {
-  website: 'i-pixelarticons-globe',
-  source: 'i-pixelarticons-code',
-  issues: 'i-pixelarticons-bug',
-  wiki: 'i-pixelarticons-book-open',
+  website: 'i-uil-globe',
+  source: 'i-uil-arrow',
+  issues: 'i-uil-bug',
+  wiki: 'i-uil-book-open',
   discord: 'i-simple-icons-discord',
-  donate: 'i-pixelarticons-heart',
+  donate: 'i-uil-heart',
   youtube: 'i-simple-icons-youtube',
   twitch: 'i-simple-icons-twitch',
   github: 'i-simple-icons-github',

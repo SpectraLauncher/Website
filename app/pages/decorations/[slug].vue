@@ -57,13 +57,13 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
       </template>
       <template #caption>
         <span class="hint">Drag to turn</span>
-        <AeroButton variant="ghost" size="sm" icon="i-pixelarticons-reload" :pressed="spin" @click="spin = !spin">Auto rotate</AeroButton>
-        <AeroButton variant="ghost" size="sm" icon="i-pixelarticons-play" @click="replay">Replay</AeroButton>
+        <AeroButton variant="ghost" size="sm" icon="i-uil-redo" :pressed="spin" @click="spin = !spin">Auto rotate</AeroButton>
+        <AeroButton variant="ghost" size="sm" icon="i-uil-play" @click="replay">Replay</AeroButton>
       </template>
 
       <nav class="crumbs" aria-label="Breadcrumb">
         <NuxtLink :to="localePath('/decorations')">Decorations</NuxtLink>
-        <UIcon name="i-pixelarticons-chevron-right" aria-hidden="true" />
+        <UIcon name="i-uil-angle-right" aria-hidden="true" />
         <NuxtLink :to="slotPath">{{ slotLabel(item) }}</NuxtLink>
       </nav>
       <div class="title-row">
@@ -75,12 +75,12 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
         <AeroChip v-for="entry in tags" :key="entry.id" :tone="DECORATION_TAG_TONE[entry.id]" size="sm">{{ entry.label }}</AeroChip>
       </div>
       <p v-for="entry in sets" :key="entry.bundle.id" class="set-note">
-        <UIcon name="i-pixelarticons-card-stack" aria-hidden="true" />
+        <UIcon name="i-uil-layers" aria-hidden="true" />
         <span>Part of the <NuxtLink :to="setPath(entry.bundle.slug)">{{ entry.bundle.title }}</NuxtLink> set</span>
       </p>
       <div class="actions">
         <AeroButton v-if="item.priceMinor && !owned && checkout.available && !checkout.needsPremium.value" variant="primary" size="lg" block :disabled="!!checkout.busy.value" @click="checkout.buy('item', item.id)">{{ checkout.busy.value ? 'Opening checkout…' : `Buy for ${decorationPrice(item)}` }}</AeroButton>
-        <AeroButton :to="tryOn" :variant="item.priceMinor && !owned && checkout.available && !checkout.needsPremium.value ? 'ghost' : 'primary'" size="lg" block icon="i-pixelarticons-human">Try on in your wardrobe</AeroButton>
+        <AeroButton :to="tryOn" :variant="item.priceMinor && !owned && checkout.available && !checkout.needsPremium.value ? 'ghost' : 'primary'" size="lg" block icon="i-uil-user">Try on in your wardrobe</AeroButton>
       </div>
       <DecorationsPromoField v-if="item.priceMinor && !owned && checkout.available && !checkout.needsPremium.value" v-model="checkout.promo.value" />
       <p v-if="checkout.problem.value" class="note error" role="alert">{{ checkout.problem.value }}</p>

@@ -21,7 +21,7 @@ const { count } = useCatalogFormat()
           :to="localePath(projectPath(project.type, project.slug))"
           class="flex items-center gap-3 rounded-xl px-1.5 py-1 transition-colors hover:bg-white/5"
         >
-          <CatalogThumb :src="project.icon" fallback="i-pixelarticons-package" class="size-8" />
+          <CatalogThumb :src="project.icon" fallback="i-uil-package" class="size-8" />
           <span class="min-w-0 flex-1">
             <span class="block truncate text-sm font-semibold text-highlighted">{{ project.title }}</span>
             <span class="block text-xs text-dimmed">

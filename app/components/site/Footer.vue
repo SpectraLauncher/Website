@@ -61,7 +61,7 @@ const COLUMNS = computed(() => [
       <div class="bottom">
         <p>{{ t('footer.disclaimer') }}</p>
         <nav class="langs" :aria-label="t('footer.language')">
-          <UIcon name="i-pixelarticons-languages" aria-hidden="true" />
+          <UIcon name="i-uil-language" aria-hidden="true" />
           <NuxtLink v-for="item in locales" :key="item.code" :to="switchLocalePath(item.code)" :lang="item.code" :aria-current="item.code === locale ? 'true' : undefined">{{ item.name }}</NuxtLink>
         </nav>
       </div>

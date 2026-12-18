@@ -157,20 +157,20 @@ async function uploadIcon(event: Event) {
         color="error"
         variant="subtle"
         class="mb-4 rounded-2xl"
-        icon="i-pixelarticons-warning-box"
+        icon="i-uil-exclamation-triangle"
         :description="problem"
       />
 
       <div class="mb-5 flex flex-wrap items-center gap-4">
         <span class="grid size-20 shrink-0 place-items-center overflow-hidden rounded-2xl border border-raised-line bg-raised">
           <img v-if="project?.icon" :src="project.icon" alt="" class="size-full object-cover">
-          <UIcon v-else name="i-pixelarticons-package" class="size-8 text-dimmed" />
+          <UIcon v-else name="i-uil-package" class="size-8 text-dimmed" />
         </span>
         <div>
           <label
             class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-raised-line bg-raised px-3 py-2 text-sm transition-colors hover:border-zinc-600"
           >
-            <UIcon name="i-pixelarticons-camera" class="size-4" />
+            <UIcon name="i-uil-camera" class="size-4" />
             {{ uploading ? t('catalog.org.uploading') : t('catalog.uploadIcon') }}
             <input type="file" :accept="acceptAttribute(MOVING_IMAGE_TYPES)" class="hidden" @change="uploadIcon">
           </label>
@@ -194,12 +194,12 @@ async function uploadIcon(event: Event) {
             v-else
             class="grid h-32 w-full place-items-center bg-raised text-dimmed sm:h-40"
           >
-            <UIcon name="i-pixelarticons-image" class="size-7" />
+            <UIcon name="i-uil-image" class="size-7" />
           </span>
 
           <span class="absolute inset-0 grid place-items-center bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
             <UIcon
-              :name="bannerBusy ? 'i-pixelarticons-loader' : 'i-pixelarticons-camera'"
+              :name="bannerBusy ? 'i-uil-spinner-alt' : 'i-uil-camera'"
               class="size-6"
               :class="bannerBusy && 'animate-spin'"
             />
@@ -220,7 +220,7 @@ async function uploadIcon(event: Event) {
             size="xs"
             color="neutral"
             variant="ghost"
-            icon="i-pixelarticons-close"
+            icon="i-uil-times"
             :loading="bannerBusy"
             :label="t('catalog.bannerRemove')"
             @click.prevent="removeBanner"
@@ -269,7 +269,7 @@ async function uploadIcon(event: Event) {
         class="rounded-xl"
         color="error"
         variant="soft"
-        icon="i-pixelarticons-trash"
+        icon="i-uil-trash-alt"
         :label="t('catalog.deleteProject.button')"
         :loading="deleting"
         @click="deleteForGood"

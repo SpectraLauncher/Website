@@ -56,7 +56,7 @@ async function upload(chosen: File | null | undefined) {
     toast.add({
       title: e?.data?.statusMessage || t('auth.genericError'),
       color: 'error',
-      icon: 'i-pixelarticons-warning-box',
+      icon: 'i-uil-exclamation-triangle',
     })
   }
   finally {
@@ -70,33 +70,33 @@ function drop(event: DragEvent) {
   upload(event.dataTransfer?.files?.[0])
 }
 
-// pixelarticons draws no B, I or S, and a letter in its own weight is what
-// every editor uses for those anyway. The rest keep icons.
+// B, I and S are letters in the editor's own weight, as in every editor. The
+// rest keep icons.
 //
 // To add a button: one entry in the group it belongs to, plus an `editor.<id>`
 // string in both locales.
 const chain = () => editor.value!.chain().focus()
 
 const BLOCKS = [
-  { id: 'heading2', icon: 'i-pixelarticons-heading-2', active: () => editor.value?.isActive('heading', { level: 2 }), run: () => chain().toggleHeading({ level: 2 }).run() },
-  { id: 'heading3', icon: 'i-pixelarticons-heading-3', active: () => editor.value?.isActive('heading', { level: 3 }), run: () => chain().toggleHeading({ level: 3 }).run() },
-  { id: 'bulletList', icon: 'i-pixelarticons-list', run: () => chain().toggleBulletList().run() },
-  { id: 'orderedList', icon: 'i-pixelarticons-bulletlist', run: () => chain().toggleOrderedList().run() },
-  { id: 'blockquote', icon: 'i-pixelarticons-quote-text-inline', run: () => chain().toggleBlockquote().run() },
-  { id: 'codeBlock', icon: 'i-pixelarticons-code', run: () => chain().toggleCodeBlock().run() },
+  { id: 'heading2', icon: 'i-uil-text-size', active: () => editor.value?.isActive('heading', { level: 2 }), run: () => chain().toggleHeading({ level: 2 }).run() },
+  { id: 'heading3', icon: 'i-uil-text', active: () => editor.value?.isActive('heading', { level: 3 }), run: () => chain().toggleHeading({ level: 3 }).run() },
+  { id: 'bulletList', icon: 'i-uil-list-ul', run: () => chain().toggleBulletList().run() },
+  { id: 'orderedList', icon: 'i-uil-list-ol', run: () => chain().toggleOrderedList().run() },
+  { id: 'blockquote', icon: 'i-uil-left-indent-alt', run: () => chain().toggleBlockquote().run() },
+  { id: 'codeBlock', icon: 'i-uil-arrow', run: () => chain().toggleCodeBlock().run() },
 ]
 
 const MARKS = [
   { id: 'bold', letter: 'B', class: 'font-extrabold', run: () => chain().toggleBold().run() },
   { id: 'italic', letter: 'I', class: 'font-serif italic', run: () => chain().toggleItalic().run() },
   { id: 'strike', letter: 'S', class: 'line-through', run: () => chain().toggleStrike().run() },
-  { id: 'code', icon: 'i-pixelarticons-terminal', run: () => chain().toggleCode().run() },
+  { id: 'code', icon: 'i-uil-programming-language', run: () => chain().toggleCode().run() },
 ]
 
 const TONES = [
-  { id: 'info', icon: 'i-pixelarticons-info-box' },
-  { id: 'warn', icon: 'i-pixelarticons-alert' },
-  { id: 'success', icon: 'i-pixelarticons-check' },
+  { id: 'info', icon: 'i-uil-info-circle' },
+  { id: 'warn', icon: 'i-uil-exclamation-circle' },
+  { id: 'success', icon: 'i-uil-check' },
 ] as const
 
 const insertCallout = (tone: 'info' | 'warn' | 'success') => chain().toggleCallout(tone).run()
@@ -170,7 +170,7 @@ const active = (id: string) => Boolean(editor.value?.isActive(id))
         size="xs"
         color="neutral"
         :variant="active('link') ? 'subtle' : 'ghost'"
-        icon="i-pixelarticons-link"
+        icon="i-uil-link"
         :aria-label="t('editor.link')"
         :title="t('editor.link')"
         @click="askForLink"
@@ -210,7 +210,7 @@ const active = (id: string) => Boolean(editor.value?.isActive(id))
         size="xs"
         color="neutral"
         variant="ghost"
-        icon="i-pixelarticons-minus"
+        icon="i-uil-minus"
         :aria-label="t('editor.divider')"
         :title="t('editor.divider')"
         @click="chain().setHorizontalRule().run()"
@@ -220,7 +220,7 @@ const active = (id: string) => Boolean(editor.value?.isActive(id))
         size="xs"
         color="neutral"
         variant="ghost"
-        :icon="busy ? 'i-pixelarticons-loader' : 'i-pixelarticons-image-plus'"
+        :icon="busy ? 'i-uil-spinner-alt' : 'i-uil-image-plus'"
         :class="busy && 'animate-spin'"
         :disabled="busy"
         :aria-label="t('editor.image')"
@@ -242,7 +242,7 @@ const active = (id: string) => Boolean(editor.value?.isActive(id))
         size="xs"
         color="neutral"
         variant="ghost"
-        icon="i-pixelarticons-undo"
+        icon="i-uil-corner-up-left-alt"
         :disabled="!editor?.can().undo()"
         :aria-label="t('editor.undo')"
         :title="t('editor.undo')"
@@ -252,7 +252,7 @@ const active = (id: string) => Boolean(editor.value?.isActive(id))
         size="xs"
         color="neutral"
         variant="ghost"
-        icon="i-pixelarticons-redo"
+        icon="i-uil-corner-up-right-alt"
         :disabled="!editor?.can().redo()"
         :aria-label="t('editor.redo')"
         :title="t('editor.redo')"

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { groupSideNav, type SideNavItem } from '../../app/utils/sideNav'
 
 const item = (id: string, group?: string): SideNavItem =>
-  ({ id, icon: 'i-pixelarticons-home', label: id, group })
+  ({ id, icon: 'i-uil-home', label: id, group })
 
 describe('grupowanie nawigacji bocznej', () => {
   it('bez grup zwraca jedna bezimienna sekcje', () => {

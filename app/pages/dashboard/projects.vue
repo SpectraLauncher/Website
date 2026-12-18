@@ -46,7 +46,7 @@ useSeoMeta({ title: () => t('nav.account.projects'), robots: 'noindex' })
         <UiStat :label="t('catalog.org.projects')" :value="count(data.projects.length)" />
         <UiStat :label="t('catalog.downloadsLabel')" :value="count(totalDownloads)" />
       </div>
-      <UButton icon="i-pixelarticons-plus" :label="t('create.project.title')" :to="localePath('/create/project')" />
+      <UButton icon="i-uil-plus" :label="t('create.project.title')" :to="localePath('/create/project')" />
     </UiPageHeader>
 
     <UiPanel v-if="data?.projects.length" class="overflow-x-auto">
@@ -65,7 +65,7 @@ useSeoMeta({ title: () => t('nav.account.projects'), robots: 'noindex' })
           class="grid grid-cols-[minmax(0,2.4fr)_1fr_0.9fr_0.9fr] items-center gap-4 border-b border-raised-line px-5 py-3.5 transition-colors last:border-b-0 hover:bg-white/5"
         >
           <span class="flex min-w-0 items-center gap-3">
-            <CatalogThumb :src="project.icon" fallback="i-pixelarticons-package" class="size-10" />
+            <CatalogThumb :src="project.icon" fallback="i-uil-package" class="size-10" />
             <span class="min-w-0">
               <span class="block truncate font-semibold text-highlighted">{{ project.title }}</span>
               <span class="block truncate text-xs text-dimmed">
@@ -91,7 +91,7 @@ useSeoMeta({ title: () => t('nav.account.projects'), robots: 'noindex' })
     </UiPanel>
 
     <UiPanel v-else class="p-12 text-center">
-      <UIcon name="i-pixelarticons-package" class="mx-auto size-10 text-dimmed" />
+      <UIcon name="i-uil-package" class="mx-auto size-10 text-dimmed" />
       <p class="mt-3 text-sm text-muted">{{ t('account.noProjects') }}</p>
     </UiPanel>
   </div>

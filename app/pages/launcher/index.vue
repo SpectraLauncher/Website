@@ -21,7 +21,7 @@ const toast = useToast()
 const linuxCommand = `curl -fsSL ${siteUrl}/install.sh | sh`
 const copyLinuxCommand = async () => {
   await navigator.clipboard.writeText(linuxCommand)
-  toast.add({ title: t('launcherPage.linuxInstall.copied'), icon: 'i-pixelarticons-check', color: 'success' })
+  toast.add({ title: t('launcherPage.linuxInstall.copied'), icon: 'i-uil-check', color: 'success' })
 }
 const seoTitle = computed(() => `${t('launcherPage.metaTitle')}`)
 
@@ -56,18 +56,18 @@ const rows = computed(() => list('launcherPage.rows').map((x, i) => ({
 })))
 
 const EXTRA_ICONS = [
-  'i-pixelarticons-zap',
-  'i-pixelarticons-server',
-  'i-pixelarticons-circle-question',
-  'i-pixelarticons-download',
-  'i-pixelarticons-colors-swatch',
-  'i-pixelarticons-contact'
+  'i-uil-bolt',
+  'i-uil-server',
+  'i-uil-question-circle',
+  'i-uil-download-alt',
+  'i-uil-swatchbook',
+  'i-uil-postcard'
 ]
 
 const extras = computed(() => list('launcherPage.extras').map((x, i) => ({
   title: rt((x as { title: string }).title),
   body: rt((x as { body: string }).body),
-  icon: EXTRA_ICONS[i] ?? 'i-pixelarticons-check'
+  icon: EXTRA_ICONS[i] ?? 'i-uil-check'
 })))
 
 const account = computed(() => list('launcherPage.account').map(x => ({
@@ -139,8 +139,8 @@ useSchemaOrg(computed(() => [
           <h1 id="launcher-title" class="aero-display">{{ t('launcherPage.title1') }}<br><span class="aero-hl">{{ t('launcherPage.title2') }}</span></h1>
           <p class="aero-lede lede">{{ t('launcherPage.sub') }}</p>
           <div class="actions">
-            <AeroButton :href="primaryHref" variant="primary" size="lg" icon="i-pixelarticons-download">{{ t('hero.downloadFor', { os }) }}</AeroButton>
-            <AeroButton href="#downloads" variant="ghost" size="lg" icon="i-pixelarticons-arrow-down">{{ t('hero.allPlatforms') }}</AeroButton>
+            <AeroButton :href="primaryHref" variant="primary" size="lg" icon="i-uil-download-alt">{{ t('hero.downloadFor', { os }) }}</AeroButton>
+            <AeroButton href="#downloads" variant="ghost" size="lg" icon="i-uil-arrow-down">{{ t('hero.allPlatforms') }}</AeroButton>
           </div>
           <p class="facts"><span v-if="release?.version" class="mono">{{ release.version }}</span><span>Windows · macOS · Linux</span><span class="mono">GPLv3</span><span>{{ t('launcherPage.free') }}</span></p>
         </div>
@@ -182,7 +182,7 @@ useSchemaOrg(computed(() => [
             <div class="account-copy">
               <h2 class="aero-headline">{{ t('launcherPage.accountTitle') }}</h2>
               <p class="aero-lede">{{ t('launcherPage.accountSub') }}</p>
-              <AeroButton :to="localePath('/auth/login')" variant="violet" icon="i-pixelarticons-avatar-circle-plus">{{ t('launcherPage.accountCta') }}</AeroButton>
+              <AeroButton :to="localePath('/auth/login')" variant="violet" icon="i-uil-user-plus">{{ t('launcherPage.accountCta') }}</AeroButton>
               <p class="note">{{ t('launcherPage.accountNote') }}</p>
             </div>
             <ul class="account-list">
@@ -213,7 +213,7 @@ useSchemaOrg(computed(() => [
             </div>
             <div class="command">
               <code>{{ linuxCommand }}</code>
-              <AeroButton size="sm" variant="ghost" icon="i-pixelarticons-copy" @click="copyLinuxCommand">{{ t('colorCodes.copy') }}</AeroButton>
+              <AeroButton size="sm" variant="ghost" icon="i-uil-copy" @click="copyLinuxCommand">{{ t('colorCodes.copy') }}</AeroButton>
             </div>
             <p class="note">{{ t('launcherPage.linuxInstall.note') }} <a :href="`${siteUrl}/install.sh`">{{ t('launcherPage.linuxInstall.view') }}</a></p>
           </AeroPanel>
@@ -241,7 +241,7 @@ useSchemaOrg(computed(() => [
         <div v-reveal class="aero-wrap closing-copy">
           <h2 id="launcher-cta" class="aero-display">{{ t('launcherPage.ctaTitle') }}</h2>
           <p class="aero-lede lede">{{ t('launcherPage.ctaSub') }}</p>
-          <AeroButton :href="primaryHref" variant="primary" size="lg" icon="i-pixelarticons-download">{{ t('hero.downloadFor', { os }) }}</AeroButton>
+          <AeroButton :href="primaryHref" variant="primary" size="lg" icon="i-uil-download-alt">{{ t('hero.downloadFor', { os }) }}</AeroButton>
         </div>
       </AeroSky>
     </main>

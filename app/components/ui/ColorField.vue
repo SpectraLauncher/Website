@@ -33,7 +33,7 @@ function commitHex() {
           <div class="color-panel-heading"><h3 :id="`${id}-title`">{{ label }}</h3><UButton color="neutral" variant="ghost" size="xs" label="Reset" :disabled="model.toLowerCase() === defaultValue.toLowerCase()" @click="choose(defaultValue)" /></div>
           <UColorPicker :model-value="model" format="hex" size="md" :throttle="100" :ui="{ picker: 'gap-3' }" @update:model-value="choose" />
           <div class="color-presets" aria-label="Preset colors">
-            <button v-for="color in presets" :key="color" type="button" :aria-label="`Use ${color}`" :aria-pressed="model.toLowerCase() === color" :style="{ backgroundColor: color }" @click="choose(color)"><UIcon v-if="model.toLowerCase() === color" name="i-pixelarticons-check" :class="color === '#ffffff' || color === '#5fe1f3' || color === '#e8b446' ? 'text-black' : 'text-white'" /></button>
+            <button v-for="color in presets" :key="color" type="button" :aria-label="`Use ${color}`" :aria-pressed="model.toLowerCase() === color" :style="{ backgroundColor: color }" @click="choose(color)"><UIcon v-if="model.toLowerCase() === color" name="i-uil-check" :class="color === '#ffffff' || color === '#5fe1f3' || color === '#e8b446' ? 'text-black' : 'text-white'" /></button>
           </div>
           <label class="hex-label" :for="`${id}-hex`">HEX</label>
           <UInput :id="`${id}-hex`" v-model="draft" aria-label="Hex color" :aria-invalid="invalid" :aria-describedby="invalid ? `${id}-error` : undefined" :color="invalid ? 'error' : 'neutral'" placeholder="#5FE1F3" maxlength="7" size="sm" class="w-full" :ui="{ base: 'rounded-md font-mono' }" @change="commitHex" @keydown.enter.prevent="commitHex" />

@@ -51,7 +51,7 @@ const collapsed = ref(false)
   >
     <header class="flex flex-wrap items-center gap-2">
       <UIcon
-        :name="ready ? 'i-pixelarticons-checkbox-on' : 'i-pixelarticons-list'"
+        :name="ready ? 'i-uil-check-square' : 'i-uil-list-ul'"
         class="size-5 shrink-0"
         :class="ready ? 'text-primary' : 'text-dimmed'"
       />
@@ -70,7 +70,7 @@ const collapsed = ref(false)
         size="xs"
         variant="ghost"
         color="neutral"
-        :icon="collapsed ? 'i-pixelarticons-chevron-down' : 'i-pixelarticons-chevron-up'"
+        :icon="collapsed ? 'i-uil-angle-down' : 'i-uil-angle-up'"
         :aria-label="t('checklist.title')"
         @click="collapsed = !collapsed"
       />
@@ -87,7 +87,7 @@ const collapsed = ref(false)
     <ul v-if="!collapsed && !isPrivate" class="mt-5 space-y-2.5">
       <li v-for="item in CHECKLIST_ITEMS" :key="item" class="flex gap-2.5">
         <UIcon
-          :name="state[item] ? 'i-pixelarticons-check' : 'i-pixelarticons-circle'"
+          :name="state[item] ? 'i-uil-check' : 'i-uil-circle'"
           class="mt-0.5 size-4 shrink-0"
           :class="state[item] ? 'text-primary' : 'text-dimmed'"
         />
@@ -115,7 +115,7 @@ const collapsed = ref(false)
       <UButton
         color="primary"
         class="rounded-xl"
-        icon="i-pixelarticons-send"
+        icon="i-uil-message"
         :disabled="!ready"
         :loading="props.submitting"
         :label="t('checklist.submit')"

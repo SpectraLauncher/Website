@@ -71,7 +71,7 @@ useSeoMeta({ title: () => t(`posts.${kind.value === 'article' ? 'articles' : 'ne
       <div class="flex flex-wrap gap-2 pb-1.5">
         <UButton
           size="lg"
-          icon="i-pixelarticons-plus"
+          icon="i-uil-plus"
           :loading="creating"
           :label="t(kind === 'article' ? 'posts.newArticle' : 'posts.newIssue')"
           @click="create"
@@ -87,7 +87,7 @@ useSeoMeta({ title: () => t(`posts.${kind.value === 'article' ? 'articles' : 'ne
         <UButton
           color="neutral"
           variant="subtle"
-          icon="i-pixelarticons-arrow-left"
+          icon="i-uil-arrow-left"
           :label="t('posts.allPosts', { n: posts.length })"
           @click="openId = null"
         />
@@ -136,7 +136,7 @@ useSeoMeta({ title: () => t(`posts.${kind.value === 'article' ? 'articles' : 'ne
             v-else
             class="grid aspect-[16/9] w-full place-items-center border-b border-panel-line bg-raised text-dimmed"
           >
-            <UIcon name="i-pixelarticons-article" class="size-7" />
+            <UIcon name="i-uil-newspaper" class="size-7" />
           </div>
 
           <div class="flex flex-1 flex-col gap-2 p-4">
@@ -169,7 +169,7 @@ useSeoMeta({ title: () => t(`posts.${kind.value === 'article' ? 'articles' : 'ne
       </div>
 
       <UiPanel v-else class="p-12 text-center">
-        <UIcon name="i-pixelarticons-article" class="mx-auto size-10 text-dimmed" />
+        <UIcon name="i-uil-newspaper" class="mx-auto size-10 text-dimmed" />
         <p class="mt-3 text-sm text-muted">{{ t('posts.noPosts') }}</p>
       </UiPanel>
     </template>

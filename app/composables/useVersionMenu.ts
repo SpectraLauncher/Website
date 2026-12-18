@@ -29,7 +29,7 @@ export function useVersionMenu(context: () => MenuContext) {
 
   async function copy(value: string, title: string) {
     await navigator.clipboard.writeText(value)
-    toast.add({ title, icon: 'i-pixelarticons-check' })
+    toast.add({ title, icon: 'i-uil-check' })
   }
 
   return (version: CatalogVersion): DropdownMenuItem[][] => {
@@ -40,18 +40,18 @@ export function useVersionMenu(context: () => MenuContext) {
     const open: DropdownMenuItem[] = [
       {
         label: t('catalog.version.openNewTab'),
-        icon: 'i-pixelarticons-external-link',
+        icon: 'i-uil-external-link-alt',
         to,
         target: '_blank',
       },
       {
         label: t('catalog.version.copyLink'),
-        icon: 'i-pixelarticons-link',
+        icon: 'i-uil-link',
         onSelect: () => copy(`${origin}${to}`, t('catalog.version.linkCopied')),
       },
       {
         label: t('catalog.version.copyId'),
-        icon: 'i-pixelarticons-hash',
+        icon: 'i-uil-link',
         onSelect: () => copy(version.id, t('catalog.version.idCopied')),
       },
     ]
@@ -59,7 +59,7 @@ export function useVersionMenu(context: () => MenuContext) {
     if (primary) {
       open.unshift({
         label: t('catalog.download'),
-        icon: 'i-pixelarticons-download',
+        icon: 'i-uil-download-alt',
         to: `/api/catalog/download/${primary.id}`,
         external: true,
       })
@@ -70,12 +70,12 @@ export function useVersionMenu(context: () => MenuContext) {
     return [open, [
       {
         label: t('catalog.version.edit'),
-        icon: 'i-pixelarticons-edit',
+        icon: 'i-uil-edit',
         to: localePath(`${context().path}/settings/version/${version.id}`),
       },
       {
         label: t('catalog.version.remove'),
-        icon: 'i-pixelarticons-trash',
+        icon: 'i-uil-trash-alt',
         color: 'error' as const,
         to: localePath(`${context().path}/settings/version/${version.id}`),
       },

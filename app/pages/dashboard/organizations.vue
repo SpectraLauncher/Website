@@ -22,7 +22,7 @@ useSeoMeta({ title: () => t('nav.account.organizations'), robots: 'noindex' })
 <template>
   <div>
     <UiPageHeader :title="t('nav.account.organizations')" :description="t('account.organizationsIntro')">
-      <UButton icon="i-pixelarticons-plus" :label="t('create.organization.title')" @click="creating.organization.value = true" />
+      <UButton icon="i-uil-plus" :label="t('create.organization.title')" @click="creating.organization.value = true" />
     </UiPageHeader>
 
     <ul v-if="data?.organizations.length" class="space-y-3">
@@ -33,7 +33,7 @@ useSeoMeta({ title: () => t('nav.account.organizations'), robots: 'noindex' })
         >
           <span class="grid size-12 shrink-0 place-items-center overflow-hidden rounded-2xl border border-raised-line bg-raised">
             <img v-if="org.logo" :src="org.logo" alt="" class="size-full object-cover">
-            <UIcon v-else name="i-pixelarticons-users" class="size-5 text-dimmed" />
+            <UIcon v-else name="i-uil-users-alt" class="size-5 text-dimmed" />
           </span>
           <span class="min-w-0 flex-1">
             <span class="block truncate font-semibold">{{ org.name }}</span>
@@ -47,7 +47,7 @@ useSeoMeta({ title: () => t('nav.account.organizations'), robots: 'noindex' })
     </ul>
 
     <div v-else class="mt-10 rounded-2xl border border-panel-line bg-panel p-12 text-center">
-      <UIcon name="i-pixelarticons-users" class="mx-auto size-10 text-dimmed" />
+      <UIcon name="i-uil-users-alt" class="mx-auto size-10 text-dimmed" />
       <p class="mt-3 text-sm text-muted">{{ t('account.noOrganizations') }}</p>
     </div>
   </div>

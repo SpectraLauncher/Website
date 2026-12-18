@@ -140,7 +140,7 @@ useSeoMeta({ title: () => t('catalog.version.editTitle'), robots: 'noindex' })
       :to="localePath(`/${type}/${slug}/settings/versions`)"
       class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-highlighted"
     >
-      <UIcon name="i-pixelarticons-chevron-left" class="size-4" />
+      <UIcon name="i-uil-angle-left" class="size-4" />
       {{ t('catalog.version.back') }}
     </NuxtLink>
 
@@ -149,7 +149,7 @@ useSeoMeta({ title: () => t('catalog.version.editTitle'), robots: 'noindex' })
       color="error"
       variant="subtle"
       class="rounded-2xl"
-      icon="i-pixelarticons-warning-box"
+      icon="i-uil-exclamation-triangle"
       :description="problem"
     />
     <UAlert
@@ -157,12 +157,12 @@ useSeoMeta({ title: () => t('catalog.version.editTitle'), robots: 'noindex' })
       color="success"
       variant="subtle"
       class="rounded-2xl"
-      icon="i-pixelarticons-check"
+      icon="i-uil-check"
       :description="notice"
     />
 
     <UiPanel v-if="!version" class="p-12 text-center">
-      <UIcon name="i-pixelarticons-package" class="mx-auto size-10 text-dimmed" />
+      <UIcon name="i-uil-package" class="mx-auto size-10 text-dimmed" />
       <p class="mt-3 text-sm text-muted">{{ t('catalog.notFound') }}</p>
     </UiPanel>
 
@@ -219,7 +219,7 @@ useSeoMeta({ title: () => t('catalog.version.editTitle'), robots: 'noindex' })
 
         <div class="mt-5 flex flex-wrap gap-2">
           <UButton
-            icon="i-pixelarticons-check"
+            icon="i-uil-check"
             :disabled="!draft.number.trim()"
             :loading="busy === 'save'"
             :label="t('catalog.version.save')"
@@ -228,7 +228,7 @@ useSeoMeta({ title: () => t('catalog.version.editTitle'), robots: 'noindex' })
           <UButton
             variant="subtle"
             color="neutral"
-            icon="i-pixelarticons-external-link"
+            icon="i-uil-external-link-alt"
             :label="t('catalog.version.openNewTab')"
             :to="localePath(`${project!.path}/version/${version.id}`)"
             target="_blank"
@@ -247,7 +247,7 @@ useSeoMeta({ title: () => t('catalog.version.editTitle'), robots: 'noindex' })
           :key="file.id"
           class="flex flex-wrap items-center gap-3 border-t border-raised-line px-5 py-3"
         >
-          <UIcon name="i-pixelarticons-file" class="size-4 shrink-0 text-dimmed" />
+          <UIcon name="i-uil-file" class="size-4 shrink-0 text-dimmed" />
           <span class="min-w-0 flex-1 break-all font-mono text-xs text-default">{{ file.filename }}</span>
           <UBadge v-if="file.primary" size="sm" variant="subtle" :label="t('catalog.primary')" />
           <span class="font-mono text-xs text-dimmed">{{ size(file.size) }}</span>
@@ -265,7 +265,7 @@ useSeoMeta({ title: () => t('catalog.version.editTitle'), robots: 'noindex' })
           class="mt-4"
           color="error"
           variant="subtle"
-          icon="i-pixelarticons-trash"
+          icon="i-uil-trash-alt"
           :loading="busy === 'delete'"
           :label="t('catalog.version.remove')"
           @click="remove"

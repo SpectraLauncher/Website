@@ -173,7 +173,7 @@ function clear() {
           size="sm"
           color="primary"
           variant="ghost"
-          icon="i-pixelarticons-download"
+          icon="i-uil-download-alt"
           :aria-label="t('catalog.download')"
           :to="`/api/catalog/download/${primary(version)!.id}`"
           external
@@ -183,7 +183,7 @@ function clear() {
           size="sm"
           color="neutral"
           variant="ghost"
-          icon="i-pixelarticons-edit"
+          icon="i-uil-edit"
           :aria-label="t('catalog.version.edit')"
           :to="localePath(`${path}/settings/version/${version.id}`)"
         />
@@ -192,7 +192,7 @@ function clear() {
             size="sm"
             color="neutral"
             variant="ghost"
-            icon="i-pixelarticons-more-vertical"
+            icon="i-uil-ellipsis-v"
             :aria-label="t('catalog.version.more')"
           />
         </UDropdownMenu>

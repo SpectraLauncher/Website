@@ -65,11 +65,11 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
           </div>
           <div class="head-tools">
             <label class="search">
-              <UIcon name="i-pixelarticons-search" class="search-icon" aria-hidden="true" />
+              <UIcon name="i-uil-search" class="search-icon" aria-hidden="true" />
               <span class="sr-only">Search decorations</span>
               <input v-model="search" class="aero-input" type="search" placeholder="Search wings, hats, sets…" autocomplete="off">
             </label>
-            <AeroButton :to="localePath('/dashboard/decorations')" variant="ghost" icon="i-pixelarticons-user">My wardrobe</AeroButton>
+            <AeroButton :to="localePath('/dashboard/decorations')" variant="ghost" icon="i-uil-user">My wardrobe</AeroButton>
           </div>
         </div>
         <AeroFilterPills v-model="activeFilter" :options="filters" label="Decoration categories" />
@@ -77,7 +77,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
     </AeroSky>
 
     <main class="aero-wrap catalog-body">
-      <AeroEmptyState v-if="error" icon="i-pixelarticons-warning-box" title="Decorations could not load" text="Please try again in a moment." role="alert">
+      <AeroEmptyState v-if="error" icon="i-uil-exclamation-triangle" title="Decorations could not load" text="Please try again in a moment." role="alert">
         <AeroButton variant="primary" size="sm" @click="refresh()">Try again</AeroButton>
       </AeroEmptyState>
       <p v-else-if="status === 'pending'" class="aero-muted loading" role="status">Loading decorations…</p>
@@ -129,7 +129,7 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
             <USelect v-if="filtered.length" :model-value="sort" :items="[{ label: 'Featured', value: 'featured' }, { label: 'Name: A–Z', value: 'name' }]" aria-label="Sort decorations" size="sm" @update:model-value="router.replace({ query: { ...route.query, sort: $event } })" />
           </template>
         </AeroSectionHead>
-        <AeroEmptyState v-if="category === 'animations'" icon="i-pixelarticons-play" title="Animations are coming" text="This is where you’ll discover emotes and character animations when they are published.">
+        <AeroEmptyState v-if="category === 'animations'" icon="i-uil-play" title="Animations are coming" text="This is where you’ll discover emotes and character animations when they are published.">
           <AeroButton variant="ghost" size="sm" :to="{ path: localePath('/decorations'), query: { category: 'all' } }">Explore decorations</AeroButton>
         </AeroEmptyState>
         <ul v-else-if="filtered.length" class="grid">

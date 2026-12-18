@@ -30,22 +30,22 @@ export interface Decoration {
 }
 
 export const DECORATION_CATEGORIES = [
-  { id: 'all', label: 'All decorations', icon: 'i-pixelarticons-layout' },
-  { id: 'head', label: 'Headwear', icon: 'i-pixelarticons-crown' },
-  { id: 'hat', label: 'Hats', icon: 'i-pixelarticons-crown' },
-  { id: 'ears', label: 'Ears & horns', icon: 'i-pixelarticons-heart' },
-  { id: 'face', label: 'Face', icon: 'i-pixelarticons-user' },
-  { id: 'headpet', label: 'Head pets', icon: 'i-pixelarticons-heart' },
-  { id: 'back', label: 'Wings & back', icon: 'i-pixelarticons-cloud' },
-  { id: 'arms', label: 'Arms', icon: 'i-pixelarticons-zap' },
-  { id: 'shoes', label: 'Footwear', icon: 'i-pixelarticons-zap' },
-  { id: 'tail', label: 'Tails', icon: 'i-pixelarticons-zap' },
-  { id: 'companion', label: 'Companions', icon: 'i-pixelarticons-heart' },
-  { id: 'particles', label: 'Particles', icon: 'i-pixelarticons-sparkles' },
-  { id: 'aura', label: 'Auras', icon: 'i-pixelarticons-sparkles' },
-  { id: 'cape', label: 'Cape overlays', icon: 'i-pixelarticons-fire' },
-  { id: 'cloak', label: 'Capes', icon: 'i-pixelarticons-image' },
-  { id: 'pet', label: 'Pets', icon: 'i-pixelarticons-heart' },
+  { id: 'all', label: 'All decorations', icon: 'i-uil-web-grid' },
+  { id: 'head', label: 'Headwear', icon: 'i-uil-award' },
+  { id: 'hat', label: 'Hats', icon: 'i-uil-award' },
+  { id: 'ears', label: 'Ears & horns', icon: 'i-uil-heart' },
+  { id: 'face', label: 'Face', icon: 'i-uil-user' },
+  { id: 'headpet', label: 'Head pets', icon: 'i-uil-heart' },
+  { id: 'back', label: 'Wings & back', icon: 'i-uil-cloud' },
+  { id: 'arms', label: 'Arms', icon: 'i-uil-bolt' },
+  { id: 'shoes', label: 'Footwear', icon: 'i-uil-bolt' },
+  { id: 'tail', label: 'Tails', icon: 'i-uil-bolt' },
+  { id: 'companion', label: 'Companions', icon: 'i-uil-heart' },
+  { id: 'particles', label: 'Particles', icon: 'i-uil-star' },
+  { id: 'aura', label: 'Auras', icon: 'i-uil-star' },
+  { id: 'cape', label: 'Cape overlays', icon: 'i-uil-fire' },
+  { id: 'cloak', label: 'Capes', icon: 'i-uil-image' },
+  { id: 'pet', label: 'Pets', icon: 'i-uil-heart' },
 ] as const
 
 /** Marks an administrator puts on a decoration, shown on its card and as a shelf of their own. */

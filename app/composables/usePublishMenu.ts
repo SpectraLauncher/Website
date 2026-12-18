@@ -6,17 +6,17 @@ export function usePublishMenu() {
   return computed(() => [
     {
       label: t('create.project.title'),
-      icon: 'i-pixelarticons-package',
+      icon: 'i-uil-package',
       to: localePath('/create/project'),
     },
     {
       label: t('create.organization.title'),
-      icon: 'i-pixelarticons-users',
+      icon: 'i-uil-users-alt',
       onSelect: () => { creating.organization.value = true },
     },
     {
       label: t('create.collection.title'),
-      icon: 'i-pixelarticons-bookmark',
+      icon: 'i-uil-bookmark',
       onSelect: () => { creating.collection.value = true },
     },
   ])

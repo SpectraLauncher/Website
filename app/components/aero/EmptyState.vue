@@ -1,5 +1,5 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ icon?: string, title: string, text?: string, level?: 'h1' | 'h2' | 'p' }>(), { icon: 'i-pixelarticons-search', level: 'p' })
+withDefaults(defineProps<{ icon?: string, title: string, text?: string, level?: 'h1' | 'h2' | 'p' }>(), { icon: 'i-uil-search', level: 'p' })
 </script>
 
 <template>

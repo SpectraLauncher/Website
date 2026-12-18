@@ -9,10 +9,10 @@
  * is what the button turns when it is yours.
  */
 export const REACTIONS = [
-  { id: 'like', icon: 'i-pixelarticons-heart', tone: '#f87171' },
-  { id: 'agree', icon: 'i-pixelarticons-thumbs-up', tone: '#38bdf8' },
-  { id: 'useful', icon: 'i-pixelarticons-lightbulb-on', tone: '#f59e0b' },
-  { id: 'hype', icon: 'i-pixelarticons-fire', tone: '#fb923c' },
+  { id: 'like', icon: 'i-uil-heart', tone: '#f87171' },
+  { id: 'agree', icon: 'i-uil-thumbs-up', tone: '#38bdf8' },
+  { id: 'useful', icon: 'i-uil-lightbulb-alt', tone: '#f59e0b' },
+  { id: 'hype', icon: 'i-uil-fire', tone: '#fb923c' },
 ] as const
 
 export type ReactionId = typeof REACTIONS[number]['id']

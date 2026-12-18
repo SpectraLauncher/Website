@@ -42,7 +42,7 @@ defineOgImage('Spectra', { title: () => t('docs.title'), description: () => t('d
                   class="group flex items-start gap-2 text-sm transition-colors hover:text-highlighted"
                 >
                   <UIcon
-                    name="i-pixelarticons-chevron-right"
+                    name="i-uil-angle-right"
                     class="mt-0.5 size-3.5 shrink-0 text-dimmed transition-transform group-hover:translate-x-0.5"
                   />
                   <span class="min-w-0">
@@ -59,13 +59,13 @@ defineOgImage('Spectra', { title: () => t('docs.title'), description: () => t('d
           :to="localePath('/docs/api')"
           class="group mt-4 flex items-start gap-4 rounded-xl border border-zinc-600/50 bg-panel p-6  transition-colors hover:border-zinc-500"
         >
-          <UIcon name="i-pixelarticons-brackets-angle" class="mt-0.5 size-5 shrink-0 text-primary" />
+          <UIcon name="i-uil-brackets-curly" class="mt-0.5 size-5 shrink-0 text-primary" />
           <span class="min-w-0 flex-1">
             <span class="block text-lg font-semibold">{{ t('docs.api.title') }}</span>
             <span class="mt-1 block text-sm text-muted">{{ t('docs.api.intro') }}</span>
           </span>
           <UIcon
-            name="i-pixelarticons-chevron-right"
+            name="i-uil-angle-right"
             class="mt-1 size-4 shrink-0 text-dimmed transition-transform group-hover:translate-x-0.5"
           />
         </NuxtLink>

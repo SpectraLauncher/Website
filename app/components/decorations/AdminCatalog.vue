@@ -59,12 +59,12 @@ async function publishShown() {
         <h2 class="text-lg font-semibold">All decorations</h2>
         <p class="mt-1 text-sm text-muted">{{ decorations.length }} in total · {{ drafts }} {{ drafts === 1 ? 'draft' : 'drafts' }}. Drafts are visible only here until you publish them.</p>
       </div>
-      <UButton v-if="shownDrafts.length" icon="i-pixelarticons-check" :loading="saving === 'bulk'" :disabled="!!saving" :label="`Publish ${shownDrafts.length} shown ${shownDrafts.length === 1 ? 'draft' : 'drafts'}`" @click="publishShown" />
+      <UButton v-if="shownDrafts.length" icon="i-uil-check" :loading="saving === 'bulk'" :disabled="!!saving" :label="`Publish ${shownDrafts.length} shown ${shownDrafts.length === 1 ? 'draft' : 'drafts'}`" @click="publishShown" />
     </div>
     <p v-if="!salesOpen" class="mt-3 max-w-3xl text-xs leading-relaxed text-muted">Sales are off (NUXT_PUBLIC_DECORATION_SALES), so players see every decoration as free and nothing can be bought. Prices you set here are kept for when sales open.</p>
 
     <div class="mt-5 flex flex-wrap gap-3">
-      <UInput v-model="search" type="search" icon="i-pixelarticons-search" placeholder="Find by name or slug" aria-label="Find a decoration" class="w-full max-w-xs" />
+      <UInput v-model="search" type="search" icon="i-uil-search" placeholder="Find by name or slug" aria-label="Find a decoration" class="w-full max-w-xs" />
       <USelect v-model="status" :items="statuses" aria-label="Status" class="w-40" />
       <USelect v-model="category" :items="categories" aria-label="Category" class="w-48" />
     </div>

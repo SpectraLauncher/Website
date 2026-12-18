@@ -23,14 +23,14 @@ export interface CatalogTypeInfo {
 }
 
 export const CATALOG_TYPES: CatalogTypeInfo[] = [
-  { type: 'cosmetic', prefix: 'decorations', icon: 'i-pixelarticons-sparkles', key: 'decorations' },
-  { type: 'addon', prefix: 'addon', icon: 'i-pixelarticons-add-box', key: 'addons' },
-  { type: 'mod', prefix: 'mod', icon: 'i-pixelarticons-shapes', key: 'mods' },
-  { type: 'plugin', prefix: 'plugin', icon: 'i-pixelarticons-plug', key: 'plugins' },
-  { type: 'resourcepack', prefix: 'resourcepack', icon: 'i-pixelarticons-image', key: 'resourcepacks' },
-  { type: 'shader', prefix: 'shader', icon: 'i-pixelarticons-sun', key: 'shaders' },
-  { type: 'modpack', prefix: 'pack', icon: 'i-pixelarticons-archive', key: 'modpacks' },
-  { type: 'schematic', prefix: 'schematic', icon: 'i-pixelarticons-blocks', key: 'schematics' },
+  { type: 'cosmetic', prefix: 'decorations', icon: 'i-uil-star', key: 'decorations' },
+  { type: 'addon', prefix: 'addon', icon: 'i-uil-plus-square', key: 'addons' },
+  { type: 'mod', prefix: 'mod', icon: 'i-uil-polygon', key: 'mods' },
+  { type: 'plugin', prefix: 'plugin', icon: 'i-uil-plug', key: 'plugins' },
+  { type: 'resourcepack', prefix: 'resourcepack', icon: 'i-uil-image', key: 'resourcepacks' },
+  { type: 'shader', prefix: 'shader', icon: 'i-uil-sun', key: 'shaders' },
+  { type: 'modpack', prefix: 'pack', icon: 'i-uil-archive', key: 'modpacks' },
+  { type: 'schematic', prefix: 'schematic', icon: 'i-uil-cube', key: 'schematics' },
 ]
 
 export const ACTIVE_CATALOG_TYPES = CATALOG_TYPES.filter(entry => isActiveType(entry.type))

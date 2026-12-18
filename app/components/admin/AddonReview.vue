@@ -61,14 +61,14 @@ watch(() => props.version?.id, load, { immediate: true })
     <template v-else>
       <ul v-if="access && (access.permissions.length || access.hosts.length)" class="mt-3 space-y-1.5 text-sm">
         <li v-for="permission in access.permissions" :key="permission" class="flex items-start gap-2">
-          <UIcon name="i-pixelarticons-lock" class="mt-0.5 size-3.5 shrink-0 text-dimmed" />
+          <UIcon name="i-uil-lock" class="mt-0.5 size-3.5 shrink-0 text-dimmed" />
           <span>
             {{ t(`catalog.addonAccess.permissions.${permissionKey(permission)}`) }}
             <span class="font-mono text-xs text-dimmed">{{ permission }}</span>
           </span>
         </li>
         <li v-for="host in access.hosts" :key="host" class="flex items-start gap-2">
-          <UIcon name="i-pixelarticons-globe" class="mt-0.5 size-3.5 shrink-0 text-dimmed" />
+          <UIcon name="i-uil-globe" class="mt-0.5 size-3.5 shrink-0 text-dimmed" />
           <span>{{ t('catalog.addonAccess.network') }} <span class="font-mono">{{ host }}</span></span>
         </li>
       </ul>

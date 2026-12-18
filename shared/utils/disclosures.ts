@@ -5,13 +5,13 @@
 // To add one: an entry here, a `disclosures.<key>` string per locale, and an
 // icon. A disclosure with extra choices names them in `options`.
 export const DISCLOSURES = {
-  ai_content: { icon: 'i-pixelarticons-sparkles', options: ['code', 'assets', 'text', 'functionality'] },
-  advertisements: { icon: 'i-pixelarticons-megaphone', options: [] },
-  epilepsy_triggers: { icon: 'i-pixelarticons-zap', options: [] },
-  system_interactions: { icon: 'i-pixelarticons-terminal', options: [] },
-  telemetry: { icon: 'i-pixelarticons-radio', options: ['opt_in', 'opt_out'] },
-  derivative_work: { icon: 'i-pixelarticons-copy', options: [] },
-  paid_features: { icon: 'i-pixelarticons-dollar', options: [] },
+  ai_content: { icon: 'i-uil-star', options: ['code', 'assets', 'text', 'functionality'] },
+  advertisements: { icon: 'i-uil-megaphone', options: [] },
+  epilepsy_triggers: { icon: 'i-uil-bolt', options: [] },
+  system_interactions: { icon: 'i-uil-programming-language', options: [] },
+  telemetry: { icon: 'i-uil-signal-alt-3', options: ['opt_in', 'opt_out'] },
+  derivative_work: { icon: 'i-uil-copy', options: [] },
+  paid_features: { icon: 'i-uil-dollar-alt', options: [] },
 } as const
 
 export type DisclosureKey = keyof typeof DISCLOSURES

@@ -64,7 +64,7 @@ const move = (index: number, by: -1 | 1) => run(() => $fetch('/api/admin/decorat
     <UiPanel class="p-4 lg:sticky lg:top-24">
       <div class="flex items-center justify-between gap-2 px-1">
         <h2 class="font-semibold">Bundles</h2>
-        <UButton size="sm" icon="i-pixelarticons-plus" label="New" :disabled="busy" @click="create" />
+        <UButton size="sm" icon="i-uil-plus" label="New" :disabled="busy" @click="create" />
       </div>
       <p class="mt-1 px-1 text-xs leading-relaxed text-muted">Each bundle is a shelf in the catalog, in this order. A bundle without published decorations stays hidden.</p>
       <ol class="mt-3 grid gap-1">
@@ -77,8 +77,8 @@ const move = (index: number, by: -1 | 1) => run(() => $fetch('/api/admin/decorat
             </span>
           </button>
           <span class="flex shrink-0 flex-col">
-            <UButton color="neutral" variant="ghost" size="xs" icon="i-pixelarticons-chevron-up" :disabled="busy || index === 0" :aria-label="`Move ${bundle.title} up`" @click="move(index, -1)" />
-            <UButton color="neutral" variant="ghost" size="xs" icon="i-pixelarticons-chevron-down" :disabled="busy || index === bundles.length - 1" :aria-label="`Move ${bundle.title} down`" @click="move(index, 1)" />
+            <UButton color="neutral" variant="ghost" size="xs" icon="i-uil-angle-up" :disabled="busy || index === 0" :aria-label="`Move ${bundle.title} up`" @click="move(index, -1)" />
+            <UButton color="neutral" variant="ghost" size="xs" icon="i-uil-angle-down" :disabled="busy || index === bundles.length - 1" :aria-label="`Move ${bundle.title} down`" @click="move(index, 1)" />
           </span>
         </li>
       </ol>
@@ -122,9 +122,9 @@ const move = (index: number, by: -1 | 1) => run(() => $fetch('/api/admin/decorat
                 <p class="truncate text-sm font-medium">{{ item.title }}</p>
                 <p class="truncate text-xs text-muted">{{ categoryOf(item) }}<template v-if="item.status !== 'published'"> · draft, not shown</template></p>
               </div>
-              <UButton color="neutral" variant="ghost" size="xs" icon="i-pixelarticons-arrow-up" :disabled="index === 0" :aria-label="`Move ${item.title} earlier`" @click="form.items = shift(form.items, index, -1)" />
-              <UButton color="neutral" variant="ghost" size="xs" icon="i-pixelarticons-arrow-down" :disabled="index === chosen.length - 1" :aria-label="`Move ${item.title} later`" @click="form.items = shift(form.items, index, 1)" />
-              <UButton color="error" variant="ghost" size="xs" icon="i-pixelarticons-close" :aria-label="`Remove ${item.title} from the bundle`" @click="toggle(item.projectId!)" />
+              <UButton color="neutral" variant="ghost" size="xs" icon="i-uil-arrow-up" :disabled="index === 0" :aria-label="`Move ${item.title} earlier`" @click="form.items = shift(form.items, index, -1)" />
+              <UButton color="neutral" variant="ghost" size="xs" icon="i-uil-arrow-down" :disabled="index === chosen.length - 1" :aria-label="`Move ${item.title} later`" @click="form.items = shift(form.items, index, 1)" />
+              <UButton color="error" variant="ghost" size="xs" icon="i-uil-times" :aria-label="`Remove ${item.title} from the bundle`" @click="toggle(item.projectId!)" />
             </li>
           </ol>
           <p v-else class="mt-2 rounded-lg border border-dashed border-panel-line px-4 py-6 text-center text-sm text-muted">Click decorations below to add them.</p>
@@ -133,7 +133,7 @@ const move = (index: number, by: -1 | 1) => run(() => $fetch('/api/admin/decorat
         <section>
           <div class="flex flex-wrap items-center gap-3">
             <h3 class="mr-auto text-sm font-semibold">Add decorations</h3>
-            <UInput v-model="search" type="search" size="sm" icon="i-pixelarticons-search" placeholder="Find a decoration" aria-label="Find a decoration to add" class="w-56" />
+            <UInput v-model="search" type="search" size="sm" icon="i-uil-search" placeholder="Find a decoration" aria-label="Find a decoration to add" class="w-56" />
             <USelect v-model="category" :items="categories" size="sm" aria-label="Category" class="w-44" />
           </div>
           <div class="mt-3 grid max-h-[460px] grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-2 overflow-y-auto rounded-lg border border-panel-line p-2">
@@ -148,7 +148,7 @@ const move = (index: number, by: -1 | 1) => run(() => $fetch('/api/admin/decorat
               <div class="aspect-square overflow-hidden rounded-md bg-raised"><DecorationsRender :item="item" :size="256" decorative /></div>
               <p class="mt-1 truncate text-xs font-medium">{{ item.title }}</p>
               <p class="truncate text-[11px] text-dimmed">{{ item.status === 'published' ? categoryOf(item) : 'Draft' }}</p>
-              <span v-if="form.items.includes(item.projectId!)" class="absolute right-2 top-2 flex size-5 items-center justify-center rounded-full bg-primary text-xs text-inverted"><UIcon name="i-pixelarticons-check" /></span>
+              <span v-if="form.items.includes(item.projectId!)" class="absolute right-2 top-2 flex size-5 items-center justify-center rounded-full bg-primary text-xs text-inverted"><UIcon name="i-uil-check" /></span>
             </button>
             <p v-if="!choices.length" class="col-span-full p-4 text-sm text-muted">No decorations match.</p>
           </div>
@@ -158,7 +158,7 @@ const move = (index: number, by: -1 | 1) => run(() => $fetch('/api/admin/decorat
         <div class="flex flex-wrap items-center gap-3 border-t border-panel-line pt-5">
           <UButton type="submit" :loading="busy" :disabled="!dirty || !form.title.trim() || !form.slug.trim() || !form.items.length" :label="form.id ? 'Save bundle' : 'Create bundle'" />
           <UButton v-if="dirty" color="neutral" variant="ghost" label="Discard changes" :disabled="busy" @click="editing ? edit(editing, true) : load(blank(), true)" />
-          <UButton v-if="form.id" color="error" variant="ghost" icon="i-pixelarticons-trash" label="Delete bundle" class="ml-auto" :disabled="busy" @click="remove" />
+          <UButton v-if="form.id" color="error" variant="ghost" icon="i-uil-trash-alt" label="Delete bundle" class="ml-auto" :disabled="busy" @click="remove" />
         </div>
       </form>
     </UiPanel>

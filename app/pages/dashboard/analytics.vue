@@ -86,7 +86,7 @@ useSeoMeta({ title: () => t('nav.account.analytics'), robots: 'noindex' })
     </ul>
 
     <div v-else class="mt-10 rounded-2xl border border-panel-line bg-panel p-12 text-center">
-      <UIcon name="i-pixelarticons-chart-line" class="mx-auto size-10 text-dimmed" />
+      <UIcon name="i-uil-chart-line" class="mx-auto size-10 text-dimmed" />
       <p class="mt-3 text-sm text-muted">{{ t('account.noProjects') }}</p>
     </div>
   </div>

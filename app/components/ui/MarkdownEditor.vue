@@ -114,14 +114,14 @@ function addVideo() {
 
 // To add a button: one entry here and one `editor.<id>` string per locale.
 const TOOLS = [
-  { id: 'bold', icon: 'i-pixelarticons-letter-b', run: () => wrap('**') },
-  { id: 'italic', icon: 'i-pixelarticons-letter-i', run: () => wrap('*') },
-  { id: 'strike', icon: 'i-pixelarticons-letter-s', run: () => wrap('~~') },
-  { id: 'heading', icon: 'i-pixelarticons-heading', run: () => prefix('## ') },
-  { id: 'quote', icon: 'i-pixelarticons-comment', run: () => prefix('> ') },
-  { id: 'list', icon: 'i-pixelarticons-list', run: () => prefix('- ') },
-  { id: 'code', icon: 'i-pixelarticons-code', run: () => wrap('`') },
-  { id: 'link', icon: 'i-pixelarticons-link', run: () => wrap('[', '](https://)') },
+  { id: 'bold', icon: 'i-uil-bold', run: () => wrap('**') },
+  { id: 'italic', icon: 'i-uil-italic', run: () => wrap('*') },
+  { id: 'strike', icon: 'i-uil-text-strike-through', run: () => wrap('~~') },
+  { id: 'heading', icon: 'i-uil-text-size', run: () => prefix('## ') },
+  { id: 'quote', icon: 'i-uil-comment-alt', run: () => prefix('> ') },
+  { id: 'list', icon: 'i-uil-list-ul', run: () => prefix('- ') },
+  { id: 'code', icon: 'i-uil-arrow', run: () => wrap('`') },
+  { id: 'link', icon: 'i-uil-link', run: () => wrap('[', '](https://)') },
 ]
 </script>
 
@@ -150,7 +150,7 @@ const TOOLS = [
         :title="t('editor.image')"
       >
         <UIcon
-          :name="busy ? 'i-pixelarticons-loader' : 'i-pixelarticons-image-plus'"
+          :name="busy ? 'i-uil-spinner-alt' : 'i-uil-image-plus'"
           class="size-4"
         />
         <input
@@ -166,7 +166,7 @@ const TOOLS = [
         variant="ghost"
         color="neutral"
         class="rounded-lg"
-        icon="i-pixelarticons-video"
+        icon="i-uil-video"
         :aria-label="t('editor.video')"
         :title="t('editor.video')"
         @click="askingVideo = !askingVideo"
@@ -179,7 +179,7 @@ const TOOLS = [
         :variant="preview ? 'subtle' : 'ghost'"
         color="neutral"
         class="rounded-lg"
-        :icon="preview ? 'i-pixelarticons-edit' : 'i-pixelarticons-eye'"
+        :icon="preview ? 'i-uil-edit' : 'i-uil-eye'"
         :label="preview ? t('catalog.write') : t('catalog.preview')"
         @click="preview = !preview"
       />

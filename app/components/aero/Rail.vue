@@ -22,8 +22,8 @@ onUpdated(sync)
       <div class="controls">
         <slot name="more" />
         <template v-if="state.scrollable">
-          <AeroButton variant="ghost" size="sm" icon="i-pixelarticons-arrow-left" :disabled="state.atStart" :aria-label="t('aero.rail.back')" @click="go(-1)" />
-          <AeroButton variant="ghost" size="sm" icon="i-pixelarticons-arrow-right" :disabled="state.atEnd" :aria-label="t('aero.rail.forward')" @click="go(1)" />
+          <AeroButton variant="ghost" size="sm" icon="i-uil-arrow-left" :disabled="state.atStart" :aria-label="t('aero.rail.back')" @click="go(-1)" />
+          <AeroButton variant="ghost" size="sm" icon="i-uil-arrow-right" :disabled="state.atEnd" :aria-label="t('aero.rail.forward')" @click="go(1)" />
         </template>
       </div>
     </div>

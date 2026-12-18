@@ -108,7 +108,7 @@ async function submit() {
     :class="needsAppeal ? 'border-error/40 bg-error/5' : 'border-panel-line bg-panel'"
   >
     <header class="mb-4 flex flex-wrap items-center gap-2">
-      <UIcon name="i-pixelarticons-scale" class="size-5 text-muted" />
+      <UIcon name="i-uil-balance-scale" class="size-5 text-muted" />
       <h2 class="text-lg font-semibold">{{ t('catalog.moderation') }}</h2>
       <UBadge
         :color="STATUS_COLOR[status] ?? 'neutral'"
@@ -161,7 +161,7 @@ async function submit() {
         size="sm"
         color="primary"
         class="rounded-xl"
-        icon="i-pixelarticons-send"
+        icon="i-uil-message"
         :loading="submitting"
         :label="t('catalog.submit')"
         @click="submit"

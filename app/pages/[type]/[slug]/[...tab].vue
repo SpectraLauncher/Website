@@ -103,7 +103,7 @@ defineOgImage('Entity', {
     </CatalogProject>
 
     <UiPanel v-else-if="error" class="mx-auto max-w-lg p-12 text-center">
-      <UIcon name="i-pixelarticons-package" class="mx-auto size-10 text-dimmed" />
+      <UIcon name="i-uil-package" class="mx-auto size-10 text-dimmed" />
       <h1 class="mt-3 text-xl font-bold text-highlighted">{{ t('catalog.notFound') }}</h1>
       <UButton
         class="mt-6"

@@ -115,7 +115,7 @@ async function toggleFollow() {
       :to="localePath(backTo)"
       class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-highlighted"
     >
-      <UIcon name="i-pixelarticons-arrow-left" class="size-4" />
+      <UIcon name="i-uil-arrow-left" class="size-4" />
       {{ backLabel }}
     </NuxtLink>
 
@@ -134,7 +134,7 @@ async function toggleFollow() {
 
           <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-dimmed">
             <span class="inline-flex items-center gap-1.5">
-              <UIcon name="i-pixelarticons-download" class="size-4" />
+              <UIcon name="i-uil-download-alt" class="size-4" />
               {{ t('catalog.downloads', { n: count(project.downloads) }) }}
             </span>
             <button
@@ -143,7 +143,7 @@ async function toggleFollow() {
               :aria-pressed="following"
               @click="toggleFollow"
             >
-              <UIcon name="i-pixelarticons-heart" class="size-4" :class="following ? 'text-primary' : ''" />
+              <UIcon name="i-uil-heart" class="size-4" :class="following ? 'text-primary' : ''" />
               {{ t('catalog.follows', { n: count(followCount) }) }}
             </button>
             <ProjectReportButton item-type="project" :item-id="project.id" size="xs" />
@@ -155,7 +155,7 @@ async function toggleFollow() {
             v-if="project.type === 'addon' && primaryFile"
             size="lg"
             color="primary"
-            icon="i-pixelarticons-download"
+            icon="i-uil-download-alt"
             :label="t('catalog.installInSpectra')"
             :to="addonInstallLink(project.slug)"
             external
@@ -173,7 +173,7 @@ async function toggleFollow() {
             size="lg"
             variant="subtle"
             color="neutral"
-            icon="i-pixelarticons-edit"
+            icon="i-uil-edit"
             :label="t('catalog.editProject')"
             :to="localePath(`${project.path}/settings`)"
           />

@@ -5,11 +5,11 @@ useSeoMeta({ title: 'Decorations · Spectra administration' })
 const route = useRoute()
 const router = useRouter()
 const tabs = [
-  { value: 'list', label: 'Decorations', icon: 'i-pixelarticons-layout' },
-  { value: 'import', label: 'Add', icon: 'i-pixelarticons-upload' },
-  { value: 'bundles', label: 'Bundles', icon: 'i-pixelarticons-archive' },
-  { value: 'codes', label: 'Codes', icon: 'i-pixelarticons-gift' },
-  { value: 'creators', label: 'Creators', icon: 'i-pixelarticons-users' },
+  { value: 'list', label: 'Decorations', icon: 'i-uil-web-grid' },
+  { value: 'import', label: 'Add', icon: 'i-uil-upload' },
+  { value: 'bundles', label: 'Bundles', icon: 'i-uil-archive' },
+  { value: 'codes', label: 'Codes', icon: 'i-uil-gift' },
+  { value: 'creators', label: 'Creators', icon: 'i-uil-users-alt' },
 ]
 const tab = ref(tabs.some(entry => entry.value === route.query.tab) ? String(route.query.tab) : 'list')
 const { data: catalog, refresh: refreshCatalog } = await useFetch<{ items: Decoration[] }>('/api/admin/decorations')

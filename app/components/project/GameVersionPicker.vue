@@ -48,7 +48,7 @@ function toggleGroup(versions: string[]) {
         v-model="search"
         class="min-w-40 flex-1"
         size="sm"
-        icon="i-pixelarticons-search"
+        icon="i-uil-search"
         :placeholder="t('catalog.searchVersions')"
       />
       <UButton
@@ -95,7 +95,7 @@ function toggleGroup(versions: string[]) {
         @click="toggle(version)"
       >
         {{ version }}
-        <UIcon name="i-pixelarticons-close" class="size-3" />
+        <UIcon name="i-uil-times" class="size-3" />
       </button>
       <UButton
         size="xs"

@@ -17,16 +17,16 @@ const base = computed(() => `/${type.value}/${slug.value}/settings`)
 const TABS = [
   // Declarations first: it is the one thing a moderator will not accept a guess
   // at, and the one an author is most likely to skip.
-  { id: 'disclosures', to: '/disclosures', icon: 'i-pixelarticons-alert', need: 'edit_details' },
-  { id: 'general', to: '', icon: 'i-pixelarticons-circle-info', need: 'edit_details' },
-  { id: 'tags', to: '/tags', icon: 'i-pixelarticons-label', need: 'edit_details' },
-  { id: 'description', to: '/description', icon: 'i-pixelarticons-align-left', need: 'edit_body' },
-  { id: 'license', to: '/license', icon: 'i-pixelarticons-book-open', need: 'edit_details' },
-  { id: 'gallery', to: '/gallery', icon: 'i-pixelarticons-image', need: 'edit_details' },
-  { id: 'links', to: '/links', icon: 'i-pixelarticons-link', need: 'edit_details' },
-  { id: 'versions', to: '/versions', icon: 'i-pixelarticons-archive', need: 'upload_version' },
-  { id: 'members', to: '/members', icon: 'i-pixelarticons-users', need: 'edit_member' },
-  { id: 'analytics', to: '/analytics', icon: 'i-pixelarticons-chart-line', need: 'view_analytics' },
+  { id: 'disclosures', to: '/disclosures', icon: 'i-uil-exclamation-circle', need: 'edit_details' },
+  { id: 'general', to: '', icon: 'i-uil-info-circle', need: 'edit_details' },
+  { id: 'tags', to: '/tags', icon: 'i-uil-label', need: 'edit_details' },
+  { id: 'description', to: '/description', icon: 'i-uil-align-left', need: 'edit_body' },
+  { id: 'license', to: '/license', icon: 'i-uil-book-open', need: 'edit_details' },
+  { id: 'gallery', to: '/gallery', icon: 'i-uil-image', need: 'edit_details' },
+  { id: 'links', to: '/links', icon: 'i-uil-link', need: 'edit_details' },
+  { id: 'versions', to: '/versions', icon: 'i-uil-archive', need: 'upload_version' },
+  { id: 'members', to: '/members', icon: 'i-uil-users-alt', need: 'edit_member' },
+  { id: 'analytics', to: '/analytics', icon: 'i-uil-chart-line', need: 'view_analytics' },
 ] as const
 
 const tabs = computed<SideNavItem[]>(() => TABS
@@ -93,7 +93,7 @@ useSeoMeta({
         color="error"
         variant="subtle"
         class="mb-6 rounded-2xl"
-        icon="i-pixelarticons-warning-box"
+        icon="i-uil-exclamation-triangle"
         :description="problem"
       />
 
@@ -130,13 +130,13 @@ useSeoMeta({
             >
               <span class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-raised-line bg-raised">
                 <img v-if="project.icon" :src="project.icon" alt="" class="size-full object-cover">
-                <UIcon v-else name="i-pixelarticons-package" class="size-5 text-dimmed" />
+                <UIcon v-else name="i-uil-package" class="size-5 text-dimmed" />
               </span>
               <span class="min-w-0 flex-1">
                 <span class="block truncate text-sm font-bold text-highlighted">{{ project.title }}</span>
                 <span class="block truncate text-xs text-dimmed">{{ t(`catalog.status.${project.status}`) }}</span>
               </span>
-              <UIcon name="i-pixelarticons-arrow-left" class="size-4 shrink-0 text-dimmed" />
+              <UIcon name="i-uil-arrow-left" class="size-4 shrink-0 text-dimmed" />
             </NuxtLink>
           </template>
         </UiSideNav>

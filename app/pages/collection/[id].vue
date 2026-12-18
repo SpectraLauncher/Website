@@ -125,7 +125,7 @@ async function remove(projectId: string) {
                 size="xs"
                 variant="ghost"
                 color="error"
-                icon="i-pixelarticons-close"
+                icon="i-uil-times"
                 :loading="busy === project.id"
                 :aria-label="t('collections.remove')"
                 @click="remove(project.id)"

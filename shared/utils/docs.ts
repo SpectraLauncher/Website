@@ -10,32 +10,32 @@
 export const DOC_SECTIONS = [
   {
     id: 'start',
-    icon: 'i-pixelarticons-compass',
+    icon: 'i-uil-compass',
     pages: ['what-is-spectra', 'account', 'launcher'],
   },
   {
     id: 'content',
-    icon: 'i-pixelarticons-package',
+    icon: 'i-uil-package',
     pages: ['project-types', 'finding-content', 'collections'],
   },
   {
     id: 'authors',
-    icon: 'i-pixelarticons-edit',
+    icon: 'i-uil-edit',
     pages: ['publishing', 'versions', 'organizations', 'disclosures'],
   },
   {
     id: 'addons',
-    icon: 'i-pixelarticons-plug',
+    icon: 'i-uil-plug',
     pages: ['addons', 'addon-templates', 'addon-manifest', 'addon-api', 'addon-backend', 'addon-publishing'],
   },
   {
     id: 'rules',
-    icon: 'i-pixelarticons-scale',
+    icon: 'i-uil-balance-scale',
     pages: ['moderation', 'reporting'],
   },
   {
     id: 'developers',
-    icon: 'i-pixelarticons-code',
+    icon: 'i-uil-arrow',
     pages: ['api-tokens', 'oauth', 'rate-limits'],
   },
 ] as const

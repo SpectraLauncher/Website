@@ -70,7 +70,7 @@ const applySmallCaps = () => {
   if (!ed) return
   const { from, to } = ed.state.selection
   if (from === to) {
-    toast.add({ title: t('motd.selectFirst'), icon: 'i-pixelarticons-circle-info', color: 'warning' })
+    toast.add({ title: t('motd.selectFirst'), icon: 'i-uil-info-circle', color: 'warning' })
     return
   }
   const text = ed.state.doc.textBetween(from, to, '\n')
@@ -106,7 +106,7 @@ const renderText = (run: McRun) => {
 
 const copy = async (value: string, label: string) => {
   await navigator.clipboard.writeText(value)
-  toast.add({ title: t('colorCodes.copied', { value: label }), icon: 'i-pixelarticons-check', color: 'success' })
+  toast.add({ title: t('colorCodes.copied', { value: label }), icon: 'i-uil-check', color: 'success' })
 }
 </script>
 
@@ -143,7 +143,7 @@ const copy = async (value: string, label: string) => {
         />
 
         <UButton
-          icon="i-pixelarticons-text-start-a"
+          icon="i-uil-font"
           size="sm"
           variant="ghost"
           color="neutral"
@@ -221,7 +221,7 @@ const copy = async (value: string, label: string) => {
         <div class="mb-1 flex items-center justify-between gap-4">
           <div class="text-sm font-medium">{{ out.label }}</div>
           <UButton
-            icon="i-pixelarticons-copy"
+            icon="i-uil-copy"
             size="xs"
             variant="ghost"
             color="neutral"

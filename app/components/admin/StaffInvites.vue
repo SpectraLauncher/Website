@@ -54,7 +54,7 @@ const invite = () => run('invite', async () => {
 
   username.value = ''
   await refresh()
-  toast.add({ title: t('staff.sent', { name }), icon: 'i-pixelarticons-check' })
+  toast.add({ title: t('staff.sent', { name }), icon: 'i-uil-check' })
 })
 
 const revoke = (row: Invite) => run(`revoke:${row.id}`, async () => {
@@ -86,7 +86,7 @@ const STATUS_COLOR: Record<string, string> = {
         <UFormField :label="t('staff.nick')" class="min-w-56 flex-1">
           <UInput v-model="username" size="lg" class="w-full" placeholder="makotopd">
             <template #leading>
-              <UIcon name="i-pixelarticons-user" class="size-4 text-dimmed" />
+              <UIcon name="i-uil-user" class="size-4 text-dimmed" />
             </template>
           </UInput>
         </UFormField>
@@ -98,7 +98,7 @@ const STATUS_COLOR: Record<string, string> = {
         <UButton
           type="submit"
           size="lg"
-          icon="i-pixelarticons-mail"
+          icon="i-uil-envelope"
           :loading="busy === 'invite'"
           :disabled="!username.trim()"
           :label="t('staff.invite')"
@@ -142,7 +142,7 @@ const STATUS_COLOR: Record<string, string> = {
           size="xs"
           color="error"
           variant="ghost"
-          icon="i-pixelarticons-close"
+          icon="i-uil-times"
           :loading="busy === `revoke:${row.id}`"
           :label="t('staff.revoke')"
           @click="revoke(row)"

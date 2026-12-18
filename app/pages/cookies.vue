@@ -76,8 +76,8 @@ function clearLocal() {
         <p class="mb-4 text-sm/relaxed text-muted">{{ t('cookies.manageBody') }}</p>
 
         <div class="flex flex-wrap items-center gap-3">
-          <UButton v-if="gtm" size="sm" color="neutral" variant="subtle" class="rounded-xl" icon="i-pixelarticons-sliders" :label="t('cookies.change')" @click="change" />
-          <UButton size="sm" color="neutral" variant="subtle" class="rounded-xl" icon="i-pixelarticons-eraser" :label="t('cookies.clear')" @click="clearLocal" />
+          <UButton v-if="gtm" size="sm" color="neutral" variant="subtle" class="rounded-xl" icon="i-uil-sliders-v" :label="t('cookies.change')" @click="change" />
+          <UButton size="sm" color="neutral" variant="subtle" class="rounded-xl" icon="i-uil-times-circle" :label="t('cookies.clear')" @click="clearLocal" />
           <span v-if="cleared || changed" class="text-sm text-primary" role="status">{{ t(cleared ? 'cookies.cleared' : 'cookies.changed') }}</span>
         </div>
       </div>

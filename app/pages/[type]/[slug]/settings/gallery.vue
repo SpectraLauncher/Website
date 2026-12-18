@@ -159,14 +159,14 @@ async function saveOrder() {
       color="error"
       variant="subtle"
       class="mb-4 rounded-2xl"
-      icon="i-pixelarticons-warning-box"
+      icon="i-uil-exclamation-triangle"
       :description="problem"
     />
 
     <label
       class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-raised-line bg-raised px-3 py-2 text-sm transition-colors hover:border-zinc-600"
     >
-      <UIcon name="i-pixelarticons-image-plus" class="size-4" />
+      <UIcon name="i-uil-image-plus" class="size-4" />
       {{ busy === 'upload' ? t('catalog.org.uploading') : t('catalog.addImage') }}
       <input
         type="file"
@@ -197,14 +197,14 @@ async function saveOrder() {
         @drop.prevent="drop(index)"
       >
         <div class="mb-2 flex items-center gap-2">
-          <UIcon name="i-pixelarticons-drag-and-drop" class="size-4 shrink-0 cursor-grab text-dimmed" />
+          <UIcon name="i-uil-draggabledots" class="size-4 shrink-0 cursor-grab text-dimmed" />
           <span class="flex-1 text-xs text-dimmed">{{ index + 1 }}</span>
           <UButton
             size="xs"
             variant="ghost"
             color="error"
             class="rounded-lg"
-            icon="i-pixelarticons-trash"
+            icon="i-uil-trash-alt"
             :loading="busy === image.id"
             :aria-label="t('catalog.admin.delete')"
             @click="remove(image)"

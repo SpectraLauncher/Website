@@ -164,7 +164,7 @@ useSeoMeta({
             v-model="query"
             size="lg"
             class="min-w-48 flex-1"
-            icon="i-pixelarticons-search"
+            icon="i-uil-search"
             :placeholder="t('catalog.searchPlaceholder')"
             @keyup.enter="sync()"
           />
@@ -174,7 +174,7 @@ useSeoMeta({
             size="lg"
             variant="subtle"
             color="neutral"
-            icon="i-pixelarticons-sliders-horizontal"
+            icon="i-uil-slider-h"
             :label="activeCount ? String(activeCount) : ''"
             :aria-label="t('catalog.filters')"
             @click="filtersOpen = !filtersOpen"
@@ -207,7 +207,7 @@ useSeoMeta({
               :aria-pressed="layout === mode"
               @click="layout = mode"
             >
-              <UIcon :name="mode === 'grid' ? 'i-pixelarticons-grid' : 'i-pixelarticons-layout-rows'" class="size-4" />
+              <UIcon :name="mode === 'grid' ? 'i-uil-apps' : 'i-uil-web-section-alt'" class="size-4" />
             </button>
           </div>
         </div>
@@ -227,7 +227,7 @@ useSeoMeta({
               :aria-label="t('catalog.clearFilters')"
               @click="chip.remove()"
             >
-              <UIcon name="i-pixelarticons-close" class="size-3" />
+              <UIcon name="i-uil-times" class="size-3" />
             </button>
           </span>
         </div>
@@ -244,7 +244,7 @@ useSeoMeta({
         </ul>
 
         <div v-else-if="!pending" class="mt-16 text-center">
-          <UIcon name="i-pixelarticons-search" class="mx-auto size-10 text-dimmed" />
+          <UIcon name="i-uil-search" class="mx-auto size-10 text-dimmed" />
           <p class="mt-3 text-muted">{{ t('catalog.empty') }}</p>
           <UButton
             v-if="activeCount"

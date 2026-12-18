@@ -199,7 +199,7 @@ const embedCode = computed(() => (mc.value ? `<img src="${renderUrl.value}" alt=
 async function copy(value: string) {
   if (!value) return
   await navigator.clipboard.writeText(value)
-  toast.add({ title: t('profile.copied'), icon: 'i-pixelarticons-check' })
+  toast.add({ title: t('profile.copied'), icon: 'i-uil-check' })
 }
 
 const seoTitle = computed(() =>
@@ -276,7 +276,7 @@ useSchemaOrg(computed(() => (data.value
     <template v-if="error || !data">
       <UiPanel class="mx-auto max-w-lg p-10 text-center">
         <span class="inline-flex size-12 items-center justify-center rounded-2xl border border-raised-line bg-raised">
-          <UIcon name="i-pixelarticons-avatar-circle-x" class="size-6 text-muted" />
+          <UIcon name="i-uil-user-times" class="size-6 text-muted" />
         </span>
         <h1 class="mt-4 text-2xl font-bold tracking-tight text-highlighted">{{ t('profile.notFound') }}</h1>
         <p class="mt-2 font-mono text-sm text-dimmed">@{{ username }}</p>
@@ -319,11 +319,11 @@ useSchemaOrg(computed(() => (data.value
 
             <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-dimmed">
               <span v-if="joined" class="inline-flex items-center gap-1.5">
-                <UIcon name="i-pixelarticons-calendar" class="size-3.5" />
+                <UIcon name="i-uil-calendar-alt" class="size-3.5" />
                 {{ t('profile.joined', { date: joined }) }}
               </span>
               <span v-if="mc" class="inline-flex items-center gap-1.5">
-                <UIcon name="i-pixelarticons-box" class="size-3.5" />
+                <UIcon name="i-uil-box" class="size-3.5" />
                 <span class="font-mono">{{ mc }}</span>
               </span>
               <UTooltip
@@ -364,14 +364,14 @@ useSchemaOrg(computed(() => (data.value
                 :title="badge.description || badge.name"
               >
                 <img v-if="badge.image" :src="badge.image" :alt="''" class="size-4 object-contain">
-                <UIcon v-else name="i-pixelarticons-trophy" class="size-3.5 text-primary" />
+                <UIcon v-else name="i-uil-trophy" class="size-3.5 text-primary" />
                 {{ badge.name }}
               </NuxtLink>
             </div>
           </div>
 
           <div class="flex flex-1 basis-52 flex-col justify-end gap-3">
-            <UButton v-if="data.isOwner && decorationsVisible" :to="localePath('/dashboard/decorations')" color="neutral" variant="subtle" icon="i-pixelarticons-sparkles" label="Customize decorations" class="self-start" />
+            <UButton v-if="data.isOwner && decorationsVisible" :to="localePath('/dashboard/decorations')" color="neutral" variant="subtle" icon="i-uil-star" label="Customize decorations" class="self-start" />
             <div class="grid grid-cols-2 gap-3">
               <UiStat
                 v-for="figure in KEY_FIGURES"
@@ -417,7 +417,7 @@ useSchemaOrg(computed(() => (data.value
               :to="localePath(project.path)"
               class="flex items-center gap-4 p-4"
             >
-              <CatalogThumb :src="project.icon" fallback="i-pixelarticons-package" class="size-14" />
+              <CatalogThumb :src="project.icon" fallback="i-uil-package" class="size-14" />
               <span class="min-w-0 flex-1">
                 <span class="block truncate font-bold text-highlighted">{{ project.title }}</span>
                 <span class="mt-0.5 block line-clamp-1 text-sm text-muted">{{ project.summary }}</span>
@@ -428,7 +428,7 @@ useSchemaOrg(computed(() => (data.value
             </UiPanel>
 
             <UiPanel v-if="!data.projects.length" class="p-12 text-center">
-              <UIcon name="i-pixelarticons-package" class="mx-auto size-10 text-dimmed" />
+              <UIcon name="i-uil-package" class="mx-auto size-10 text-dimmed" />
               <p class="mt-3 text-sm text-muted">{{ t('catalog.org.noProjects') }}</p>
             </UiPanel>
           </template>
@@ -439,7 +439,7 @@ useSchemaOrg(computed(() => (data.value
                 <h2 class="text-base font-bold text-highlighted">{{ friendsHeading }}</h2>
                 <UIcon
                   v-if="!openList"
-                  name="i-pixelarticons-eye-closed"
+                  name="i-uil-eye-slash"
                   class="size-3.5 text-dimmed"
                   :title="t('profile.friendsPrivate')"
                 />
@@ -536,7 +536,7 @@ useSchemaOrg(computed(() => (data.value
               @click="copy(give)"
             >
               <code class="min-w-0 flex-1 truncate font-mono text-xs text-muted">{{ give }}</code>
-              <UIcon name="i-pixelarticons-copy" class="size-3.5 shrink-0 text-dimmed" />
+              <UIcon name="i-uil-copy" class="size-3.5 shrink-0 text-dimmed" />
             </button>
 
             <p class="mb-1.5 text-xs text-dimmed">{{ t('profile.renderApi') }}</p>
@@ -546,14 +546,14 @@ useSchemaOrg(computed(() => (data.value
               @click="copy(renderUrl)"
             >
               <code class="min-w-0 flex-1 truncate font-mono text-xs text-muted">{{ renderUrl }}</code>
-              <UIcon name="i-pixelarticons-copy" class="size-3.5 shrink-0 text-dimmed" />
+              <UIcon name="i-uil-copy" class="size-3.5 shrink-0 text-dimmed" />
             </button>
             <NuxtLink
               :to="localePath('/tools/skin-poses')"
               class="mt-2 inline-flex items-center gap-1 text-xs text-dimmed transition-colors hover:text-default"
             >
               {{ t('profile.morePoses') }}
-              <UIcon name="i-pixelarticons-arrow-right" class="size-3" />
+              <UIcon name="i-uil-arrow-right" class="size-3" />
             </NuxtLink>
           </UiPanel>
 
@@ -566,7 +566,7 @@ useSchemaOrg(computed(() => (data.value
               @click="copy(profileUrl)"
             >
               <code class="min-w-0 flex-1 truncate font-mono text-xs text-muted">{{ profileUrl }}</code>
-              <UIcon name="i-pixelarticons-copy" class="size-3.5 shrink-0 text-dimmed" />
+              <UIcon name="i-uil-copy" class="size-3.5 shrink-0 text-dimmed" />
             </button>
 
             <UButton
@@ -575,7 +575,7 @@ useSchemaOrg(computed(() => (data.value
               size="sm"
               variant="subtle"
               color="neutral"
-              icon="i-pixelarticons-brackets-angle"
+              icon="i-uil-brackets-curly"
               :label="t('profile.embed')"
               @click="copy(embedCode)"
             />

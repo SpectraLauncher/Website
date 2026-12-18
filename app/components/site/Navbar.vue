@@ -40,8 +40,8 @@ const items = computed<NavigationMenuItem[]>(() => [
     {
         label: 'nav.community',
         children: [
-            ...(catalogVisible.value ? [{ label: 'Launcher addons', icon: 'i-pixelarticons-add-box', to: localePath('/addon'), description: 'Extend your launcher with community addons.' }] : []),
-            { label: 'Badges', icon: 'i-pixelarticons-trophy', to: localePath('/badges'), description: 'nav.badgesDesc' },
+            ...(catalogVisible.value ? [{ label: 'Launcher addons', icon: 'i-uil-plus-square', to: localePath('/addon'), description: 'Extend your launcher with community addons.' }] : []),
+            { label: 'Badges', icon: 'i-uil-trophy', to: localePath('/badges'), description: 'nav.badgesDesc' },
             { label: 'GitHub', icon: 'i-simple-icons-github', target: '_blank', to: 'https://github.com/SpectraLauncher', description: 'nav.githubDesc' },
             { label: 'Discord', icon: 'i-simple-icons-discord', target: '_blank', to: DISCORD_INVITE, description: 'nav.discordDesc' },
         ]
@@ -73,8 +73,8 @@ const accountMenu = computed(() => {
 
     const out: DropdownMenuItem[][] = [mine]
     if (made.length) out.push(made)
-    if (isAdmin.value) out.push([{ label: t('nav.account.admin'), icon: 'i-pixelarticons-shield', to: localePath('/admin') }])
-    out.push([{ label: t('nav.account.signOut'), icon: 'i-pixelarticons-logout', onSelect: signOut }])
+    if (isAdmin.value) out.push([{ label: t('nav.account.admin'), icon: 'i-uil-shield', to: localePath('/admin') }])
+    out.push([{ label: t('nav.account.signOut'), icon: 'i-uil-sign-out-alt', onSelect: signOut }])
     return out
 })
 
@@ -84,10 +84,10 @@ async function signOut() {
 }
 
 const localized = computed<NavigationMenuItem[]>(() => [
-    { label: 'Launcher', icon: 'i-pixelarticons-home', to: localePath('/launcher') },
-    ...(catalogVisible.value ? [{ label: 'Decorations', icon: 'i-pixelarticons-sparkles', to: localePath('/decorations') }] : []),
-    { label: 'Tools', icon: 'i-pixelarticons-sliders', to: localePath('/tools') },
-    { ...tr(items.value).at(-1)!, label: 'Community', icon: 'i-pixelarticons-users' },
+    { label: 'Launcher', icon: 'i-uil-home', to: localePath('/launcher') },
+    ...(catalogVisible.value ? [{ label: 'Decorations', icon: 'i-uil-star', to: localePath('/decorations') }] : []),
+    { label: 'Tools', icon: 'i-uil-sliders-v', to: localePath('/tools') },
+    { ...tr(items.value).at(-1)!, label: 'Community', icon: 'i-uil-users-alt' },
 ])
 
 const menuOpen = ref(false)
@@ -130,7 +130,7 @@ defineExpose({ items })
                         v-if="!me"
                         :to="localePath('/launcher')"
                         :label="t('nav.download')"
-                        icon="i-pixelarticons-download"
+                        icon="i-uil-download-alt"
                         variant="ghost"
                         color="neutral"
                         class="rounded-xl"
@@ -145,8 +145,8 @@ defineExpose({ items })
                             color="primary"
                             variant="solid"
                             class="rounded-xl"
-                            icon="i-pixelarticons-plus"
-                            trailing-icon="i-pixelarticons-chevron-down"
+                            icon="i-uil-plus"
+                            trailing-icon="i-uil-angle-down"
                             :label="t('nav.publish')"
                         />
                     </UDropdownMenu>
@@ -159,7 +159,7 @@ defineExpose({ items })
                     >
                         <UButton
                             :to="localePath('/dashboard/notifications')"
-                            icon="i-pixelarticons-bell"
+                            icon="i-uil-bell"
                             variant="ghost"
                             color="neutral"
                             :aria-label="t('nav.account.notifications')"
@@ -175,8 +175,8 @@ defineExpose({ items })
                         <UButton
                             :label="me.username || me.name"
                             :avatar="me.image ? { src: me.image } : undefined"
-                            :icon="me.image ? undefined : 'i-pixelarticons-avatar-circle'"
-                            trailing-icon="i-pixelarticons-chevron-down"
+                            :icon="me.image ? undefined : 'i-uil-user-circle'"
+                            trailing-icon="i-uil-angle-down"
                             variant="ghost"
                             color="neutral"
                             class="account rounded-xl cursor-pointer"
@@ -188,7 +188,7 @@ defineExpose({ items })
                         :label="t('nav.login')"
                         variant="solid"
                         color="primary"
-                        icon="i-pixelarticons-login"
+                        icon="i-uil-sign-in-alt"
                         class="rounded-xl cursor-pointer"
                     />
                 </div>
@@ -199,7 +199,7 @@ defineExpose({ items })
                         variant="ghost"
                         color="neutral"
                         size="lg"
-                        :icon="menuOpen ? 'i-pixelarticons-close' : 'i-pixelarticons-menu'"
+                        :icon="menuOpen ? 'i-uil-times' : 'i-uil-bars'"
                         :aria-label="t('nav.menu')"
                         :aria-expanded="menuOpen"
                         aria-controls="spectra-mobile-navigation"
@@ -255,7 +255,7 @@ defineExpose({ items })
                                 :label="t('nav.login')"
                                 variant="solid"
                                 color="neutral"
-                                icon="i-pixelarticons-login"
+                                icon="i-uil-sign-in-alt"
                                 block
                                 class="rounded-xl"
                             />

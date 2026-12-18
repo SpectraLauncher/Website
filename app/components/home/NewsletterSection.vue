@@ -11,7 +11,7 @@ const { t } = useI18n()
       <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
         <div>
           <div class="mb-4 flex size-11 items-center justify-center rounded-2xl bg-white/5">
-            <UIcon name="i-pixelarticons-mail" class="size-5 text-muted" />
+            <UIcon name="i-uil-envelope" class="size-5 text-muted" />
           </div>
 
           <h2 class="text-3xl font-semibold tracking-tight">{{ t('home.newsletterTitle') }}</h2>

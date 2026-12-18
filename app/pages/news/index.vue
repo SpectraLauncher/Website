@@ -74,7 +74,7 @@ defineOgImage('Spectra', { title: () => t('news.title'), description: () => t('n
     </div>
 
     <UiPanel v-else class="p-12 text-center">
-      <UIcon name="i-pixelarticons-article" class="mx-auto size-10 text-dimmed" />
+      <UIcon name="i-uil-newspaper" class="mx-auto size-10 text-dimmed" />
       <p class="mt-3 text-sm text-muted">{{ t('news.empty') }}</p>
     </UiPanel>
 

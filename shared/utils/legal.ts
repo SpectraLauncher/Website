@@ -8,13 +8,13 @@
 // A document or section marked with gate 'decorations' shows only to visitors the
 // decorations gate lets in, so the shop's terms open together with the shop.
 export const LEGAL_DOCUMENTS = [
-  { id: 'terms', path: '/terms', icon: 'i-pixelarticons-hand' },
-  { id: 'rules', path: '/legal/rules', icon: 'i-pixelarticons-scale' },
-  { id: 'copyright', path: '/legal/copyright', icon: 'i-pixelarticons-letter-c-circle' },
-  { id: 'refunds', path: '/legal/refunds', icon: 'i-pixelarticons-euro', gate: 'decorations' },
-  { id: 'privacy', path: '/privacy', icon: 'i-pixelarticons-lock' },
-  { id: 'cookies', path: '/cookies', icon: 'i-pixelarticons-cake' },
-  { id: 'security', path: '/legal/security', icon: 'i-pixelarticons-shield' },
+  { id: 'terms', path: '/terms', icon: 'i-uil-file-contract' },
+  { id: 'rules', path: '/legal/rules', icon: 'i-uil-balance-scale' },
+  { id: 'copyright', path: '/legal/copyright', icon: 'i-uil-copyright' },
+  { id: 'refunds', path: '/legal/refunds', icon: 'i-uil-euro', gate: 'decorations' },
+  { id: 'privacy', path: '/privacy', icon: 'i-uil-lock' },
+  { id: 'cookies', path: '/cookies', icon: 'i-uil-pizza-slice' },
+  { id: 'security', path: '/legal/security', icon: 'i-uil-shield' },
 ] as const
 
 export type LegalDocument = typeof LEGAL_DOCUMENTS[number]['id']

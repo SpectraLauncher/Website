@@ -38,7 +38,7 @@ function size(bytes: number) {
       :to="localePath(`${path}/versions`)"
       class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-highlighted"
     >
-      <UIcon name="i-pixelarticons-chevron-left" class="size-4" />
+      <UIcon name="i-uil-angle-left" class="size-4" />
       {{ t('catalog.version.allVersions') }}
     </NuxtLink>
 
@@ -69,7 +69,7 @@ function size(bytes: number) {
             v-if="primary"
             size="lg"
             color="primary"
-            icon="i-pixelarticons-download"
+            icon="i-uil-download-alt"
             :label="t('catalog.download')"
             :to="`/api/catalog/download/${primary.id}`"
             external
@@ -79,7 +79,7 @@ function size(bytes: number) {
             size="lg"
             color="neutral"
             variant="subtle"
-            icon="i-pixelarticons-edit"
+            icon="i-uil-edit"
             :aria-label="t('catalog.version.edit')"
             :to="localePath(`${path}/settings/version/${version.id}`)"
           />
@@ -88,7 +88,7 @@ function size(bytes: number) {
               size="lg"
               color="neutral"
               variant="subtle"
-              icon="i-pixelarticons-more-vertical"
+              icon="i-uil-ellipsis-v"
               :aria-label="t('catalog.version.more')"
             />
           </UDropdownMenu>
@@ -156,7 +156,7 @@ function size(bytes: number) {
           :key="file.id"
           class="flex flex-wrap items-center gap-3 border-b border-raised-line px-5 py-3 last:border-b-0"
         >
-          <UIcon name="i-pixelarticons-file" class="size-4 shrink-0 text-dimmed" />
+          <UIcon name="i-uil-file" class="size-4 shrink-0 text-dimmed" />
           <span class="min-w-0 flex-1 break-all font-mono text-xs text-default">{{ file.filename }}</span>
           <UBadge v-if="file.primary" size="sm" variant="subtle" :label="t('catalog.primary')" />
           <span class="font-mono text-xs text-dimmed">{{ size(file.size) }}</span>
@@ -164,7 +164,7 @@ function size(bytes: number) {
             size="xs"
             variant="ghost"
             color="neutral"
-            icon="i-pixelarticons-download"
+            icon="i-uil-download-alt"
             :aria-label="t('catalog.download')"
             :to="`/api/catalog/download/${file.id}`"
             external

@@ -36,7 +36,7 @@ async function submit() {
     </template>
 
     <p v-if="done" class="mt-4 flex items-center gap-2 text-sm text-success">
-      <UIcon name="i-pixelarticons-check" class="size-4 shrink-0" />
+      <UIcon name="i-uil-check" class="size-4 shrink-0" />
       {{ t('news.subscribed') }}
     </p>
 
@@ -52,7 +52,7 @@ async function submit() {
       <UButton
         type="submit"
         size="lg"
-        icon="i-pixelarticons-mail"
+        icon="i-uil-envelope"
         :loading="busy"
         :label="t('news.subscribe')"
       />

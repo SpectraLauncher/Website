@@ -111,7 +111,7 @@ useSeoMeta({ title: () => t('verification.title'), robots: 'noindex' })
       color="error"
       variant="subtle"
       class="mt-6 rounded-2xl"
-      icon="i-pixelarticons-warning-box"
+      icon="i-uil-exclamation-triangle"
       :description="problem"
     />
 

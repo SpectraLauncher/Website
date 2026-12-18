@@ -57,7 +57,7 @@ function toggle(value: string) {
         :label="String(modelValue.length)"
       />
       <UIcon
-        name="i-pixelarticons-chevron-down"
+        name="i-uil-angle-down"
         class="size-3.5 shrink-0 text-dimmed transition-transform"
         :class="!open && '-rotate-90'"
       />

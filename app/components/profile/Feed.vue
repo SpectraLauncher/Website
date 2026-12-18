@@ -8,10 +8,10 @@ const localePath = useLocalePath()
 // taking part in it; adding a kind means a line here, a branch in `detail` below
 // and a key under profile.feed.
 const MARKS: Record<ProfileEvent['kind'], { icon: string, tint: boolean }> = {
-  release: { icon: 'i-pixelarticons-arrow-up-box', tint: true },
-  publish: { icon: 'i-pixelarticons-package', tint: true },
-  comment: { icon: 'i-pixelarticons-comment', tint: false },
-  org: { icon: 'i-pixelarticons-users', tint: false },
+  release: { icon: 'i-uil-arrow-circle-up', tint: true },
+  publish: { icon: 'i-uil-package', tint: true },
+  comment: { icon: 'i-uil-comment-alt', tint: false },
+  org: { icon: 'i-uil-users-alt', tint: false },
 }
 
 function detail(event: ProfileEvent): string {

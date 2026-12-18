@@ -45,7 +45,7 @@ watchEffect(() => {
       color="error"
       variant="subtle"
       class="mb-4 rounded-2xl"
-      icon="i-pixelarticons-warning-box"
+      icon="i-uil-exclamation-triangle"
       :description="problem"
     />
 

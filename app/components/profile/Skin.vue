@@ -56,9 +56,9 @@ onBeforeUnmount(() => {
 
 // To add a pose: an entry here and a branch in SkinViewer's animation prop.
 const ANIMATIONS: Array<{ id: SkinAnimation, icon: string, label: string }> = [
-  { id: 'none', icon: 'i-pixelarticons-avatar-circle', label: 'profile.animIdle' },
-  { id: 'walk', icon: 'i-pixelarticons-human-run', label: 'profile.animWalk' },
-  { id: 'crouch', icon: 'i-pixelarticons-arrow-bar-down', label: 'profile.animCrouch' },
+  { id: 'none', icon: 'i-uil-user-circle', label: 'profile.animIdle' },
+  { id: 'walk', icon: 'i-uil-user-arrows', label: 'profile.animWalk' },
+  { id: 'crouch', icon: 'i-uil-arrow-to-bottom', label: 'profile.animCrouch' },
 ]
 
 const fallback = computed(() =>
@@ -111,7 +111,7 @@ const fallback = computed(() =>
         size="sm"
         color="neutral"
         variant="ghost"
-        :icon="expanded ? 'i-pixelarticons-collapse' : 'i-pixelarticons-expand'"
+        :icon="expanded ? 'i-uil-compress-arrows' : 'i-uil-expand-arrows-alt'"
         :aria-label="t(expanded ? 'profile.shrink' : 'profile.expand')"
         @click="expanded = !expanded"
       />

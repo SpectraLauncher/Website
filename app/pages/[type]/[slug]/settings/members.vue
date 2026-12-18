@@ -102,7 +102,7 @@ const orgOptions = computed(() => organizations.value
     value: org.id,
     label: org.name,
     avatar: org.logo ? { src: org.logo, size: '2xs' as const } : undefined,
-    icon: org.logo ? undefined : 'i-pixelarticons-users',
+    icon: org.logo ? undefined : 'i-uil-users-alt',
   })))
 
 async function transfer() {
@@ -138,7 +138,7 @@ async function transfer() {
       color="error"
       variant="subtle"
       class="rounded-2xl"
-      icon="i-pixelarticons-warning-box"
+      icon="i-uil-exclamation-triangle"
       :description="problem"
     />
 
@@ -157,7 +157,7 @@ async function transfer() {
             <img v-if="data.owner.image" :src="data.owner.image" alt="" class="size-full object-cover">
             <UIcon
               v-else
-              :name="data.owner.kind === 'organization' ? 'i-pixelarticons-users' : 'i-pixelarticons-user'"
+              :name="data.owner.kind === 'organization' ? 'i-uil-users-alt' : 'i-uil-user'"
               class="size-4 text-dimmed"
             />
           </span>
@@ -184,7 +184,7 @@ async function transfer() {
         >
           <span class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full border border-raised-line bg-raised">
             <img v-if="member.image" :src="member.image" alt="" class="size-full object-cover">
-            <UIcon v-else name="i-pixelarticons-user" class="size-4 text-dimmed" />
+            <UIcon v-else name="i-uil-user" class="size-4 text-dimmed" />
           </span>
           <span class="min-w-0 flex-1">
             <span class="block truncate text-sm font-medium">
@@ -202,7 +202,7 @@ async function transfer() {
         >
           <span class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full border border-raised-line bg-raised">
             <img v-if="member.image" :src="member.image" alt="" class="size-full object-cover">
-            <UIcon v-else name="i-pixelarticons-user" class="size-4 text-dimmed" />
+            <UIcon v-else name="i-uil-user" class="size-4 text-dimmed" />
           </span>
           <span class="min-w-0 flex-1">
             <span class="block truncate text-sm font-medium">
@@ -219,7 +219,7 @@ async function transfer() {
             size="xs"
             variant="ghost"
             color="error"
-            icon="i-pixelarticons-user-minus"
+            icon="i-uil-user-minus"
             :loading="busy === member.userId"
             :aria-label="t('catalog.org.removeMember')"
             @click="remove(member)"
@@ -238,7 +238,7 @@ async function transfer() {
           />
           <UButton
             class="rounded-xl"
-            icon="i-pixelarticons-user-plus"
+            icon="i-uil-user-plus"
             :label="t('catalog.addMember')"
             :loading="busy === 'add'"
             @click="add"
@@ -266,7 +266,7 @@ async function transfer() {
           class="rounded-xl"
           color="neutral"
           variant="subtle"
-          icon="i-pixelarticons-arrow-right"
+          icon="i-uil-arrow-right"
           :disabled="!target"
           :loading="busy === 'transfer'"
           :label="t('catalog.transfer')"

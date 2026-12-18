@@ -59,7 +59,7 @@ defineOgImage('Spectra', { title, description: () => (known.value ? t(`docs.page
               :to="localePath('/docs')"
               class="mb-4 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-default"
             >
-              <UIcon name="i-pixelarticons-arrow-left" class="size-4" />
+              <UIcon name="i-uil-arrow-left" class="size-4" />
               {{ t('docs.title') }}
             </NuxtLink>
 
@@ -87,7 +87,7 @@ defineOgImage('Spectra', { title, description: () => (known.value ? t(`docs.page
               :to="localePath('/docs/api')"
               class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-muted transition-colors hover:bg-white/5 hover:text-default"
             >
-              <UIcon name="i-pixelarticons-brackets-angle" class="size-3.5" />
+              <UIcon name="i-uil-brackets-curly" class="size-3.5" />
               {{ t('docs.api.title') }}
             </NuxtLink>
           </nav>
@@ -108,7 +108,7 @@ defineOgImage('Spectra', { title, description: () => (known.value ? t(`docs.page
                   v-if="around.previous"
                   variant="ghost"
                   color="neutral"
-                  icon="i-pixelarticons-arrow-left"
+                  icon="i-uil-arrow-left"
                   class="rounded-xl"
                   :to="localePath(`/docs/${around.previous}`)"
                   :label="t(`docs.pages.${around.previous}.title`)"
@@ -118,7 +118,7 @@ defineOgImage('Spectra', { title, description: () => (known.value ? t(`docs.page
                   v-if="around.next"
                   variant="ghost"
                   color="neutral"
-                  trailing-icon="i-pixelarticons-arrow-right"
+                  trailing-icon="i-uil-arrow-right"
                   class="rounded-xl"
                   :to="localePath(`/docs/${around.next}`)"
                   :label="t(`docs.pages.${around.next}.title`)"
@@ -127,7 +127,7 @@ defineOgImage('Spectra', { title, description: () => (known.value ? t(`docs.page
             </template>
 
             <div v-else class="rounded-xl border border-white/10 p-12 text-center">
-              <UIcon name="i-pixelarticons-file-alt" class="mx-auto size-10 text-dimmed" />
+              <UIcon name="i-uil-file-alt" class="mx-auto size-10 text-dimmed" />
               <h1 class="mt-4 text-xl font-semibold">{{ t('docs.notFound') }}</h1>
               <UButton
                 class="mt-4 rounded-xl"

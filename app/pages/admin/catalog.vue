@@ -693,7 +693,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
         <UButton
           v-if="canEdit"
           size="lg"
-          icon="i-pixelarticons-plus"
+          icon="i-uil-plus"
           :label="t('catalog.admin.newProject')"
           @click="startProject"
         />
@@ -705,7 +705,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
       color="error"
       variant="subtle"
       class="mb-4 rounded-2xl"
-      icon="i-pixelarticons-warning-box"
+      icon="i-uil-exclamation-triangle"
       :description="error"
     />
     <UAlert
@@ -713,7 +713,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
       color="success"
       variant="subtle"
       class="mb-4 rounded-2xl"
-      icon="i-pixelarticons-check"
+      icon="i-uil-check"
       :description="notice"
     />
 
@@ -722,7 +722,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
         <button v-for="(label, id) in sections" :key="id" type="button" :aria-pressed="section === id" @click="section = id">{{ t(label) }}</button>
       </div>
       <NuxtLink v-if="route.query.project" class="workspace-link" :to="{ path: localePath('/admin'), query: { tab: 'queue', filter: route.query.filter } }">
-        <UIcon name="i-pixelarticons-arrow-left" />{{ t('workspace.goBack') }}
+        <UIcon name="i-uil-arrow-left" />{{ t('workspace.goBack') }}
       </NuxtLink>
     </div>
 
@@ -734,7 +734,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
 
     <div v-if="section === 'queue'" class="workspace-panel">
       <div class="mb-4 flex flex-wrap items-center gap-3">
-        <UIcon name="i-pixelarticons-inbox" class="size-5 text-muted" />
+        <UIcon name="i-uil-inbox" class="size-5 text-muted" />
         <h2 class="text-lg font-semibold">{{ t('catalog.admin.queue') }}</h2>
         <span class="flex-1"></span>
         <UButton
@@ -755,7 +755,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
           size="xs"
           variant="ghost"
           color="neutral"
-          icon="i-pixelarticons-refresh"
+          icon="i-uil-sync"
           :loading="busy === 'queue'"
           :aria-label="t('catalog.admin.refresh')"
           @click="loadQueue"
@@ -787,7 +787,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
               variant="subtle"
               size="sm"
               color="error"
-              icon="i-pixelarticons-shield"
+              icon="i-uil-shield"
               :label="t('catalog.admin.flagged', { n: entry.flagged })"
             />
             <UBadge
@@ -803,7 +803,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
               variant="subtle"
               size="sm"
               color="success"
-              icon="i-pixelarticons-check"
+              icon="i-uil-check"
               :label="t('catalog.admin.checksPass')"
             />
           </div>
@@ -821,7 +821,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
             :color="entry.reviewer?.id === me?.id ? 'primary' : 'neutral'"
             :loading="busy === `claim:${entry.id}`"
             :disabled="!me?.id"
-            :icon="entry.reviewer ? 'i-pixelarticons-user' : 'i-pixelarticons-user-plus'"
+            :icon="entry.reviewer ? 'i-uil-user' : 'i-uil-user-plus'"
             :label="entry.reviewer
               ? (entry.reviewer.id === me?.id ? t('catalog.admin.mine') : (entry.reviewer.username ?? '—'))
               : t('catalog.admin.assignToMe')"
@@ -881,14 +881,14 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
           <UInput
             v-model="search"
             :placeholder="t('catalog.admin.searchPlaceholder')"
-            icon="i-pixelarticons-search"
+            icon="i-uil-search"
             class="flex-1"
             @keyup.enter="loadProjects"
           />
           <UButton
             variant="subtle"
             color="neutral"
-            icon="i-pixelarticons-refresh"
+            icon="i-uil-sync"
             :loading="busy === 'list'"
             @click="loadProjects"
           />
@@ -970,7 +970,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
           <div class="mb-4 flex flex-wrap items-center gap-3">
             <label class="relative grid size-12 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-xl border border-raised-line bg-raised">
               <img v-if="selected.icon" :src="selected.icon" alt="" class="size-full object-cover">
-              <UIcon v-else name="i-pixelarticons-image-plus" class="size-5 text-dimmed" />
+              <UIcon v-else name="i-uil-image-plus" class="size-5 text-dimmed" />
               <input
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
@@ -984,7 +984,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
             <UButton
               variant="ghost"
               color="error"
-              icon="i-pixelarticons-trash"
+              icon="i-uil-trash-alt"
               v-if="canEdit"
               :loading="busy === 'delete'"
               @click="remove"
@@ -1168,7 +1168,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
                 color="success"
                 variant="soft"
                 class="rounded-xl"
-                icon="i-pixelarticons-check-double"
+                icon="i-uil-check-circle"
                 :disabled="!addonReviewDone(heldReview[version.id])"
                 :loading="busy === `approve:${version.id}`"
                 :label="t('catalog.admin.releaseVersion')"
@@ -1178,7 +1178,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
                 color="error"
                 variant="soft"
                 class="rounded-xl"
-                icon="i-pixelarticons-close-box"
+                icon="i-uil-times-square"
                 :disabled="!heldNote[version.id]?.trim()"
                 :loading="busy === `reject:${version.id}`"
                 :label="t('catalog.admin.rejectVersion')"
@@ -1200,7 +1200,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
               color="success"
               variant="soft"
               class="rounded-xl"
-              icon="i-pixelarticons-check-double"
+              icon="i-uil-check-circle"
               :disabled="selected.type === 'addon' && !addonReviewDone(addonReview)"
               :loading="busy === 'approve'"
               :label="t('catalog.admin.approve')"
@@ -1210,7 +1210,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
               color="error"
               variant="soft"
               class="rounded-xl"
-              icon="i-pixelarticons-close-box"
+              icon="i-uil-times-square"
               :disabled="!decisionNote.trim()"
               :loading="busy === 'reject'"
               :label="t('catalog.admin.reject')"
@@ -1220,7 +1220,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
               color="error"
               variant="soft"
               class="rounded-xl"
-              icon="i-pixelarticons-trash"
+              icon="i-uil-trash-alt"
               :disabled="!decisionNote.trim()"
               :loading="busy === 'remove'"
               :label="t('catalog.admin.remove')"
@@ -1256,7 +1256,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
                 size="xs"
                 variant="ghost"
                 color="error"
-                icon="i-pixelarticons-trash"
+                icon="i-uil-trash-alt"
                 :loading="busy === image.id"
                 v-if="canEdit"
                 @click="removeImage(image.id)"
@@ -1265,7 +1265,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
           </ul>
 
           <label v-if="canEdit" class="flex cursor-pointer items-center gap-3 rounded-2xl border border-dashed border-white/15 p-4">
-            <UIcon name="i-pixelarticons-image-plus" class="size-5 text-primary" />
+            <UIcon name="i-uil-image-plus" class="size-5 text-primary" />
             <span class="text-sm">{{ t('catalog.admin.addImage') }}</span>
             <input
               type="file"
@@ -1300,7 +1300,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
                   variant="ghost"
                   color="neutral"
                   size="xs"
-                  icon="i-pixelarticons-pencil"
+                  icon="i-uil-pen"
                   v-if="canEdit"
                   @click="startVersionEdit(version)"
                 />
@@ -1308,7 +1308,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
                   variant="ghost"
                   color="error"
                   size="xs"
-                  icon="i-pixelarticons-trash"
+                  icon="i-uil-trash-alt"
                   v-if="canEdit"
                   @click="removeVersion(version.id)"
                 />
@@ -1357,7 +1357,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
                 :key="file.id"
                 class="mt-2 flex items-center gap-2 text-xs text-muted"
               >
-                <UIcon name="i-pixelarticons-file" class="size-3.5" />
+                <UIcon name="i-uil-file" class="size-3.5" />
                 <span class="truncate">{{ file.filename }}</span>
                 <span class="text-dimmed">{{ sizeLabel(file.size) }}</span>
                 <code class="truncate text-dimmed">{{ file.hashes.sha1.slice(0, 12) }}…</code>
@@ -1375,7 +1375,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
           <template v-else-if="canEdit">
           <div class="rounded-2xl border border-dashed border-white/15 p-4">
             <label class="flex cursor-pointer items-center gap-3">
-              <UIcon name="i-pixelarticons-upload" class="size-5 text-primary" />
+              <UIcon name="i-uil-upload" class="size-5 text-primary" />
               <span class="text-sm">
                 {{ pendingFile ? pendingFile.filename : t('catalog.admin.pickFile') }}
               </span>
@@ -1431,7 +1431,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
           <UButton
             class="mt-4"
             :label="t('catalog.admin.addVersion')"
-            icon="i-pixelarticons-plus"
+            icon="i-uil-plus"
             :loading="busy === 'version'"
             :disabled="!versionDraft.number.trim()"
             @click="addVersion"
@@ -1443,7 +1443,7 @@ useSeoMeta({ title: () => t('catalog.admin.title'), robots: 'noindex' })
           v-if="!selected && !creating"
           class="rounded-2xl border border-panel-line bg-panel p-12 text-center"
         >
-          <UIcon name="i-pixelarticons-package" class="mx-auto size-10 text-dimmed" />
+          <UIcon name="i-uil-package" class="mx-auto size-10 text-dimmed" />
           <p class="mt-3 text-sm text-muted">{{ t('catalog.admin.pickOne') }}</p>
         </div>
       </div>

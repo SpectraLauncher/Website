@@ -23,8 +23,8 @@ const problem = ref('')
 // Every knob is a boolean that does something, so the list is the page: one
 // entry here renders the row, sends the change and explains the consequence.
 const REVIEW = [
-  { key: 'submissions', icon: 'i-pixelarticons-inbox' },
-  { key: 'scanGate', icon: 'i-pixelarticons-shield' },
+  { key: 'submissions', icon: 'i-uil-inbox' },
+  { key: 'scanGate', icon: 'i-uil-shield' },
 ] as const
 
 async function set(key: keyof PlatformPolicy, value: boolean) {
@@ -42,9 +42,9 @@ async function set(key: keyof PlatformPolicy, value: boolean) {
 }
 
 const ROLES = [
-  { id: 'owner', icon: 'i-pixelarticons-crown', tone: 'text-amber-400' },
-  { id: 'admin', icon: 'i-pixelarticons-user', tone: 'text-primary' },
-  { id: 'moderator', icon: 'i-pixelarticons-shield', tone: 'text-dimmed' },
+  { id: 'owner', icon: 'i-uil-award', tone: 'text-amber-400' },
+  { id: 'admin', icon: 'i-uil-user', tone: 'text-primary' },
+  { id: 'moderator', icon: 'i-uil-shield', tone: 'text-dimmed' },
 ] as const
 
 useSeoMeta({ title: () => t('platform.title'), robots: 'noindex' })
@@ -62,7 +62,7 @@ useSeoMeta({ title: () => t('platform.title'), robots: 'noindex' })
       color="error"
       variant="subtle"
       class="mb-4 rounded-2xl"
-      icon="i-pixelarticons-warning-box"
+      icon="i-uil-exclamation-triangle"
       :description="problem"
     />
 
@@ -71,7 +71,7 @@ useSeoMeta({ title: () => t('platform.title'), robots: 'noindex' })
       color="neutral"
       variant="subtle"
       class="mb-4 rounded-2xl"
-      icon="i-pixelarticons-lock"
+      icon="i-uil-lock"
       :description="t('platform.ownerOnly')"
     />
 
@@ -108,7 +108,7 @@ useSeoMeta({ title: () => t('platform.title'), robots: 'noindex' })
             size="sm"
             color="neutral"
             variant="subtle"
-            icon="i-pixelarticons-users"
+            icon="i-uil-users-alt"
             :label="t('platform.manageRoles')"
             :to="localePath('/admin')"
           />
@@ -138,7 +138,7 @@ useSeoMeta({ title: () => t('platform.title'), robots: 'noindex' })
         <p class="mt-1 text-sm text-muted">{{ t('platform.flagsHint') }}</p>
 
         <div class="mt-5 flex items-center gap-4 rounded-xl border border-raised-line bg-raised p-4">
-          <UIcon name="i-pixelarticons-package" class="size-5 shrink-0 text-dimmed" />
+          <UIcon name="i-uil-package" class="size-5 shrink-0 text-dimmed" />
           <div class="min-w-0 flex-1">
             <p class="font-semibold text-highlighted">{{ t('platform.catalogFlag') }}</p>
             <p class="mt-0.5 text-sm text-muted">{{ t('platform.catalogFlagHint') }}</p>
@@ -154,7 +154,7 @@ useSeoMeta({ title: () => t('platform.title'), robots: 'noindex' })
       <!-- Maintenance, last and on its own: it is the one that stops the site -->
       <UiPanel class="border-error/30 p-5 sm:p-6">
         <div class="flex flex-wrap items-start gap-4">
-          <UIcon name="i-pixelarticons-warning-box" class="mt-0.5 size-5 shrink-0 text-error" />
+          <UIcon name="i-uil-exclamation-triangle" class="mt-0.5 size-5 shrink-0 text-error" />
           <div class="min-w-0 flex-1">
             <h2 class="text-lg font-bold text-highlighted">{{ t('platform.maintenance') }}</h2>
             <p class="mt-1 text-sm text-muted">{{ t('platform.maintenanceHint') }}</p>
@@ -164,7 +164,7 @@ useSeoMeta({ title: () => t('platform.title'), robots: 'noindex' })
             :variant="policy?.maintenance ? 'solid' : 'subtle'"
             :disabled="!mayEdit"
             :loading="busy === 'maintenance'"
-            :icon="policy?.maintenance ? 'i-pixelarticons-play' : 'i-pixelarticons-pause'"
+            :icon="policy?.maintenance ? 'i-uil-play' : 'i-uil-pause'"
             :label="t(policy?.maintenance ? 'platform.maintenanceOff' : 'platform.maintenanceOn')"
             @click="set('maintenance', !policy?.maintenance)"
           />

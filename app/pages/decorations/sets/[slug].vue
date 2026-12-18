@@ -35,13 +35,13 @@ function replay() { if (set.value) presentation.value = { id: set.value.bundle.i
       </template>
       <template #caption>
         <span class="hint">Drag to turn</span>
-        <AeroButton variant="ghost" size="sm" icon="i-pixelarticons-reload" :pressed="spin" @click="spin = !spin">Auto rotate</AeroButton>
-        <AeroButton variant="ghost" size="sm" icon="i-pixelarticons-play" @click="replay">Replay</AeroButton>
+        <AeroButton variant="ghost" size="sm" icon="i-uil-redo" :pressed="spin" @click="spin = !spin">Auto rotate</AeroButton>
+        <AeroButton variant="ghost" size="sm" icon="i-uil-play" @click="replay">Replay</AeroButton>
       </template>
 
       <nav class="crumbs" aria-label="Breadcrumb">
         <NuxtLink :to="localePath('/decorations')">Decorations</NuxtLink>
-        <UIcon name="i-pixelarticons-chevron-right" aria-hidden="true" />
+        <UIcon name="i-uil-angle-right" aria-hidden="true" />
         <NuxtLink :to="{ path: localePath('/decorations'), query: { category: 'sets' } }">Sets</NuxtLink>
       </nav>
       <div class="title-row">
@@ -57,15 +57,15 @@ function replay() { if (set.value) presentation.value = { id: set.value.bundle.i
             <NuxtLink :to="localePath(`/decorations/${item.slug}`)" :prefetch="false">
               <span class="thumb"><DecorationsRender :item="item" :size="256" decorative /></span>
               <span class="name"><b>{{ item.title }}</b><span>{{ slotLabel(item) }}</span></span>
-              <span v-if="owned(item)" class="owned"><UIcon name="i-pixelarticons-check" aria-hidden="true" />Owned</span>
-              <UIcon v-else name="i-pixelarticons-chevron-right" class="go" aria-hidden="true" />
+              <span v-if="owned(item)" class="owned"><UIcon name="i-uil-check" aria-hidden="true" />Owned</span>
+              <UIcon v-else name="i-uil-angle-right" class="go" aria-hidden="true" />
             </NuxtLink>
           </li>
         </ul>
       </div>
       <div class="actions">
         <AeroButton v-if="forSale" variant="violet" size="lg" block :disabled="!!checkout.busy.value" @click="checkout.buy('bundle', set.bundle.id)">{{ checkout.busy.value ? 'Opening checkout…' : `Buy the set for ${price}` }}</AeroButton>
-        <AeroButton :to="localePath('/dashboard/decorations')" :variant="forSale ? 'ghost' : 'primary'" size="lg" block icon="i-pixelarticons-human">Open your wardrobe</AeroButton>
+        <AeroButton :to="localePath('/dashboard/decorations')" :variant="forSale ? 'ghost' : 'primary'" size="lg" block icon="i-uil-user">Open your wardrobe</AeroButton>
       </div>
       <DecorationsPromoField v-if="forSale" v-model="checkout.promo.value" />
       <p v-if="checkout.problem.value" class="note error" role="alert">{{ checkout.problem.value }}</p>

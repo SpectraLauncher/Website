@@ -12,11 +12,11 @@ const require = createRequire(import.meta.url)
 
 // The sets we ship. Adding one means installing @iconify-json/<set> and listing
 // it here.
-const SETS = ['pixelarticons', 'simple-icons']
+const SETS = ['uil', 'simple-icons']
 
 // Sets we deliberately dropped. Listing them turns a silently reintroduced icon
 // into a failed check instead of a missing glyph nobody notices.
-const REMOVED = ['lucide']
+const REMOVED = ['lucide', 'pixelarticons']
 
 const ROOTS = ['app', 'server', 'shared', 'i18n', 'test']
 const EXTENSIONS = new Set(['.vue', '.ts', '.json', '.mjs', '.md'])

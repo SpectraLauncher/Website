@@ -36,10 +36,10 @@ const slotLabel = (slot: string) => DECORATION_CATEGORIES.find(category => categ
       </div>
       <div class="player-actions">
         <NuxtLink v-if="me?.username" :to="localePath(`/u/${me.username}`)" class="player-action">
-          <UIcon name="i-pixelarticons-external-link" />{{ t('workspace.profile') }}
+          <UIcon name="i-uil-external-link-alt" />{{ t('workspace.profile') }}
         </NuxtLink>
         <NuxtLink :to="localePath('/dashboard/settings?tab=profile')" class="player-action">
-          <UIcon name="i-pixelarticons-edit" />{{ t('workspace.edit') }}
+          <UIcon name="i-uil-edit" />{{ t('workspace.edit') }}
         </NuxtLink>
       </div>
     </div>
@@ -69,7 +69,7 @@ const slotLabel = (slot: string) => DECORATION_CATEGORIES.find(category => categ
             <p class="mt-1 text-sm text-dimmed">{{ equipped.length ? t('workspace.equipped', { n: equipped.length }) : t('workspace.none') }}</p>
           </div>
           <NuxtLink :to="localePath('/dashboard/decorations')" class="player-action change">
-            <UIcon name="i-pixelarticons-shirt" />{{ t('workspace.outfit') }}
+            <UIcon name="i-uil-bag-alt" />{{ t('workspace.outfit') }}
           </NuxtLink>
         </div>
         <div v-if="equipped.length" class="outfit-slots">

@@ -27,25 +27,25 @@ export interface NotificationItem {
 // Adding a kind: an entry here, the matching `notifications.<kind>` string in
 // every locale, and the kind itself in NotificationKind on the server.
 export const NOTIFICATION_ICONS: Record<string, string> = {
-  friend_request: 'i-pixelarticons-user-plus',
-  friend_accepted: 'i-pixelarticons-contact',
-  instance_invite: 'i-pixelarticons-package',
-  instance_update: 'i-pixelarticons-refresh',
-  instance_collab: 'i-pixelarticons-users',
-  project_approved: 'i-pixelarticons-check-double',
-  project_rejected: 'i-pixelarticons-close-box',
-  project_removed: 'i-pixelarticons-trash',
-  project_message: 'i-pixelarticons-scale',
-  project_comment: 'i-pixelarticons-message',
-  project_updated: 'i-pixelarticons-arrow-up-box',
-  comment_reply: 'i-pixelarticons-reply',
-  report_received: 'i-pixelarticons-flag',
-  report_closed: 'i-pixelarticons-flag',
-  staff_invite: 'i-pixelarticons-shield',
+  friend_request: 'i-uil-user-plus',
+  friend_accepted: 'i-uil-postcard',
+  instance_invite: 'i-uil-package',
+  instance_update: 'i-uil-sync',
+  instance_collab: 'i-uil-users-alt',
+  project_approved: 'i-uil-check-circle',
+  project_rejected: 'i-uil-times-square',
+  project_removed: 'i-uil-trash-alt',
+  project_message: 'i-uil-balance-scale',
+  project_comment: 'i-uil-comment',
+  project_updated: 'i-uil-arrow-circle-up',
+  comment_reply: 'i-uil-corner-up-left',
+  report_received: 'i-uil-exclamation-octagon',
+  report_closed: 'i-uil-exclamation-octagon',
+  staff_invite: 'i-uil-shield',
 }
 
 export function notificationIcon(kind: string): string {
-  return NOTIFICATION_ICONS[kind] ?? 'i-pixelarticons-bell'
+  return NOTIFICATION_ICONS[kind] ?? 'i-uil-bell'
 }
 
 // One poll shared by every component that shows notifications, so the bell and

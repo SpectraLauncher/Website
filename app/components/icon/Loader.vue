@@ -19,5 +19,5 @@ const mark = computed(() => MARKS[props.name.toLowerCase()])
 
 <template>
   <component :is="mark" v-if="mark" class="size-3.5 shrink-0" />
-  <UIcon v-else name="i-pixelarticons-plug" class="size-3.5 shrink-0" />
+  <UIcon v-else name="i-uil-plug" class="size-3.5 shrink-0" />
 </template>

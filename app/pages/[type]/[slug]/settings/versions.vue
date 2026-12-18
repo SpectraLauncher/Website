@@ -179,7 +179,7 @@ const loaderOptions = computed(() =>
       color="error"
       variant="subtle"
       class="rounded-2xl"
-      icon="i-pixelarticons-warning-box"
+      icon="i-uil-exclamation-triangle"
       :description="problem"
     />
 
@@ -195,14 +195,14 @@ const loaderOptions = computed(() =>
       <p class="mb-5 text-sm text-muted">{{ t('catalog.settingsHint.versions') }}</p>
 
       <div v-if="!upload" class="rounded-2xl border border-dashed border-white/20 p-8 text-center">
-        <UIcon name="i-pixelarticons-upload" class="mx-auto size-8 text-dimmed" />
+        <UIcon name="i-uil-upload" class="mx-auto size-8 text-dimmed" />
         <p class="mt-3 text-sm text-muted">
           {{ dropping ? t('catalog.dropHere') : t('catalog.dropFileHint') }}
         </p>
         <label
           class="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-raised-line bg-raised px-3 py-2 text-sm transition-colors hover:border-zinc-600"
         >
-          <UIcon :name="busy === 'upload' ? 'i-pixelarticons-loader' : 'i-pixelarticons-file'" class="size-4" />
+          <UIcon :name="busy === 'upload' ? 'i-uil-spinner-alt' : 'i-uil-file'" class="size-4" />
           {{ busy === 'upload' ? t('catalog.reading') : t('catalog.chooseFile') }}
           <input type="file" class="hidden" @change="pick">
         </label>
@@ -210,7 +210,7 @@ const loaderOptions = computed(() =>
 
       <template v-else>
         <div class="flex flex-wrap items-center gap-3 rounded-xl border border-raised-line bg-raised p-3">
-          <UIcon name="i-pixelarticons-file" class="size-5 shrink-0 text-dimmed" />
+          <UIcon name="i-uil-file" class="size-5 shrink-0 text-dimmed" />
           <span class="min-w-0 flex-1">
             <span class="block break-all font-mono text-xs">{{ upload.filename }}</span>
             <span class="block text-xs text-dimmed">{{ size(upload.size) }}</span>
@@ -219,7 +219,7 @@ const loaderOptions = computed(() =>
             size="xs"
             variant="ghost"
             color="neutral"
-            icon="i-pixelarticons-close"
+            icon="i-uil-times"
             :aria-label="t('catalog.cancel')"
             @click="upload = null; analysis = null"
           />
@@ -231,7 +231,7 @@ const loaderOptions = computed(() =>
             :key="warning.code"
             class="flex gap-2 text-xs text-warning"
           >
-            <UIcon name="i-pixelarticons-alert" class="mt-0.5 size-3.5 shrink-0" />
+            <UIcon name="i-uil-exclamation-circle" class="mt-0.5 size-3.5 shrink-0" />
             {{ t(warning.code, warning.params) }}
           </li>
         </ul>
@@ -291,7 +291,7 @@ const loaderOptions = computed(() =>
 
         <UButton
           class="mt-4 rounded-xl"
-          icon="i-pixelarticons-plus"
+          icon="i-uil-plus"
           :disabled="!ready"
           :loading="busy === 'create'"
           :label="t('catalog.addVersion')"
@@ -332,7 +332,7 @@ const loaderOptions = computed(() =>
             size="xs"
             variant="ghost"
             color="neutral"
-            icon="i-pixelarticons-edit"
+            icon="i-uil-edit"
             :aria-label="t('catalog.version.edit')"
             :to="localePath(`/${type}/${slug}/settings/version/${version.id}`)"
           />
@@ -340,7 +340,7 @@ const loaderOptions = computed(() =>
             size="xs"
             variant="ghost"
             color="error"
-            icon="i-pixelarticons-trash"
+            icon="i-uil-trash-alt"
             :loading="busy === version.id"
             :aria-label="t('catalog.admin.delete')"
             @click="remove(version)"

@@ -103,7 +103,7 @@ async function create() {
         <UButton variant="ghost" color="neutral" :label="t('catalog.cancel')" @click="open = false" />
         <UButton
           color="primary"
-          icon="i-pixelarticons-plus"
+          icon="i-uil-plus"
           :disabled="!ready"
           :loading="busy"
           :label="t('create.organization.submit')"

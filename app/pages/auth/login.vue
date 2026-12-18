@@ -146,9 +146,9 @@ const social = (provider: string) =>
   auth.signIn.social({ provider: provider as any, callbackURL: next.value })
 
 const pitch = computed(() => [
-  { icon: 'i-pixelarticons-check-double', text: t('auth.pitch1') },
-  { icon: 'i-pixelarticons-refresh', text: t('auth.pitch2') },
-  { icon: 'i-pixelarticons-users', text: t('auth.pitch3') }
+  { icon: 'i-uil-check-circle', text: t('auth.pitch1') },
+  { icon: 'i-uil-sync', text: t('auth.pitch2') },
+  { icon: 'i-uil-users-alt', text: t('auth.pitch3') }
 ])
 
 useHead({ meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
@@ -211,7 +211,7 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
           <template v-else-if="mode === 'verify'">
             <div class="text-center">
               <span class="inline-flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
-                <UIcon name="i-pixelarticons-mail-check" class="size-6 text-primary" />
+                <UIcon name="i-uil-envelope-check" class="size-6 text-primary" />
               </span>
               <h1 class="mt-4 text-2xl font-semibold tracking-tight">{{ t('auth.verifyTitle') }}</h1>
               <p class="mt-2 text-sm/relaxed text-muted">{{ t(cameFromSignIn ? 'auth.verifyBodySignIn' : 'auth.verifyBody') }}</p>
@@ -226,7 +226,7 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
               color="neutral"
               size="sm"
               class="mb-4 -ml-2"
-              icon="i-pixelarticons-arrow-left"
+              icon="i-uil-arrow-left"
               :label="t('auth.backToSignIn')"
               @click="mode = 'signin'"
             />
@@ -243,7 +243,7 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
             color="error"
             variant="subtle"
             class="mt-5"
-            icon="i-pixelarticons-alert"
+            icon="i-uil-exclamation-circle"
             :description="error"
           />
           <UAlert
@@ -251,7 +251,7 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
             color="success"
             variant="subtle"
             class="mt-5"
-            icon="i-pixelarticons-mail-check"
+            icon="i-uil-envelope-check"
             :description="sent"
           />
 
@@ -261,7 +261,7 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
             variant="outline"
             color="neutral"
             block
-            icon="i-pixelarticons-key"
+            icon="i-uil-key-skeleton"
             :loading="passkeyBusy"
             :label="t('auth.signInPasskey')"
             @click="signInWithPasskey"
@@ -315,7 +315,7 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
               v-model="form.email"
               type="email"
               autocomplete="email"
-              icon="i-pixelarticons-mail"
+              icon="i-uil-envelope"
               size="lg"
               :placeholder="t('auth.email')"
               class="w-full"
@@ -334,7 +334,7 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
               v-if="mode === 'signup'"
               v-model="form.username"
               autocomplete="username"
-              icon="i-pixelarticons-at-sign"
+              icon="i-uil-at"
               size="lg"
               :placeholder="t('auth.username')"
               class="w-full"
@@ -343,7 +343,7 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
               v-model="form.email"
               type="email"
               autocomplete="email"
-              icon="i-pixelarticons-mail"
+              icon="i-uil-envelope"
               size="lg"
               :placeholder="t('auth.email')"
               class="w-full"
@@ -352,7 +352,7 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
               v-model="form.password"
               :type="showPassword ? 'text' : 'password'"
               :autocomplete="mode === 'signup' ? 'new-password' : 'current-password'"
-              icon="i-pixelarticons-lock"
+              icon="i-uil-lock"
               size="lg"
               :placeholder="t('auth.password')"
               class="w-full"
@@ -362,7 +362,7 @@ useSeoMeta({ title: () => `${t('auth.title')}`, robots: 'noindex, follow' })
                   variant="link"
                   color="neutral"
                   size="xs"
-                  :icon="showPassword ? 'i-pixelarticons-eye-closed' : 'i-pixelarticons-eye'"
+                  :icon="showPassword ? 'i-uil-eye-slash' : 'i-uil-eye'"
                   :aria-label="t('auth.togglePassword')"
                   @click="showPassword = !showPassword"
                 />

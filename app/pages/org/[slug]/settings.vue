@@ -18,10 +18,10 @@ watchEffect(() => {
 // matches `to` — the address is built by gluing it onto the settings path, so
 // an entry naming a page that is not there renders the frame and nothing in it.
 const TABS = [
-  { id: 'overview', to: '', icon: 'i-pixelarticons-gear' },
-  { id: 'members', to: '/members', icon: 'i-pixelarticons-users' },
-  { id: 'projects', to: '/projects', icon: 'i-pixelarticons-package' },
-  { id: 'analytics', to: '/analytics', icon: 'i-pixelarticons-chart-line' },
+  { id: 'overview', to: '', icon: 'i-uil-setting' },
+  { id: 'members', to: '/members', icon: 'i-uil-users-alt' },
+  { id: 'projects', to: '/projects', icon: 'i-uil-package' },
+  { id: 'analytics', to: '/analytics', icon: 'i-uil-chart-line' },
 ]
 
 const tabs = computed<SideNavItem[]>(() => TABS.map(tab => ({
@@ -57,7 +57,7 @@ useSeoMeta({
           >
             <span class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-raised-line bg-raised">
               <img v-if="org?.logo" :src="org.logo" alt="" class="size-full object-cover">
-              <UIcon v-else name="i-pixelarticons-users" class="size-5 text-dimmed" />
+              <UIcon v-else name="i-uil-users-alt" class="size-5 text-dimmed" />
             </span>
             <span class="min-w-0 flex-1">
               <span class="block truncate text-sm font-bold text-highlighted">{{ org?.name }}</span>
@@ -65,7 +65,7 @@ useSeoMeta({
                 {{ t('catalog.org.memberCount', { n: data?.members.length ?? 0 }) }}
               </span>
             </span>
-            <UIcon name="i-pixelarticons-arrow-left" class="size-4 shrink-0 text-dimmed" />
+            <UIcon name="i-uil-arrow-left" class="size-4 shrink-0 text-dimmed" />
           </NuxtLink>
         </template>
       </UiSideNav>

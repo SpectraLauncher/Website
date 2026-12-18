@@ -73,7 +73,7 @@ onUnmounted(() => {
           <UButton
             variant="ghost"
             color="neutral"
-            icon="i-pixelarticons-close"
+            icon="i-uil-times"
             :aria-label="t('catalog.close')"
             @click="index = null"
           />
@@ -85,7 +85,7 @@ onUnmounted(() => {
             class="absolute left-2 z-10 rounded-xl"
             variant="subtle"
             color="neutral"
-            icon="i-pixelarticons-chevron-left"
+            icon="i-uil-angle-left"
             :aria-label="t('catalog.previous')"
             @click="step(-1)"
           />
@@ -105,7 +105,7 @@ onUnmounted(() => {
             class="absolute right-2 z-10 rounded-xl"
             variant="subtle"
             color="neutral"
-            icon="i-pixelarticons-chevron-right"
+            icon="i-uil-angle-right"
             :aria-label="t('catalog.next')"
             @click="step(1)"
           />

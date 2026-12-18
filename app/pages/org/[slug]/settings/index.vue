@@ -87,7 +87,7 @@ async function destroy() {
       color="error"
       variant="subtle"
       class="rounded-2xl"
-      icon="i-pixelarticons-warning-box"
+      icon="i-uil-exclamation-triangle"
       :description="problem"
     />
 
@@ -97,13 +97,13 @@ async function destroy() {
       <div class="mb-5 flex flex-wrap items-center gap-4">
         <span class="grid size-20 shrink-0 place-items-center overflow-hidden rounded-2xl border border-raised-line bg-raised">
           <img v-if="org?.logo" :src="org.logo" alt="" class="size-full object-cover">
-          <UIcon v-else name="i-pixelarticons-users" class="size-8 text-dimmed" />
+          <UIcon v-else name="i-uil-users-alt" class="size-8 text-dimmed" />
         </span>
         <label
           v-if="canEdit"
           class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-raised-line bg-raised px-3 py-2 text-sm transition-colors hover:border-zinc-600"
         >
-          <UIcon name="i-pixelarticons-camera" class="size-4" />
+          <UIcon name="i-uil-camera" class="size-4" />
           {{ busy === 'logo' ? t('catalog.org.uploading') : t('catalog.org.uploadLogo') }}
           <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" @change="uploadLogo">
         </label>
@@ -154,7 +154,7 @@ async function destroy() {
         class="mt-4 rounded-xl"
         color="error"
         variant="subtle"
-        icon="i-pixelarticons-trash"
+        icon="i-uil-trash-alt"
         :label="t('catalog.org.delete')"
         :loading="busy === 'delete'"
         @click="destroy"

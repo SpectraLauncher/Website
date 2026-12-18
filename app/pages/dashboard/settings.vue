@@ -39,17 +39,17 @@ async function run(key: string, fn: () => Promise<any>) {
 }
 
 const TABS = [
-  { id: 'profile', icon: 'i-pixelarticons-user', label: 'account.profile' },
-  { id: 'security', icon: 'i-pixelarticons-shield', label: 'account.security' },
-  { id: 'sessions', icon: 'i-pixelarticons-devices', label: 'account.sessions' },
-  { id: 'privacy', icon: 'i-pixelarticons-eye-closed', label: 'account.privacy' },
-  { id: 'blocks', icon: 'i-pixelarticons-user-x', label: 'account.blocks' },
-  { id: 'notifications', icon: 'i-pixelarticons-bell', label: 'nav.account.notifications' },
-  { id: 'connected', icon: 'i-pixelarticons-link', label: 'account.connected' },
-  { id: 'tokens', icon: 'i-pixelarticons-key', label: 'tokens.title' },
-  { id: 'apps', icon: 'i-pixelarticons-archive', label: 'oauth.apps' },
-  { id: 'friends', icon: 'i-pixelarticons-users', label: 'friends.title' },
-  { id: 'language', icon: 'i-pixelarticons-languages', label: 'account.language' },
+  { id: 'profile', icon: 'i-uil-user', label: 'account.profile' },
+  { id: 'security', icon: 'i-uil-shield', label: 'account.security' },
+  { id: 'sessions', icon: 'i-uil-laptop-connection', label: 'account.sessions' },
+  { id: 'privacy', icon: 'i-uil-eye-slash', label: 'account.privacy' },
+  { id: 'blocks', icon: 'i-uil-user-times', label: 'account.blocks' },
+  { id: 'notifications', icon: 'i-uil-bell', label: 'nav.account.notifications' },
+  { id: 'connected', icon: 'i-uil-link', label: 'account.connected' },
+  { id: 'tokens', icon: 'i-uil-key-skeleton', label: 'tokens.title' },
+  { id: 'apps', icon: 'i-uil-archive', label: 'oauth.apps' },
+  { id: 'friends', icon: 'i-uil-users-alt', label: 'friends.title' },
+  { id: 'language', icon: 'i-uil-language', label: 'account.language' },
 ] as const
 
 const route = useRoute()
@@ -651,7 +651,7 @@ const PROVIDER_META: Record<string, { icon: string, label: string }> = {
   microsoft: { icon: 'i-simple-icons-microsoft', label: 'Microsoft' }
 }
 
-const providerMeta = (id: string) => PROVIDER_META[id] ?? { icon: 'i-pixelarticons-key', label: id }
+const providerMeta = (id: string) => PROVIDER_META[id] ?? { icon: 'i-uil-key-skeleton', label: id }
 
 useHead({ meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
 useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' })
@@ -667,14 +667,14 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           variant="subtle"
           color="neutral"
           size="md"
-          icon="i-pixelarticons-external-link"
+          icon="i-uil-external-link-alt"
           :label="t('account.viewProfile')"
         />
         <UButton
           variant="subtle"
           color="neutral"
           size="md"
-          icon="i-pixelarticons-logout"
+          icon="i-uil-sign-out-alt"
           :label="t('account.signOut')"
           @click="signOut"
         />
@@ -682,7 +682,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
     </UiPageHeader>
 
     <NuxtLink v-if="tab" class="workspace-link mb-4" :to="localePath('/dashboard/settings')">
-      <UIcon name="i-pixelarticons-arrow-left" class="size-4" />{{ t('workspace.groups') }}
+      <UIcon name="i-uil-arrow-left" class="size-4" />{{ t('workspace.groups') }}
     </NuxtLink>
     <UiPanel v-if="tab === 'profile'" class="mb-4 overflow-hidden">
       <!-- Shown the way the profile shows it: a band across the top, with the
@@ -704,13 +704,13 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           v-else
           class="flex h-full w-full items-center gap-3 border-b border-dashed border-raised-line bg-raised px-5 text-sm text-muted"
         >
-          <UIcon name="i-pixelarticons-image" class="size-4" />
+          <UIcon name="i-uil-image" class="size-4" />
           Add a profile banner
         </span>
 
         <span class="absolute inset-0 grid place-items-center bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
           <UIcon
-            :name="busy === 'banner' ? 'i-pixelarticons-loader' : 'i-pixelarticons-camera'"
+            :name="busy === 'banner' ? 'i-uil-spinner-alt' : 'i-uil-camera'"
             class="size-6"
             :class="busy === 'banner' && 'animate-spin'"
           />
@@ -724,7 +724,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           size="xs"
           color="neutral"
           variant="ghost"
-          icon="i-pixelarticons-close"
+          icon="i-uil-times"
           :loading="busy === 'banner'"
           :label="t('account.bannerRemove')"
           @click="removeBanner"
@@ -746,7 +746,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           >{{ avatar.letter }}</span>
 
           <span class="absolute inset-0 grid place-items-center rounded-2xl bg-black/60 opacity-0 transition-opacity group-hover:opacity-100">
-            <UIcon :name="busy === 'avatar' ? 'i-pixelarticons-loader' : 'i-pixelarticons-camera'" class="size-5" :class="busy === 'avatar' && 'animate-spin'" />
+            <UIcon :name="busy === 'avatar' ? 'i-uil-spinner-alt' : 'i-uil-camera'" class="size-5" :class="busy === 'avatar' && 'animate-spin'" />
           </span>
         </button>
 
@@ -772,7 +772,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
               size="sm"
               variant="subtle"
               :color="user.emailVerified ? 'success' : 'warning'"
-              :icon="user.emailVerified ? 'i-pixelarticons-check-double' : 'i-pixelarticons-mail-flash'"
+              :icon="user.emailVerified ? 'i-uil-check-circle' : 'i-uil-fast-mail'"
               :label="user.emailVerified ? t('account.verified') : t('account.unverifiedBadge')"
             />
           </div>
@@ -786,13 +786,13 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
       variant="subtle"
       orientation="vertical"
       class="mb-4 rounded-2xl"
-      icon="i-pixelarticons-mail-flash"
+      icon="i-uil-fast-mail"
       :title="t('auth.verifyTitle')"
       :description="`${t('account.unverified')} ${t('account.verifyWhy')}`"
     >
       <template #actions>
         <p v-if="verifySent" class="inline-flex items-center gap-1.5 text-sm font-medium">
-          <UIcon name="i-pixelarticons-check" class="size-4 shrink-0" />{{ t('auth.verifyResent') }}
+          <UIcon name="i-uil-check" class="size-4 shrink-0" />{{ t('auth.verifyResent') }}
         </p>
         <UButton
           v-else
@@ -818,7 +818,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           <UIcon :name="item.icon" class="size-5 shrink-0 text-muted" />
           <span class="min-w-0 flex-1">{{ t(item.label) }}</span>
           <UBadge v-if="item.id === 'friends' && pendingCount" size="sm" variant="subtle" :label="String(pendingCount)" />
-          <UIcon name="i-pixelarticons-chevron-right" class="size-4 shrink-0 text-dimmed" />
+          <UIcon name="i-uil-angle-right" class="size-4 shrink-0 text-dimmed" />
         </NuxtLink>
       </section>
     </nav>
@@ -834,10 +834,10 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           </UFormField>
 
           <UFormField :label="t('auth.username')" :error="usernameBlocked ? usernameMessage : undefined">
-            <UInput v-model="profile.username" size="md" class="w-full" icon="i-pixelarticons-at-sign">
+            <UInput v-model="profile.username" size="md" class="w-full" icon="i-uil-at">
               <template #trailing>
-                <UIcon v-if="usernameState === 'checking'" name="i-pixelarticons-loader" class="size-4 animate-spin text-muted" />
-                <UIcon v-else-if="usernameState === 'available'" name="i-pixelarticons-check" class="size-4 text-primary" />
+                <UIcon v-if="usernameState === 'checking'" name="i-uil-spinner-alt" class="size-4 animate-spin text-muted" />
+                <UIcon v-else-if="usernameState === 'available'" name="i-uil-check" class="size-4 text-primary" />
               </template>
             </UInput>
             <p v-if="usernameState === 'available'" class="mt-1.5 text-xs text-primary">{{ usernameMessage }}</p>
@@ -884,7 +884,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
               color="neutral"
               size="md"
               class="rounded-xl"
-              icon="i-pixelarticons-upload"
+              icon="i-uil-upload"
               :loading="busy === 'avatar'"
               :label="t('account.upload')"
               @click="pickAvatar"
@@ -923,7 +923,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
                 :key="key.id"
                 class="flex flex-wrap items-center gap-3 rounded-xl border border-raised-line bg-raised p-3"
               >
-                <UIcon name="i-pixelarticons-key" class="size-4 shrink-0 text-muted" />
+                <UIcon name="i-uil-key-skeleton" class="size-4 shrink-0 text-muted" />
                 <div class="min-w-0 flex-1">
                   <p class="truncate text-sm">{{ key.name || t('account.passkeyUnnamed') }}</p>
                   <p class="text-xs text-dimmed">{{ new Date(key.createdAt).toLocaleDateString(locale) }}</p>
@@ -932,7 +932,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
                   size="xs"
                   variant="ghost"
                   color="error"
-                  icon="i-pixelarticons-trash"
+                  icon="i-uil-trash-alt"
                   :loading="busy === 'passkey:' + key.id"
                   :aria-label="t('account.passkeyRemove')"
                   @click="removePasskey(key.id)"
@@ -951,7 +951,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
                 color="neutral"
                 size="md"
                 class="rounded-xl"
-                icon="i-pixelarticons-plus"
+                icon="i-uil-plus"
                 :loading="busy === 'passkey'"
                 :label="t('account.passkeyAdd')"
                 @click="addPasskey"
@@ -1053,7 +1053,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
               @click="savePrivacy(value)"
             >
               <UIcon
-                :name="friendsVisibility === value ? 'i-pixelarticons-checkbox-on' : 'i-pixelarticons-circle'"
+                :name="friendsVisibility === value ? 'i-uil-check-square' : 'i-uil-circle'"
                 class="mt-0.5 size-4 shrink-0"
                 :class="friendsVisibility === value ? 'text-primary' : 'text-dimmed'"
               />
@@ -1105,7 +1105,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
                 color="error"
                 size="md"
                 class="rounded-xl"
-                icon="i-pixelarticons-trash"
+                icon="i-uil-trash-alt"
                 :disabled="closeConfirm.trim().toLowerCase() !== (user?.username ?? '').toLowerCase()"
                 :loading="busy === 'close'"
                 :label="t('account.close')"
@@ -1125,7 +1125,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           color="warning"
           variant="subtle"
           class="mb-5 rounded-2xl"
-          icon="i-pixelarticons-mail-delete"
+          icon="i-uil-envelope-times"
           :description="t('account.mailUnavailable')"
         />
 
@@ -1197,7 +1197,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
               v-model="blockName"
               size="md"
               class="min-w-0 flex-1"
-              icon="i-pixelarticons-at-sign"
+              icon="i-uil-at"
               :placeholder="t('auth.username')"
               @keyup.enter="addBlock"
             />
@@ -1220,7 +1220,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
             >
               <span class="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-raised-line bg-raised">
                 <img v-if="person.image" :src="person.image" alt="" class="size-full object-cover">
-                <UIcon v-else name="i-pixelarticons-user" class="size-4 text-dimmed" />
+                <UIcon v-else name="i-uil-user" class="size-4 text-dimmed" />
               </span>
               <span class="min-w-0 flex-1 truncate text-sm">
                 {{ person.username || person.name }}
@@ -1249,7 +1249,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           color="success"
           variant="subtle"
           class="mb-5 rounded-2xl"
-          icon="i-pixelarticons-key"
+          icon="i-uil-key-skeleton"
           :title="t('tokens.copyNow')"
         >
           <template #description>
@@ -1275,7 +1275,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
             :key="app.id"
             class="flex flex-wrap items-center gap-3 rounded-xl border border-raised-line bg-raised p-4"
           >
-            <UIcon name="i-pixelarticons-archive" class="size-4 shrink-0 text-muted" />
+            <UIcon name="i-uil-archive" class="size-4 shrink-0 text-muted" />
             <div class="min-w-0 flex-1">
               <p class="truncate text-sm font-medium">{{ app.name }}</p>
               <p class="truncate text-xs text-dimmed">
@@ -1312,7 +1312,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
                 size="xs"
                 variant="ghost"
                 color="neutral"
-                icon="i-pixelarticons-refresh"
+                icon="i-uil-sync"
                 :loading="busy === 'rotate:' + client.id"
                 :label="t('oauth.rotate')"
                 @click="rotateClient(client.id)"
@@ -1321,7 +1321,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
                 size="xs"
                 variant="ghost"
                 color="error"
-                icon="i-pixelarticons-trash"
+                icon="i-uil-trash-alt"
                 :loading="busy === 'client:' + client.id"
                 :aria-label="t('oauth.deleteClient')"
                 @click="deleteClient(client.id)"
@@ -1390,7 +1390,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
           color="success"
           variant="subtle"
           class="mb-5 rounded-2xl"
-          icon="i-pixelarticons-key"
+          icon="i-uil-key-skeleton"
           :title="t('tokens.copyNow')"
         >
           <template #description>
@@ -1414,7 +1414,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
             :key="token.id"
             class="flex flex-wrap items-center gap-3 rounded-xl border border-raised-line bg-raised p-4"
           >
-            <UIcon name="i-pixelarticons-key" class="size-4 shrink-0 text-muted" />
+            <UIcon name="i-uil-key-skeleton" class="size-4 shrink-0 text-muted" />
             <div class="min-w-0 flex-1">
               <p class="truncate text-sm font-medium">
                 {{ token.name }}
@@ -1431,7 +1431,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
               size="xs"
               variant="ghost"
               color="error"
-              icon="i-pixelarticons-trash"
+              icon="i-uil-trash-alt"
               :loading="busy === 'token:' + token.id"
               :aria-label="t('tokens.revoke')"
               @click="revokeAccessToken(token.id)"
@@ -1487,7 +1487,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
             :key="item.token"
             class="flex flex-wrap items-center gap-3 rounded-xl border border-raised-line bg-raised p-4"
           >
-            <UIcon name="i-pixelarticons-devices" class="size-5 shrink-0 text-muted" />
+            <UIcon name="i-uil-laptop-connection" class="size-5 shrink-0 text-muted" />
             <div class="min-w-0 flex-1">
               <p class="truncate text-sm font-medium">
                 {{ describeAgent(item.userAgent) || t('account.unknownDevice') }}
@@ -1523,7 +1523,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
             variant="soft"
             color="error"
             class="rounded-xl"
-            icon="i-pixelarticons-logout"
+            icon="i-uil-sign-out-alt"
             :loading="busy === 'sessions'"
             :label="t('account.revokeOthers')"
             @click="revokeOthers"
@@ -1632,7 +1632,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
                   size="sm"
                   variant="ghost"
                   color="neutral"
-                  icon="i-pixelarticons-avatar-circle-minus"
+                  icon="i-uil-user-minus"
                   :aria-label="t('friends.remove')"
                   @click="removeFriend(friend.friendshipId)"
                 />
@@ -1649,7 +1649,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
       color="error"
       variant="subtle"
       class="my-4"
-      icon="i-pixelarticons-alert"
+      icon="i-uil-exclamation-circle"
       :description="error"
     />
     <UAlert
@@ -1657,7 +1657,7 @@ useSeoMeta({ title: () => `${t('account.title')}`, robots: 'noindex, nofollow' }
       color="success"
       variant="subtle"
       class="my-4"
-      icon="i-pixelarticons-check"
+      icon="i-uil-check"
       :description="notice"
     />
 

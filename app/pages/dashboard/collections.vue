@@ -110,7 +110,7 @@ const VISIBILITIES = computed(() =>
         color="neutral"
         size="lg"
         class="mb-1.5"
-        icon="i-pixelarticons-plus"
+        icon="i-uil-plus"
         :label="t('collections.create')"
         @click="creating = !creating"
       />
@@ -148,7 +148,7 @@ const VISIBILITIES = computed(() =>
         class="flex flex-wrap items-center gap-4 rounded-2xl border border-panel-line bg-panel p-4"
       >
         <UIcon
-          :name="collection.kind === 'favourites' ? 'i-pixelarticons-star' : 'i-pixelarticons-bookmark'"
+          :name="collection.kind === 'favourites' ? 'i-uil-star' : 'i-uil-bookmark'"
           class="size-5 shrink-0"
           :class="collection.kind === 'favourites' ? 'text-primary' : 'text-muted'"
         />
@@ -164,7 +164,7 @@ const VISIBILITIES = computed(() =>
           size="xs"
           variant="ghost"
           color="error"
-          icon="i-pixelarticons-trash"
+          icon="i-uil-trash-alt"
           :loading="busy === collection.id"
           :aria-label="t('collections.delete')"
           @click="remove(collection)"

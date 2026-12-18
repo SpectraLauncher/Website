@@ -23,20 +23,20 @@ export interface AdminNavEntry {
  * the body of /admin.
  */
 export const ADMIN_NAV: readonly AdminNavEntry[] = [
-  { id: 'overview', icon: 'i-pixelarticons-dashboard', label: 'workspace.staff.overview', group: 'workspace.staff.Administration', need: 'admin' },
-  { id: 'queue', icon: 'i-pixelarticons-list', label: 'workspace.staff.queue', group: 'workspace.staff.Administration', need: 'moderator' },
-  { id: 'users', icon: 'i-pixelarticons-users', label: 'workspace.staff.users', group: 'workspace.staff.Administration', need: 'admin' },
-  { id: 'catalog', icon: 'i-pixelarticons-package', label: 'workspace.staff.catalog', group: 'workspace.staff.Content', to: '/admin/catalog', need: 'moderator' },
-  { id: 'verification', icon: 'i-pixelarticons-check-double', label: 'workspace.staff.verification', group: 'workspace.staff.Content', to: '/admin/verification', need: 'moderator' },
-  { id: 'decorations', icon: 'i-pixelarticons-sparkles', label: 'workspace.staff.decorations', group: 'workspace.staff.Content', to: '/admin/decorations', need: 'admin' },
-  { id: 'shares', icon: 'i-pixelarticons-archive', label: 'workspace.staff.shares', group: 'workspace.staff.Content', need: 'admin' },
-  { id: 'posts', icon: 'i-pixelarticons-article', label: 'workspace.staff.posts', group: 'workspace.staff.Content', to: '/admin/posts', need: 'admin' },
-  { id: 'newsletter', icon: 'i-pixelarticons-mail', label: 'workspace.staff.newsletter', group: 'workspace.staff.Content', to: '/admin/posts?kind=newsletter', need: 'admin' },
-  { id: 'telemetry', icon: 'i-pixelarticons-chart-bar', label: 'workspace.staff.telemetry', group: 'workspace.staff.Platform', need: 'admin' },
-  { id: 'audit', icon: 'i-pixelarticons-list', label: 'workspace.staff.audit', group: 'workspace.staff.Platform', to: '/admin/audit', need: 'admin' },
-  { id: 'badges', icon: 'i-pixelarticons-trophy', label: 'workspace.staff.badges', group: 'workspace.staff.Platform', need: 'admin' },
+  { id: 'overview', icon: 'i-uil-apps', label: 'workspace.staff.overview', group: 'workspace.staff.Administration', need: 'admin' },
+  { id: 'queue', icon: 'i-uil-list-ul', label: 'workspace.staff.queue', group: 'workspace.staff.Administration', need: 'moderator' },
+  { id: 'users', icon: 'i-uil-users-alt', label: 'workspace.staff.users', group: 'workspace.staff.Administration', need: 'admin' },
+  { id: 'catalog', icon: 'i-uil-package', label: 'workspace.staff.catalog', group: 'workspace.staff.Content', to: '/admin/catalog', need: 'moderator' },
+  { id: 'verification', icon: 'i-uil-check-circle', label: 'workspace.staff.verification', group: 'workspace.staff.Content', to: '/admin/verification', need: 'moderator' },
+  { id: 'decorations', icon: 'i-uil-star', label: 'workspace.staff.decorations', group: 'workspace.staff.Content', to: '/admin/decorations', need: 'admin' },
+  { id: 'shares', icon: 'i-uil-archive', label: 'workspace.staff.shares', group: 'workspace.staff.Content', need: 'admin' },
+  { id: 'posts', icon: 'i-uil-newspaper', label: 'workspace.staff.posts', group: 'workspace.staff.Content', to: '/admin/posts', need: 'admin' },
+  { id: 'newsletter', icon: 'i-uil-envelope', label: 'workspace.staff.newsletter', group: 'workspace.staff.Content', to: '/admin/posts?kind=newsletter', need: 'admin' },
+  { id: 'telemetry', icon: 'i-uil-chart-bar', label: 'workspace.staff.telemetry', group: 'workspace.staff.Platform', need: 'admin' },
+  { id: 'audit', icon: 'i-uil-list-ul', label: 'workspace.staff.audit', group: 'workspace.staff.Platform', to: '/admin/audit', need: 'admin' },
+  { id: 'badges', icon: 'i-uil-trophy', label: 'workspace.staff.badges', group: 'workspace.staff.Platform', need: 'admin' },
   { id: 'discord', icon: 'i-simple-icons-discord', label: 'workspace.staff.discord', group: 'workspace.staff.Platform', need: 'admin' },
-  { id: 'settings', icon: 'i-pixelarticons-sliders', label: 'workspace.staff.settings', group: 'workspace.staff.Platform', to: '/admin/settings', need: 'admin' },
+  { id: 'settings', icon: 'i-uil-sliders-v', label: 'workspace.staff.settings', group: 'workspace.staff.Platform', to: '/admin/settings', need: 'admin' },
 ]
 
 /** Which entry a path belongs to, so no page has to name itself twice. */

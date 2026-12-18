@@ -139,7 +139,7 @@ useSeoMeta({ title: () => t('audit.title'), robots: 'noindex' })
       <UButton
         color="neutral"
         variant="subtle"
-        icon="i-pixelarticons-chevron-left"
+        icon="i-uil-angle-left"
         :disabled="page === 0"
         :label="t('audit.newer')"
         @click="page--"
@@ -148,7 +148,7 @@ useSeoMeta({ title: () => t('audit.title'), robots: 'noindex' })
       <UButton
         color="neutral"
         variant="subtle"
-        trailing-icon="i-pixelarticons-chevron-right"
+        trailing-icon="i-uil-angle-right"
         :disabled="(page + 1) * PER_PAGE >= total"
         :label="t('audit.older')"
         @click="page++"

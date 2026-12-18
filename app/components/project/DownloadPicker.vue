@@ -26,7 +26,7 @@ const items = computed(() => picks.value
     label: `${pick.gameVersion} · ${t(`catalog.loaderNames.${pick.loader}`, pick.loader)}`,
     // The version number earns its place here: two rows can differ only by it.
     description: pick.version.number,
-    icon: 'i-pixelarticons-download',
+    icon: 'i-uil-download-alt',
     to: `/api/catalog/download/${fileOf(pick.version)!.id}`,
     external: true,
   })))
@@ -37,8 +37,8 @@ const items = computed(() => picks.value
     <UButton
       size="lg"
       color="primary"
-      icon="i-pixelarticons-download"
-      trailing-icon="i-pixelarticons-chevron-down"
+      icon="i-uil-download-alt"
+      trailing-icon="i-uil-angle-down"
       :label="t('catalog.download')"
     />
   </UDropdownMenu>
@@ -47,7 +47,7 @@ const items = computed(() => picks.value
     v-else-if="fallbackFileId"
     size="lg"
     color="primary"
-    icon="i-pixelarticons-download"
+    icon="i-uil-download-alt"
     :label="t('catalog.download')"
     :to="`/api/catalog/download/${fallbackFileId}`"
     external

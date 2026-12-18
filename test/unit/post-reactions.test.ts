@@ -9,7 +9,7 @@ const read = (file: string) => readFileSync(file, 'utf8')
 describe('rodzaje reakcji', () => {
   it('kazda ma ikone i kolor, zadna nie jest emoji', () => {
     for (const reaction of REACTIONS) {
-      expect(reaction.icon, reaction.id).toMatch(/^i-pixelarticons-/)
+      expect(reaction.icon, reaction.id).toMatch(/^i-uil-/)
       expect(reaction.tone, reaction.id).toMatch(/^#[0-9a-f]{6}$/i)
       // an emoji would render in whatever font the reader's system picks
       expect(reaction.id).toMatch(/^[a-z]+$/)

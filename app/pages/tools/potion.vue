@@ -25,10 +25,10 @@ watch(potion, (p) => {
 })
 
 const ITEM_ICONS: Record<PotionItem, string> = {
-  potion: 'i-pixelarticons-potion',
-  splash_potion: 'i-pixelarticons-drop',
-  lingering_potion: 'i-pixelarticons-cloud',
-  tipped_arrow: 'i-pixelarticons-corner-right-up'
+  potion: 'i-uil-flask-potion',
+  splash_potion: 'i-uil-tear',
+  lingering_potion: 'i-uil-cloud',
+  tipped_arrow: 'i-uil-corner-up-right'
 }
 
 const effectName = (key: string) => t(`potion.effects.${key}`)
@@ -79,7 +79,7 @@ const commands = computed(() =>
 
 const copy = async (value: string) => {
   await navigator.clipboard.writeText(value)
-  toast.add({ title: t('colorCodes.copied', { value: t('banner.theCommand') }), icon: 'i-pixelarticons-check', color: 'success' })
+  toast.add({ title: t('colorCodes.copied', { value: t('banner.theCommand') }), icon: 'i-uil-check', color: 'success' })
 }
 
 const features = computed(() => (tm('potion.features') as unknown[]).map(x => ({
@@ -107,7 +107,7 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
 
       <section class="container mx-auto px-4 pb-10 pt-48">
         <NuxtLink :to="localePath('/tools')" class="group mb-6 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-default">
-          <UIcon name="i-pixelarticons-arrow-left" class="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
+          <UIcon name="i-uil-arrow-left" class="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
           {{ t('toolsPage.title') }}
         </NuxtLink>
 
@@ -140,7 +140,7 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
             <UInput
               v-model="query"
               size="sm"
-              icon="i-pixelarticons-search"
+              icon="i-uil-search"
               class="mb-3 w-full"
               :placeholder="t('potion.search')"
             />
@@ -160,8 +160,8 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
                   <span class="block truncate text-xs text-dimmed">{{ summary(p) }}</span>
                 </span>
                 <span class="flex shrink-0 gap-1">
-                  <UIcon v-if="p.forms.long" name="i-pixelarticons-clock" class="size-3.5 text-dimmed" :title="t('potion.variants.long')" />
-                  <UIcon v-if="p.forms.strong" name="i-pixelarticons-arrow-up" class="size-3.5 text-dimmed" :title="t('potion.variants.strong')" />
+                  <UIcon v-if="p.forms.long" name="i-uil-clock" class="size-3.5 text-dimmed" :title="t('potion.variants.long')" />
+                  <UIcon v-if="p.forms.strong" name="i-uil-arrow-up" class="size-3.5 text-dimmed" :title="t('potion.variants.strong')" />
                 </span>
               </button>
 
@@ -188,10 +188,10 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
               <div v-else class="mb-6 flex flex-wrap items-center gap-2">
                 <template v-for="(step, i) in chain" :key="i">
                   <span v-if="step.ingredient" class="flex items-center gap-1.5 text-xs text-muted">
-                    <UIcon name="i-pixelarticons-plus" class="size-3 text-dimmed" />
+                    <UIcon name="i-uil-plus" class="size-3 text-dimmed" />
                     <ToolsIngredientIcon :ingredient="step.ingredient" :size="22" />
                     {{ t(`potion.ingredients.${step.ingredient}`) }}
-                    <UIcon name="i-pixelarticons-chevron-right" class="size-3.5 text-dimmed" />
+                    <UIcon name="i-uil-angle-right" class="size-3.5 text-dimmed" />
                   </span>
                   <span class="flex items-center gap-1.5 rounded-xl border border-white/10 bg-panel px-2.5 py-1.5">
                     <ToolsPotionBottle :potion-key="step.potion" :color="potionByKey(step.potion)?.color || '#385DC6'" :size="26" />
@@ -263,7 +263,7 @@ const faq = computed(() => (tm('potion.faq') as unknown[]).map((x, i) => ({
                       <span v-if="cmd.duration" class="font-mono text-xs text-dimmed">{{ cmd.duration }}</span>
                     </div>
                     <UButton
-                      icon="i-pixelarticons-copy"
+                      icon="i-uil-copy"
                       size="xs"
                       variant="ghost"
                       color="neutral"

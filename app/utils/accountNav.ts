@@ -19,18 +19,18 @@ export interface AccountEntry {
 }
 
 export const ACCOUNT_ENTRIES: AccountEntry[] = [
-  { id: 'profile', icon: 'i-pixelarticons-user', label: 'nav.account.profile', path: name => `/u/${name}` },
-  { group: 'workspace.dashboard', id: 'overview', icon: 'i-pixelarticons-dashboard', label: 'workspace.overview', path: '/dashboard', catalog: true },
-  { group: 'workspace.dashboard', id: 'notifications', icon: 'i-pixelarticons-bell', label: 'nav.account.notifications', path: '/dashboard/notifications' },
-  { group: 'workspace.dashboard', id: 'decorations', icon: 'i-pixelarticons-shirt', label: 'workspace.wardrobe', path: '/dashboard/decorations', catalog: true },
-  { group: 'workspace.dashboard', id: 'collections', icon: 'i-pixelarticons-bookmark', label: 'nav.account.collections', path: '/dashboard/collections', catalog: true },
-  { group: 'workspace.dashboard', id: 'reports', icon: 'i-pixelarticons-flag', label: 'reports.mine', path: '/dashboard/reports', catalog: true },
-  { group: 'workspace.creator', id: 'projects', icon: 'i-pixelarticons-package', label: 'nav.account.projects', path: '/dashboard/projects', catalog: true },
-  { group: 'workspace.creator', id: 'organizations', icon: 'i-pixelarticons-users', label: 'nav.account.organizations', path: '/dashboard/organizations', catalog: true },
-  { group: 'workspace.creator', id: 'analytics', icon: 'i-pixelarticons-chart-line', label: 'nav.account.analytics', path: '/dashboard/analytics', catalog: true },
-  { group: 'workspace.creator', id: 'creator', icon: 'i-pixelarticons-upload', label: 'nav.account.creator', path: '/dashboard/publish-decoration', catalog: true, creator: true },
-  { group: 'workspace.account', id: 'verification', icon: 'i-pixelarticons-check-double', label: 'verification.title', path: '/dashboard/verification', catalog: true },
-  { group: 'workspace.account', id: 'settings', icon: 'i-pixelarticons-gear', label: 'nav.account.settings', path: '/dashboard/settings' },
+  { id: 'profile', icon: 'i-uil-user', label: 'nav.account.profile', path: name => `/u/${name}` },
+  { group: 'workspace.dashboard', id: 'overview', icon: 'i-uil-apps', label: 'workspace.overview', path: '/dashboard', catalog: true },
+  { group: 'workspace.dashboard', id: 'notifications', icon: 'i-uil-bell', label: 'nav.account.notifications', path: '/dashboard/notifications' },
+  { group: 'workspace.dashboard', id: 'decorations', icon: 'i-uil-bag-alt', label: 'workspace.wardrobe', path: '/dashboard/decorations', catalog: true },
+  { group: 'workspace.dashboard', id: 'collections', icon: 'i-uil-bookmark', label: 'nav.account.collections', path: '/dashboard/collections', catalog: true },
+  { group: 'workspace.dashboard', id: 'reports', icon: 'i-uil-exclamation-octagon', label: 'reports.mine', path: '/dashboard/reports', catalog: true },
+  { group: 'workspace.creator', id: 'projects', icon: 'i-uil-package', label: 'nav.account.projects', path: '/dashboard/projects', catalog: true },
+  { group: 'workspace.creator', id: 'organizations', icon: 'i-uil-users-alt', label: 'nav.account.organizations', path: '/dashboard/organizations', catalog: true },
+  { group: 'workspace.creator', id: 'analytics', icon: 'i-uil-chart-line', label: 'nav.account.analytics', path: '/dashboard/analytics', catalog: true },
+  { group: 'workspace.creator', id: 'creator', icon: 'i-uil-upload', label: 'nav.account.creator', path: '/dashboard/publish-decoration', catalog: true, creator: true },
+  { group: 'workspace.account', id: 'verification', icon: 'i-uil-check-circle', label: 'verification.title', path: '/dashboard/verification', catalog: true },
+  { group: 'workspace.account', id: 'settings', icon: 'i-uil-setting', label: 'nav.account.settings', path: '/dashboard/settings' },
 ]
 
 export interface AccountViewer {

@@ -23,8 +23,8 @@ const counts = computed(() => {
 })
 const rows = computed(() => reviewRows(sources, filter.value).slice(0, limit.value))
 const icons = {
-  reports: 'i-pixelarticons-flag', projects: 'i-pixelarticons-package',
-  versions: 'i-pixelarticons-archive', verification: 'i-pixelarticons-check-double',
+  reports: 'i-uil-exclamation-octagon', projects: 'i-uil-package',
+  versions: 'i-uil-archive', verification: 'i-uil-check-circle',
 }
 
 function selectFilter(id: ReviewFilter) {
@@ -178,8 +178,8 @@ async function decide(approve: boolean) {
         <h2>{{ t(compact ? 'workspace.queue' : only === 'reports' ? 'reports.queue' : 'workspace.pendingItems') }}</h2>
         <span v-if="!loading && !failed" class="workspace-count">{{ counts.everything }}</span>
       </div>
-      <NuxtLink v-if="compact" class="workspace-link" :to="{ path: localePath('/admin'), query: { tab: 'queue', filter } }">{{ t('workspace.all') }} <UIcon name="i-pixelarticons-arrow-right" /></NuxtLink>
-      <UButton v-else color="neutral" variant="ghost" icon="i-pixelarticons-refresh" :aria-label="t('catalog.admin.refresh')" :loading="loading" @click="load()" />
+      <NuxtLink v-if="compact" class="workspace-link" :to="{ path: localePath('/admin'), query: { tab: 'queue', filter } }">{{ t('workspace.all') }} <UIcon name="i-uil-arrow-right" /></NuxtLink>
+      <UButton v-else color="neutral" variant="ghost" icon="i-uil-sync" :aria-label="t('catalog.admin.refresh')" :loading="loading" @click="load()" />
     </div>
     <div v-if="!only" class="workspace-tabs mt-4">
       <button v-for="id in REVIEW_FILTERS" :key="id" type="button" :aria-pressed="filter === id" @click="selectFilter(id)">
@@ -201,7 +201,7 @@ async function decide(approve: boolean) {
           <span class="block text-sm text-muted">{{ description(row) }} · {{ when(row.item.created) }}</span>
         </span>
         <span class="status" :class="status(row)">{{ t(`workspace.${status(row)}`) }}</span>
-        <UIcon name="i-pixelarticons-chevron-right" class="hidden size-5 shrink-0 text-muted sm:block" />
+        <UIcon name="i-uil-angle-right" class="hidden size-5 shrink-0 text-muted sm:block" />
       </button>
     </div>
     <UButton v-if="!compact && !failed && rows.length < counts[filter]" class="mt-4" color="neutral" variant="subtle" :label="t('workspace.more')" :loading="loading" @click="load(true)" />
@@ -212,7 +212,7 @@ async function decide(approve: boolean) {
           <div class="text-sm text-muted">{{ when(active.item.created) }}</div>
           <template v-if="active.kind === 'reports'">
             <p>{{ active.item.reporter?.username || active.item.reporter?.name || t('notifications.someone') }} · {{ active.item.itemType }}</p>
-            <NuxtLink v-if="active.item.target" :to="localePath(active.item.target.path)" target="_blank" class="workspace-link">{{ active.item.target.label }} <UIcon name="i-pixelarticons-external-link" /></NuxtLink>
+            <NuxtLink v-if="active.item.target" :to="localePath(active.item.target.path)" target="_blank" class="workspace-link">{{ active.item.target.label }} <UIcon name="i-uil-external-link-alt" /></NuxtLink>
           </template>
           <template v-else>
             <NuxtLink v-if="active.item.subject.slug" :to="localePath((active.item.kind === 'partner' ? '/u/' : '/org/') + active.item.subject.slug)" target="_blank" class="workspace-link">

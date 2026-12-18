@@ -137,7 +137,7 @@ const when = (ms: number) => new Date(ms).toLocaleString(locale.value)
           variant="ghost"
           color="neutral"
           class="mt-2"
-          :icon="open === report.id ? 'i-pixelarticons-chevron-up' : 'i-pixelarticons-message'"
+          :icon="open === report.id ? 'i-uil-angle-up' : 'i-uil-comment'"
           :label="t('reports.conversation')"
           @click="openThread(report)"
         />

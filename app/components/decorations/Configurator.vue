@@ -61,7 +61,7 @@ function update(value: DecorationSettings) {
         <USlider :model-value="state.height" :min="DECORATION_HEIGHT.min" :max="DECORATION_HEIGHT.max" :step="DECORATION_HEIGHT.step" size="sm" :aria-label="`Height of ${item.title}`" @update:model-value="change({ height: Number($event) })" />
         <p class="height-hint">Adjust this decoration in your website preview and wardrobe.</p>
       </fieldset>
-      <button v-if="customized" type="button" class="reset" @click="update({})"><UIcon name="i-pixelarticons-reload" aria-hidden="true" />Reset to original</button>
+      <button v-if="customized" type="button" class="reset" @click="update({})"><UIcon name="i-uil-redo" aria-hidden="true" />Reset to original</button>
     </template>
   </div>
 </template>

@@ -52,7 +52,7 @@ useSeoMeta({ title: () => t('catalog.org.inviteTitle'), robots: 'noindex' })
   <UiPageShell width="max-w-lg">
     <UiPanel class="flex flex-col items-center p-8 text-center sm:p-10">
       <span class="grid size-16 place-items-center rounded-2xl border border-raised-line bg-raised">
-        <UIcon name="i-pixelarticons-mail-open" class="size-7 text-primary" />
+        <UIcon name="i-uil-envelope-open" class="size-7 text-primary" />
       </span>
 
       <h1 class="mt-6 text-2xl font-semibold tracking-tight">
@@ -88,7 +88,7 @@ useSeoMeta({ title: () => t('catalog.org.inviteTitle'), robots: 'noindex' })
           color="error"
           variant="subtle"
           class="mt-5 rounded-2xl text-left"
-          icon="i-pixelarticons-warning-box"
+          icon="i-uil-exclamation-triangle"
           :description="problem"
         />
 

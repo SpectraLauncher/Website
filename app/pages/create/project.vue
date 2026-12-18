@@ -218,7 +218,7 @@ function next() {
         color="error"
         variant="subtle"
         class="mb-4 rounded-2xl"
-        icon="i-pixelarticons-warning-box"
+        icon="i-uil-exclamation-triangle"
         :description="problem"
       />
 
@@ -261,7 +261,7 @@ function next() {
         <div class="flex items-center gap-4">
           <label class="flex size-20 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-white/20">
             <img v-if="iconPreview" :src="iconPreview" alt="" class="size-full object-cover">
-            <UIcon v-else name="i-pixelarticons-camera" class="size-6 text-dimmed" />
+            <UIcon v-else name="i-uil-camera" class="size-6 text-dimmed" />
             <input type="file" :accept="acceptAttribute(MOVING_IMAGE_TYPES)" class="hidden" @change="pickIcon">
           </label>
           <div>
@@ -294,7 +294,7 @@ function next() {
 
         <ul class="space-y-1 text-xs">
           <li v-for="item in (['summary', 'description', 'categories'] as const)" :key="item" :class="checks[item] ? 'text-primary' : 'text-dimmed'">
-            <UIcon :name="checks[item] ? 'i-pixelarticons-check' : 'i-pixelarticons-close'" class="mr-1 size-3" />
+            <UIcon :name="checks[item] ? 'i-uil-check' : 'i-uil-times'" class="mr-1 size-3" />
             {{ t(`checklist.items.${item}`) }}
           </li>
         </ul>
@@ -311,15 +311,15 @@ function next() {
           v-if="!upload"
           class="flex cursor-pointer flex-col items-center gap-3 rounded-2xl border border-dashed border-white/20 p-8 text-center"
         >
-          <UIcon :name="busy === 'upload' ? 'i-pixelarticons-loader' : 'i-pixelarticons-upload'" class="size-8 text-dimmed" />
+          <UIcon :name="busy === 'upload' ? 'i-uil-spinner-alt' : 'i-uil-upload'" class="size-8 text-dimmed" />
           <span class="text-sm">{{ busy === 'upload' ? t('catalog.reading') : t('catalog.chooseFile') }}</span>
           <input type="file" class="hidden" @change="pickFile">
         </label>
         <template v-else>
           <div class="flex items-center gap-3 rounded-xl border border-raised-line bg-raised p-3">
-            <UIcon name="i-pixelarticons-file" class="size-5 shrink-0 text-dimmed" />
+            <UIcon name="i-uil-file" class="size-5 shrink-0 text-dimmed" />
             <span class="min-w-0 flex-1 break-all font-mono text-xs">{{ upload.filename }}</span>
-            <UButton size="xs" variant="ghost" color="neutral" icon="i-pixelarticons-close" :aria-label="t('catalog.cancel')" @click="upload = null; analysis = null" />
+            <UButton size="xs" variant="ghost" color="neutral" icon="i-uil-times" :aria-label="t('catalog.cancel')" @click="upload = null; analysis = null" />
           </div>
           <ul v-if="analysis?.warnings.length" class="space-y-1">
             <li v-for="warning in analysis.warnings" :key="warning.code" class="text-xs text-warning">{{ t(warning.code, warning.params) }}</li>
@@ -384,7 +384,7 @@ function next() {
         />
         <UButton
           v-else
-          icon="i-pixelarticons-mail"
+          icon="i-uil-envelope"
           :loading="busy === 'submit'"
           :label="t('checklist.submit')"
           @click="submit"

@@ -24,7 +24,7 @@ useSeoMeta({ title: () => t('news.confirmTitle'), robots: 'noindex' })
   <UiPageShell width="max-w-lg">
     <UiPanel class="p-8 text-center">
       <UIcon
-        :name="state === 'done' ? 'i-pixelarticons-check' : 'i-pixelarticons-mail'"
+        :name="state === 'done' ? 'i-uil-check' : 'i-uil-envelope'"
         class="mx-auto size-10"
         :class="state === 'done' ? 'text-success' : 'text-dimmed'"
       />
