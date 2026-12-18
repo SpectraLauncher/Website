@@ -17,7 +17,7 @@ import { publishVersion, type PublishedFile } from './publish-version'
 import { enqueue } from './queue'
 import { createReport, recordClaimCheck } from './reports'
 
-interface TeamMember { user: { id: string }, is_owner?: boolean, accepted?: boolean }
+interface TeamMember { team_id?: string, user: { id: string }, is_owner?: boolean, accepted?: boolean }
 export type WithTeam = ModrinthProject & { team: string }
 
 /** Only the owner of a project, or an owner of the organization holding it, may bring it over. */
@@ -49,7 +49,8 @@ export async function importableFor(token: string) {
   const projects = ids.length ? await modrinthGet<WithTeam[]>(`/v2/projects?ids=${idsQuery(ids)}`, token) ?? [] : []
   const teamIds = [...new Set(projects.map(project => project.team))]
   const teamList = teamIds.length ? await modrinthGet<TeamMember[][]>(`/v3/teams?ids=${idsQuery(teamIds)}`, token) ?? [] : []
-  const teams = new Map(teamIds.map((id, index) => [id, teamList[index] ?? []]))
+  // Labrinth answers in no particular order, so each list is matched by the team it names.
+  const teams = new Map(teamList.map((members, index) => [members[0]?.team_id ?? teamIds[index]!, members]))
 
   const linked = await linksFor([...projects.map(p => p.id), ...orgs.map(o => o.id), ...(collections ?? []).map(c => c.id)])
 

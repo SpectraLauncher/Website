@@ -47,7 +47,8 @@ describe('lista do importu', () => {
         { id: 'P1', slug: 'thing', title: 'Thing', description: 's', project_type: 'mod', loaders: ['fabric'], status: 'draft', versions: ['v1', 'v2'], team: 'T1', icon_url: null },
         { id: 'P2', slug: 'shared', title: 'Shared', description: 's', project_type: 'mod', loaders: ['fabric'], status: 'approved', versions: [], team: 'T2', organization: 'O1', icon_url: null },
       ],
-      [`/v3/teams?ids=${encodeURIComponent('["T1","T2"]')}`]: [[{ user: { id: 'me' }, is_owner: true }], [{ user: { id: 'other' }, is_owner: true }]],
+      // Out of order on purpose: Labrinth does not answer in the order it was asked.
+      [`/v3/teams?ids=${encodeURIComponent('["T1","T2"]')}`]: [[{ team_id: 'T2', user: { id: 'other' }, is_owner: true }], [{ team_id: 'T1', user: { id: 'me' }, is_owner: true }]],
     }
     const fetch = vi.fn(async (url: string) => {
       const path = url.replace('https://api.modrinth.com', '')
