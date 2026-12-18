@@ -63,7 +63,7 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('game protocol 2 a
 
   beforeEach(async () => {
     database.prices = {}
-    await postgres.pool.query('DELETE FROM cosmetic_purchase')
+    await postgres.pool.query('DELETE FROM cosmetic_purchase; DELETE FROM cosmetic_grant')
     runtimeConfig.cosmeticsPublic = true
     const { forgetGameCatalog } = await import('../../server/utils/cosmetics')
     forgetGameCatalog()
@@ -132,6 +132,21 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('game protocol 2 a
     expect((await post('h', { protocol: 2, wear: [], players: [] })).wear).toEqual(['wisp', CAPE])
     const wardrobe = (await postgres.pool.query('SELECT wear FROM cosmetic_wardrobe WHERE user_id = $1', ['game-test-admin'])).rows[0]
     expect(wardrobe.wear).toEqual([LANTERN, 'wisp', CAPE])
+  })
+
+  it('a granted decoration is worn without a purchase, survives a refund and granting it twice keeps the first grant', async () => {
+    database.prices[LANTERN] = 299
+    const { applyPaddleEvent, grantDecoration, ownedDecorations } = await import('../../server/utils/decoration-shop')
+    await postgres.pool.query(`INSERT INTO cosmetic_purchase (transaction_id, user_id, kind, ref_id, items, amount_minor, currency, status, created, updated)
+      VALUES ('txn_set', 'game-test-admin', 'bundle', 'set', $1, 299, 'EUR', 'completed', 0, 0)`, [[LANTERN]])
+    expect(await grantDecoration(LANTERN, 'game-test-admin', { id: 'second-account', username: 'staff' })).toBe(true)
+    expect(await grantDecoration(LANTERN, 'game-test-admin', { id: 'game-test-admin', username: 'other' })).toBe(false)
+    expect((await postgres.pool.query('SELECT granter FROM cosmetic_grant')).rows).toEqual([{ granter: 'staff' }])
+    await applyPaddleEvent({ event_type: 'adjustment.updated', data: { transaction_id: 'txn_set', action: 'refund', type: 'full', status: 'approved' } })
+    expect(await ownedDecorations('game-test-admin')).toEqual([LANTERN])
+    expect((await post('h', { protocol: 2, wear: [], players: [] })).wear).toEqual([LANTERN, 'wisp', CAPE])
+    await postgres.pool.query('DELETE FROM cosmetic_grant')
+    expect((await post('h', { protocol: 2, wear: [], players: [] })).wear).toEqual(['wisp', CAPE])
   })
 
   it('an unpublished decoration disappears from the outfit and its bundle is no longer served', async () => {

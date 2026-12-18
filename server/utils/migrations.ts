@@ -381,6 +381,27 @@ export const MIGRATIONS: readonly Migration[] = [
       DROP TABLE IF EXISTS decoration_promo;
     `,
   },
+  {
+    // A decoration handed to an account by staff. Kept apart from purchases so a
+    // refund takes back only what was paid for, and a grant survives it.
+    id: '009-decoration-grants',
+    up: `
+      CREATE TABLE IF NOT EXISTS cosmetic_grant (
+        user_id    TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+        item_id    TEXT NOT NULL,
+        granted_by TEXT REFERENCES "user"(id) ON DELETE SET NULL,
+        granter    TEXT NOT NULL DEFAULT '',
+        created    BIGINT NOT NULL,
+        PRIMARY KEY (user_id, item_id)
+      );
+      CREATE INDEX IF NOT EXISTS cosmetic_grant_item ON cosmetic_grant (item_id);
+      CREATE INDEX IF NOT EXISTS cosmetic_purchase_items ON cosmetic_purchase USING GIN (items);
+    `,
+    down: `
+      DROP INDEX IF EXISTS cosmetic_purchase_items;
+      DROP TABLE IF EXISTS cosmetic_grant;
+    `,
+  },
 ]
 
 // Chosen once and never changed: two instances booting together must queue on

@@ -6,11 +6,66 @@ import { decorationSalesOpen, listDecorationBundles, listDecorations } from './d
 // record. The server prices every transaction itself; a purchase is granted only
 // by a signed transaction.completed webhook, never by the browser coming back.
 
-/** Decoration ids an account has paid for and not been refunded. */
+/**
+ * Decoration ids an account may wear: paid for and not refunded, or granted by
+ * staff. `user` is an SQL expression for the account id. The website wardrobe,
+ * the launcher and the game all read ownership through this.
+ */
+export function ownedItemsSql(user: string) {
+  return `SELECT unnest(items) FROM cosmetic_purchase WHERE user_id = ${user} AND status = 'completed'
+    UNION SELECT item_id FROM cosmetic_grant WHERE user_id = ${user}`
+}
+
 export async function ownedDecorations(userId: string): Promise<string[]> {
-  const rows = await q<{ id: string }>(`SELECT DISTINCT unnest(items) AS id FROM cosmetic_purchase
-    WHERE user_id = $1 AND status = 'completed'`, [userId])
+  const rows = await q<{ id: string }>(`SELECT id FROM (${ownedItemsSql('$1')}) owned(id)`, [userId])
   return rows.map(row => row.id)
+}
+
+/** Hands a decoration to an account. Granting it again changes nothing and keeps the first grant. */
+export async function grantDecoration(itemId: string, userId: string, by: { id: string, username?: string | null, name?: string | null }) {
+  const row = await one<{ created: string }>(`INSERT INTO cosmetic_grant (user_id, item_id, granted_by, granter, created)
+    VALUES ($1, $2, $3, $4, $5) ON CONFLICT (user_id, item_id) DO NOTHING RETURNING created`,
+  [userId, itemId, by.id, String(by.username || by.name || ''), Date.now()])
+  return Boolean(row)
+}
+
+export interface DecorationOwner {
+  user: { id: string, username: string | null }
+  source: 'purchase' | 'grant'
+  created: number
+  /** purchase: an item or a bundle. */
+  kind?: 'item' | 'bundle'
+  bundle?: string | null
+  status?: 'completed' | 'refunded'
+  transactionId?: string
+  grantedBy?: string
+  /** Whether the account can still wear it, through this or any other source. */
+  holds: boolean
+}
+
+/** Everybody who bought or was given a decoration, newest first. */
+export async function decorationOwners(itemId: string, bundles: { id: string, title: string }[]): Promise<DecorationOwner[]> {
+  const [purchases, grants] = await Promise.all([
+    q<{ transaction_id: string, kind: 'item' | 'bundle', ref_id: string, status: 'completed' | 'refunded', created: string, user_id: string, username: string | null }>(
+      `SELECT p.transaction_id, p.kind, p.ref_id, p.status, p.created, u.id AS user_id, u.username
+       FROM cosmetic_purchase p JOIN "user" u ON u.id = p.user_id
+       WHERE p.items @> ARRAY[$1]::text[] AND p.status IN ('completed', 'refunded') ORDER BY p.created DESC`, [itemId]),
+    q<{ created: string, granter: string, user_id: string, username: string | null }>(
+      `SELECT g.created, g.granter, u.id AS user_id, u.username
+       FROM cosmetic_grant g JOIN "user" u ON u.id = g.user_id WHERE g.item_id = $1 ORDER BY g.created DESC`, [itemId]),
+  ])
+  const holders = new Set([...purchases.filter(row => row.status === 'completed'), ...grants].map(row => row.user_id))
+  return [
+    ...purchases.map(row => ({
+      user: { id: row.user_id, username: row.username }, source: 'purchase' as const, created: Number(row.created),
+      kind: row.kind, bundle: row.kind === 'bundle' ? bundles.find(entry => entry.id === row.ref_id)?.title ?? row.ref_id : null,
+      status: row.status, transactionId: row.transaction_id, holds: holders.has(row.user_id),
+    })),
+    ...grants.map(row => ({
+      user: { id: row.user_id, username: row.username }, source: 'grant' as const, created: Number(row.created),
+      grantedBy: row.granter, holds: true,
+    })),
+  ].sort((a, b) => b.created - a.created)
 }
 
 export function paddleConfigured() {

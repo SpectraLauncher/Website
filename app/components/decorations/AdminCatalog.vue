@@ -11,6 +11,7 @@ const category = ref('all')
 const saving = ref('')
 const problem = ref('')
 const previewing = ref<Decoration | null>(null)
+const owning = ref<Decoration | null>(null)
 
 const statuses = [{ value: 'all', label: 'Any status' }, { value: 'published', label: 'Published' }, { value: 'draft', label: 'Drafts' }]
 const categories = computed(() => DECORATION_CATEGORIES.filter(entry => entry.id === 'all' || props.decorations.some(item => item.slot === entry.id)).map(entry => ({ value: entry.id, label: entry.label })))
@@ -70,8 +71,8 @@ async function publishShown() {
     </div>
     <p v-if="problem" class="mt-4 text-sm text-red-300" role="alert">{{ problem }}</p>
 
-    <div class="mt-5 hidden grid-cols-[80px_minmax(0,1fr)_120px_112px_200px_120px] gap-4 px-2 pb-2 text-[11px] font-semibold uppercase tracking-wider text-dimmed lg:grid">
-      <span /><span>Decoration</span><span>Status</span><span>Price</span><span>Tags</span><span />
+    <div class="mt-5 hidden grid-cols-[80px_minmax(0,1fr)_120px_112px_200px_120px_40px] gap-4 px-2 pb-2 text-[11px] font-semibold uppercase tracking-wider text-dimmed lg:grid">
+      <span /><span>Decoration</span><span>Status</span><span>Price</span><span>Tags</span><span /><span />
     </div>
     <ul>
       <li v-for="item in shown" :key="item.id" class="admin-row" :class="{ 'opacity-60': saving === item.projectId }">
@@ -97,10 +98,16 @@ async function publishShown() {
           size="sm" :color="published(item) ? 'neutral' : 'primary'" :variant="published(item) ? 'subtle' : 'solid'" class="justify-center"
           :disabled="!!saving" :label="published(item) ? 'Unpublish' : 'Publish'" @click="setPublished(item, !published(item))"
         />
+        <UButton size="sm" color="neutral" variant="ghost" icon="i-uil-users-alt" :aria-label="`Owners of ${item.title}`" title="Owners and grants" @click="owning = item" />
         </div>
       </li>
     </ul>
     <p v-if="!shown.length" class="mt-4 text-sm text-muted">No decorations match these filters.</p>
+    <UModal :open="!!owning" :title="owning ? `Owners of ${owning.title}` : undefined" description="Purchases and grants are separate. A refund takes back only the purchase." :ui="{ content: 'max-w-2xl' }" @update:open="value => { if (!value) owning = null }">
+      <template #body>
+        <DecorationsAdminOwners v-if="owning" :item="owning" />
+      </template>
+    </UModal>
     <UModal :open="!!previewing" :title="previewing?.title" :description="previewing ? `${categoryOf(previewing)} · ${previewing.slug}` : undefined" :ui="{ content: 'max-w-3xl' }" @update:open="value => { if (!value) previewing = null }">
       <template #body>
         <div v-if="previewing" class="grid gap-4 sm:grid-cols-2">
@@ -118,7 +125,7 @@ async function publishShown() {
 .admin-controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .admin-controls > :nth-child(3) { width: 200px; }
 @media (min-width: 1024px) {
-  .admin-row { grid-template-columns: 80px minmax(0, 1fr) 120px 112px 200px 120px; }
+  .admin-row { grid-template-columns: 80px minmax(0, 1fr) 120px 112px 200px 120px 40px; }
   .admin-controls { display: contents; }
 }
 </style>

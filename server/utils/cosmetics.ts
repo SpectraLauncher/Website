@@ -7,6 +7,7 @@ import { one, q, exec } from './db'
 import { optionalUser } from './auth'
 import { rateLimit, clientIp } from './rateLimit'
 import { listDecorations } from './decoration-catalog'
+import { ownedItemsSql } from './decoration-shop'
 
 /**
  * Protocol 2 games draw any published decoration from its bundle, which they fetch
@@ -111,8 +112,7 @@ export function cosmeticModels(ids: Iterable<string>, items: Decoration[]) {
 }
 
 const OWNER_WARDROBE = `LEFT JOIN LATERAL (
-    SELECT s.owner_id, w.wear, w.settings, ARRAY(SELECT DISTINCT unnest(cp.items) FROM cosmetic_purchase cp
-      WHERE cp.user_id = s.owner_id AND cp.status = 'completed') AS owned
+    SELECT s.owner_id, w.wear, w.settings, ARRAY(${ownedItemsSql('s.owner_id')}) AS owned
     FROM cosmetic_session s LEFT JOIN cosmetic_wardrobe w ON w.user_id = s.owner_id
     WHERE s.uuid = p.uuid AND s.expires > $2 ORDER BY s.expires DESC LIMIT 1
   ) owner ON TRUE`
