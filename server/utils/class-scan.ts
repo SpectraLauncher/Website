@@ -135,10 +135,21 @@ const CAPABILITIES = {
     'java/lang/Runtime.load',
     'java/lang/Runtime.loadLibrary',
   ],
+  // The names a shipped jar calls, which are not the names in a dev workspace:
+  // each loader remaps to its own runtime names. Read from the published mappings.
   sessionToken: [
+    // Mojang names: NeoForge 1.20.5+, and every loader from 26.1, which ships unobfuscated.
     'net/minecraft/client/User.getAccessToken',
-    'net/minecraft/client/util/Session.getAccessToken',
-    'net/minecraft/util/Session.getToken',
+    'net/minecraft/client/User.getSessionId',
+    // Fabric and Quilt, intermediary (class_320 is Session in yarn, 1.14 to 1.21).
+    'net/minecraft/class_320.method_1674',
+    'net/minecraft/class_320.method_1675',
+    // Forge 1.17 to 1.20, SRG members on Mojang classes.
+    'net/minecraft/client/User.m_92547_',
+    'net/minecraft/client/User.m_92544_',
+    // Forge 1.12 to 1.16, SRG members on MCP classes.
+    'net/minecraft/util/Session.func_148254_d',
+    'net/minecraft/util/Session.func_111286_b',
   ],
 } as const
 

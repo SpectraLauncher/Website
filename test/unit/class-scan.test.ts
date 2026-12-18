@@ -71,6 +71,15 @@ describe('co klasa potrafi i co to znaczy', () => {
   it('token sesji gracza obok polaczen sieciowych', () => {
     expect(findings([['net/minecraft/client/User', 'getAccessToken'], ['java/net/http/HttpClient', 'send']])).toEqual(['medium:session_token'])
     expect(findings([['net/minecraft/client/User', 'getAccessToken']])).toEqual([])
+
+    for (const [owner, name] of [
+      ['net/minecraft/class_320', 'method_1674'],
+      ['net/minecraft/client/User', 'm_92547_'],
+      ['net/minecraft/util/Session', 'func_148254_d'],
+      ['net/minecraft/client/User', 'getSessionId'],
+    ] as const) {
+      expect(findings([[owner, name], ['java/net/URL', 'openConnection']]), `${owner}.${name}`).toEqual(['medium:session_token'])
+    }
   })
 
   it('miejsca, po ktore siegaja stealery, i autostart', () => {
