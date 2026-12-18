@@ -8,6 +8,7 @@ export default defineEventHandler(async (event) => {
   }
 
   await requireHeadroom(project.id, 'versionsPerProject', project.owner_id ?? admin.id)
+  await requireHeadroom(project.id, 'versionsPerDay', project.owner_id ?? admin.id)
 
   const body = await readBody<VersionInput>(event) ?? {}
   const version = await createVersion(project.id, body)

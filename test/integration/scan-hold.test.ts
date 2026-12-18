@@ -235,4 +235,23 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
       await expect(catalog.refuseFileOfAnotherProject('p2', 'f'.repeat(128))).resolves.toBeUndefined()
     })
   })
+
+  describe('versions per day', () => {
+    it('counts a rolling day of one project, and lets an owner be raised', async () => {
+      await pool.query('ALTER TABLE "user" ADD COLUMN IF NOT EXISTS limits JSONB')
+      await pool.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, meta, created, updated)
+        VALUES ('p3', 'p3', 'addon', 'maker', 'p3', 's', 'd', 'draft', '{}', 1, 1)`)
+      const limits = await import('../../server/utils/account-limits')
+      await catalog.createVersion('p3', { number: 'old' })
+      await pool.query(`UPDATE version SET created = $1 WHERE project_id = 'p3'`, [Date.now() - 25 * 3_600_000])
+      for (let i = 0; i < 20; i++) await catalog.createVersion('p3', { number: `d${i}` })
+
+      expect(await limits.limitState('p3', 'versionsPerDay', 'maker')).toEqual({ current: 20, max: 20 })
+      await expect(limits.requireHeadroom('p3', 'versionsPerDay', 'maker')).rejects.toMatchObject({ statusCode: 409 })
+
+      await pool.query(`UPDATE "user" SET limits = '{"versionsPerDay": 40}' WHERE id = 'maker'`)
+      await expect(limits.requireHeadroom('p3', 'versionsPerDay', 'maker')).resolves.toBeUndefined()
+      await pool.query(`UPDATE "user" SET limits = NULL WHERE id = 'maker'`)
+    })
+  })
 })

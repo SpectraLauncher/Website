@@ -16,6 +16,7 @@ export default defineEventHandler(async (event) => {
   const { project, user } = await editableProject(event, 'upload_version')
 
   await requireHeadroom(project.id, 'versionsPerProject', project.owner_id ?? user.id)
+  await requireHeadroom(project.id, 'versionsPerDay', project.owner_id ?? user.id)
 
   const body = await readBody<VersionInput & { files?: UploadDescriptor[] }>(event) ?? {}
   const uploads = Array.isArray(body.files) ? body.files : []

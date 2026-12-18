@@ -9,6 +9,7 @@ export const ACCOUNT_LIMITS = {
   organizations: 10,
   collections: 100,
   versionsPerProject: 500,
+  versionsPerDay: 20,
 } as const
 
 export type AccountLimit = keyof typeof ACCOUNT_LIMITS

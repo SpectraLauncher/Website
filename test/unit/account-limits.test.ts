@@ -43,6 +43,8 @@ describe('limity sa egzekwowane tam, gdzie rzeczy powstaja', () => {
     ['server/api/catalog/collections.post.ts', "requireHeadroom(user.id, 'collections')"],
     ['server/api/admin/catalog/projects.post.ts', "requireHeadroom(admin.id, 'projects')"],
     ['server/api/admin/catalog/projects/[id]/versions.post.ts', "'versionsPerProject'"],
+    ['server/api/admin/catalog/projects/[id]/versions.post.ts', "'versionsPerDay'"],
+    ['server/api/catalog/project/[slug]/versions.post.ts', "requireHeadroom(project.id, 'versionsPerDay'"],
   ])('%s pyta o miejsce', (file, needle) => {
     expect(readFileSync(file, 'utf8')).toContain(needle)
   })

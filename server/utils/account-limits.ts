@@ -45,6 +45,15 @@ const COUNTS: Record<AccountLimit, (userId: string) => Promise<number>> = {
       'SELECT count(*)::int AS n FROM version WHERE project_id = $1', [projectId])
     return row?.n ?? 0
   },
+
+  // A rolling day, not a calendar one, so the count does not reset at a
+  // midnight that is somebody else's afternoon.
+  versionsPerDay: async (projectId) => {
+    const row = await one<{ n: number }>(
+      'SELECT count(*)::int AS n FROM version WHERE project_id = $1 AND created > $2',
+      [projectId, Date.now() - 86_400_000])
+    return row?.n ?? 0
+  },
 }
 
 export async function limitState(
