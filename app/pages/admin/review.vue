@@ -21,6 +21,7 @@ interface CaseVersion {
   created: number
   meta: Record<string, unknown>
   held?: boolean
+  scanning?: boolean
   files: CaseFile[]
 }
 
@@ -264,15 +265,17 @@ useSeoMeta({ title: () => project.value?.title ?? t('catalog.admin.review'), rob
               </ul>
             </li>
           </ul>
-          <div v-if="version.held" class="mt-3 space-y-3">
-            <p class="text-sm">
+          <p v-if="version.scanning" class="mt-3 text-sm text-muted">{{ t('catalog.admin.scanningVersion', { version: version.number }) }}</p>
+          <div v-else-if="version.held" class="mt-3 space-y-3">
+            <p v-if="asks[version.id]?.length" class="text-sm">
               {{ t('catalog.admin.heldVersion', { version: version.number }) }}
-              <UBadge v-for="ask in asks[version.id] ?? []" :key="ask" variant="subtle" size="sm" color="warning" class="ml-1 font-mono" :label="ask" />
+              <UBadge v-for="ask in asks[version.id]" :key="ask" variant="subtle" size="sm" color="warning" class="ml-1 font-mono" :label="ask" />
             </p>
-            <AdminAddonReview :model-value="heldReview[version.id] ?? []" :version="version" @update:model-value="heldReview[version.id] = $event" />
+            <p v-else class="text-sm">{{ t('catalog.admin.flaggedVersion', { version: version.number }) }}</p>
+            <AdminAddonReview v-if="project.type === 'addon'" :model-value="heldReview[version.id] ?? []" :version="version" @update:model-value="heldReview[version.id] = $event" />
             <UTextarea :model-value="heldNote(version.id)" :rows="2" :maxlength="4000" :placeholder="t('catalog.staffReplyPlaceholder')" class="w-full" @update:model-value="setHeldNote(version.id, String($event))" />
             <div class="flex flex-wrap gap-2">
-              <UButton color="success" variant="soft" icon="i-uil-check-circle" :disabled="!addonReviewDone(heldReview[version.id])" :loading="busy === `approve:${version.id}`" :label="t('catalog.admin.releaseVersion')" @click="reviewVersion(version, 'approve')" />
+              <UButton color="success" variant="soft" icon="i-uil-check-circle" :disabled="project.type === 'addon' && !addonReviewDone(heldReview[version.id])" :loading="busy === `approve:${version.id}`" :label="t('catalog.admin.releaseVersion')" @click="reviewVersion(version, 'approve')" />
               <UButton color="error" variant="soft" icon="i-uil-times-square" :disabled="!heldNote(version.id).trim()" :loading="busy === `reject:${version.id}`" :label="t('catalog.admin.rejectVersion')" @click="reviewVersion(version, 'reject')" />
             </div>
           </div>

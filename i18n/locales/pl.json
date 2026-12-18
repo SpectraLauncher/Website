@@ -3510,6 +3510,8 @@
       "heldVersions": "Wersje addonów w kolejce",
       "heldHint": "Te wersje proszą o więcej niż zatwierdzone. Gracze ich nie widzą, dopóki ich nie wypuścisz.",
       "heldVersion": "Wersja {version} czeka na przegląd. Prosi o:",
+      "scanningVersion": "Wersja {version} czeka na skan antywirusowy. Wyjdzie sama, jeśli pliki okażą się czyste.",
+      "flaggedVersion": "Wersja {version} jest wstrzymana, bo skan oznaczył jej pliki albo nie zdołał ich odczytać. Gracze jej nie widzą, dopóki jej nie wypuścisz.",
       "releaseVersion": "Wypuść tę wersję",
       "rejectVersion": "Odrzuć tę wersję",
       "addonReview": {
@@ -3752,6 +3754,8 @@
     "numberFromFile": "Odczytane z pola version w addon.json.",
     "versionHeld": "Czeka na przegląd",
     "versionHeldHint": "Ta wersja prosi o uprawnienia, których nie miały zatwierdzone. Nikt jej nie widzi, dopóki moderacja jej nie wypuści.",
+    "versionScanning": "Skanowanie",
+    "versionScanningHint": "Gracze zobaczą tę wersję, gdy jej pliki przejdą skan antywirusowy, zwykle w ciągu minuty.",
     "sourceCode": "Kod źródłowy",
     "licenseProblems": {
       "license-required": "Wybierz licencję.",

@@ -311,7 +311,15 @@ const loaderOptions = computed(() =>
         >
           <UBadge size="sm" variant="subtle" :label="t(`catalog.channels.${version.channel}`)" />
           <UBadge
-            v-if="version.held"
+            v-if="version.scanning"
+            size="sm"
+            variant="subtle"
+            color="info"
+            :title="t('catalog.versionScanningHint')"
+            :label="t('catalog.versionScanning')"
+          />
+          <UBadge
+            v-else-if="version.held"
             size="sm"
             variant="subtle"
             color="warning"

@@ -37,6 +37,7 @@ export function shortVersion(row: VersionRow, files: FileRow[]) {
     created: num(row.created),
     meta: row.meta,
     held: row.held === true,
+    scanning: row.awaiting_scan === true,
     files: files.map(publicFile),
   }
 }

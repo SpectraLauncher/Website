@@ -63,20 +63,22 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  const version = await createVersion(project.id, body, held)
+  // A live project's release stays out of sight until its files scan clean;
+  // settleVersion() lets it out then, or hands it to a moderator.
+  const awaitingScan = !held && project.approved !== null && (await platformPolicy()).scanGate
+  const version = await createVersion(project.id, body, held ? 'review' : awaitingScan ? 'scan' : null)
 
   const attached = []
-  for (const file of files) {
-    const row = await attachFile(version.id, file)
-    queueScan(row.id)
-    attached.push(row)
-  }
+  for (const file of files) attached.push(await attachFile(version.id, file))
+  // Only once every file is attached: a scan that finished in between would
+  // judge the version on part of it.
+  for (const row of attached) queueScan(row.id)
 
   // The follow button collected these people; this is the thing it collected
   // them for. After the files are attached, so nobody is told about a release
   // they cannot download yet.
   if (held) await notifyStaff({ kind: 'project_message', actorId: user.id, projectId: project.id })
-  else await notifyFollowers(project, { actorId: user.id, version: version.number })
+  else if (!awaitingScan) await notifyFollowers(project, { actorId: user.id, version: version.number })
 
   setResponseStatus(event, 201)
   return { version: shortVersion(version, attached) }

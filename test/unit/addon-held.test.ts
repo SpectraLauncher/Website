@@ -101,11 +101,16 @@ describe('kiedy wersja trafia do przegladu', () => {
     expect(route).toContain("project.type === 'addon'")
     expect(route).toContain('project.approved !== null')
     expect(route).toContain('newAddonAsks(')
-    expect(route).toContain('createVersion(project.id, body, held)')
+    expect(route).toContain("createVersion(project.id, body, held ? 'review' : awaitingScan ? 'scan' : null)")
   })
 
   it('obserwujacy nie dostaja powiadomienia o wersji, ktorej nie widac', () => {
-    expect(route).toMatch(/if \(held\)[^\n]*notifyStaff[\s\S]*else await notifyFollowers/)
+    expect(route).toMatch(/if \(held\)[^\n]*notifyStaff[\s\S]*else if \(!awaitingScan\) await notifyFollowers/)
+  })
+
+  it('wersja zywego projektu czeka na skan, a skan rusza dopiero po dolaczeniu wszystkich plikow', () => {
+    expect(route).toContain('project.approved !== null && (await platformPolicy()).scanGate')
+    expect(route.indexOf('attached.push(await attachFile(')).toBeLessThan(route.indexOf('queueScan('))
   })
 
   it('autor nie zmieni metadanych addonu po fakcie', () => {

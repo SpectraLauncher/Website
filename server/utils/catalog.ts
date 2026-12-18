@@ -77,6 +77,7 @@ export interface VersionRow {
   downloads: string | number
   created: string | number
   held: boolean
+  awaiting_scan: boolean
 }
 
 export interface FileRow {
@@ -110,7 +111,7 @@ export function projectColumns(alias: string): string {
 }
 
 const VERSION_COLUMNS = `id, project_id, number, name, changelog, channel,
-  game_versions, loaders, meta, downloads, created, held`
+  game_versions, loaders, meta, downloads, created, held, awaiting_scan`
 
 const FILE_COLUMNS = `id, version_id, filename, size, sha1, sha512,
   is_primary, object_key, created`
@@ -152,14 +153,14 @@ export async function heldVersions(): Promise<Array<VersionRow & { title: string
   return await q(
     `SELECT ${VERSION_COLUMNS.split(',').map(c => `v.${c.trim()}`).join(', ')}, p.title, p.slug, p.type
      FROM version v JOIN project p ON p.id = v.project_id
-     WHERE v.held AND p.type = ANY($1)
+     WHERE v.held AND NOT v.awaiting_scan AND p.type = ANY($1)
      ORDER BY v.created`, [PROJECT_CATALOG_TYPES])
 }
 
 export async function releaseVersion(id: string | number) {
   const version = await versionById(id, true)
   if (!version) throw createError({ statusCode: 404, statusMessage: 'no such version' })
-  await exec('UPDATE version SET held = FALSE WHERE id = $1', [id])
+  await exec('UPDATE version SET held = FALSE, awaiting_scan = FALSE WHERE id = $1', [id])
   await refreshProjectFacets(version.project_id)
 }
 
@@ -484,7 +485,7 @@ export interface VersionInput {
 export async function createVersion(
   projectId: string | number,
   input: VersionInput,
-  held = false,
+  hold: 'review' | 'scan' | null = null,
 ): Promise<VersionRow> {
   const number = text(input.number, 60)
   if (!number) throw createError({ statusCode: 400, statusMessage: 'version number is required' })
@@ -498,15 +499,16 @@ export async function createVersion(
   // sql-safe: VERSION_COLUMNS is a constant column list
   const row = await one<VersionRow>(
     `INSERT INTO version (id, project_id, number, name, changelog, channel,
-                          game_versions, loaders, meta, created, held)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+                          game_versions, loaders, meta, created, held, awaiting_scan)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
      RETURNING ${VERSION_COLUMNS}`,
     [
       newId(), projectId, number, text(input.name, 160), text(input.changelog, 100_000), channel,
       stringList(input.gameVersions, 200), stringList(input.loaders, 20),
       JSON.stringify(input.meta && typeof input.meta === 'object' ? input.meta : {}),
       Date.now(),
-      held,
+      hold !== null,
+      hold === 'scan',
     ],
   )
 

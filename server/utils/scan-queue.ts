@@ -3,6 +3,9 @@ import { scanArchive } from './file-scan'
 import { exec, one, q } from './db'
 import { enqueue } from './queue'
 import { readContent } from './content-store'
+import { projectByIdOrSlug, refreshProjectFacets } from './catalog'
+import { platformPolicy } from './platform-policy'
+import { notifyFollowers, notifyStaff } from './project-notify'
 
 export interface FlaggedFile {
   id: string
@@ -29,17 +32,55 @@ export async function scanFile(fileId: string): Promise<void> {
   if (!file) return
 
   const body = await readContent(file.object_key)
-  if (!body) {
-    await store(fileId, 'unreadable', [{
-      code: 'missing',
-      severity: 'medium',
-      detail: 'the stored object could not be read back',
-    }])
+  const result = body
+    ? scanArchive(body)
+    : { verdict: 'unreadable', findings: [{ code: 'missing', severity: 'medium', detail: 'the stored object could not be read back' }] }
+
+  await store(fileId, result.verdict, result.findings)
+  await settleVersion(fileId)
+}
+
+/**
+ * After a scan, decide whether the file's version may be seen.
+ *
+ * A version held only for its scan goes out once every file is clean. Any other
+ * verdict puts it in front of a moderator, and that includes a version already
+ * out: a rescan that flags it takes it back down.
+ */
+export async function settleVersion(fileId: string): Promise<void> {
+  const state = await one<{ id: string, project_id: string, pending: number, dirty: number }>(
+    `SELECT v.id, v.project_id,
+            count(*) FILTER (WHERE f.scan_verdict IS NULL)::int AS pending,
+            count(*) FILTER (WHERE f.scan_verdict <> 'clean')::int AS dirty
+     FROM version v JOIN version_file f ON f.version_id = v.id
+     WHERE v.id = (SELECT version_id FROM version_file WHERE id = $1)
+     GROUP BY v.id`, [fileId])
+  if (!state) return
+
+  const gate = (await platformPolicy()).scanGate
+
+  if (gate && state.dirty) {
+    const held = await one(
+      `UPDATE version SET held = TRUE, awaiting_scan = FALSE
+       WHERE id = $1 AND (awaiting_scan OR NOT held) RETURNING id`, [state.id])
+    if (!held) return
+    await refreshProjectFacets(state.project_id)
+    const project = await projectByIdOrSlug(state.project_id)
+    if (project) await notifyStaff({ kind: 'project_message', actorId: project.owner_id ?? '', projectId: project.id })
     return
   }
 
-  const result = scanArchive(body)
-  await store(fileId, result.verdict, result.findings)
+  if (gate && state.pending) return
+
+  // The condition is what makes this safe to run from two scans finishing at
+  // once: only the one that flips the row tells the followers.
+  const released = await one<{ number: string }>(
+    `UPDATE version SET held = FALSE, awaiting_scan = FALSE
+     WHERE id = $1 AND awaiting_scan RETURNING number`, [state.id])
+  if (!released) return
+  await refreshProjectFacets(state.project_id)
+  const project = await projectByIdOrSlug(state.project_id)
+  if (project) await notifyFollowers(project, { actorId: project.owner_id ?? '', version: released.number })
 }
 
 function store(fileId: string, verdict: string, findings: unknown) {

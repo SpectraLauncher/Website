@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
   const decision = body.decision === 'approve' ? 'approve' : body.decision === 'reject' ? 'reject' : null
   if (!decision) throw createError({ statusCode: 400, statusMessage: 'unknown decision' })
 
-  if (decision === 'approve' && !addonReviewDone(body.review)) {
+  if (decision === 'approve' && project.type === 'addon' && !addonReviewDone(body.review)) {
     throw createError({ statusCode: 409, statusMessage: 'finish the addon review first' })
   }
 

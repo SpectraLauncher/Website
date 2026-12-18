@@ -30,6 +30,7 @@ export interface CatalogVersion {
   files: CatalogVersionFile[]
   dependencies?: CatalogDependency[]
   held?: boolean
+  scanning?: boolean
 }
 
 /** A project that depends on the one being viewed. */

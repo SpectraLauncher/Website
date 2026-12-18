@@ -3510,6 +3510,8 @@
       "heldVersions": "Addon versions waiting",
       "heldHint": "These versions ask for more than the approved ones did. Players do not see them until you release them.",
       "heldVersion": "Version {version} waits for review. It asks for:",
+      "scanningVersion": "Version {version} is waiting for its malware scan. It goes out by itself if the files come back clean.",
+      "flaggedVersion": "Version {version} is held because the scan flagged or could not read its files. Players do not see it until you release it.",
       "releaseVersion": "Release this version",
       "rejectVersion": "Reject this version",
       "addonReview": {
@@ -3752,6 +3754,8 @@
     "numberFromFile": "Read from the version field in addon.json.",
     "versionHeld": "Waiting for review",
     "versionHeldHint": "This version asks for permissions the approved ones did not. Nobody sees it until a moderator releases it.",
+    "versionScanning": "Scanning",
+    "versionScanningHint": "Players see this version once its files pass the malware scan, usually within a minute.",
     "sourceCode": "Source code",
     "licenseProblems": {
       "license-required": "Pick a license.",

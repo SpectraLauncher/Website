@@ -437,6 +437,7 @@ export async function ensureCatalogSchema() {
   await pool.query('ALTER TABLE project ADD COLUMN IF NOT EXISTS authorship_terms TEXT')
   await pool.query('ALTER TABLE project ADD COLUMN IF NOT EXISTS approved BIGINT')
   await pool.query('ALTER TABLE version ADD COLUMN IF NOT EXISTS held BOOLEAN NOT NULL DEFAULT FALSE')
+  await pool.query('ALTER TABLE version ADD COLUMN IF NOT EXISTS awaiting_scan BOOLEAN NOT NULL DEFAULT FALSE')
 
   // Environment is a real column rather than a JSONB field because it is a
   // browse filter, and a browse filter that cannot use an index is a browse
