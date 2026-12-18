@@ -253,6 +253,23 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
       await expect(catalog.refuseFileOfAnotherProject('p1', sha512)).resolves.toBeUndefined()
       await expect(catalog.refuseFileOfAnotherProject('p2', 'f'.repeat(128))).resolves.toBeUndefined()
     })
+
+    it('a rejected project lets its file go, unless the scan holds it, and a removed one keeps it', async () => {
+      await pool.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, meta, created, updated)
+        VALUES ('gone', 'gone', 'addon', 'maker', 'gone', 's', 'd', 'rejected', '{}', 1, 1)`)
+      const version = await catalog.createVersion('gone', { number: '1' })
+      await pool.query(`INSERT INTO version_file (id, version_id, filename, size, sha1, sha512, object_key, is_primary, scan_verdict, created)
+        VALUES ('gone-f', $1, 'x.jar', 1, 'g', 'gone-sha', 'gone-f', TRUE, 'clean', 1)`, [version.id])
+
+      await expect(catalog.refuseFileOfAnotherProject('p2', 'gone-sha')).resolves.toBeUndefined()
+
+      await pool.query(`UPDATE version_file SET scan_verdict = 'flagged' WHERE id = 'gone-f'`)
+      await expect(catalog.refuseFileOfAnotherProject('p2', 'gone-sha')).rejects.toMatchObject({ statusCode: 409 })
+
+      await pool.query(`UPDATE version_file SET scan_verdict = 'clean' WHERE id = 'gone-f'`)
+      await pool.query(`UPDATE project SET status = 'removed' WHERE id = 'gone'`)
+      await expect(catalog.refuseFileOfAnotherProject('p2', 'gone-sha')).rejects.toMatchObject({ statusCode: 409 })
+    })
   })
 
   describe('versions per day', () => {

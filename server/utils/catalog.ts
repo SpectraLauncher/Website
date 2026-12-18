@@ -579,10 +579,18 @@ export interface FileInput {
 // second project carrying the same bytes makes that answer ambiguous, and lets
 // a copy of somebody's mod pose as a project of its own. The other project is
 // not named: it may be one the uploader is not allowed to see.
+//
+// A rejected project lets its files go, so a copy turned away does not lock
+// the real author out, unless the scan still holds the file against it.
+// A removed one keeps them: moderation took it down, and the reason may be the file.
 export async function refuseFileOfAnotherProject(projectId: string, sha512: string) {
   const other = await one<{ id: string }>(
-    `SELECT f.id FROM version_file f JOIN version v ON v.id = f.version_id
-     WHERE f.sha512 = $1 AND v.project_id <> $2 LIMIT 1`, [sha512, projectId])
+    `SELECT f.id FROM version_file f
+     JOIN version v ON v.id = f.version_id
+     JOIN project p ON p.id = v.project_id
+     WHERE f.sha512 = $1 AND v.project_id <> $2
+       AND (p.status <> 'rejected' OR f.scan_verdict = 'flagged')
+     LIMIT 1`, [sha512, projectId])
   if (other) {
     throw createError({ statusCode: 409, statusMessage: 'this exact file is already published in another project' })
   }
