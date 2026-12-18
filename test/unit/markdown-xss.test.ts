@@ -12,20 +12,39 @@ describe('renderMarkdown nie wpuszcza kodu', () => {
     expect(out).toContain('&lt;script&gt;')
   })
 
-  // The word "onerror" survives as text and that is fine: the angle bracket is
-  // escaped, so it never becomes an attribute.
   it('atrybuty zdarzen nie staja sie atrybutami', () => {
-    const out = renderMarkdown('<img src=x onerror=alert(1)>')
-    expect(out).toContain('&lt;img')
-    expect(out.toLowerCase()).not.toMatch(/<img[^>]*onerror/)
+    for (const payload of ['<img src=x onerror=alert(1)>', '<IMG SRC=x OnError="alert(1)">', '<details open ontoggle=alert(1)>', '<a href="#" onclick="x">a</a>', '<svg onload=alert(1)>']) {
+      expect(renderMarkdown(payload).toLowerCase(), payload).not.toMatch(/<[a-z]+[^>]*\son[a-z]+=/)
+    }
   })
 
-  it('iframe i object nie przechodza', () => {
-    for (const payload of ['<iframe src="//evil"></iframe>', '<object data="//evil"></object>']) {
-      const out = renderMarkdown(payload)
-      expect(out.toLowerCase(), payload).not.toContain('<iframe')
-      expect(out.toLowerCase(), payload).not.toContain('<object')
+  it('iframe spoza YouTube traci adres, object i embed w ogole nie przechodza', () => {
+    for (const payload of ['<iframe src="//evil"></iframe>', '<iframe src="https://evil.com/embed/dQw4w9WgXcQ"></iframe>', '<iframe srcdoc="<script>alert(1)</script>"></iframe>']) {
+      const out = renderMarkdown(payload).toLowerCase()
+      expect(out, payload).not.toContain('evil')
+      expect(out, payload).not.toContain('srcdoc')
     }
+    for (const payload of ['<object data="//evil"></object>', '<embed src="//evil">', '<form action="//evil"><input name="password"></form>', '<style>body{display:none}</style>', '<meta http-equiv="refresh" content="0;url=//evil">']) {
+      const out = renderMarkdown(payload).toLowerCase()
+      for (const tag of ['<object', '<embed', '<form', '<input', '<style', '<meta']) expect(out, payload).not.toContain(tag)
+    }
+  })
+
+  it('javascript: nie przechodzi tez przez surowy HTML', () => {
+    for (const payload of ['<a href="javascript:alert(1)">x</a>', '<a href="JaVaScRiPt:alert(1)">x</a>', '<a href="&#106;avascript:alert(1)">x</a>', '<img src="javascript:alert(1)">', '<a href="data:text/html,<script>alert(1)</script>">x</a>']) {
+      const out = renderMarkdown(payload).toLowerCase()
+      expect(out, payload).not.toMatch(/(href|src)="\s*(javascript|data:text)/)
+      expect(out, payload).not.toContain('<script')
+    }
+  })
+
+  it('styl tylko wyrownanie, plywanie i pikselowe skalowanie; bez klas i id', () => {
+    const out = renderMarkdown('<img src="https://x/a.png" style="float:right;position:fixed" class="fixed inset-0" id="__nuxt">')
+    expect(out).toContain('style="float:right;"')
+    expect(out).not.toContain('position')
+    expect(renderMarkdown('<img src="https://x/a.png" style="float:left;background:url(javascript:x)">')).not.toContain('javascript')
+    expect(out).not.toContain('class=')
+    expect(out).not.toContain('id=')
   })
 
   it('javascript: w linku nie zostaje adresem', () => {
@@ -115,7 +134,53 @@ describe('osadzony film', () => {
     expect(html).toContain('<a href')
   })
 
-  it('wlasny iframe autora dalej jest escapowany', () => {
-    expect(renderMarkdown('<iframe src="evil"></iframe>')).not.toContain('<iframe')
+  it('iframe autora z YouTube gra przez youtube-nocookie i zachowuje czas startu', () => {
+    expect(renderMarkdown('<iframe width="560" src="https://www.youtube.com/embed/dQw4w9WgXcQ?start=10&end=20" allowfullscreen></iframe>'))
+      .toContain('src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?start=10&amp;end=20"')
+  })
+})
+
+describe('HTML, ktorego uzywaja opisy z Modrinth', () => {
+  it('przepuszcza center, details, summary, br, listy, linki i obrazki z wyrownaniem', () => {
+    const out = renderMarkdown([
+      '<center><img src="https://cdn.modrinth.com/data/a/b.png" align="center" width="128" alt="logo"></center>',
+      '',
+      '<details><summary>Changelog</summary>',
+      '',
+      '* one',
+      '',
+      '</details>',
+      '',
+      'first<br/>second',
+      '',
+      '<ul><li><a href="https://modrinth.com/mod/x">x</a></li></ul>',
+    ].join('\n'))
+    expect(out).toContain('<center>')
+    expect(out).toContain('<img loading="lazy" referrerpolicy="no-referrer" src="https://cdn.modrinth.com/data/a/b.png" align="center" width="128" alt="logo">')
+    expect(out).toContain('<details><summary>Changelog</summary>')
+    expect(out).toContain('<li>one</li>')
+    expect(out).toContain('first<br />second')
+    expect(out).toContain('<a rel="nofollow ugc noopener noreferrer" target="_blank" href="https://modrinth.com/mod/x">x</a>')
+  })
+
+  it('link z surowego HTML zawsze otwiera sie bez dostepu do strony, cokolwiek wpisal autor', () => {
+    const out = renderMarkdown('<a href="https://x.com" target="_self" rel="opener">x</a>')
+    expect(out).toContain('rel="nofollow ugc noopener noreferrer" target="_blank" href="https://x.com"')
+    expect(out).not.toContain('_self')
+    expect(out).not.toContain('rel="opener"')
+  })
+
+  it('wycinek z opisu nie pokazuje tagow', async () => {
+    const { markdownExcerpt } = await import('../../app/utils/markdown')
+    expect(markdownExcerpt('<center><b>Best</b> mod</center>')).toBe('Best mod')
+  })
+})
+
+describe('odtwarzacz YouTube w opisie', () => {
+  it('CSP wpuszcza jedyny host, ktory buduje renderer, i zaden inny', async () => {
+    const { readFileSync } = await import('node:fs')
+    const csp = readFileSync('server/middleware/security-headers.ts', 'utf8')
+    expect(csp).toMatch(/frame-src [^`]*https:\/\/www\.youtube-nocookie\.com/)
+    expect(renderMarkdown('https://youtu.be/dQw4w9WgXcQ')).toContain('src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"')
   })
 })

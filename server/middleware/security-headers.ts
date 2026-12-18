@@ -56,7 +56,8 @@ function policy(): string {
     `img-src 'self' data: blob: https:`,
     `font-src 'self' data:`,
     `connect-src 'self' ${TURNSTILE}${extra}${paddle}${gtmConnect}`,
-    `frame-src ${TURNSTILE}${paddleFrames}`,
+    // YouTube players in project descriptions; app/utils/markdown.ts builds only this host.
+    `frame-src ${TURNSTILE} https://www.youtube-nocookie.com${paddleFrames}`,
     `worker-src 'self' blob:`,
     `manifest-src 'self'`,
   ].join('; ')

@@ -1,11 +1,12 @@
 import MarkdownIt from 'markdown-it'
+import xss from 'xss'
 
-// html: false is the whole sanitiser. Raw HTML in a project description is the
-// obvious XSS route into every page that renders one, and no mod page has ever
-// needed a <script> to explain what it does. Escaping HTML rather than cleaning
-// it means there is no allowlist to get wrong later.
+// Authors may write the HTML Modrinth descriptions use (<center>, <details>,
+// <img align>...), so imported descriptions look the same here. Only the raw
+// HTML the author typed goes through the filter; everything markdown-it builds
+// itself is escaped already.
 const md = new MarkdownIt({
-  html: false,
+  html: true,
   linkify: true,
   breaks: false,
   typographer: false,
@@ -54,6 +55,55 @@ export function youtubeId(url: string): string | null {
   return YOUTUBE.exec(url.trim())?.[1] ?? null
 }
 
+const YOUTUBE_EMBED = /^https:\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{11})(\?(?:start|end)=\d+(?:&(?:start|end)=\d+)?)?$/
+
+// The tags and attributes the xss library allows by default, with the changes
+// Modrinth makes. To allow another tag: one entry here, and a test that its
+// attributes cannot carry a script.
+const { FilterXSS, safeAttrValue, whiteList } = xss
+
+const ALLOWED = {
+  ...whiteList,
+  a: ['href', 'title'],
+  img: ['src', 'alt', 'title', 'width', 'height', 'align', 'style'],
+  p: ['align'],
+  div: ['align'],
+  td: [...whiteList.td ?? [], 'style'],
+  th: [...whiteList.th ?? [], 'style'],
+  iframe: ['src', 'width', 'height', 'allowfullscreen', 'frameborder', 'title'],
+}
+
+const filter = new FilterXSS({
+  whiteList: ALLOWED,
+  css: { whiteList: { 'text-align': /^(?:center|left|right)$/, 'float': /^(?:left|right)$/, 'image-rendering': /^pixelated$/ } },
+  safeAttrValue(tag, name, value, cssFilter) {
+    if (tag === 'iframe' && name === 'src') {
+      const [, id, times = ''] = YOUTUBE_EMBED.exec(value.trim()) ?? []
+      return id ? `https://www.youtube-nocookie.com/embed/${id}${times.replace('&', '&amp;')}` : ''
+    }
+    return safeAttrValue(tag, name, value, cssFilter)
+  },
+})
+
+// What every link and picture an author writes gets, whatever they asked for:
+// the filter has already escaped every "<" inside a value, so "<a " here can
+// only be the start of a tag.
+function cleanHtml(html: string): string {
+  return filter.process(html)
+    .replace(/<a /g, '<a rel="nofollow ugc noopener noreferrer" target="_blank" ')
+    .replace(/<img /g, '<img loading="lazy" referrerpolicy="no-referrer" ')
+    .replace(/<iframe /g, '<iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" ')
+}
+
+md.core.ruler.push('clean_html', (state) => {
+  for (const token of state.tokens) {
+    if (token.type === 'html_block') token.content = cleanHtml(token.content)
+    for (const child of token.children ?? []) {
+      if (child.type === 'html_inline') child.content = cleanHtml(child.content)
+    }
+  }
+})
+
 md.core.ruler.push('youtube', (state) => {
   const tokens = state.tokens
 
@@ -82,6 +132,7 @@ export function renderMarkdown(source: string): string {
 export function markdownExcerpt(source: string, max = 200): string {
   const text = (source || '')
     .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/[#>*_`~-]/g, ' ')
