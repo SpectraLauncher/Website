@@ -418,7 +418,7 @@ interface StoredFile {
 
 export async function unusedFileKeys(files: StoredFile[], previews: boolean): Promise<string[]> {
   if (!files.length) return []
-  const keys = [...new Set(files.map(f => f.object_key))]
+  const keys = [...new Set(files.map(f => f.object_key))].filter(key => !key.startsWith('cosmetics:'))
   const hashes = [...new Set(files.map(f => f.sha512))]
   const used = await q<StoredFile>(
     'SELECT object_key, sha512 FROM version_file WHERE object_key = ANY($1) OR sha512 = ANY($2)', [keys, hashes])
@@ -466,6 +466,9 @@ export async function deleteProject(id: string | number) {
   const gallery = await q<{ url: string }>('SELECT url FROM project_gallery WHERE project_id = $1', [id])
 
   await exec('DELETE FROM project WHERE id = $1', [id])
+  await exec(`DELETE FROM cosmetic_blob b WHERE b.sha512 = ANY($1)
+    AND NOT EXISTS (SELECT 1 FROM version_file f WHERE f.sha512 = b.sha512)`,
+  [files.filter(f => f.object_key.startsWith('cosmetics:')).map(f => f.sha512)])
 
   const linked = [project.icon, project.banner, ...gallery.map(g => g.url)]
     .map(url => (url ? keyFromUrl(url) : null))

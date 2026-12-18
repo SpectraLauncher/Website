@@ -12,6 +12,8 @@ const saving = ref('')
 const problem = ref('')
 const previewing = ref<Decoration | null>(null)
 const owning = ref<Decoration | null>(null)
+const editing = ref<Decoration | null>(null)
+const draft = reactive({ title: '', summary: '', slug: '' })
 
 const statuses = [{ value: 'all', label: 'Any status' }, { value: 'published', label: 'Published' }, { value: 'draft', label: 'Drafts' }]
 const categories = computed(() => DECORATION_CATEGORIES.filter(entry => entry.id === 'all' || props.decorations.some(item => item.slot === entry.id)).map(entry => ({ value: entry.id, label: entry.label })))
@@ -40,6 +42,21 @@ function setPrice(item: Decoration, value: string) {
 }
 const setTags = (item: Decoration, tags: DecorationTag[]) => save(item, () => $fetch('/api/admin/decorations/tags', { method: 'POST', body: { projectId: item.projectId, tags } }), `The tags of ${item.title} could not be saved.`)
 const setPublished = (item: Decoration, publish: boolean) => save(item, () => $fetch('/api/catalog/decorations/status', { method: 'POST', body: { id: item.projectId, publish } }), `${item.title} could not be ${publish ? 'published' : 'unpublished'}.`)
+
+function startEditing(item: Decoration) {
+  Object.assign(draft, { title: item.title, summary: item.summary, slug: item.slug })
+  editing.value = item
+}
+async function saveEdit() {
+  const item = editing.value!
+  await save(item, () => $fetch(`/api/admin/decorations/${item.projectId}`, { method: 'PATCH', body: { ...draft } }), `${item.title} could not be saved.`)
+  if (!problem.value) editing.value = null
+}
+const deletable = (item: Decoration) => !published(item) && !item.builtinId
+function remove(item: Decoration) {
+  if (!confirm(`Delete ${item.title} and its files? This cannot be undone.`)) return
+  save(item, () => $fetch(`/api/admin/decorations/${item.projectId}`, { method: 'DELETE' }), `${item.title} could not be deleted.`)
+}
 
 async function publishShown() {
   const list = shownDrafts.value
@@ -71,7 +88,7 @@ async function publishShown() {
     </div>
     <p v-if="problem" class="mt-4 text-sm text-red-300" role="alert">{{ problem }}</p>
 
-    <div class="mt-5 hidden grid-cols-[80px_minmax(0,1fr)_120px_112px_200px_120px_40px] gap-4 px-2 pb-2 text-[11px] font-semibold uppercase tracking-wider text-dimmed lg:grid">
+    <div class="mt-5 hidden grid-cols-[80px_minmax(0,1fr)_120px_112px_200px_120px_112px] gap-4 px-2 pb-2 text-[11px] font-semibold uppercase tracking-wider text-dimmed lg:grid">
       <span /><span>Decoration</span><span>Status</span><span>Price</span><span>Tags</span><span /><span />
     </div>
     <ul>
@@ -98,7 +115,14 @@ async function publishShown() {
           size="sm" :color="published(item) ? 'neutral' : 'primary'" :variant="published(item) ? 'subtle' : 'solid'" class="justify-center"
           :disabled="!!saving" :label="published(item) ? 'Unpublish' : 'Publish'" @click="setPublished(item, !published(item))"
         />
-        <UButton size="sm" color="neutral" variant="ghost" icon="i-uil-users-alt" :aria-label="`Owners of ${item.title}`" title="Owners and grants" @click="owning = item" />
+        <div class="flex items-center">
+          <UButton size="sm" color="neutral" variant="ghost" icon="i-uil-edit" :aria-label="`Edit ${item.title}`" title="Edit" :disabled="!!saving" @click="startEditing(item)" />
+          <UButton size="sm" color="neutral" variant="ghost" icon="i-uil-users-alt" :aria-label="`Owners of ${item.title}`" title="Owners and grants" @click="owning = item" />
+          <UButton
+            v-if="deletable(item)" size="sm" color="error" variant="ghost" icon="i-uil-trash-alt"
+            :aria-label="`Delete ${item.title}`" title="Delete a draft nobody holds" :disabled="!!saving" @click="remove(item)"
+          />
+        </div>
         </div>
       </li>
     </ul>
@@ -106,6 +130,17 @@ async function publishShown() {
     <UModal :open="!!owning" :title="owning ? `Owners of ${owning.title}` : undefined" description="Purchases and grants are separate. A refund takes back only the purchase." :ui="{ content: 'max-w-2xl' }" @update:open="value => { if (!value) owning = null }">
       <template #body>
         <DecorationsAdminOwners v-if="owning" :item="owning" />
+      </template>
+    </UModal>
+    <UModal :open="!!editing" :title="editing ? `Edit ${editing.title}` : undefined" description="The address changes only while the decoration is a draft." @update:open="value => { if (!value) editing = null }">
+      <template #body>
+        <form v-if="editing" class="grid gap-4" @submit.prevent="saveEdit">
+          <UFormField label="Title"><UInput v-model="draft.title" maxlength="80" class="w-full" /></UFormField>
+          <UFormField label="Summary"><UTextarea v-model="draft.summary" maxlength="400" :rows="3" class="w-full" /></UFormField>
+          <UFormField label="Slug"><UInput v-model="draft.slug" maxlength="64" :disabled="published(editing) || !!editing.builtinId" class="w-full" /></UFormField>
+          <p v-if="problem" class="text-sm text-red-300" role="alert">{{ problem }}</p>
+          <UButton type="submit" :loading="!!saving" label="Save" class="justify-self-end" />
+        </form>
       </template>
     </UModal>
     <UModal :open="!!previewing" :title="previewing?.title" :description="previewing ? `${categoryOf(previewing)} · ${previewing.slug}` : undefined" :ui="{ content: 'max-w-3xl' }" @update:open="value => { if (!value) previewing = null }">
@@ -125,7 +160,7 @@ async function publishShown() {
 .admin-controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .admin-controls > :nth-child(3) { width: 200px; }
 @media (min-width: 1024px) {
-  .admin-row { grid-template-columns: 80px minmax(0, 1fr) 120px 112px 200px 120px 40px; }
+  .admin-row { grid-template-columns: 80px minmax(0, 1fr) 120px 112px 200px 120px 112px; }
   .admin-controls { display: contents; }
 }
 </style>
