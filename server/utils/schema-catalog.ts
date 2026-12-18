@@ -514,6 +514,16 @@ export async function ensureCatalogSchema() {
       CONSTRAINT modrinth_link_one_target CHECK (num_nonnulls(project_id, org_id, collection_id) = 1)
     )
   `)
+  // Which local version is which on Modrinth, whichever way it went. A row with no
+  // modrinth_id is a push still in flight, and holds the version against a second.
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS modrinth_version (
+      version_id  TEXT PRIMARY KEY REFERENCES version(id) ON DELETE CASCADE,
+      modrinth_id TEXT UNIQUE,
+      created     BIGINT NOT NULL
+    )
+  `)
+
   // A collection imported from Modrinth keeps the projects that are not here as
   // pointers back to Modrinth; once one is imported, the link makes it local.
   await pool.query(`

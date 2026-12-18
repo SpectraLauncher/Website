@@ -270,6 +270,8 @@ export async function importVersion(projectId: string, userId: string, remote: M
     meta: analysis?.meta ?? {},
   }, files)
   await addModrinthDependencies(version.id, remote.dependencies)
+  await exec('INSERT INTO modrinth_version (version_id, modrinth_id, created) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING',
+    [version.id, remote.id, Date.now()])
 }
 
 async function addModrinthDependencies(versionId: string, dependencies: ModrinthVersion['dependencies']) {

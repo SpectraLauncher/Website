@@ -9,7 +9,7 @@ const slug = computed(() => String(route.params.slug ?? ''))
 const type = computed(() => String(route.params.type ?? ''))
 const versionId = computed(() => String(route.params.version ?? ''))
 
-const { project, refresh, may } = useProjectEditor(slug)
+const { data: editor, project, refresh, may } = useProjectEditor(slug)
 
 const busy = ref('')
 const problem = ref('')
@@ -100,6 +100,24 @@ async function save() {
     })
     await refresh()
     notice.value = t('catalog.version.saved')
+  }
+  catch (e: any) { problem.value = e?.data?.statusMessage || t('auth.genericError') }
+  finally { busy.value = '' }
+}
+
+const onModrinth = computed(() => editor.value?.modrinth?.versions[versionId.value] ?? null)
+
+async function pushToModrinth() {
+  busy.value = 'modrinth'
+  problem.value = ''
+  notice.value = ''
+  try {
+    const res = await $fetch<{ skippedDependencies: number }>(
+      `${path.value}/versions/${encodeURIComponent(versionId.value)}/modrinth`, { method: 'POST' })
+    await refresh()
+    notice.value = res.skippedDependencies
+      ? t('catalog.version.modrinthPushedSkipped', { n: res.skippedDependencies })
+      : t('catalog.version.modrinthPushed')
   }
   catch (e: any) { problem.value = e?.data?.statusMessage || t('auth.genericError') }
   finally { busy.value = '' }
@@ -232,6 +250,24 @@ useSeoMeta({ title: () => t('catalog.version.editTitle'), robots: 'noindex' })
             :label="t('catalog.version.openNewTab')"
             :to="localePath(`${project!.path}/version/${version.id}`)"
             target="_blank"
+          />
+          <UButton
+            v-if="onModrinth"
+            variant="subtle"
+            color="neutral"
+            icon="i-simple-icons-modrinth"
+            :label="t('catalog.version.onModrinth')"
+            :to="onModrinth"
+            target="_blank"
+          />
+          <UButton
+            v-else-if="editor?.modrinth && !version.held"
+            variant="subtle"
+            color="neutral"
+            icon="i-simple-icons-modrinth"
+            :loading="busy === 'modrinth'"
+            :label="t('catalog.version.pushToModrinth')"
+            @click="pushToModrinth"
           />
         </div>
       </UiPanel>

@@ -25,5 +25,6 @@ export default defineEventHandler(async (event) => {
     },
     gallery: await galleryOf(project.id),
     permissions: projectMaskToList(standing.mask),
+    modrinth: await modrinthStateOf(project.id),
   }
 })

@@ -26,8 +26,9 @@ const PRIVATE = [
   /^\/api\/chats/,
   // Development only: it answers 404 anywhere else.
   /^\/api\/dev-cache$/,
-  // Importing from Modrinth runs on the signed-in session's Modrinth link, never an API token.
+  // Importing from and publishing to Modrinth run on the signed-in session's Modrinth link, never an API token.
   /^\/api\/catalog\/import\//,
+  /^\/api\/catalog\/project\/[^/]+\/versions\/[^/]+\/modrinth$/,
 ]
 
 function* walk(dir) {

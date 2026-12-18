@@ -9,6 +9,7 @@ export interface ProjectEditorPayload {
   }
   gallery: Array<{ id: string, url: string, title: string }>
   permissions: ProjectPermission[]
+  modrinth: { project: string, versions: Record<string, string> } | null
 }
 
 // One fetch behind every settings page, keyed by the project so the tabs share

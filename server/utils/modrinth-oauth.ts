@@ -36,7 +36,7 @@ export function modrinthProvider(): GenericOAuthConfig | null {
     authorizationUrl: 'https://modrinth.com/auth/authorize',
     // The read scopes are asked for at sign-in so that importing never needs a
     // second consent screen; Modrinth treats a missing one as anonymous, silently.
-    scopes: ['USER_READ', 'USER_READ_EMAIL', 'PROJECT_READ', 'VERSION_READ', 'COLLECTION_READ', 'ORGANIZATION_READ'],
+    scopes: ['USER_READ', 'USER_READ_EMAIL', 'PROJECT_READ', 'VERSION_READ', 'COLLECTION_READ', 'ORGANIZATION_READ', 'VERSION_CREATE'],
     // Modrinth documents neither PKCE nor a verifier on the token request.
     pkce: false,
     // Modrinth wants the bare secret in Authorization, which neither "basic" nor "post" sends.

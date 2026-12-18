@@ -72,3 +72,21 @@ describe('okno importu', async () => {
     expect(readFileSync('app/pages/dashboard/projects.vue', 'utf8')).toMatch(/middleware: 'catalog'[\s\S]*<CatalogModrinthImport/)
   })
 })
+
+describe('publikacja wersji na Modrinth', () => {
+  it('anonim i zwykly uzytkownik dostaja 404, zanim cokolwiek pojdzie do Modrinth', async () => {
+    const pushVersion = vi.fn()
+    g.pushVersion = pushVersion
+    g.requireCatalogRead = (await import('../../server/utils/catalog-gate')).requireCatalogRead
+    g.editableProject = (await import('../../server/utils/project-rights')).editableProject
+    g.getRouterParam = () => 'p1'
+    g.projectByIdOrSlug = async () => ({ id: 'p1', owner_id: 'owner' })
+    g.projectStanding = async () => ({ mask: 0 })
+    const route = (await import('../../server/api/catalog/project/[slug]/versions/[version]/modrinth.post')).default as (event: unknown) => Promise<unknown>
+
+    await expect(route({})).rejects.toMatchObject({ statusCode: 404 })
+    user.mockReturnValue({ id: 'u1', role: null })
+    await expect(route({})).rejects.toMatchObject({ statusCode: 404 })
+    expect(pushVersion).not.toHaveBeenCalled()
+  })
+})

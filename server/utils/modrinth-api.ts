@@ -3,7 +3,8 @@ import type { ProjectType } from '../../shared/utils/catalog-types'
 
 // Modrinth asks every client to name itself; a generic agent can be rate limited harder.
 export const MODRINTH_USER_AGENT = 'MakotoPD/spectra-web (usespectra.app)'
-const API = 'https://api.modrinth.com'
+export const MODRINTH_API = 'https://api.modrinth.com'
+const API = MODRINTH_API
 
 export interface ModrinthProject {
   id: string

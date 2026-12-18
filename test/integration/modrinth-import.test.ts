@@ -185,12 +185,17 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('importing from Mo
     it('downloads the file, believes the file over Modrinth, and does not make the same version twice', async () => {
       const { projectId, versions } = await run()
       api[`/v2/project/${id}/version`] = versions
+      published.mockImplementationOnce(async () => {
+        await pool.query(`INSERT INTO version (id, project_id, number, name, channel, meta, created) VALUES ($1, $2, '0', '0', 'release', '{}', 1)`, [`v-made${n}`, projectId])
+        return { version: { id: `v-made${n}` } }
+      })
       await importer.importVersion(projectId!, 'author', versions![0] as never)
       expect(published).toHaveBeenCalledTimes(1)
       const [, user, input, files] = published.mock.calls[0]!
       expect(user).toBe('author')
       expect(input).toMatchObject({ number: '1.0.0', channel: 'release', gameVersions: ['1.21.1'], loaders: ['fabric'], meta: { from: 'file' } })
       expect(files).toEqual([expect.objectContaining({ filename: 'thing.jar', primary: true, sha512: sha512(`jar-${n}`) })])
+      expect((await pool.query('SELECT modrinth_id FROM modrinth_version WHERE version_id = $1', [`v-made${n}`])).rows).toEqual([{ modrinth_id: 'V1.0.0' }])
 
       await pool.query(`INSERT INTO version (id, project_id, number, name, channel, meta, created) VALUES ('v-dup${n}', $1, '1.0.0', '1', 'release', '{}', 1)`, [projectId])
       await importer.importVersion(projectId!, 'author', versions![0] as never)

@@ -19,10 +19,10 @@ describe('logowanie przez Modrinth', () => {
     expect(modrinthProvider()).toBeNull()
   })
 
-  it('prosi tylko o odczyt, bez PKCE', () => {
+  it('prosi o odczyt i publikacje wersji, nic wiecej, bez PKCE', () => {
     const provider = configured()
     expect(provider).toMatchObject({ providerId: 'modrinth', pkce: false })
-    expect(provider.scopes!.every(scope => scope.endsWith('_READ') || scope === 'USER_READ_EMAIL')).toBe(true)
+    expect(provider.scopes!.filter(scope => !scope.endsWith('_READ') && scope !== 'USER_READ_EMAIL')).toEqual(['VERSION_CREATE'])
   })
 
   it('wymienia kod z golym sekretem w naglowku', async () => {
