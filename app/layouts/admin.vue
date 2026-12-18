@@ -24,7 +24,7 @@ const items = computed<SideNavItem[]>(() => ADMIN_NAV
 </script>
 
 <template>
-  <UiWorkspace admin :items="items" :current="current" :wide="['users', 'catalog', 'posts', 'newsletter', 'decorations', 'audit'].includes(current)">
+  <UiWorkspace admin :items="items" :current="current">
     <slot />
   </UiWorkspace>
 </template>
