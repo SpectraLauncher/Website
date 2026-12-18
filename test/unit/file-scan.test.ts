@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { fixture, hasFixtures } from '../fixtures'
 
 import { scanArchive, worstSeverity } from '../../server/utils/file-scan'
+import { writeZip } from '../../server/utils/zip'
 
 const scan = (name: string) => scanArchive(fixture(name))
 
@@ -86,5 +87,58 @@ describe('werdykt', () => {
     const result = scan('scan-executable.jar')
     const keys = result.findings.map(f => `${f.code}:${f.detail}`)
     expect(new Set(keys).size).toBe(keys.length)
+  })
+})
+
+describe('zaglada do archiwow w srodku', () => {
+  const file = (name: string, data: string | Uint8Array) =>
+    ({ name, data: typeof data === 'string' ? Buffer.from(data) : data })
+  const fabric = file('fabric.mod.json', '{"schemaVersion":1,"id":"host","version":"1.0.0"}')
+  const classWith = (text: string) => Buffer.concat([Buffer.from([0xCA, 0xFE, 0xBA, 0xBE, 0, 0, 0, 65]), Buffer.from(text)])
+
+  it('czysty jar-in-jar zostaje czysty', () => {
+    const lib = writeZip([file('a/Lib.class', classWith('net/example/Lib'))])
+    const result = scanArchive(writeZip([fabric, file('META-INF/jars/lib.jar', lib)]))
+    expect(result.verdict, JSON.stringify(result.findings)).toBe('clean')
+    expect(result.scanned).toBe(2)
+  })
+
+  it('znajduje beacon w bibliotece schowanej w modzie i mowi gdzie', () => {
+    const lib = writeZip([file('a/Payload.class', classWith('https://pastebin.com/raw/x'))])
+    const result = scanArchive(writeZip([fabric, file('META-INF/jars/lib.jar', lib)]))
+    expect(result.verdict).toBe('flagged')
+    expect(result.findings).toContainEqual(expect.objectContaining({
+      code: 'suspicious_host', detail: 'META-INF/jars/lib.jar!/a/Payload.class contacts pastebin.com',
+    }))
+  })
+
+  it('znajduje plik wykonywalny w modzie z overrides modpacka', () => {
+    const mod = writeZip([fabric, file('natives/run.exe', 'MZ\x90\x00 this program')])
+    const pack = writeZip([file('modrinth.index.json', '{"formatVersion":1,"game":"minecraft","files":[]}'), file('overrides/mods/extra.jar', mod)])
+    const codes = scanArchive(pack).findings.map(f => `${f.code}:${f.detail}`)
+    expect(codes).toContain('executable_entry:overrides/mods/extra.jar!/natives/run.exe')
+    expect(codes).toContain('disguised_executable:overrides/mods/extra.jar!/natives/run.exe looks like a windows executable')
+  })
+
+  it('jar, ktory nie jest archiwum, nie przechodzi jako czysty', () => {
+    const result = scanArchive(writeZip([fabric, file('META-INF/jars/broken.jar', 'not a zip')]))
+    expect(result.verdict).toBe('flagged')
+    expect(result.findings[0]!.code).toBe('nested_unreadable')
+  })
+
+  it('zbyt gleboka matrioszka trafia do czlowieka', () => {
+    let inner = writeZip([file('a.class', classWith('x'))])
+    for (let i = 0; i < 6; i++) inner = writeZip([file(`l${i}.jar`, inner)])
+    const result = scanArchive(inner)
+    expect(result.verdict).toBe('flagged')
+    expect(result.findings.map(f => f.code)).toContain('nesting_too_deep')
+  })
+
+  it('archiwum napompowane wpisami nie wraca jako czyste, gdy skanerowi skonczy sie budzet', () => {
+    const empties = (n: number) => writeZip(Array.from({ length: n }, (_, i) => file(`e${i}`, '')))
+    const chunk = empties(19_000)
+    const result = scanArchive(writeZip(Array.from({ length: 6 }, (_, i) => file(`part${i}.zip`, chunk))))
+    expect(result.verdict).toBe('flagged')
+    expect(result.findings.map(f => f.code)).toContain('scan_incomplete')
   })
 })

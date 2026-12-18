@@ -1,5 +1,5 @@
 
-import { openZip, unsafeEntryName, ZIP_LIMITS, ZipError } from './zip'
+import { openZip, unsafeEntryName, type Zip, ZIP_LIMITS, ZipError, type ZipLimits } from './zip'
 
 // What a scan can conclude. Nothing here approves a file: the scanner raises a
 // hand, a person decides. Treating a heuristic as a verdict is how a legitimate
@@ -35,7 +35,14 @@ const MAGIC: Array<[string, number[]]> = [
   ['macos executable', [0xCF, 0xFA, 0xED, 0xFE]],
 ]
 
-const ARCHIVE_EXTENSIONS = ['.zip', '.7z', '.rar', '.tar', '.gz']
+// Archives the scanner opens and walks like the file around them: jar-in-jar
+// libraries, resource packs bundled in a mod, and the mods, resource packs and
+// shaders a modpack carries in its overrides. Malware hides one level down
+// exactly because a scanner that stops at the outer file never sees it.
+const NESTED_EXTENSIONS = ['.jar', '.zip', '.mrpack']
+
+// Archives it cannot read. Recorded, so a person knows something went unread.
+const OPAQUE_ARCHIVE_EXTENSIONS = ['.7z', '.rar', '.tar', '.gz']
 
 // Hosts a mod has no reason to contact at runtime. Fractureiser pulled its
 // later stages from exactly this kind of place.
@@ -62,9 +69,21 @@ const KNOWN_MARKERS = [
   'dcQ3Bg1n',
 ]
 
-const ENTRY_LIMIT = 400
 const STRING_SCAN_BYTES = 2 * 1024 * 1024
+const BYTE_SCAN_MAX_ENTRY = 8 * 1024 * 1024
 const MAX_FINDINGS = 50
+
+const MAX_DEPTH = 4
+
+// One budget for the file and everything inside it, so nesting cannot multiply
+// the work. Running out is a finding rather than a silent stop: an archive
+// padded until the scanner gives up must not come back clean.
+const READ_BUDGET_BYTES = 768 * 1024 * 1024
+const ENTRY_BUDGET = 100_000
+
+// A nested jar is read whole before it is opened, so the per-entry cap has to
+// reach the size of a real bundled mod; the ratio limit still stops a bomb.
+const SCAN_LIMITS: ZipLimits = { ...ZIP_LIMITS, maxEntryUncompressed: 128 * 1024 * 1024 }
 
 function endsWithAny(name: string, suffixes: string[]): string | null {
   const lower = name.toLowerCase()
@@ -78,6 +97,106 @@ function magicOf(body: Buffer): string | null {
   return null
 }
 
+interface Walk {
+  add: (code: string, severity: FindingSeverity, detail: string) => void
+  bytes: number
+  entries: number
+  scanned: number
+  exhausted: boolean
+}
+
+function walk(zip: Zip, path: string, depth: number, run: Walk) {
+  for (const entry of zip.entries) {
+    if (run.exhausted) return
+    if (++run.entries > ENTRY_BUDGET) {
+      run.exhausted = true
+      return
+    }
+
+    const where = path + entry.name
+
+    if (unsafeEntryName(entry.name)) {
+      run.add('path_traversal', 'high', where)
+      continue
+    }
+
+    if (endsWithAny(entry.name, EXECUTABLE_EXTENSIONS)) {
+      run.add('executable_entry', 'high', where)
+    }
+
+    if (endsWithAny(entry.name, OPAQUE_ARCHIVE_EXTENSIONS)) {
+      run.add('nested_archive', 'low', where)
+    }
+
+    // An entry that expands far beyond its stored size is what makes an archive
+    // a bomb. The reader refuses to decompress it, so without this the scan
+    // would report a clean file that nothing can actually process.
+    const ratio = entry.compressedSize > 0
+      ? entry.uncompressedSize / entry.compressedSize
+      : 0
+
+    if (entry.uncompressedSize > SCAN_LIMITS.maxEntryUncompressed || ratio > SCAN_LIMITS.maxRatio) {
+      run.add('compression_bomb', 'high', `${where} expands to ${entry.uncompressedSize} bytes`)
+      continue
+    }
+
+    const nested = endsWithAny(entry.name, NESTED_EXTENSIONS) !== null
+    if (!nested && (entry.uncompressedSize <= 3 || entry.uncompressedSize >= BYTE_SCAN_MAX_ENTRY)) continue
+
+    if (run.bytes + entry.uncompressedSize > READ_BUDGET_BYTES) {
+      run.exhausted = true
+      return
+    }
+    run.bytes += entry.uncompressedSize
+
+    let content: Buffer | null = null
+    try {
+      content = zip.read(entry.name)
+    }
+    catch {
+      run.add('entry_unreadable', 'low', where)
+      continue
+    }
+    if (!content) continue
+
+    if (nested) {
+      if (depth >= MAX_DEPTH) {
+        run.add('nesting_too_deep', 'medium', where)
+        continue
+      }
+      let inner: Zip
+      try {
+        inner = openZip(content, SCAN_LIMITS)
+      }
+      catch (e) {
+        run.add('nested_unreadable', 'medium',
+          `${where}: ${e instanceof ZipError ? e.message : 'archive could not be opened'}`)
+        continue
+      }
+      walk(inner, `${where}!/`, depth + 1, run)
+      continue
+    }
+
+    run.scanned++
+
+    // A class file starts with CAFEBABE, so it never matches these.
+    const disguised = magicOf(content)
+    if (disguised) {
+      run.add('disguised_executable', 'high', `${where} looks like a ${disguised}`)
+    }
+
+    const text = content.subarray(0, STRING_SCAN_BYTES).toString('latin1')
+
+    for (const host of SUSPICIOUS_HOSTS) {
+      if (text.includes(host)) run.add('suspicious_host', 'medium', `${where} contacts ${host}`)
+    }
+
+    for (const marker of KNOWN_MARKERS) {
+      if (text.includes(marker)) run.add('known_marker', 'high', `${where} carries ${marker}`)
+    }
+  }
+}
+
 export function scanArchive(body: Uint8Array): ScanResult {
   const findings: Finding[] = []
   const add = (code: string, severity: FindingSeverity, detail: string) =>
@@ -85,7 +204,7 @@ export function scanArchive(body: Uint8Array): ScanResult {
 
   let zip
   try {
-    zip = openZip(body)
+    zip = openZip(body, SCAN_LIMITS)
   }
   catch (e) {
     // A file the reader refuses is not automatically hostile, it may simply be a
@@ -101,68 +220,12 @@ export function scanArchive(body: Uint8Array): ScanResult {
     }
   }
 
-  for (const entry of zip.entries) {
-    if (unsafeEntryName(entry.name)) {
-      add('path_traversal', 'high', entry.name)
-      continue
-    }
+  const run: Walk = { add, bytes: 0, entries: 0, scanned: 0, exhausted: false }
+  walk(zip, '', 0, run)
 
-    if (endsWithAny(entry.name, EXECUTABLE_EXTENSIONS)) {
-      add('executable_entry', 'high', entry.name)
-    }
-
-    if (endsWithAny(entry.name, ARCHIVE_EXTENSIONS)) {
-      add('nested_archive', 'low', entry.name)
-    }
-
-    // An entry that expands far beyond its stored size is what makes an archive
-    // a bomb. The reader refuses to decompress it later, so without this the
-    // scan would report a clean file that nothing can actually process.
-    const ratio = entry.compressedSize > 0
-      ? entry.uncompressedSize / entry.compressedSize
-      : 0
-
-    if (entry.uncompressedSize > ZIP_LIMITS.maxEntryUncompressed || ratio > ZIP_LIMITS.maxRatio) {
-      add('compression_bomb', 'high',
-        `${entry.name} expands to ${entry.uncompressedSize} bytes`)
-    }
-  }
-
-  // Reading every entry would mean decompressing the whole archive, so the
-  // byte-level checks go only to entries small enough to be cheap.
-  const candidates = zip.entries
-    .filter(entry => entry.uncompressedSize > 3 && entry.uncompressedSize < 8 * 1024 * 1024)
-    .slice(0, ENTRY_LIMIT)
-
-  let scanned = 0
-  for (const entry of candidates) {
-    let content: Buffer | null = null
-    try {
-      content = zip.read(entry.name)
-    }
-    catch {
-      add('entry_unreadable', 'low', entry.name)
-      continue
-    }
-    if (!content) continue
-
-    scanned++
-
-    // A class file starts with CAFEBABE, so it never matches these.
-    const disguised = magicOf(content)
-    if (disguised) {
-      add('disguised_executable', 'high', `${entry.name} looks like a ${disguised}`)
-    }
-
-    const text = content.subarray(0, STRING_SCAN_BYTES).toString('latin1')
-
-    for (const host of SUSPICIOUS_HOSTS) {
-      if (text.includes(host)) add('suspicious_host', 'medium', `${entry.name} contacts ${host}`)
-    }
-
-    for (const marker of KNOWN_MARKERS) {
-      if (text.includes(marker)) add('known_marker', 'high', `${entry.name} carries ${marker}`)
-    }
+  if (run.exhausted) {
+    add('scan_incomplete', 'medium',
+      `stopped after ${run.entries} entries and ${Math.round(run.bytes / 1048576)} MB; the rest was not read`)
   }
 
   // One finding of each kind is enough for a person to go and look; a hundred
@@ -176,14 +239,14 @@ export function scanArchive(body: Uint8Array): ScanResult {
   }).slice(0, MAX_FINDINGS)
 
   // Only medium and high decide the verdict. A low finding is worth recording
-  // and worth a glance, but a real plugin ships a language pack as a nested zip,
-  // and a scanner that flags WorldEdit is one nobody reads after a week.
+  // and worth a glance, but a real plugin ships a language pack as a nested
+  // archive, and a scanner that flags WorldEdit is one nobody reads after a week.
   const decisive = unique.some(f => f.severity !== 'low')
 
   return {
     verdict: decisive ? 'flagged' : 'clean',
     findings: unique,
-    scanned,
+    scanned: run.scanned,
   }
 }
 
