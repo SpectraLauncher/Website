@@ -4701,6 +4701,7 @@
       "title": "Import z Modrinth",
       "loading": "Czytam Twoje konto Modrinth…",
       "connectHint": "Najpierw połącz konto Modrinth. Spectra czyta tylko to, co wybierzesz do przeniesienia.",
+      "reconnectHint": "Modrinth nie przyjmuje już połączenia, które ma Spectra. Połącz konto ponownie; nic z zaimportowanego nie przepadnie.",
       "connect": "Połącz Modrinth",
       "intro": "Na Modrinth jesteś zalogowany jako {username}. Wybierz, co przenieść; wersje dojdą w tle i przejdą ten sam skan co zwykłe wgranie.",
       "organizations": "Organizacje",

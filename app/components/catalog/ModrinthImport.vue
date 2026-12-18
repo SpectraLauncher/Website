@@ -16,7 +16,7 @@ type Result = { id: string, status: string, path?: string, reason?: string }
 
 const listing = ref<Listing | null>(null)
 const loading = ref(false)
-const notLinked = ref(false)
+const notLinked = ref<'first' | 'again' | false>(false)
 const error = ref('')
 const picked = ref(new Set<string>())
 const allVersions = ref(false)
@@ -32,7 +32,7 @@ async function load() {
     listing.value = await $fetch<Listing>('/api/catalog/import/modrinth')
   }
   catch (e: any) {
-    if (e?.statusCode === 409) notLinked.value = true
+    if (e?.statusCode === 409) notLinked.value = String(e?.data?.statusMessage ?? '').includes('again') ? 'again' : 'first'
     else error.value = e?.data?.statusMessage || t('auth.genericError')
   }
   finally {
@@ -100,7 +100,7 @@ const titleOf = (id: string) => {
       <div v-if="loading" class="py-10 text-center text-sm text-dimmed">{{ t('create.modrinth.loading') }}</div>
 
       <div v-else-if="notLinked" class="space-y-4 py-4 text-center">
-        <p class="text-sm text-muted">{{ t('create.modrinth.connectHint') }}</p>
+        <p class="text-sm text-muted">{{ notLinked === 'again' ? t('create.modrinth.reconnectHint') : t('create.modrinth.connectHint') }}</p>
         <UButton icon="i-simple-icons-modrinth" :label="t('create.modrinth.connect')" @click="connect" />
       </div>
 

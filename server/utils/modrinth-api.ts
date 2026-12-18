@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3'
 import type { ProjectType } from '../../shared/utils/catalog-types'
+import { one } from './db'
 
 // Modrinth asks every client to name itself; a generic agent can be rate limited harder.
 export const MODRINTH_USER_AGENT = 'MakotoPD/spectra-web (usespectra.app)'
@@ -71,10 +72,16 @@ export async function modrinthGet<T>(path: string, token?: string): Promise<T | 
   return await response.json() as T
 }
 
-export async function modrinthToken(event: H3Event): Promise<string> {
-  const result = await useAuth().api.getAccessToken({ body: { providerId: 'modrinth' }, headers: event.headers })
-    .catch(() => null) as { accessToken?: string } | null
-  if (!result?.accessToken) throw createError({ statusCode: 409, statusMessage: 'connect your Modrinth account first' })
+export async function modrinthToken(event: H3Event, userId: string): Promise<string> {
+  // better-auth picks the account by its own id, not by provider, and rejects any other body.
+  const account = await one<{ id: string }>(`SELECT id FROM account WHERE "userId" = $1 AND "providerId" = 'modrinth'`, [userId])
+  if (!account) throw createError({ statusCode: 409, statusMessage: 'connect your Modrinth account first' })
+  const result = await useAuth().api.getAccessToken({ body: { accountId: account.id }, headers: event.headers })
+    .catch((error: unknown) => {
+      console.error('[modrinth] access token', error)
+      return null
+    }) as { accessToken?: string } | null
+  if (!result?.accessToken) throw createError({ statusCode: 409, statusMessage: 'connect your Modrinth account again' })
   return result.accessToken
 }
 

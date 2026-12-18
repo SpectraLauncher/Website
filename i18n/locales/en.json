@@ -4701,6 +4701,7 @@
       "title": "Import from Modrinth",
       "loading": "Reading your Modrinth account…",
       "connectHint": "Connect your Modrinth account first. Spectra only reads what you choose to bring over.",
+      "reconnectHint": "Modrinth no longer accepts the link Spectra has. Connect your account again; nothing you imported is lost.",
       "connect": "Connect Modrinth",
       "intro": "Signed in on Modrinth as {username}. Pick what to bring over; versions follow in the background and go through the same scan as an upload.",
       "organizations": "Organizations",
