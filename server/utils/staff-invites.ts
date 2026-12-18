@@ -107,11 +107,7 @@ export async function createInvite(
 
   // An unanswered offer is replaced rather than stacked, so the unique index
   // holds and the person is never asked the same question twice.
-  await exec(
-    `UPDATE staff_invite SET status = 'revoked', answered = $2
-     WHERE user_id = $1 AND status = 'pending'`,
-    [target.id, Date.now()],
-  )
+  await revokePendingInvites(target.id)
 
   const now = Date.now()
 
@@ -155,6 +151,18 @@ export async function declineInvite(userId: string): Promise<boolean> {
     [userId, Date.now()],
   )
   return Boolean(row)
+}
+
+/**
+ * Close whatever offer is still open. Accepting it later would otherwise write
+ * its role over one the owner set directly in the meantime.
+ */
+export async function revokePendingInvites(userId: string): Promise<void> {
+  await exec(
+    `UPDATE staff_invite SET status = 'revoked', answered = $2
+     WHERE user_id = $1 AND status = 'pending'`,
+    [userId, Date.now()],
+  )
 }
 
 export async function revokeInvite(id: string): Promise<InviteRow | undefined> {

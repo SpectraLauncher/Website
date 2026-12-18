@@ -37,6 +37,7 @@ export default defineEventHandler(async (event) => {
   }
 
   await exec('UPDATE "user" SET role = $1 WHERE id = $2', [role, id])
+  await revokePendingInvites(id)
 
   // Losing a role has to reach the open tabs, not the next sign-in.
   if (staffRank({ role }) < staffRank(target)) {

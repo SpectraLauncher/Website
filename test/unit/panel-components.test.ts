@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as vue from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import Admin from '../../app/pages/admin/index.vue'
+import RolePicker from '../../app/components/admin/RolePicker.vue'
+import { changeStaffRole } from '../../app/utils/staffRole'
 import { useNotifications } from '../../app/composables/useNotifications'
 import { ADMIN_NAV } from '../../app/utils/adminNav'
 import Activity from '../../app/components/admin/Activity.vue'
@@ -10,6 +12,7 @@ import Menu from '../../app/components/ui/WorkspaceMenu.vue'
 import Notifications from '../../app/components/account/Notifications.vue'
 import Dashboard from '../../app/pages/dashboard/index.vue'
 import { groupSideNav } from '../../app/utils/sideNav'
+import * as roles from '../../shared/utils/staff-roles'
 import { reviewFilter, reviewRows, type ReviewSources } from '../../app/utils/reviewQueue'
 
 const report = {
@@ -32,6 +35,7 @@ beforeEach(() => {
   vi.stubGlobal('useI18n', () => ({ locale: vue.ref('pl'), t: (key: string) => key }))
   vi.stubGlobal('useLocalePath', () => (path: string) => '/pl' + path)
   vi.stubGlobal('useAuthSession', () => vue.ref({ data: { user: { username: 'testuser' } } }))
+  vi.stubGlobal('useConfirm', () => ({ ask: vi.fn() }))
   // Let the server renderer wait for the queue's client-side loader.
   vi.stubGlobal('onMounted', vue.onServerPrefetch)
 })
@@ -43,7 +47,11 @@ function render(component: vue.Component, props: Record<string, unknown> = {}, r
   app.provide('workspace-role', vue.ref(role))
   app.component('AdminReviewQueue', { props: { compact: Boolean }, render() { return vue.h('span', this.compact ? 'compact queue' : 'full queue') } })
   app.component('NuxtLink', (_, { attrs, slots }) => vue.h('a', { ...attrs, href: attrs.to }, slots.default?.()))
-  for (const name of ['AdminActivity', 'AdminDiscord', 'AdminStaffInvites', 'UAlert', 'UBadge', 'UInput', 'UiPageHeader', 'UiPanel', 'UiUploadHint', 'USelect', 'UIcon', 'UAvatar', 'USkeleton', 'UButton', 'USlideover', 'UTextarea', 'DecorationsRender', 'AccountNotifications', 'ClientOnly']) {
+  Object.assign(app.config.globalProperties, roles)
+  for (const [name, fn] of Object.entries(roles)) vi.stubGlobal(name, fn)
+  app.component('UiPanel', (_, { slots }) => slots.default?.())
+  app.component('USelect', (_, { attrs }) => vue.h('select', { 'aria-label': attrs['aria-label'], 'data-value': attrs['model-value'] ?? attrs.modelValue }))
+  for (const name of ['AdminActivity', 'AdminDiscord', 'AdminStaffInvites', 'UAlert', 'UBadge', 'UInput', 'UiPageHeader', 'UiUploadHint', 'UIcon', 'UAvatar', 'USkeleton', 'UButton', 'USlideover', 'UTextarea', 'DecorationsRender', 'AccountNotifications', 'ClientOnly']) {
     app.component(name, { render: () => null })
   }
   return renderToString(app)
@@ -104,6 +112,32 @@ describe('panel components', () => {
     expect(await render(Admin, {}, 'moderator')).toContain('full queue')
     vi.stubGlobal('useRoute', () => ({ query: {} }))
     expect(await render(Admin)).toContain('compact queue')
+  })
+
+  it('gives only the owner a role picker, and never on another owner', async () => {
+    const user = (role: string | null) => ({ id: role ?? 'none', username: `u-${role}`, role })
+    const owner = await render(RolePicker, { user: user('moderator'), viewer: 'owner' })
+    expect(owner).toContain('aria-label="Role of u-moderator" data-value="moderator"')
+    expect(await render(RolePicker, { user: user(null), viewer: 'owner' })).toContain('data-value="none"')
+    expect(await render(RolePicker, { user: user('owner'), viewer: 'owner' })).not.toContain('<select')
+    for (const viewer of ['admin', 'moderator', null]) {
+      expect(await render(RolePicker, { user: user('moderator'), viewer })).not.toContain('<select')
+    }
+  })
+
+  it('asks before changing a role and sends nothing when the answer is no', async () => {
+    const send = vi.fn(async () => ({}))
+    const ask = vi.fn(async () => false)
+    const target = { id: 'a1', username: 'alice', role: 'admin' }
+    expect(await changeStaffRole(target, 'admin', { ask, send })).toBe(false)
+    expect(ask).not.toHaveBeenCalled()
+    expect(await changeStaffRole(target, 'none', { ask, send })).toBe(false)
+    expect(ask).toHaveBeenCalledWith(expect.objectContaining({ body: expect.stringContaining('admin → no role'), danger: true }))
+    expect(send).not.toHaveBeenCalled()
+    ask.mockResolvedValue(true)
+    expect(await changeStaffRole({ ...target, role: null }, 'moderator', { ask, send })).toBe(true)
+    expect(ask).toHaveBeenLastCalledWith(expect.objectContaining({ danger: false }))
+    expect(send).toHaveBeenCalledWith('/api/admin/users/a1/role', { role: 'moderator' })
   })
 
   it('discards late notification responses from another account', async () => {

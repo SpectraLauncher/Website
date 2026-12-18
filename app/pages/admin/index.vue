@@ -704,20 +704,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
                   <td class="px-4 py-3 font-mono text-xs text-muted">{{ user.mcUsername || '—' }}</td>
 
                   <td class="px-4 py-3">
-                    <UIcon
-                      v-if="isOwner(user)"
-                      name="i-uil-award"
-                      class="size-4 text-amber-400"
-                      :title="ROLE_LABEL.owner"
-                    />
-                    <UBadge
-                      v-else-if="user.role"
-                      size="sm"
-                      variant="subtle"
-                      :color="isAdmin(user) ? 'primary' : 'neutral'"
-                      :label="ROLE_LABEL[user.role] ?? user.role"
-                    />
-                    <span v-else class="text-xs text-dimmed">—</span>
+                    <AdminRolePicker :user="user" :viewer="role" @changed="notice = 'Role saved.'; loadUsers()" @failed="error = $event" />
                   </td>
 
                   <td class="px-4 py-3 text-right font-mono text-xs">{{ num(user.friends) }}</td>
