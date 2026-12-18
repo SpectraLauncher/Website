@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { fixture, hasFixtures } from '../fixtures'
 
-import { scanArchive, worstSeverity } from '../../server/utils/file-scan'
+import { judge, scanArchive, worstSeverity } from '../../server/utils/file-scan'
 import { writeZip } from '../../server/utils/zip'
 
 const scan = (name: string) => scanArchive(fixture(name))
@@ -140,5 +140,25 @@ describe('zaglada do archiwow w srodku', () => {
     const result = scanArchive(writeZip(Array.from({ length: 6 }, (_, i) => file(`part${i}.zip`, chunk))))
     expect(result.verdict).toBe('flagged')
     expect(result.findings.map(f => f.code)).toContain('scan_incomplete')
+  })
+})
+
+describe('werdykty moderatora', () => {
+  const host = { code: 'suspicious_host', severity: 'medium' as const, detail: 'a/B.class contacts pastebin.com' }
+  const exec = { code: 'capability', severity: 'low' as const, detail: 'exec, first in a/B.class' }
+  const incomplete = { code: 'scan_incomplete', severity: 'medium' as const, detail: 'stopped' }
+
+  it('znalezisko uznane za bezpieczne przestaje decydowac', () => {
+    expect(judge('flagged', [host, exec], new Map())).toBe('flagged')
+    expect(judge('flagged', [host, exec], new Map([['suspicious_host:a/B.class contacts pastebin.com', 'safe']]))).toBe('clean')
+  })
+
+  it('znalezisko uznane za zlosliwe decyduje zawsze, nawet niskie', () => {
+    expect(judge('clean', [exec], new Map([['capability:exec, first in a/B.class', 'unsafe']]))).toBe('flagged')
+  })
+
+  it('werdykt nie dotyczy znalezisk o jednym pliku ani nieczytelnego archiwum', () => {
+    expect(judge('flagged', [incomplete], new Map([['scan_incomplete:stopped', 'safe']]))).toBe('flagged')
+    expect(judge('unreadable', [], new Map())).toBe('unreadable')
   })
 })

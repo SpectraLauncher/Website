@@ -1,5 +1,5 @@
 
-import { scanArchive } from './file-scan'
+import { carriesVerdict, type Finding, findingKey, type FindingVerdict, judge, scanArchive, type ScanVerdict } from './file-scan'
 import { exec, one, q } from './db'
 import { enqueue } from './queue'
 import { readContent } from './content-store'
@@ -25,8 +25,9 @@ export function queueScan(fileId: string) {
 }
 
 export async function scanFile(fileId: string): Promise<void> {
-  const file = await one<{ id: string, object_key: string, filename: string }>(
-    'SELECT id, object_key, filename FROM version_file WHERE id = $1',
+  const file = await one<{ id: string, object_key: string, project_id: string }>(
+    `SELECT f.id, f.object_key, v.project_id
+     FROM version_file f JOIN version v ON v.id = f.version_id WHERE f.id = $1`,
     [fileId],
   )
   if (!file) return
@@ -34,10 +35,50 @@ export async function scanFile(fileId: string): Promise<void> {
   const body = await readContent(file.object_key)
   const result = body
     ? scanArchive(body)
-    : { verdict: 'unreadable', findings: [{ code: 'missing', severity: 'medium', detail: 'the stored object could not be read back' }] }
+    : { verdict: 'unreadable' as const, findings: [{ code: 'missing', severity: 'medium' as const, detail: 'the stored object could not be read back' }] }
 
-  await store(fileId, result.verdict, result.findings)
+  const verdict = judge(result.verdict, result.findings, await findingDecisions(file.project_id))
+  await store(fileId, verdict, result.findings)
   await settleVersion(fileId)
+}
+
+export async function findingDecisions(projectId: string): Promise<Map<string, FindingVerdict>> {
+  const rows = await q<{ finding_key: string, verdict: FindingVerdict }>(
+    'SELECT finding_key, verdict FROM scan_finding_verdict WHERE project_id = $1', [projectId])
+  return new Map(rows.map(row => [row.finding_key, row.verdict]))
+}
+
+/**
+ * Record a moderator's verdict on a finding (null takes it back) and judge the
+ * project's scanned files again from their stored findings. No file is read
+ * twice: the findings are already on the row.
+ */
+export async function decideFinding(projectId: string, key: string, verdict: FindingVerdict | null, by: string) {
+  if (verdict) {
+    await exec(
+      `INSERT INTO scan_finding_verdict (project_id, finding_key, verdict, decided_by, decided_at)
+       VALUES ($1, $2, $3, $4, $5)
+       ON CONFLICT (project_id, finding_key)
+       DO UPDATE SET verdict = EXCLUDED.verdict, decided_by = EXCLUDED.decided_by, decided_at = EXCLUDED.decided_at`,
+      [projectId, key, verdict, by, Date.now()])
+  }
+  else {
+    await exec('DELETE FROM scan_finding_verdict WHERE project_id = $1 AND finding_key = $2', [projectId, key])
+  }
+
+  const decisions = await findingDecisions(projectId)
+  const files = await q<{ id: string, scan_verdict: ScanVerdict, scan_findings: unknown }>(
+    `SELECT f.id, f.scan_verdict, f.scan_findings
+     FROM version_file f JOIN version v ON v.id = f.version_id
+     WHERE v.project_id = $1 AND f.scan_verdict IN ('clean', 'flagged')`, [projectId])
+
+  for (const file of files) {
+    const findings = Array.isArray(file.scan_findings) ? file.scan_findings as Finding[] : []
+    const next = judge('flagged', findings, decisions)
+    if (next === file.scan_verdict) continue
+    await exec('UPDATE version_file SET scan_verdict = $2 WHERE id = $1', [file.id, next])
+    await settleVersion(file.id)
+  }
 }
 
 /**
@@ -132,9 +173,15 @@ export async function projectScans(projectId: string) {
      WHERE v.project_id = $1`,
     [projectId],
   )
+  const decisions = await findingDecisions(projectId)
   return Object.fromEntries(rows.map(row => [row.id, {
     verdict: row.scan_verdict,
-    findings: Array.isArray(row.scan_findings) ? row.scan_findings as FlaggedFile['findings'] : [],
+    findings: (Array.isArray(row.scan_findings) ? row.scan_findings as Finding[] : []).map(finding => ({
+      ...finding,
+      key: findingKey(finding),
+      carries: carriesVerdict(finding),
+      decision: carriesVerdict(finding) ? decisions.get(findingKey(finding)) ?? null : null,
+    })),
     scannedAt: row.scanned_at === null ? null : Number(row.scanned_at),
   }]))
 }

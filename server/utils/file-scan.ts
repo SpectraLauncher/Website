@@ -266,6 +266,41 @@ export function scanArchive(body: Uint8Array): ScanResult {
   }
 }
 
+export type FindingVerdict = 'safe' | 'unsafe'
+
+// Findings about this one upload rather than about the code inside it. A
+// verdict on them says nothing about the next file, so they never carry over.
+const PER_FILE_CODES = ['unreadable', 'missing', 'scan_incomplete', 'nested_unreadable', 'entry_unreadable']
+
+export function findingKey(finding: Finding): string {
+  return `${finding.code}:${finding.detail}`
+}
+
+export function carriesVerdict(finding: Finding): boolean {
+  return !PER_FILE_CODES.includes(finding.code)
+}
+
+/**
+ * The verdict once moderators' earlier decisions on this project are counted:
+ * a finding marked safe no longer decides anything, one marked unsafe always
+ * does, whatever its severity.
+ */
+export function judge(
+  verdict: ScanVerdict,
+  findings: Finding[],
+  decisions: ReadonlyMap<string, FindingVerdict>,
+): ScanVerdict {
+  if (verdict === 'unreadable') return verdict
+
+  const open = findings.some((finding) => {
+    const decision = carriesVerdict(finding) ? decisions.get(findingKey(finding)) : undefined
+    if (decision === 'unsafe') return true
+    return finding.severity !== 'low' && decision !== 'safe'
+  })
+
+  return open ? 'flagged' : 'clean'
+}
+
 export function worstSeverity(findings: Finding[]): FindingSeverity | null {
   if (findings.some(f => f.severity === 'high')) return 'high'
   if (findings.some(f => f.severity === 'medium')) return 'medium'

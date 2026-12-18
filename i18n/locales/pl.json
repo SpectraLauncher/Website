@@ -3955,7 +3955,15 @@
       "scan": {
         "clean": "Czysty",
         "pending": "Jeszcze nieprzeskanowany",
-        "flagged": "Oznaczony: {verdict}"
+        "flagged": "Oznaczony: {verdict}",
+        "markSafe": "Bezpieczne w tym projekcie",
+        "markUnsafe": "Złośliwe",
+        "undecide": "Cofnij",
+        "decision": {
+          "safe": "Oznaczone jako bezpieczne",
+          "unsafe": "Oznaczone jako złośliwe"
+        },
+        "decisionHint": "Werdykt obowiązuje każdą kolejną wersję tego projektu z tym samym znaleziskiem."
       },
       "focusTitle": "Przy tym typie sprawdź też",
       "focus": {

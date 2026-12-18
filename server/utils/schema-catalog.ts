@@ -327,6 +327,19 @@ export async function ensureCatalogSchema() {
       ON version_file (scan_verdict) WHERE scan_verdict <> 'clean'
   `)
 
+  // A moderator's word on one finding, kept per project so the next version
+  // that carries the same finding is judged by it instead of queued again.
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS scan_finding_verdict (
+      project_id  TEXT NOT NULL REFERENCES project(id) ON DELETE CASCADE,
+      finding_key TEXT NOT NULL,
+      verdict     TEXT NOT NULL CHECK (verdict IN ('safe', 'unsafe')),
+      decided_by  TEXT,
+      decided_at  BIGINT NOT NULL,
+      PRIMARY KEY (project_id, finding_key)
+    )
+  `)
+
   // Knobs that have to move without a deploy. One row of JSON per subject rather
   // than a column per number, so changing one is an UPDATE and not a migration.
   await pool.query(`

@@ -3955,7 +3955,15 @@
       "scan": {
         "clean": "Clean",
         "pending": "Not scanned yet",
-        "flagged": "Flagged: {verdict}"
+        "flagged": "Flagged: {verdict}",
+        "markSafe": "Safe in this project",
+        "markUnsafe": "Malicious",
+        "undecide": "Undo",
+        "decision": {
+          "safe": "Marked safe",
+          "unsafe": "Marked malicious"
+        },
+        "decisionHint": "A verdict holds for every later version of this project that carries the same finding."
       },
       "focusTitle": "Also check for this type",
       "focus": {

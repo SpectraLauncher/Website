@@ -1,8 +1,10 @@
+import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import type pg from 'pg'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as roles from '../../shared/utils/staff-roles'
 import * as types from '../../shared/utils/catalog-types'
+import { writeZip } from '../../server/utils/zip'
 import { testPostgres } from '../helpers/postgres'
 
 const notifyFollowers = vi.fn(async () => [])
@@ -11,13 +13,16 @@ const policy = { scanGate: true }
 
 vi.mock('../../server/utils/project-notify', () => ({ notifyFollowers, notifyStaff }))
 vi.mock('../../server/utils/platform-policy', () => ({ platformPolicy: async () => policy }))
-vi.mock('../../server/utils/content-store', () => ({ readContent: async () => null }))
+const contents = new Map<string, Uint8Array>()
+vi.mock('../../server/utils/content-store', () => ({ readContent: async (key: string) => contents.get(key) ?? null }))
 
 describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits for its malware scan', () => {
   let pool: pg.Pool
   let close = async () => {}
   let catalog: typeof import('../../server/utils/catalog')
   let scans: typeof import('../../server/utils/scan-queue')
+  const server = createServer()
+  let base = ''
 
   beforeAll(async () => {
     ({ pool, close } = await testPostgres())
@@ -31,12 +36,30 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
     await (await import('../../server/utils/schema-catalog')).ensureCatalogSchema()
     catalog = await import('../../server/utils/catalog')
     scans = await import('../../server/utils/scan-queue')
-    await pool.query(`INSERT INTO "user"(id, username) VALUES ('maker', 'maker')`)
+    await pool.query(`INSERT INTO "user"(id, username, role) VALUES ('maker', 'maker', NULL), ('mod', 'mod', 'moderator')`)
+
+    for (const name of ['defineEventHandler', 'readBody', 'getHeader']) vi.stubGlobal(name, h3[name])
+    vi.stubGlobal('requireUser', async (event: unknown) => {
+      const user = await db.one('SELECT id, role FROM "user" WHERE id = $1', [h3.getHeader(event, 'x-user') ?? ''])
+      if (!user) throw h3.createError({ statusCode: 401 })
+      return user
+    })
+    const admin = await import('../../server/utils/admin')
+    for (const [name, fn] of Object.entries({ ...admin, ...catalog, ...scans })) vi.stubGlobal(name, fn)
+    vi.stubGlobal('recordStaffAction', vi.fn())
+    const router = h3.createRouter()
+    router.post('/verdicts', (await import('../../server/api/admin/catalog/scans/verdicts.post')).default)
+    const app = h3.createApp()
+    app.use(router)
+    server.on('request', h3.toNodeListener(app))
+    await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
+    base = `http://127.0.0.1:${(server.address() as any).port}`
     await pool.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, meta, created, updated, approved)
       VALUES ('p1', 'p1', 'addon', 'maker', 'p1', 's', 'd', 'published', '{}', 1, 1, 1)`)
   }, 60_000)
 
   afterAll(async () => {
+    await new Promise<void>(resolve => server.close(() => resolve()))
     vi.unstubAllGlobals()
     await close()
   })
@@ -129,5 +152,72 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
     const { id } = await release([null])
     await catalog.releaseVersion(id)
     expect(await state(id)).toEqual({ held: false, awaiting_scan: false })
+  })
+
+  describe('a moderator verdict on a finding', () => {
+    const exe = () => writeZip([
+      { name: 'fabric.mod.json', data: Buffer.from('{"schemaVersion":1,"id":"x","version":"1"}') },
+      { name: 'natives/helper.exe', data: Buffer.from('MZ\x90\x00 helper binary') },
+    ])
+    async function upload() {
+      const { id, files } = await release([null])
+      contents.set(files[0]!, exe())
+      await scans.scanFile(files[0]!)
+      return { id, file: files[0]! }
+    }
+    const verdictOf = async (file: string) =>
+      (await pool.query('SELECT scan_verdict FROM version_file WHERE id = $1', [file])).rows[0].scan_verdict
+    const decide = (as: string | null, key: string, verdict: unknown) => fetch(`${base}/verdicts`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...(as ? { 'x-user': as } : {}) },
+      body: JSON.stringify({ projectId: 'p1', key, verdict }),
+    })
+    const keys = async () => Object.values(await scans.projectScans('p1')).flatMap(scan => scan.findings).filter(f => f.carries).map(f => f.key)
+
+    it('answers 401 to nobody and 404 to a player, and changes nothing', async () => {
+      await upload()
+      const [key] = await keys()
+      expect((await decide(null, key!, 'safe')).status).toBe(401)
+      expect((await decide('maker', key!, 'safe')).status).toBe(404)
+      expect((await pool.query('SELECT count(*)::int AS n FROM scan_finding_verdict')).rows[0].n).toBe(0)
+    })
+
+    it('clears the flagged file, and the next version with the same finding goes out by itself', async () => {
+      const first = await upload()
+      expect(await verdictOf(first.file)).toBe('flagged')
+      expect(await state(first.id)).toEqual({ held: true, awaiting_scan: false })
+
+      for (const key of new Set(await keys())) {
+        expect((await decide('mod', key, 'safe')).status, key).toBe(200)
+      }
+      expect(await verdictOf(first.file)).toBe('clean')
+
+      notifyFollowers.mockClear()
+      const next = await upload()
+      expect(await verdictOf(next.file)).toBe('clean')
+      expect(await state(next.id)).toEqual({ held: false, awaiting_scan: false })
+      expect(notifyFollowers).toHaveBeenCalledTimes(1)
+    })
+
+    it('a finding called malicious takes every version carrying it down', async () => {
+      const out = await upload()
+      expect(await state(out.id)).toEqual({ held: false, awaiting_scan: false })
+      const [key] = await keys()
+      expect((await decide('mod', key!, 'unsafe')).status).toBe(200)
+      expect(await verdictOf(out.file)).toBe('flagged')
+      expect(await state(out.id)).toEqual({ held: true, awaiting_scan: false })
+
+      expect((await decide('mod', key!, null)).status).toBe(200)
+      expect((await pool.query('SELECT count(*)::int AS n FROM scan_finding_verdict WHERE verdict = $1', ['unsafe'])).rows[0].n).toBe(0)
+    })
+
+    it('refuses verdicts on findings about one upload, and on findings the project never had', async () => {
+      const { files } = await release([null])
+      await scans.scanFile(files[0]!)
+      expect(await verdictOf(files[0]!)).toBe('unreadable')
+      expect((await decide('mod', 'missing:the stored object could not be read back', 'safe')).status).toBe(400)
+      expect((await decide('mod', 'known_marker:anything', 'safe')).status).toBe(404)
+      expect((await decide('mod', (await keys())[0]!, 'maybe')).status).toBe(400)
+    })
   })
 })

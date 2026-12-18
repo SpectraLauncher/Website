@@ -48,9 +48,18 @@ interface CaseProject {
   versions: CaseVersion[]
 }
 
+interface ScanFinding {
+  code: string
+  severity: string
+  detail: string
+  key: string
+  carries: boolean
+  decision: 'safe' | 'unsafe' | null
+}
+
 interface Scan {
   verdict: string | null
-  findings: Array<{ code: string, severity: string, detail: string }>
+  findings: ScanFinding[]
 }
 
 interface CaseData {
@@ -123,8 +132,19 @@ const ownerLink = computed(() => {
 function scanOf(file: CaseFile) {
   const scan = data.value?.scans[file.id]
   if (!scan?.verdict) return { color: 'warning' as const, label: t('catalog.case.scan.pending'), findings: [] }
-  if (scan.verdict === 'clean') return { color: 'success' as const, label: t('catalog.case.scan.clean'), findings: [] }
+  if (scan.verdict === 'clean') return { color: 'success' as const, label: t('catalog.case.scan.clean'), findings: scan.findings.filter(f => f.decision) }
   return { color: 'error' as const, label: t('catalog.case.scan.flagged', { verdict: scan.verdict }), findings: scan.findings }
+}
+
+async function decideFinding(finding: ScanFinding, verdict: 'safe' | 'unsafe' | null) {
+  if (!data.value) return
+  busy.value = `finding:${finding.key}`
+  try {
+    const res = await $fetch<{ scans: CaseData['scans'] }>('/api/admin/catalog/scans/verdicts', {
+      method: 'POST', body: { projectId: data.value.project.id, key: finding.key, verdict },
+    })
+    data.value.scans = res.scans
+  } catch { error.value = t('workspace.updateError') } finally { busy.value = '' }
 }
 
 async function claim() {
@@ -261,7 +281,17 @@ useSeoMeta({ title: () => project.value?.title ?? t('catalog.admin.review'), rob
                 <UBadge variant="subtle" size="sm" :color="scanOf(file).color" :label="scanOf(file).label" />
               </div>
               <ul v-if="scanOf(file).findings.length" class="mt-1 ml-6 list-disc text-xs text-muted">
-                <li v-for="(finding, i) in scanOf(file).findings" :key="i"><span class="font-mono">{{ finding.code }}</span> — {{ finding.detail }}</li>
+                <li v-for="(finding, i) in scanOf(file).findings" :key="i">
+                  <span class="font-mono">{{ finding.code }}</span> — {{ finding.detail }}
+                  <span v-if="finding.carries" class="ml-1 inline-flex items-center gap-1 align-middle" :title="t('catalog.case.scan.decisionHint')">
+                    <UBadge v-if="finding.decision" variant="subtle" size="sm" :color="finding.decision === 'safe' ? 'success' : 'error'" :label="t(`catalog.case.scan.decision.${finding.decision}`)" />
+                    <template v-if="!finding.decision">
+                      <UButton size="xs" variant="ghost" color="success" :loading="busy === `finding:${finding.key}`" :label="t('catalog.case.scan.markSafe')" @click="decideFinding(finding, 'safe')" />
+                      <UButton size="xs" variant="ghost" color="error" :loading="busy === `finding:${finding.key}`" :label="t('catalog.case.scan.markUnsafe')" @click="decideFinding(finding, 'unsafe')" />
+                    </template>
+                    <UButton v-else size="xs" variant="ghost" color="neutral" :loading="busy === `finding:${finding.key}`" :label="t('catalog.case.scan.undecide')" @click="decideFinding(finding, null)" />
+                  </span>
+                </li>
               </ul>
             </li>
           </ul>
