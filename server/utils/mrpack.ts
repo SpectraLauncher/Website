@@ -159,3 +159,51 @@ export async function readModpackFile(key: string): Promise<PackFile[] | null> {
     env: file.env ?? null,
   }))
 }
+
+export interface PackEntry {
+  path: string
+  size: number
+  /** Fetched by the launcher from a download address, or carried in the pack. */
+  source: 'download' | 'override'
+  side: 'client' | 'server' | null
+}
+
+const OVERRIDES = /^(client-|server-)?overrides\/(.+)$/
+
+/** Every file a modpack puts into the instance folder, the downloads first. */
+export function modpackEntries(body: Uint8Array): PackEntry[] | null {
+  let zip
+  try {
+    zip = openZip(body)
+  }
+  catch (e) {
+    if (e instanceof ZipError) return null
+    throw e
+  }
+  if (!zip.has('modrinth.index.json')) return null
+
+  let index: { files?: unknown }
+  try {
+    index = zip.readJson<{ files?: unknown }>('modrinth.index.json') ?? {}
+  }
+  catch {
+    return null
+  }
+
+  const out: PackEntry[] = []
+  for (const file of Array.isArray(index.files) ? index.files : []) {
+    if (!isRecord(file) || typeof file.path !== 'string' || unsafeEntryName(file.path)) continue
+    out.push({ path: file.path, size: Number(file.fileSize) || 0, source: 'download', side: null })
+  }
+  for (const entry of zip.entries) {
+    const match = OVERRIDES.exec(entry.name)
+    if (!match || entry.name.endsWith('/') || unsafeEntryName(match[2]!)) continue
+    out.push({
+      path: match[2]!,
+      size: entry.uncompressedSize,
+      source: 'override',
+      side: match[1] === 'client-' ? 'client' : match[1] === 'server-' ? 'server' : null,
+    })
+  }
+  return out
+}

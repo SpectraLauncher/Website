@@ -329,6 +329,10 @@ export async function ensureCatalogSchema() {
     ALTER TABLE version_file ADD COLUMN IF NOT EXISTS scanned_at BIGINT;
   `)
 
+  // What a modpack holds, read from the archive the first time somebody opens
+  // the version page, so the file is fetched from storage once, not per view.
+  await pool.query('ALTER TABLE version_file ADD COLUMN IF NOT EXISTS pack_tree JSONB')
+
   await pool.query(`
     CREATE INDEX IF NOT EXISTS idx_version_file_flagged
       ON version_file (scan_verdict) WHERE scan_verdict <> 'clean'

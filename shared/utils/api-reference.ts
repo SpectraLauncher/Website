@@ -32,6 +32,7 @@ export const API_ENDPOINTS: ApiEndpoint[] = [
   { route: 'GET /api/catalog/author-gate', group: 'catalog', auth: 'session', summary: 'Whether this account may start a project' },
   { route: 'GET /api/catalog/project/{slug}', group: 'catalog', auth: 'none', summary: 'One project with its versions and files' },
   { route: 'GET /api/catalog/project/{slug}/versions', group: 'catalog', auth: 'none', summary: 'Versions of a project' },
+  { route: 'GET /api/catalog/project/{slug}/versions/{version}/files', group: 'catalog', auth: 'none', summary: 'Every file a modpack version puts into the instance folder' },
   { route: 'GET /api/catalog/download/{fileId}', group: 'catalog', auth: 'none', summary: 'Download a file and count the download' },
   { route: 'GET /api/catalog/docs/{slug}', group: 'catalog', auth: 'none', summary: 'A page of the manual that covers the catalog' },
   { route: 'GET /api/catalog/addon-templates/{name}', group: 'catalog', auth: 'none', summary: 'A starter addon to build on, as a zip' },

@@ -25,11 +25,12 @@ const primary = computed(() =>
 
 const body = computed(() => renderMarkdown(props.version.changelog ?? ''))
 
-function size(bytes: number) {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`
-}
+const isPack = computed(() => props.version.files.some(file => file.filename.toLowerCase().endsWith('.mrpack')))
+const { data: contents, status: contentsStatus } = useFetch<{ entries: PackTreeEntry[] }>(
+  () => `/api/catalog/project/${props.path.split('/').pop()}/versions/${props.version.id}/files`,
+  { server: false, lazy: true, immediate: isPack.value, watch: [isPack] },
+)
+const tree = computed(() => buildPackTree(contents.value?.entries ?? []))
 </script>
 
 <template>
@@ -159,7 +160,7 @@ function size(bytes: number) {
           <UIcon name="i-uil-file" class="size-4 shrink-0 text-dimmed" />
           <span class="min-w-0 flex-1 break-all font-mono text-xs text-default">{{ file.filename }}</span>
           <UBadge v-if="file.primary" size="sm" variant="subtle" :label="t('catalog.primary')" />
-          <span class="font-mono text-xs text-dimmed">{{ size(file.size) }}</span>
+          <span class="font-mono text-xs text-dimmed">{{ fileSize(file.size) }}</span>
           <UButton
             size="xs"
             variant="ghost"
@@ -174,6 +175,18 @@ function size(bytes: number) {
       <p v-if="primary" class="mt-2 break-all px-1 font-mono text-[11px] text-dimmed">
         sha1 {{ primary.hashes.sha1 }}
       </p>
+    </section>
+
+    <section v-if="isPack">
+      <h3 class="mb-1 text-base font-bold text-highlighted">{{ t('catalog.version.contents') }}</h3>
+      <p class="mb-3 text-sm text-dimmed">{{ t('catalog.version.contentsHint') }}</p>
+      <UiPanel class="p-2">
+        <div v-if="contentsStatus === 'pending' || contentsStatus === 'idle'" class="flex justify-center py-6">
+          <UIcon name="i-uil-spinner" class="size-5 animate-spin text-dimmed" />
+        </div>
+        <p v-else-if="!tree.length" class="px-3 py-4 text-sm text-muted">{{ t('catalog.version.noContents') }}</p>
+        <ProjectPackTree v-else :nodes="tree" />
+      </UiPanel>
     </section>
 
     <ProjectDependencies :dependencies="version.dependencies ?? []" />
