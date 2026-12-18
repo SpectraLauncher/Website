@@ -87,7 +87,12 @@ async function signOut() {
 const localized = computed<NavigationMenuItem[]>(() => [
     { label: 'Launcher', icon: 'i-uil-home', to: localePath('/launcher') },
     ...(catalogVisible.value ? [{ label: 'Decorations', icon: 'i-uil-star', to: localePath('/decorations') }] : []),
-    ...(catalogVisible.value ? [{ label: t('nav.content'), icon: 'i-uil-apps', children: contentMenu(localePath, t) }] : []),
+    ...(catalogVisible.value ? [{
+        label: t('nav.content'),
+        icon: 'i-uil-apps',
+        children: contentMenu(localePath, t),
+        ui: { content: 'min-w-56', childList: 'gap-0.5 p-1.5', childLink: 'items-center gap-3 px-3 py-2', childLinkIcon: 'size-5', childLinkLabel: 'font-semibold' },
+    }] : []),
     { label: 'Tools', icon: 'i-uil-sliders-v', to: localePath('/tools') },
     { ...tr(items.value).at(-1)!, label: 'Community', icon: 'i-uil-users-alt' },
 ])
