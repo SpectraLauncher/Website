@@ -36,6 +36,7 @@ export const API_ENDPOINTS: ApiEndpoint[] = [
   { route: 'GET /api/catalog/docs/{slug}', group: 'catalog', auth: 'none', summary: 'A page of the manual that covers the catalog' },
   { route: 'GET /api/catalog/addon-templates/{name}', group: 'catalog', auth: 'none', summary: 'A starter addon to build on, as a zip' },
   { route: 'POST /api/catalog/addons/revoked', group: 'catalog', auth: 'none', summary: 'Which installed addon files moderation has taken down' },
+  { route: 'POST /api/catalog/files/malicious', group: 'catalog', auth: 'none', summary: 'Which of these files moderation found malicious, to delete them' },
   { route: 'POST /api/catalog/project/{slug}/follow', group: 'projects', auth: 'session', summary: 'Follow a project' },
   { route: 'DELETE /api/catalog/project/{slug}/follow', group: 'projects', auth: 'session', summary: 'Stop following a project' },
   { route: 'POST /api/catalog/project/{slug}/favourite', group: 'projects', auth: 'session', summary: 'Put a project on your favourites shelf' },

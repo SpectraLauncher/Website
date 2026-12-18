@@ -260,6 +260,23 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
       expect([await verdictOf(here), await verdictOf(there)]).toEqual(['flagged', 'flagged'])
     })
 
+    it('only a moderator, never the scanner alone, puts a file on the launchers\' delete list', async () => {
+      const out = await upload()
+      const { sha1 } = (await pool.query('SELECT sha1 FROM version_file WHERE id = $1', [out.file])).rows[0]
+      const malicious = () => scans.maliciousFiles([sha1, 'f'.repeat(40)], 'sha1')
+      const [key] = await keys()
+
+      await decide('mod', key!, null)
+      expect(await verdictOf(out.file)).toBe('flagged')
+      expect(await malicious()).toEqual([])
+
+      expect((await decide('mod', key!, 'unsafe')).status).toBe(200)
+      expect(await malicious()).toEqual([sha1])
+
+      expect((await decide('mod', key!, 'safe')).status).toBe(200)
+      expect(await malicious()).toEqual([])
+    })
+
     it('a version held for review stays held for a person, whatever the scan says', async () => {
       const { id, files } = await release([null], 'review')
       contents.set(files[0]!, exe())

@@ -6,6 +6,7 @@ import {
   findingKey,
   type FindingVerdict,
   globalFindingKey,
+  isMalicious,
   judge,
   scanArchive,
   type ScanVerdict,
@@ -53,8 +54,9 @@ export async function scanFile(fileId: string): Promise<void> {
     ? scanArchive(body)
     : { verdict: 'unreadable' as const, findings: [{ code: 'missing', severity: 'medium' as const, detail: 'the stored object could not be read back' }] }
 
-  const verdict = judge(result.verdict, result.findings, await findingDecisions(file.project_id))
-  await store(fileId, verdict, result.findings)
+  const decisions = await findingDecisions(file.project_id)
+  const verdict = judge(result.verdict, result.findings, decisions)
+  await store(fileId, verdict, result.findings, isMalicious(result.findings, decisions))
   await settleVersion(fileId)
 }
 
@@ -105,8 +107,8 @@ export async function decideFinding(
     if (global) await exec('DELETE FROM scan_finding_verdict_global WHERE finding_key = $1', [global])
   }
 
-  const files = await q<{ id: string, project_id: string, scan_verdict: ScanVerdict, scan_findings: unknown }>(
-    `SELECT f.id, v.project_id, f.scan_verdict, f.scan_findings
+  const files = await q<{ id: string, project_id: string, scan_verdict: ScanVerdict, scan_findings: unknown, malicious: boolean }>(
+    `SELECT f.id, v.project_id, f.scan_verdict, f.scan_findings, f.malicious
      FROM version_file f JOIN version v ON v.id = f.version_id
      WHERE f.scan_verdict IN ('clean', 'flagged')
        AND (v.project_id = $1 OR ($2::text IS NOT NULL AND f.scan_findings @> jsonb_build_array(jsonb_build_object('sha1', $2::text))))`,
@@ -117,6 +119,10 @@ export async function decideFinding(
     if (!decisions.has(file.project_id)) decisions.set(file.project_id, await findingDecisions(file.project_id))
     const findings = Array.isArray(file.scan_findings) ? file.scan_findings as Finding[] : []
     const next = judge('flagged', findings, decisions.get(file.project_id)!)
+    const malicious = isMalicious(findings, decisions.get(file.project_id)!)
+    if (malicious !== file.malicious) {
+      await exec('UPDATE version_file SET malicious = $2 WHERE id = $1', [file.id, malicious])
+    }
     if (next === file.scan_verdict) continue
     await exec('UPDATE version_file SET scan_verdict = $2 WHERE id = $1', [file.id, next])
     await settleVersion(file.id)
@@ -171,12 +177,22 @@ export async function settleVersion(fileId: string): Promise<void> {
   if (project) await notifyFollowers(project, { actorId: project.owner_id ?? '', version: released.number })
 }
 
-function store(fileId: string, verdict: string, findings: unknown) {
+function store(fileId: string, verdict: string, findings: unknown, malicious: boolean) {
   return exec(
-    `UPDATE version_file SET scan_verdict = $2, scan_findings = $3, scanned_at = $4
+    `UPDATE version_file SET scan_verdict = $2, scan_findings = $3, scanned_at = $4, malicious = $5
      WHERE id = $1`,
-    [fileId, verdict, JSON.stringify(findings), Date.now()],
+    [fileId, verdict, JSON.stringify(findings), Date.now(), malicious],
   )
+}
+
+/** Of the hashes a launcher holds, those a moderator called malicious. */
+export async function maliciousFiles(hashes: string[], algorithm: 'sha1' | 'sha512'): Promise<string[]> {
+  if (!hashes.length) return []
+  const column = algorithm === 'sha1' ? 'sha1' : 'sha512'
+  // sql-safe: `column` is one of two constants chosen above, never request text
+  const rows = await q<{ hash: string }>(
+    `SELECT DISTINCT ${column} AS hash FROM version_file WHERE malicious AND ${column} = ANY($1)`, [hashes])
+  return rows.map(row => row.hash)
 }
 
 export async function flaggedFiles(limit = 50): Promise<FlaggedFile[]> {

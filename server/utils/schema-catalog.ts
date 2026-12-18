@@ -466,6 +466,9 @@ export async function ensureCatalogSchema() {
   // never saw it, 'announced' if they did. Only these come back by themselves
   // once the scan is clear; a version held for review waits for a person.
   await pool.query('ALTER TABLE version ADD COLUMN IF NOT EXISTS scan_held TEXT')
+  // Set only by a moderator's verdict, never by the scanner alone: launchers
+  // delete these from players' disks, so a heuristic must not be able to.
+  await pool.query('ALTER TABLE version_file ADD COLUMN IF NOT EXISTS malicious BOOLEAN NOT NULL DEFAULT FALSE')
 
   // Environment is a real column rather than a JSONB field because it is a
   // browse filter, and a browse filter that cannot use an index is a browse

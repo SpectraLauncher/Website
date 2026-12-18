@@ -304,6 +304,11 @@ export function decisionOf(finding: Finding, decisions: ReadonlyMap<string, Find
   return found.includes('safe') ? 'safe' : undefined
 }
 
+/** A moderator called something in it malicious, here or in another project. */
+export function isMalicious(findings: Finding[], decisions: ReadonlyMap<string, FindingVerdict>): boolean {
+  return findings.some(finding => decisionOf(finding, decisions) === 'unsafe')
+}
+
 /**
  * The verdict once moderators' earlier decisions are counted, this project's
  * and those for every project: a finding marked safe no longer decides
