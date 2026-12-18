@@ -48,3 +48,14 @@ describe('content menu', () => {
     expect(navbar.indexOf("label: t('nav.content')")).toBeLessThan(navbar.indexOf("label: 'Tools'"))
   })
 })
+
+describe('navbar blur', () => {
+  it('keeps backdrop-filter off the desktop header itself so its submenus can still blur the page', () => {
+    const style = navbar.slice(navbar.indexOf('<style'), navbar.indexOf('@media (max-width: 640px)'))
+    const rules = [...style.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    for (const [, selector, body] of rules) {
+      if (body.includes('backdrop-filter')) expect(selector.trim(), selector).toMatch(/::after$/)
+    }
+    expect(rules.some(([, selector, body]) => selector.trim() === '.spectra-navigation.solid::after' && body.includes('backdrop-filter'))).toBe(true)
+  })
+})

@@ -282,18 +282,36 @@ defineExpose({ items })
   font-family: var(--aero-display);
   transition: background .3s, border-color .3s, box-shadow .3s;
 }
+/* The blur sits on a pseudo-element: a backdrop-filter on the header itself
+   makes it a backdrop root, and the submenus inside it then blur only the
+   header instead of the page behind them. */
+.spectra-navigation::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: background .3s;
+}
 .spectra-navigation.solid {
-  background: rgb(18 20 27 / 82%);
   border-color: var(--aero-line-strong);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
   box-shadow: 0 12px 40px -20px rgb(0 0 0 / 80%);
 }
-@supports not (backdrop-filter: blur(1px)) { .spectra-navigation.solid { background: #12141b; } }
+.spectra-navigation.solid::after {
+  background: rgb(18 20 27 / 82%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+@supports not (backdrop-filter: blur(1px)) { .spectra-navigation.solid::after { background: #12141b; } }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 800; letter-spacing: -.03em; }
 .account { background: rgb(255 255 255 / 6%); box-shadow: inset 0 0 0 1px var(--aero-line-strong); }
 @media (max-width: 640px) {
   .spectra-navigation { top: 10px; left: 10px; right: 10px; border-radius: 15px; max-height: calc(100dvh - 20px); overflow-y: auto; }
+  /* A scrolling header would carry the pseudo-element away with its content,
+     and the mobile submenus open inline, so the header blurs itself here. */
+  .spectra-navigation.solid { background: rgb(18 20 27 / 82%); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); }
+  .spectra-navigation.solid::after { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .spectra-navigation, .spectra-navigation :deep(.transition-\[grid-template-rows\]) { transition: none; } }
 </style>
