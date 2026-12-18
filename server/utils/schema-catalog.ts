@@ -451,6 +451,10 @@ export async function ensureCatalogSchema() {
   await pool.query('ALTER TABLE project ADD COLUMN IF NOT EXISTS approved BIGINT')
   await pool.query('ALTER TABLE version ADD COLUMN IF NOT EXISTS held BOOLEAN NOT NULL DEFAULT FALSE')
   await pool.query('ALTER TABLE version ADD COLUMN IF NOT EXISTS awaiting_scan BOOLEAN NOT NULL DEFAULT FALSE')
+  // Why the scanner took a version down, if it did: 'unannounced' if players
+  // never saw it, 'announced' if they did. Only these come back by themselves
+  // once the scan is clear; a version held for review waits for a person.
+  await pool.query('ALTER TABLE version ADD COLUMN IF NOT EXISTS scan_held TEXT')
 
   // Environment is a real column rather than a JSONB field because it is a
   // browse filter, and a browse filter that cannot use an index is a browse

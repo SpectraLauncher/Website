@@ -159,7 +159,7 @@ export async function heldVersions(): Promise<Array<VersionRow & { title: string
 export async function releaseVersion(id: string | number) {
   const version = await versionById(id, true)
   if (!version) throw createError({ statusCode: 404, statusMessage: 'no such version' })
-  await exec('UPDATE version SET held = FALSE, awaiting_scan = FALSE WHERE id = $1', [id])
+  await exec('UPDATE version SET held = FALSE, awaiting_scan = FALSE, scan_held = NULL WHERE id = $1', [id])
   await refreshProjectFacets(version.project_id)
 }
 

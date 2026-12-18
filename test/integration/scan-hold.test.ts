@@ -172,6 +172,10 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
       headers: { 'content-type': 'application/json', ...(as ? { 'x-user': as } : {}) },
       body: JSON.stringify({ projectId: 'p1', key, verdict }),
     })
+    const announced = async (id: string) => {
+      const { number } = (await pool.query('SELECT number FROM version WHERE id = $1', [id])).rows[0]
+      return notifyFollowers.mock.calls.filter((call: any[]) => call[1]?.version === number).length
+    }
     const keys = async () => Object.values(await scans.projectScans('p1')).flatMap(scan => scan.findings).filter(f => f.carries).map(f => f.key)
 
     it('answers 401 to nobody and 404 to a player, and changes nothing', async () => {
@@ -187,10 +191,13 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
       expect(await verdictOf(first.file)).toBe('flagged')
       expect(await state(first.id)).toEqual({ held: true, awaiting_scan: false })
 
+      notifyFollowers.mockClear()
       for (const key of new Set(await keys())) {
         expect((await decide('mod', key, 'safe')).status, key).toBe(200)
       }
       expect(await verdictOf(first.file)).toBe('clean')
+      expect(await state(first.id)).toEqual({ held: false, awaiting_scan: false })
+      expect(await announced(first.id)).toBe(1)
 
       notifyFollowers.mockClear()
       const next = await upload()
@@ -207,8 +214,20 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
       expect(await verdictOf(out.file)).toBe('flagged')
       expect(await state(out.id)).toEqual({ held: true, awaiting_scan: false })
 
+      notifyFollowers.mockClear()
+      expect((await decide('mod', key!, 'safe')).status).toBe(200)
+      expect(await state(out.id)).toEqual({ held: false, awaiting_scan: false })
+      expect(await announced(out.id)).toBe(0)
+
       expect((await decide('mod', key!, null)).status).toBe(200)
-      expect((await pool.query('SELECT count(*)::int AS n FROM scan_finding_verdict WHERE verdict = $1', ['unsafe'])).rows[0].n).toBe(0)
+      expect((await pool.query('SELECT count(*)::int AS n FROM scan_finding_verdict WHERE finding_key = $1', [key])).rows[0].n).toBe(0)
+    })
+
+    it('a version held for review stays held for a person, whatever the scan says', async () => {
+      const { id, files } = await release([null], 'review')
+      contents.set(files[0]!, exe())
+      await scans.scanFile(files[0]!)
+      expect(await state(id)).toEqual({ held: true, awaiting_scan: false })
     })
 
     it('refuses verdicts on findings about one upload, and on findings the project never had', async () => {

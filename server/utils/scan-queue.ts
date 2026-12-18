@@ -102,7 +102,8 @@ export async function settleVersion(fileId: string): Promise<void> {
 
   if (gate && state.dirty) {
     const held = await one(
-      `UPDATE version SET held = TRUE, awaiting_scan = FALSE
+      `UPDATE version SET held = TRUE, awaiting_scan = FALSE,
+              scan_held = CASE WHEN awaiting_scan THEN 'unannounced' ELSE 'announced' END
        WHERE id = $1 AND (awaiting_scan OR NOT held) RETURNING id`, [state.id])
     if (!held) return
     await refreshProjectFacets(state.project_id)
@@ -114,12 +115,16 @@ export async function settleVersion(fileId: string): Promise<void> {
   if (gate && state.pending) return
 
   // The condition is what makes this safe to run from two scans finishing at
-  // once: only the one that flips the row tells the followers.
-  const released = await one<{ number: string }>(
-    `UPDATE version SET held = FALSE, awaiting_scan = FALSE
-     WHERE id = $1 AND awaiting_scan RETURNING number`, [state.id])
+  // once: only the one that flips the row tells the followers. The joined copy
+  // is the row as it was, so a version players already saw is not announced twice.
+  const released = await one<{ number: string, announce: boolean }>(
+    `UPDATE version v SET held = FALSE, awaiting_scan = FALSE, scan_held = NULL
+     FROM version was
+     WHERE was.id = v.id AND v.id = $1 AND (v.awaiting_scan OR v.scan_held IS NOT NULL)
+     RETURNING v.number, (was.awaiting_scan OR was.scan_held = 'unannounced') AS announce`, [state.id])
   if (!released) return
   await refreshProjectFacets(state.project_id)
+  if (!released.announce) return
   const project = await projectByIdOrSlug(state.project_id)
   if (project) await notifyFollowers(project, { actorId: project.owner_id ?? '', version: released.number })
 }
