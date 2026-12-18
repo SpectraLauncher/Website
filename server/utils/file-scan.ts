@@ -1,4 +1,5 @@
 
+import { type Capability, capabilitiesOf, classFindings, readClassPool } from './class-scan'
 import { openZip, unsafeEntryName, type Zip, ZIP_LIMITS, ZipError, type ZipLimits } from './zip'
 
 // What a scan can conclude. Nothing here approves a file: the scanner raises a
@@ -103,6 +104,7 @@ interface Walk {
   entries: number
   scanned: number
   exhausted: boolean
+  capabilities: Map<Capability, string>
 }
 
 function walk(zip: Zip, path: string, depth: number, run: Walk) {
@@ -194,6 +196,14 @@ function walk(zip: Zip, path: string, depth: number, run: Walk) {
     for (const marker of KNOWN_MARKERS) {
       if (text.includes(marker)) run.add('known_marker', 'high', `${where} carries ${marker}`)
     }
+
+    const pool = entry.name.endsWith('.class') ? readClassPool(content) : null
+    if (pool) {
+      for (const finding of classFindings(pool, where)) run.add(finding.code, finding.severity, finding.detail)
+      for (const capability of capabilitiesOf(pool)) {
+        if (!run.capabilities.has(capability)) run.capabilities.set(capability, where)
+      }
+    }
   }
 }
 
@@ -220,8 +230,14 @@ export function scanArchive(body: Uint8Array): ScanResult {
     }
   }
 
-  const run: Walk = { add, bytes: 0, entries: 0, scanned: 0, exhausted: false }
+  const run: Walk = { add, bytes: 0, entries: 0, scanned: 0, exhausted: false, capabilities: new Map() }
   walk(zip, '', 0, run)
+
+  // Once per file, not per class: what the code is able to do is context for
+  // whoever reviews it, and a hundred lines of it would bury the findings.
+  for (const [capability, where] of run.capabilities) {
+    add('capability', 'low', `${capability}, first in ${where}`)
+  }
 
   if (run.exhausted) {
     add('scan_incomplete', 'medium',
