@@ -110,6 +110,7 @@ onMounted(load)
 
 const project = computed(() => data.value?.project ?? null)
 const checks = computed(() => project.value && checklistState({ ...project.value, versions: project.value.versions, gallery: data.value?.gallery }))
+const focus = computed(() => project.value && isPublicationType(project.value.type) ? PUBLICATION_TYPES[project.value.type].review : [])
 const firstVersion = computed(() => project.value?.versions.find(v => !v.held) ?? project.value?.versions[0] ?? null)
 const decidable = computed(() => !!project.value && !['published', 'unlisted', 'archived'].includes(project.value.status))
 const ownerLink = computed(() => {
@@ -232,6 +233,12 @@ useSeoMeta({ title: () => project.value?.title ?? t('catalog.admin.review'), rob
             <span v-if="REQUIRED.includes(item)" class="text-xs text-dimmed">{{ t('checklist.required') }}</span>
           </li>
         </ul>
+        <template v-if="focus.length">
+          <h3 class="mt-4 mb-2 text-sm font-semibold">{{ t('catalog.case.focusTitle') }}</h3>
+          <ul class="list-disc pl-5 text-sm text-muted">
+            <li v-for="item in focus" :key="item">{{ t(`catalog.case.focus.${item}`) }}</li>
+          </ul>
+        </template>
       </section>
 
       <section class="workspace-panel" data-step="versions">
@@ -242,6 +249,7 @@ useSeoMeta({ title: () => project.value?.title ?? t('catalog.admin.review'), rob
           <p class="text-sm font-medium">
             <span class="font-mono">{{ version.number }}</span>
             <span class="text-dimmed"> · {{ version.channel }} · {{ [...version.loaders, ...version.gameVersions].join(', ') }}</span>
+            <UBadge v-for="problem in compatibilityProblems(project.type, version)" :key="problem" variant="subtle" size="sm" color="warning" class="ml-1" :label="t(`catalog.case.problems.${problem}`)" />
           </p>
           <ul class="mt-2 space-y-1.5">
             <li v-for="file in version.files" :key="file.id" class="text-sm">

@@ -22,7 +22,7 @@ const ROUTES = [
 
 const TYPE_PREFIXES = [
   'decorations',
-  'mod', 'plugin', 'pack', 'shader', 'resourcepack', 'schematic', 'addon', 'org',
+  'mod', 'plugin', 'pack', 'shader', 'resourcepack', 'datapack', 'schematic', 'addon', 'org',
 ]
 
 const INFRASTRUCTURE = [

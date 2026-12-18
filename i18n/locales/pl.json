@@ -102,6 +102,8 @@
     "modsDesc": "Fabric, Quilt, Forge i NeoForge.",
     "resourcepacks": "Resourcepacki",
     "resourcepacksDesc": "Tekstury, modele i dźwięk.",
+    "datapacks": "Datapacki",
+    "datapacksDesc": "Receptury, loot i generowanie świata.",
     "shaders": "Shadery",
     "shadersDesc": "Iris, OptiFine i Canvas.",
     "modpacks": "Modpacki",
@@ -3323,6 +3325,10 @@
       "title": "Resourcepacki",
       "sub": "Paczki tekstur i dźwięków. Format paczki jest czytany z pack.mcmeta, więc podana zgodność to ta, którą deklaruje sam plik."
     },
+    "datapacks": {
+      "title": "Datapacki",
+      "sub": "Receptury, loot, funkcje i generowanie świata. Format paczki jest czytany z pack.mcmeta, więc podana zgodność to ta, którą deklaruje sam plik."
+    },
     "shaders": {
       "title": "Shaderpacki",
       "sub": "Shadery pod Iris, OptiFine i Canvas. Shaderpacki nie mają manifestu, więc silnik rozpoznajemy po zawartości archiwum."
@@ -3467,6 +3473,7 @@
       "types": {
         "schematic": "Schemat",
         "resourcepack": "Resourcepack",
+        "datapack": "Datapack",
         "shader": "Shaderpack",
         "mod": "Mod",
         "modpack": "Modpack",
@@ -3944,6 +3951,25 @@
         "clean": "Czysty",
         "pending": "Jeszcze nieprzeskanowany",
         "flagged": "Oznaczony: {verdict}"
+      },
+      "focusTitle": "Przy tym typie sprawdź też",
+      "focus": {
+        "code": "Kod i to, co robi",
+        "license": "Licencję dołączonych treści",
+        "dependencies": "Zadeklarowane zależności",
+        "modList": "Listę modów i ich źródła",
+        "redistribution": "Zgodę na redystrybucję dołączonych plików",
+        "overrides": "Pliki w overrides",
+        "content": "Treść pod kątem zasad",
+        "functions": "Funkcje i komendy",
+        "fileFormat": "Format schematu",
+        "requiredMods": "Wymagane mody"
+      },
+      "problems": {
+        "loaders": "Brak loadera albo loader nie pasuje do typu",
+        "gameVersions": "Brak wersji gry",
+        "packFormat": "Brak pack_format",
+        "file": "Zły typ pliku"
       }
     }
   },

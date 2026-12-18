@@ -23,7 +23,7 @@ const CATALOG_PUBLIC = process.env.NUXT_PUBLIC_CATALOG_PUBLIC === 'true'
 // They are never prerendered, which is what keeps them out of llms.txt and the
 // markdown mirrors nuxt-ai-ready writes for prerendered pages.
 const CATALOG_PATHS = [
-  '/mod', '/plugin', '/pack', '/shader', '/resourcepack', '/schematic', '/addon', '/org', '/project',
+  '/mod', '/plugin', '/pack', '/shader', '/resourcepack', '/datapack', '/schematic', '/addon', '/org', '/project',
   '/collection', '/decorations'
 ]
 

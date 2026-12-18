@@ -1,6 +1,6 @@
 
 export const PROJECT_TYPES = [
-  'mod', 'plugin', 'modpack', 'shader', 'resourcepack', 'schematic', 'addon', 'cosmetic',
+  'mod', 'plugin', 'modpack', 'shader', 'resourcepack', 'datapack', 'schematic', 'addon', 'cosmetic',
 ] as const
 export type ProjectType = typeof PROJECT_TYPES[number]
 
@@ -30,6 +30,7 @@ export const TYPE_PREFIX: Record<ProjectType, string> = {
   modpack: 'pack',
   shader: 'shader',
   resourcepack: 'resourcepack',
+  datapack: 'datapack',
   schematic: 'schematic',
   addon: 'addon',
   cosmetic: 'decorations',
@@ -276,6 +277,10 @@ export const CATEGORIES: Record<ProjectType, readonly string[]> = {
     'path-tracing', 'pbr', 'performance', 'realistic', 'reflections',
     'semi-realistic', 'shadows', 'vanilla-like',
   ],
+  datapack: [
+    'adventure', 'decoration', 'equipment', 'game-mechanics', 'magic', 'minigame',
+    'mobs', 'technology', 'tweaks', 'utility', 'worldgen',
+  ],
   schematic: [
     'base', 'farm', 'house', 'interior', 'landscape', 'medieval', 'modern',
     'redstone', 'ship', 'statue', 'storage', 'tower', 'transport',
@@ -323,6 +328,7 @@ export const LOADER_TYPES: Record<string, ProjectType[]> = {
   optifine: ['shader'],
   canvas: ['shader'],
   minecraft: ['resourcepack'],
+  datapack: ['datapack'],
   litematic: ['schematic'],
   sponge_schematic: ['schematic'],
   structure: ['schematic'],

@@ -150,6 +150,11 @@ FILES = {
         ('modrinth.index.json', json.dumps(MRPACK_INDEX, indent=2).encode(), DEFLATED),
         ('overrides/config/example.toml', b'a = 1\n', DEFLATED),
     ],
+    'sample-datapack.zip': [
+        ('pack.mcmeta', b'{"pack":{"pack_format":48,"description":"Spectra sample datapack"}}', DEFLATED),
+        ('data/spectra_test/function/hello.mcfunction', b'say hello\n', DEFLATED),
+        ('data/minecraft/tags/function/load.json', b'{"values":["spectra_test:hello"]}', DEFLATED),
+    ],
     # A class file carrying the address of somewhere arbitrary bytes are served.
     'scan-beacon.jar': [
         ('fabric.mod.json', MINIMAL_MOD, STORED),

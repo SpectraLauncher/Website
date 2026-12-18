@@ -107,7 +107,11 @@ function fromArchive(info: ModInfo, releases: string[]): UploadAnalysis {
   }
 
   if (info.kind === 'datapack') {
-    out.detected = null
+    out.detected = 'datapack'
+    out.loaders = ['datapack']
+    out.environment = ['server']
+    out.meta = { packFormat: info.packFormat }
+    out.summary ??= info.description
     out.warnings.push({ code: 'catalog.warn.datapack', params: {} })
   }
 

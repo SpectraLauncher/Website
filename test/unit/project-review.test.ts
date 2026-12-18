@@ -10,6 +10,7 @@ import { gateRoute } from '../../app/utils/routeGate'
 import * as checklist from '../../shared/utils/project-checklist'
 import * as types from '../../shared/utils/catalog-types'
 import { addonReviewDone } from '../../shared/utils/addon-install'
+import * as publication from '../../shared/utils/publication-types'
 
 const notes = vue.ref<Record<string, string>>({})
 let query: Record<string, string> = {}
@@ -30,7 +31,7 @@ beforeEach(() => {
   requests.length = 0
   notes.value = {}
   for (const key of ['ref', 'computed', 'watch', 'reactive'] as const) vi.stubGlobal(key, vue[key])
-  for (const [name, fn] of Object.entries({ ...checklist, ...types, addonReviewDone })) vi.stubGlobal(name, fn)
+  for (const [name, fn] of Object.entries({ ...checklist, ...types, ...publication, addonReviewDone })) vi.stubGlobal(name, fn)
   vi.stubGlobal('useRoute', () => ({ query }))
   vi.stubGlobal('useRouter', () => ({ replace: vi.fn() }))
   vi.stubGlobal('useI18n', () => ({ locale: vue.ref('en'), t: (key: string) => key }))
@@ -51,7 +52,7 @@ afterEach(() => vi.unstubAllGlobals())
 
 function render(component: vue.Component) {
   const app = vue.createSSRApp(component)
-  Object.assign(app.config.globalProperties, checklist, types, { addonReviewDone })
+  Object.assign(app.config.globalProperties, checklist, types, publication, { addonReviewDone })
   const href = (to: unknown) => typeof to === 'string' ? to : `${(to as { path: string }).path}?${new URLSearchParams((to as { query: Record<string, string> }).query)}`
   app.component('NuxtLink', (_, { attrs, slots }) => vue.h('a', { href: href(attrs.to) }, slots.default?.()))
   app.component('UButton', (_, { attrs }) => attrs.to ? vue.h('a', { href: href(attrs.to) }, String(attrs.label)) : vue.h('button', String(attrs.label)))
@@ -99,6 +100,7 @@ describe('project case view', () => {
     expect(html).toContain('>Please add a licence file</textarea>')
     expect(html).toContain('catalog.case.scan.flagged')
     expect(html).toContain('runs a shell')
+    expect(html).toContain('catalog.case.focus.dependencies')
     expect(html).toContain('href="/pl/admin/catalog?project=p1"')
   })
 

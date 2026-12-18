@@ -28,7 +28,8 @@ describe('typy projektow', () => {
   it('straznik typu nie przepuszcza smieci', () => {
     expect(isProjectType('mod')).toBe(true)
     expect(isProjectType('plugin')).toBe(true)
-    expect(isProjectType('datapack')).toBe(false)
+    expect(isProjectType('datapack')).toBe(true)
+    expect(isProjectType('world')).toBe(false)
     expect(isProjectType(null)).toBe(false)
     expect(isProjectType(['mod'])).toBe(false)
   })

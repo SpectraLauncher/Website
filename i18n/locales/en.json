@@ -102,6 +102,8 @@
     "modsDesc": "Fabric, Quilt, Forge and NeoForge.",
     "resourcepacks": "Resource packs",
     "resourcepacksDesc": "Textures, models and sound.",
+    "datapacks": "Data packs",
+    "datapacksDesc": "Recipes, loot and world generation.",
     "shaders": "Shaders",
     "shadersDesc": "Iris, OptiFine and Canvas.",
     "modpacks": "Modpacks",
@@ -3323,6 +3325,10 @@
       "title": "Resource packs",
       "sub": "Texture and sound packs. The pack format is read out of pack.mcmeta, so the listed compatibility is the one the file itself declares."
     },
+    "datapacks": {
+      "title": "Data packs",
+      "sub": "Recipes, loot, functions and world generation. The pack format is read out of pack.mcmeta, so the listed compatibility is the one the file itself declares."
+    },
     "shaders": {
       "title": "Shader packs",
       "sub": "Shaders for Iris, OptiFine and Canvas. Shader packs carry no manifest, so the engine is worked out from what the archive contains."
@@ -3467,6 +3473,7 @@
       "types": {
         "schematic": "Schematic",
         "resourcepack": "Resource pack",
+        "datapack": "Data pack",
         "shader": "Shader pack",
         "mod": "Mod",
         "modpack": "Modpack",
@@ -3944,6 +3951,25 @@
         "clean": "Clean",
         "pending": "Not scanned yet",
         "flagged": "Flagged: {verdict}"
+      },
+      "focusTitle": "Also check for this type",
+      "focus": {
+        "code": "Code and what it does",
+        "license": "Licence of included content",
+        "dependencies": "Declared dependencies",
+        "modList": "Mod list and sources",
+        "redistribution": "Permission to redistribute bundled files",
+        "overrides": "Files in overrides",
+        "content": "Content against the rules",
+        "functions": "Functions and commands",
+        "fileFormat": "Schematic format",
+        "requiredMods": "Required mods"
+      },
+      "problems": {
+        "loaders": "Loader missing or not for this type",
+        "gameVersions": "No game version",
+        "packFormat": "No pack_format",
+        "file": "Wrong file type"
       }
     }
   },

@@ -28,6 +28,7 @@ export const CATALOG_TYPES: CatalogTypeInfo[] = [
   { type: 'mod', prefix: 'mod', icon: 'i-uil-polygon', key: 'mods' },
   { type: 'plugin', prefix: 'plugin', icon: 'i-uil-plug', key: 'plugins' },
   { type: 'resourcepack', prefix: 'resourcepack', icon: 'i-uil-image', key: 'resourcepacks' },
+  { type: 'datapack', prefix: 'datapack', icon: 'i-uil-brackets-curly', key: 'datapacks' },
   { type: 'shader', prefix: 'shader', icon: 'i-uil-sun', key: 'shaders' },
   { type: 'modpack', prefix: 'pack', icon: 'i-uil-archive', key: 'modpacks' },
   { type: 'schematic', prefix: 'schematic', icon: 'i-uil-cube', key: 'schematics' },
