@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'malformed code' })
   }
 
-  const meta = getQuery(event).meta !== undefined
+  const { meta, preview, revision, url: wantsUrl } = getQuery(event)
   const row = await one<any>(
     `SELECT code, created, expires, name, mc_version, loader, mods, size, downloads,
             owner_id, revision, object_key
@@ -19,10 +19,22 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'this code does not exist or has expired' })
   }
 
-  if (meta) {
+  if (revision !== undefined && String(row.revision) !== revision) {
+    throw createError({ statusCode: 409, statusMessage: 'the shared pack has a newer revision' })
+  }
+  if (meta !== undefined) {
     const { object_key, ...rest } = row
     return { ...rest, created: Number(rest.created), expires: Number(rest.expires), size: Number(rest.size) }
   }
+
+  if (!row.object_key) {
+    throw createError({ statusCode: 404, statusMessage: 'this pack is no longer stored' })
+  }
+
+  const r2 = useR2()
+  if (!r2) throw createError({ statusCode: 501, statusMessage: 'pack storage is not configured' })
+  const url = await r2SignedGet(r2, row.object_key)
+  if (preview !== undefined) return { url, revision: row.revision }
 
   await exec('UPDATE shares SET downloads = downloads + 1 WHERE code = $1', [code])
 
@@ -31,7 +43,9 @@ export default defineEventHandler(async (event) => {
     if (user && user.id !== row.owner_id) {
       await exec(
         `INSERT INTO share_recipient (code, user_id, sent, imported_revision) VALUES ($1, $2, $3, $4)
-         ON CONFLICT (code, user_id) DO UPDATE SET imported_revision = EXCLUDED.imported_revision`,
+         ON CONFLICT (code, user_id) DO UPDATE SET imported_revision = EXCLUDED.imported_revision
+         WHERE share_recipient.imported_revision IS NULL
+            OR share_recipient.imported_revision <= EXCLUDED.imported_revision`,
         [code, user.id, Date.now(), row.revision],
       )
     }
@@ -42,15 +56,7 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  if (!row.object_key) {
-    throw createError({ statusCode: 404, statusMessage: 'this pack is no longer stored' })
-  }
-
-  const r2 = useR2()
-  if (!r2) throw createError({ statusCode: 501, statusMessage: 'pack storage is not configured' })
-  const url = await r2SignedGet(r2, row.object_key)
-
-  if (getQuery(event).url !== undefined) return { url }
+  if (wantsUrl !== undefined) return { url }
 
   return sendRedirect(event, url, 302)
 })
