@@ -9,6 +9,7 @@ import { referenceBasedBack } from './original-back.mjs'
 import { faceFlames } from './original-face-flames.mjs'
 import { faceAccessory } from './face-accessories.mjs'
 import { maskAndGlowingEyes } from './mask-and-glowing-eyes.mjs'
+import { headTransformation } from './head-transformations.mjs'
 import { particlePixel, beeAura } from './original-particle-art.mjs'
 
 export const collection = {
@@ -73,15 +74,10 @@ function pet(api,title,index){return referenceBasedPet(kit(api,title,'headpet','
 function ear(api,title,index){return referenceBasedEars(kit(api,title,'ears','head'),index)}
 
 function face(api,title,index){
-  const k=kit(api,title,'face','head',[index===0?'#b68746':index===1?'#434d54':index===7?'#34323a':'#c3a06b',index===0?'#e4c274':index===2?'#ff8b45':index===3?'#dca4e5':index===5?'#d8808a':'#a6dbe0']),{root,group,box,cycle}=k
+  const k=kit(api,title,'face','head')
   if([0,4,7].includes(index))return faceAccessory(k,index)
-  if([1,5,6].includes(index))return maskAndGlowingEyes(k,index)
   if(index===2)return faceFlames(k)
-  if(index===0){const sprig=group('harvest_sprig',root,[1.1,25.9,-4.8],[0,0,132]);box(sprig,'stalk',[1.04,25.9,-4.86],[.12,3.5,.12],'main');for(let i=0;i<5;i++)for(const sign of[-1,1]){box(sprig,'seed_'+sign+'_'+i,[1+sign*.24,27.2+i*.4,-4.93],[.27,.55,.16],'accent',{rotation:[0,0,-sign*32]});box(sprig,'awn_'+sign+'_'+i,[1.1+sign*.46,27.45+i*.4,-4.92],[.06,.7,.08],'main',{rotation:[0,0,-sign*23]})}cycle(sprig,'rotation',t=>[0,0,.8*Math.sin(t*Math.PI*2)])}
-  else if(index===1){k.m.channels[0].default='#646d4f';k.m.channels[1].default='#a9aa7a';box(root,'mask_body',[-2.4,24.5,-5.2],[4.8,2.7,1.2],'main');for(const sign of[-1,1]){box(root,'filter_'+sign,[sign*2.5-.7,24.8,-6],[1.4,2,1.4],'metal');for(let i=0;i<3;i++)box(root,'filter_vent_'+sign+'_'+i,[sign*2.5-.45,25+i*.45,-6.12],[.9,.16,.2],'dark');box(root,'strap_'+sign,[sign*4.05-.2,26,-3],[.4,1.2,6],'accent');box(root,'goggle_'+sign,[sign*2-.95,27.7,-4.85],[1.9,1.8,.5],'main');box(root,'lens_'+sign,[sign*2-.65,28,-5.38],[1.3,1.15,.12],'dark');box(root,'lens_glint_'+sign,[sign*2-.45,28.75,-5.52],[.6,.15,.08],'soft')}box(root,'central_valve',[-.7,25.1,-5.5],[1.4,1.4,.5],'accent')}
-  else if([2,3,5,6].includes(index)){const w=index===5?2.8:1.8,h=index===6?2.9:index===3?1.8:.65;for(const sign of[-1,1]){const eye=group('eye_'+sign,root,[sign*1.9,28,-4.8]);box(eye,'glowing_eye_'+sign,[sign*1.9-w/2,28-h/2,-4.92],[w,h,.16],'glow');box(eye,'eye_rim_'+sign,[sign*1.9-w/2-.2,27.8-h/2,-4.72],[w+.4,h+.4,.12],'main');if(index===2)for(let i=0;i<3;i++)box(eye,'ember_'+sign+'_'+i,[sign*1.9-.6+i*.5,28.3+i*.3,-4.95],[.4,1+i*.25,.15],'accent',{rotation:[0,0,sign*18]});cycle(eye,'scale',t=>[1,.9+.1*Math.sin(t*Math.PI*2),1])}}
-  else{for(const sign of[-1,1]){const x=sign*2.1,w=index===4?3.5:2.8,h=index===4?.7:1.05;for(const dy of[-1,1])box(root,'frame_h_'+sign+'_'+dy,[x-w/2,28+dy*h,-4.6],[w,.25,.3],'main');for(const dx of[-1,1])box(root,'frame_v_'+sign+'_'+dx,[x+dx*w/2-.12,28-h,-4.6],[.25,h*2+.2,.3],'main');box(root,'temple_'+sign,[sign*4-.15,28.5,-4.4],[.3,.3,5],'accent');if(index===4)box(root,'tinted_lens_'+sign,[x-w/2+.2,28-h+.2,-4.58],[w-.4,h*2-.25,.1],'dark');if(index===4)for(let i=0;i<3;i++)box(root,'lens_glint_'+sign+'_'+i,[x-.7+i*.5,27.6+i*.3,-4.66],[.6,.15,.08],'accent')}box(root,'bridge',[-.65,28.1,-4.55],[1.3,.3,.3],'accent')}
-  return k.finish()
+  return maskAndGlowingEyes(k,index)
 }
 
 function hat(api,title,index){return referenceBasedHat(kit(api,title,'hat','head'),index)}
@@ -103,29 +99,7 @@ function limbs(api,title,index,feet=false){
 
 function back(api,title,index){return referenceBasedBack(kit(api,title,[0,1,2,6,13].includes(index)?'tail':'back','body'),index)}
 
-function headEffect(api,title,index){
-  const k=kit(api,title,'head','body',index===0?['#282b40','#a885d6']:['#19161f','#c582dd']),{root,group,box,cycle,paintings}=k
-  k.m.hiddenParts=['head'];k.m.allowOutline=false
-  if(index===0){
-    for(const sign of[-1,1]){
-      box(root,'collar_'+sign,[sign*2-.5,23.5,-1.2],[1,1.3,2.4],'main')
-      const mote=group('spirit_mote_'+sign,root,[sign*2,26,0]);box(mote,'mote_'+sign,[sign*2-.35,25.6,-.3],[.7,.7,.7],'glow');cycle(mote,'position',q=>[0,.7*Math.sin((q+sign*.25)*Math.PI*2),0])
-    }
-    box(root,'neck_seal',[-1,23.95,-1],[2,.15,2],'accent')
-  }else{
-    const h=group('head',root,[0,24,0]);box(h,'shadow_shell',[-4.15,23.9,-4.15],[8.3,8.3,8.3],'main')
-    paintings.push(put=>{for(let y=0;y<8;y++)for(let x=0;x<8;x++){const shade=180+((Math.floor(x/2)*7+Math.floor(y/2)*13)%6)*12;put(x,y,'#'+shade.toString(16).repeat(3))}})
-    for(const sign of[-1,1]){
-      box(h,'ender_eye_'+sign,[sign*2-.95,28,-4.34],[1.9,.65,.22],'glow')
-      box(h,'eye_glint_'+sign,[sign*2-.25,28.1,-4.42],[.5,.4,.1],'white')
-      for(let i=0;i<3;i++){
-        const mote=group('ender_mote_'+sign+'_'+i,root,[sign*(2+i),24+i*.8,1]);box(mote,'mote_'+sign+'_'+i,[sign*(2+i)-.12,24+i*.8,.9],[.24,.24,.24],'glow')
-        cycle(mote,'position',q=>[sign*.2*Math.sin((q+i*.2)*Math.PI*2),.4*Math.sin((q+i*.2)*Math.PI*2),0])
-      }
-    }
-  }
-  return k.finish()
-}
+function headEffect(api,title,index){return headTransformation(kit(api,title,'head','root'),index)}
 
 export function originalModels(api,ids=[]) {
   const build=(name,factory)=>collection[name].flatMap((title,i)=>ids.length&&!ids.includes(originalId(title))?[]:[factory(api,title,i)])

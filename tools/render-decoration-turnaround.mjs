@@ -8,6 +8,7 @@ const {createJiti}=createRequire(require.resolve('nuxt/package.json'))('jiti')
 const jiti=createJiti(import.meta.url,{fsCache:false,tryNative:false})
 const {catalogPose,decorationRenderFaces,trimCatalogRender}=await jiti.import(resolve('app/lib/decorations/catalogRender.ts'))
 const {renderSkin}=await jiti.import(resolve('app/utils/mc/skinRender.ts'))
+const {decorationHiddenParts}=await jiti.import(resolve('shared/utils/decoration-visibility.ts'))
 const manifest=JSON.parse(await readFile('creator-examples/blockbench/manifest.json','utf8'))
 const item=manifest.models.find(item=>item.id===process.argv[2])
 if(!item||item.category==='particles')throw new Error('Pass a model ID from the creator manifest')
@@ -21,7 +22,7 @@ const source={slot:item.websiteSlot,model:'slim',files,textures:{'texture.png':a
 const skin=await texture('public/skins/makotopd-c99628852983.png'),layers=[]
 for(const[i,[label,yaw]]of[['Back',180],['Three-quarter',210],['Side',270],['Front',0]].entries()){
   const p=catalogPose(source.slot),pose={...p,camera:{...p.camera,yaw,pitch:7}}
-  const image=trimCatalogRender(renderSkin({skin,pose,model:'slim',size:600,crop:headOnly?'head':'full',light:'studio',groundShadow:!headOnly,shadowLength:.18,margin:.84,faces:decorationRenderFaces(source,pose)}))
+  const image=trimCatalogRender(renderSkin({skin,pose,model:'slim',size:600,crop:headOnly?'head':'full',hiddenParts:decorationHiddenParts(files['geometry.json']),light:'studio',groundShadow:!headOnly,shadowLength:.18,margin:.84,faces:decorationRenderFaces(source,pose)}))
   const png=await sharp(Buffer.from(image.data),{raw:{width:image.width,height:image.height,channels:4}}).resize(288,384,{fit:'contain',background:'#00000000'}).png().toBuffer()
   layers.push({input:png,left:i*300+6,top:14})
   layers.push({input:Buffer.from(`<svg width="300" height="32"><text x="150" y="23" fill="#d5d9de" text-anchor="middle" font-family="Arial" font-size="13">${label}</text></svg>`),left:i*300,top:402})

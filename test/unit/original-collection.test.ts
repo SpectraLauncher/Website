@@ -24,7 +24,7 @@ describe('original Spectra collection', () => {
     const original = manifest.models.filter((item: any) => item.original)
     expect(original).toHaveLength(97)
     expect(new Set(original.map((item: any) => item.id)).size).toBe(97)
-    const rebuilt=[...collection.wings,...collection.head_pet,...collection.ears,'Wheat in mouth','Summer shades','Nerdy glasses','Gas mask','Wide glowing eyes','Tall glowing eyes']
+    const rebuilt=[...collection.wings,...collection.head_pet,...collection.ears,...collection.face,...collection.head]
     for (const title of titles) expect(original.find((item: any) => item.id === originalId(title))).toMatchObject({ title: title === 'Jasper hat' ? 'Jester hat' : title, original: true, draft: !rebuilt.includes(title) })
     const hashes = titles.map(title => { const id = originalId(title); return createHash('sha256').update(JSON.stringify([geometry(title)['minecraft:geometry'][0].bones, existsSync(`${root}/${id}/export/channels.json`) ? json(id, 'export/channels.json') : []])).digest('hex') })
     expect(new Set(hashes).size).toBe(97)
@@ -441,11 +441,11 @@ describe('original Spectra collection', () => {
       expect(cube.origin[2]+cube.size[2]).toBeGreaterThan(straps.origin[2])
     }
   })
-  it('uses four emissive texels for the wide and tall eyes without adding a solid rim', async () => {
-    for(const[title,expectedWidth,expectedHeight]of[['Wide glowing eyes',2,1],['Tall glowing eyes',1,2]] as const){
+  it('keeps the three glowing eye shapes planar, pixel-sized and entirely emissive', async () => {
+    for(const[title,expectedWidth,expectedHeight]of[['Wide glowing eyes',2,1],['Tall glowing eyes',1,2],['Big glowing eyes',2,2]] as const){
       const id=originalId(title),file=geometry(title),cubes=file['minecraft:geometry'][0].bones.flatMap((bone:any)=>bone.cubes)
       expect(cubes).toHaveLength(2)
-      for(const cube of cubes){expect(cube.size).toEqual([8,8,0]);expect(Object.keys(cube.uv)).toEqual(['north']);expect(cube.origin[2]).toBeLessThan(-4);expect(cube.origin[2]).toBeGreaterThan(-4.1)}
+      for(const cube of cubes){expect(cube.size).toEqual([8,8,0]);expect(Object.keys(cube.uv)).toEqual(['north']);expect(cube.origin[1]).toBe(23);expect(cube.origin[2]).toBeLessThan(-4);expect(cube.origin[2]).toBeGreaterThan(-4.1)}
       const pixels=await sharp(`${root}/${id}/export/texture.png`).ensureAlpha().raw().toBuffer(),emissive=await sharp(`${root}/${id}/export/emissive.png`).ensureAlpha().raw().toBuffer(),left:number[][]=[]
       let glowing=0
       for(let y=0;y<8;y++)for(let x=0;x<8;x++){
@@ -457,7 +457,7 @@ describe('original Spectra collection', () => {
         }
         if(visible&&x<4)left.push([x,y])
       }
-      expect(glowing).toBe(4)
+      expect(glowing).toBe(expectedWidth*expectedHeight*2)
       expect(Math.max(...left.map(p=>p[0]!))-Math.min(...left.map(p=>p[0]!))+1).toBe(expectedWidth)
       expect(Math.max(...left.map(p=>p[1]!))-Math.min(...left.map(p=>p[1]!))+1).toBe(expectedHeight)
       expect(manifest.models.find((item:any)=>item.id===id)).toMatchObject({draft:false,allowOutline:false})
@@ -466,11 +466,70 @@ describe('original Spectra collection', () => {
   it('actually brightens the eye renders when their emissive texture is present', async () => {
     const texture=async(path:string)=>{const{data,info}=await sharp(path).ensureAlpha().raw().toBuffer({resolveWithObject:true});return{width:info.width,height:info.height,data:new Uint8ClampedArray(data)}}
     const skin=await texture('public/skins/makotopd-c99628852983.png')
-    for(const title of['Wide glowing eyes','Tall glowing eyes']){
+    for(const title of['Wide glowing eyes','Tall glowing eyes','Big glowing eyes','Fire eyes','Enderman takeover']){
       const id=originalId(title),files={'geometry.json':geometry(title),'channels.json':json(id,'export/channels.json')},textures={'texture.png':await texture(`${root}/${id}/export/texture.png`)},source={slot:'face',files,textures,model:'slim' as const}
       const ordinary=renderCatalogDecoration(skin,source,256),glowing=renderCatalogDecoration(skin,{...source,textures:{...textures,'emissive.png':await texture(`${root}/${id}/export/emissive.png`)}},256)
       const light=(data:Uint8ClampedArray)=>data.reduce((sum,value,i)=>sum+(i%4===3?0:value),0)
       expect(light(glowing.data),title).toBeGreaterThan(light(ordinary.data))
+    }
+  })
+  it('shows exactly one complete fire-eye frame at every boundary, without blending or a loop gap', async () => {
+    const id=originalId('Fire eyes'),file=geometry('Fire eyes'),bones=file['minecraft:geometry'][0].bones,cubes=bones.flatMap((bone:any)=>bone.cubes),clip=parseAnimation(json(id,'export/animations.json'),'idle')!
+    expect(clip.length).toBe(1);expect(clip.loop).toBe(true)
+    expect(cubes).toHaveLength(16)
+    expect(parseGeometry(file).filter(bone=>bone.part).map(bone=>bone.name)).toEqual(['head'])
+    for(const cube of cubes){expect(cube.size).toEqual([8,6,0]);expect(Object.keys(cube.uv)).toEqual(['north']);expect(cube.uv.north.uv_size).toEqual([16,12]);expect(cube.origin[2]).toBeLessThan(-4.5)}
+    const names=Array.from({length:8},(_,frame)=>'flame_frame_'+frame)
+    for(const time of[...Array.from({length:100},(_,i)=>i/50),...Array.from({length:9},(_,i)=>i/8).flatMap(t=>[Math.max(0,t-.00001),t,t+.00001])]){
+      const scales=names.map(name=>poseBone(clip,name,time)!.scale)
+      expect(scales.filter(scale=>scale[0]===1),String(time)).toHaveLength(1)
+      for(const scale of scales)expect([[0,0,0],[1,1,1]]).toContainEqual(scale)
+      expect(scales[Math.floor((time%1)*8)]).toEqual([1,1,1])
+    }
+    const pixels=await sharp(`${root}/${id}/export/texture.png`).ensureAlpha().raw().toBuffer(),emissive=await sharp(`${root}/${id}/export/emissive.png`).ensureAlpha().raw().toBuffer(),source=await sharp(`creator-examples/source-overrides/${id}/user-texture.png`).ensureAlpha().raw().toBuffer(),sourceGlow=await sharp(`creator-examples/source-overrides/${id}/user-emissive.png`).ensureAlpha().raw().toBuffer(),shapes=new Set<string>()
+    for(let frame=0;frame<8;frame++){
+      const shape:number[]=[]
+      for(let y=0;y<12;y++)for(let x=0;x<16;x++){
+        const top=64+Math.floor(frame/4)*12,left=frame%4*16,base=((top+y)*128+left+x)*4,core=base+24*128*4
+        expect(Boolean(pixels[base+3]&&pixels[core+3])).toBe(false)
+        const from=source[core+3]?core:base,painted=pixels[core+3]?core:base
+        if(source[from+3]){expect(pixels.slice(painted,painted+4)).toEqual(source.slice(from,from+4));expect(emissive.slice(painted,painted+4)).toEqual(sourceGlow.slice(from,from+4))}
+        else expect(pixels[base+3]!+pixels[core+3]!).toBe(0)
+        for(const at of[base,core]){
+          if(!pixels[at+3])expect(emissive[at+3]).toBe(0)
+          if(pixels[at+3]){expect(pixels[at]).toBe(pixels[at+1]);expect(pixels[at]).toBe(pixels[at+2])}
+        }
+        shape.push(pixels[base+3]!+pixels[core+3]!)
+      }
+      shapes.add(shape.join(','))
+    }
+    expect(shapes.size).toBe(8)
+    expect(manifest.models.find((item:any)=>item.id===id)).toMatchObject({draft:false,allowOutline:false})
+  })
+  it('makes Headless a pure visibility cosmetic and hides the editor head reference as well', () => {
+    const id=originalId('Headless'),file=geometry('Headless'),bones=file['minecraft:geometry'][0].bones
+    expect(bones).toHaveLength(1);expect(bones.flatMap((bone:any)=>bone.cubes)).toEqual([])
+    expect(parseGeometry(file).flatMap(bone=>bone.positions)).toEqual([])
+    expect(manifest.models.find((item:any)=>item.id===id)).toMatchObject({draft:false,channels:[],fixedTexture:true,allowOutline:false})
+    expect(existsSync(`${root}/${id}/export/channels.json`)).toBe(false)
+    const editor=json(id,id+'.bbmodel'),reference=editor.elements.find((element:any)=>element.name==='ref_head')
+    expect(reference.export).toBe(false);expect(reference.visibility).toBe(false)
+  })
+  it('fits the Enderman replacement to the head and keeps its shadows just outside both torso skin layers', async () => {
+    const id=originalId('Enderman takeover'),file=geometry('Enderman takeover'),cubes=file['minecraft:geometry'][0].bones.flatMap((bone:any)=>bone.cubes),head=cubes.find((cube:any)=>cube.name==='ender_head'),coat=cubes.find((cube:any)=>cube.name==='shoulder_shadows')
+    expect(cubes).toHaveLength(3)
+    expect(head.origin).toEqual([-4,24,-4]);expect(head.size).toEqual([8,8,8])
+    expect(coat.origin[0]).toBeLessThan(-4.25);expect(coat.origin[0]+coat.size[0]).toBeGreaterThan(4.25)
+    expect(coat.origin[2]).toBeLessThan(-2.25);expect(coat.origin[2]+coat.size[2]).toBeGreaterThan(2.25)
+    expect(parseGeometry(file).filter(bone=>bone.part).map(bone=>bone.name)).toEqual(['root','head','body'])
+    const pixels=await sharp(`${root}/${id}/export/texture.png`).ensureAlpha().raw().toBuffer(),emissive=await sharp(`${root}/${id}/export/emissive.png`).ensureAlpha().raw().toBuffer()
+    for(let y=0;y<12;y++)for(let x=0;x<8;x++)expect(Boolean(pixels[((80+y)*128+x)*4+3])).toBe(y===0||y===1&&(x<2||x>=6)||y===2&&(x===0||x===7)||y===3&&x===7)
+    for(let y=0;y<8;y++)for(let x=0;x<8;x++)expect(emissive[(y*128+32*128+x)*4+3]).toBe(y===4&&[1,2,5,6].includes(x)?255:0)
+    const texture={width:128,height:128,data:new Uint8ClampedArray(pixels)},source={slot:'head',files:{'geometry.json':file},textures:{'texture.png':texture}}
+    for(const model of['slim','classic'] as const){
+      const faces=decorationRenderFaces({...source,model},catalogPose('head')),headFaces=faces.slice(0,6),ys=headFaces.flatMap(face=>face.corners.map(point=>point[1]))
+      expect(Math.min(...ys)).toBe(24);expect(Math.max(...ys)).toBe(32)
+      expect(headFaces.every(face=>face.joints?.some(joint=>joint.pivot[1]===24))).toBe(true)
     }
   })
   it('binds head pets to the head, and limb effects to both appropriate limbs', () => {

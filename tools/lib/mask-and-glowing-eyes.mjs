@@ -32,23 +32,24 @@ function gasMask(k){
   return k.finish()
 }
 
-function glowingEyes(k,tall){
+function glowingEyes(k,kind){
   const{m,root,group}=k
-  m.channels=tall?[{label:'Glow',default:'#6bd3df'},{label:'Core',default:'#ecfbff'}]:[{label:'Glow',default:'#a278e3'},{label:'Core',default:'#f6edff'}]
+  const tall=kind==='tall',big=kind==='big'
+  m.channels=big?[{label:'Glow',default:'#e68ad4'},{label:'Core',default:'#fff2fa'}]:tall?[{label:'Glow',default:'#6bd3df'},{label:'Core',default:'#ecfbff'}]:[{label:'Glow',default:'#a278e3'},{label:'Core',default:'#f6edff'}]
   m.allowOutline=false;m.draft=false;m.length=4
-  m.summary=tall?'Two narrow vertical eye lights, with a bright core and independently colored emissive glow.':'Two wide pixel eye lights, with a bright inner core and independently colored emissive glow.'
-  const eye=(x,y)=>tall?(x===2||x===5)&&(y===4||y===5):(x===1||x===2||x===5||x===6)&&y===4
-  const core=(x,y)=>tall?y===4:x===2||x===5
+  m.summary=big?'Two large square eye lights, with bright inner highlights and independently colored emissive glow.':tall?'Two narrow vertical eye lights, with a bright core and independently colored emissive glow.':'Two wide pixel eye lights, with a bright inner core and independently colored emissive glow.'
+  const eye=(x,y)=>tall?(x===2||x===5)&&(y===4||y===5):(x===1||x===2||x===5||x===6)&&(y===4||big&&y===5)
+  const core=(x,y)=>big?y===4&&(x===2||x===5):tall?y===4:x===2||x===5
   k.paintings.push(put=>{
     for(let y=0;y<8;y++)for(let x=0;x<8;x++)for(const channel of[0,1]){
       const visible=eye(x,y)&&Number(core(x,y))===channel
       put(channel*24+x,32+y,visible?gray(channel?248:tall?168:208):'#00000000',visible)
     }
   })
-  const eyes=group('eye_lights',root,[0,27,-4.04])
+  const eyes=group('eye_lights',root,[0,26.5,-4.04])
   for(const channel of[0,1]){
-    const layer=group('color_'+channel+'_eye_lights',eyes,[0,27,-4.04])
-    layer.cubes.push({name:channel?'eye_core':'eye_glow',origin:[-4,23.5,-4.04],size:[8,8,0],uv:{north:{uv:[channel*24,32],uv_size:[8,8]}}})
+    const layer=group('color_'+channel+'_eye_lights',eyes,[0,26.5,-4.04])
+    layer.cubes.push({name:channel?'eye_core':'eye_glow',origin:[-4,23,-4.04],size:[8,8,0],uv:{north:{uv:[channel*24,32],uv_size:[8,8]}}})
   }
   m.animate(eyes,'rotation',[[0,[0,0,0]],[4,[0,0,0]]])
   return k.finish()
@@ -56,6 +57,6 @@ function glowingEyes(k,tall){
 
 export function maskAndGlowingEyes(k,index){
   if(index===1)return gasMask(k)
-  if(index===5||index===6)return glowingEyes(k,index===6)
+  if([3,5,6].includes(index))return glowingEyes(k,index===3?'big':index===6?'tall':'wide')
   throw new Error('Unsupported mask or eye effect: '+index)
 }
