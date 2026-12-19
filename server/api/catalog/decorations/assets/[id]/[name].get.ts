@@ -1,6 +1,6 @@
 import { BUILTIN_DECORATIONS } from '../../../../../../shared/utils/decorations'
 
-const FILES = new Set(['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'particle.json', 'particle.png'])
+const FILES = new Set(['geometry.json', 'animations.json', 'texture.png', 'emissive.png', 'channels.json', 'particle.json', 'particle.png'])
 
 export default defineEventHandler(async (event) => {
   await requireDecorationsRead(event)

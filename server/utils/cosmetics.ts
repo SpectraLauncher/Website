@@ -90,6 +90,10 @@ export function cosmeticLooks(wear: readonly string[], saved: unknown, items: De
     const item = items.find(entry => entry.id === id)
     if (!item) continue
     const look: GameLook = decorationLook(item, options[id])
+    if (protocol < 2 && (item.builtinId || item.id) === 'wisp' && look.tints) {
+      look.colors = [{ layer: 'glow', from: '#89dfe6', to: look.tints[0]! }]
+      delete look.tints
+    }
     if (protocol >= 2) {
       const chosen = readDecorationSettings(item, options[id])
       if (chosen.height) look.height = chosen.height

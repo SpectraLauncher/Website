@@ -28,6 +28,12 @@ describe('decoration options', () => {
     for (const entry of BUILTIN_DECORATIONS) expect(isConfigurable(entry)).toBe(true)
   })
 
+  it('tints Wisp from grayscale while preserving the saved glow color key', () => {
+    expect(decorationCapabilities(item('wisp')).colors).toEqual([{ id: 'glow', label: 'Color', layer: 'tint', channel: 0, default: '#89dfe6' }])
+    expect(validateDecorationSettings(item('wisp'), { colors: { glow: '#ff8800' }, side: 'right' })).toEqual({ colors: { glow: '#ff8800' }, side: 'right' })
+    expect(decorationLook(item('wisp'), { colors: { glow: '#ff8800' } })).toEqual({ tints: ['#ff8800'] })
+  })
+
   it('keeps only valid values that differ from the defaults', () => {
     expect(validateDecorationSettings(item('moth_wings'), { colors: { wings: '#8868A1', pattern: '#FF0000' }, variant: 'glowing', outline: false })).toEqual({ colors: { pattern: '#ff0000' } })
     expect(validateDecorationSettings(item('wisp'), { side: 'right' })).toEqual({ side: 'right' })

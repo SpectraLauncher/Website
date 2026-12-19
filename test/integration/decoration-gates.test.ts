@@ -46,6 +46,7 @@ describe('decoration routes over HTTP', () => {
     ]
     const router = h3.createRouter()
     handlers.forEach((handler, index) => router.use(paths[index], handler))
+    router.use('/assets/wisp/channels.json', handlers[6]!)
     router.put('/wardrobe-save', (await import('../../server/api/catalog/decorations/wardrobe.put')).default)
     router.post('/admin/creators-save', (await import('../../server/api/admin/decorations/creators.post')).default)
     router.post('/admin/bundles-save', (await import('../../server/api/admin/decorations/bundles.post')).default)
@@ -65,7 +66,7 @@ describe('decoration routes over HTTP', () => {
   for (const viewer of ['anonymous', 'ordinary']) it(`hides every new endpoint from ${viewer} while closed`, async () => {
     ;(runtimeConfig.public as any).catalogPublic = false
     const headers = viewer === 'ordinary' ? { 'x-test-user': 'ordinary' } : {}
-    for (const path of paths) expect((await fetch(base + path, { headers })).status, path).toBe(404)
+    for (const path of [...paths, '/assets/wisp/channels.json']) expect((await fetch(base + path, { headers })).status, path).toBe(404)
     expect((await fetch(base + '/wardrobe-save', { method: 'PUT', headers })).status).toBe(404)
     expect((await fetch(base + '/admin/creators-save', { method: 'POST', headers })).status).toBe(404)
     for (const [method, path] of [['POST', '/admin/bundles-save'], ['POST', '/admin/bundles-order'], ['DELETE', '/admin/bundles/x'], ['POST', '/admin/tags'], ['POST', '/admin/price'], ['POST', '/checkout'], ['POST', '/payments/paddle']]) expect((await fetch(base + path, { method, headers })).status, path).toBe(404)

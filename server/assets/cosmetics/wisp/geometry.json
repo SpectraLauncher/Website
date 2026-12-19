@@ -1,83 +1,103 @@
 {
- "format_version": "1.12.0",
- "minecraft:geometry": [
-  {
-   "description": {
-    "identifier": "geometry.wisp",
-    "texture_width": 64,
-    "texture_height": 64
-   },
-   "bones": [
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
     {
-     "name": "wisp",
-     "pivot": [
-      14,
-      33,
-      0
-     ],
-     "cubes": [
-      {
-       "origin": [
-        11,
-        30,
-        -3
-       ],
-       "size": [
-        6,
-        6,
-        6
-       ],
-       "uv": [
-        0,
-        0
-       ]
-      }
-     ]
-    },
-    {
-     "name": "wisp_tail",
-     "parent": "wisp",
-     "pivot": [
-      14,
-      30,
-      0
-     ],
-     "cubes": [
-      {
-       "origin": [
-        12,
-        27,
-        -2
-       ],
-       "size": [
-        4,
-        3,
-        4
-       ],
-       "uv": [
-        24,
-        0
-       ]
+      "description": {
+        "identifier": "geometry.wisp",
+        "texture_width": 64,
+        "texture_height": 64
       },
-      {
-       "origin": [
-        13,
-        25,
-        -1
-       ],
-       "size": [
-        2,
-        2,
-        2
-       ],
-       "uv": [
-        40,
-        0
-       ]
-      }
-     ]
+      "bones": [
+        {
+          "name": "wisp",
+          "pivot": [
+            14,
+            33,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_wisp",
+          "parent": "wisp",
+          "pivot": [
+            14,
+            33,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                11,
+                30,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wisp_tail",
+          "parent": "wisp",
+          "pivot": [
+            14,
+            30,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "color_0_wisp_tail",
+          "parent": "wisp_tail",
+          "pivot": [
+            14,
+            30,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                12,
+                27,
+                -2
+              ],
+              "size": [
+                4,
+                3,
+                4
+              ],
+              "uv": [
+                24,
+                0
+              ]
+            },
+            {
+              "origin": [
+                13,
+                25,
+                -1
+              ],
+              "size": [
+                2,
+                2,
+                2
+              ],
+              "uv": [
+                40,
+                0
+              ]
+            }
+          ]
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRequire } from 'node:module'
 import { createServer } from 'node:http'
 import { runtimeConfig } from '../setup/globals'
-import { accountCosmeticLooks, cosmeticPlayers, cosmeticTokenHash, cosmeticUuid, cosmeticWear, createCosmeticSession, forgetGameCatalog, updateCosmeticState } from '../../server/utils/cosmetics'
+import { accountCosmeticLooks, cosmeticLooks, cosmeticPlayers, cosmeticTokenHash, cosmeticUuid, cosmeticWear, createCosmeticSession, forgetGameCatalog, updateCosmeticState } from '../../server/utils/cosmetics'
 import { optionalUser } from '../../server/utils/auth'
 import { exec, one, q } from '../../server/utils/db'
 import { listDecorations } from '../../server/utils/decoration-catalog'
@@ -38,6 +38,12 @@ beforeEach(() => {
 })
 
 describe('identyfikacja i katalog kosmetykow', () => {
+  it('uses Wisp tint channels in protocol 2 and keeps the original hue instructions for old bundled mods', () => {
+    const saved = { wisp: { colors: { glow: '#ff8800' }, side: 'right' } }
+    expect(cosmeticLooks(['wisp'], saved, CATALOG, 2)).toEqual({ wisp: { tints: ['#ff8800'], mirror: true } })
+    expect(cosmeticLooks(['wisp'], saved, CATALOG, 1)).toEqual({ wisp: { colors: [{ layer: 'glow', from: '#89dfe6', to: '#ff8800' }], mirror: true } })
+    expect(cosmeticLooks(['wisp'], {}, CATALOG, 2)).toEqual({})
+  })
   it('normalizuje UUID zamiast uzywac nicku', () => {
     expect(cosmeticUuid(uuid.replaceAll('-', '').toUpperCase())).toBe(uuid)
     for (const invalid of ['SpectraHost', '../file', '0'.repeat(36), null]) expect(() => cosmeticUuid(invalid)).toThrow()

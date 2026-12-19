@@ -11,6 +11,7 @@ import { requireDecorationsRead } from './decorations-gate'
 import { DEFAULT_DECORATION_PLAYER } from '../../shared/utils/decoration-player'
 import { decorationPlayerSnapshot } from './decoration-player'
 import { capeMetadata } from './decoration-capes'
+import { updateBuiltinWisp, WISP_ASSET_REVISION } from './decoration-builtin-update'
 
 /**
  * Whether decorations are on sale (NUXT_PUBLIC_DECORATION_SALES). While they are
@@ -120,22 +121,28 @@ let seeding: Promise<void> | undefined
 export async function ensureBuiltinDecorations() {
   if (seeding) return seeding
   seeding = (async () => {
-    const count = await one<{ n: number }>(`SELECT COUNT(*)::int AS n FROM project WHERE type = 'cosmetic' AND meta->>'builtinId' = ANY($1)`, [BUILTIN_DECORATIONS.map(item => item.id)])
+    const count = await one<{ n: number }>(`SELECT COUNT(*)::int AS n FROM project WHERE type = 'cosmetic' AND meta->>'builtinId' = ANY($1)
+      AND (meta->>'builtinId' <> 'wisp' OR meta->>'builtinAssetRevision' = $2)`, [BUILTIN_DECORATIONS.map(item => item.id), WISP_ASSET_REVISION])
     if (count?.n === BUILTIN_DECORATIONS.length) return
     const owner = await one<{ id: string }>(`SELECT id FROM "user" WHERE role IN ('owner','admin') AND banned IS NOT TRUE ORDER BY CASE WHEN role = 'owner' THEN 0 ELSE 1 END, id LIMIT 1`)
     if (!owner) return
     const storage = useStorage('assets:cosmetics')
     for (const item of BUILTIN_DECORATIONS) {
-      if (await one(`SELECT id FROM project WHERE type = 'cosmetic' AND meta->>'builtinId' = $1`, [item.id])) continue
+      const previous = await one<{ id: string, meta: Record<string, unknown> }>(`SELECT id, meta FROM project WHERE type = 'cosmetic' AND meta->>'builtinId' = $1`, [item.id])
+      if (previous && (item.id !== 'wisp' || String(previous.meta.builtinAssetRevision) === WISP_ASSET_REVISION)) continue
       const files: Record<string, unknown> = {}
-      const names = item.slot === 'particles' ? ['particle.json', 'particle.png'] : ['geometry.json', 'animations.json', 'texture.png', ...(item.id === 'fox_tail' ? [] : ['emissive.png'])]
+      const names = item.slot === 'particles' ? ['particle.json', 'particle.png'] : ['geometry.json', 'animations.json', 'texture.png', ...(item.id === 'fox_tail' ? [] : ['emissive.png']), ...(item.id === 'wisp' ? ['channels.json'] : [])]
       for (const name of names) {
         const bytes = await storage.getItemRaw<Buffer>(`${item.id}/${name}`)
         if (!bytes) throw new Error(`Missing bundled decoration asset: ${item.id}/${name}`)
         files[name] = name.endsWith('.png') ? Buffer.from(bytes).toString('base64') : JSON.parse(Buffer.from(bytes).toString('utf8'))
       }
+      if (previous) { await updateBuiltinWisp(previous.id, files); continue }
       const taken = await one('SELECT id FROM project WHERE slug = $1', [item.slug])
-      try { await publishDecoration(owner.id, { ...item, slug: taken ? `spectra-${item.slug}` : item.slug, authorship: true, publish: true, bundle: { format: 1, slot: item.slot, files } }, true, item.id) }
+      try {
+        const created = await publishDecoration(owner.id, { ...item, slug: taken ? `spectra-${item.slug}` : item.slug, authorship: true, publish: true, bundle: { format: 1, slot: item.slot, files } }, true, item.id)
+        if (item.id === 'wisp') await usePool().query("UPDATE project SET meta = meta || jsonb_build_object('builtinAssetRevision', $2::text) WHERE id = $1", [created.id, WISP_ASSET_REVISION])
+      }
       catch (error) { if ((error as { statusCode?: number }).statusCode !== 409) throw error }
     }
   })().finally(() => { seeding = undefined })

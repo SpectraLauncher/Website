@@ -91,7 +91,7 @@ const BUILTIN_CAPABILITIES: Record<string, DecorationCapabilities> = {
     variants: [], outline: true, sides: [], entrance: 'startle',
   },
   wisp: {
-    colors: [{ id: 'glow', label: 'Glow', layer: 'glow', default: '#89dfe6' }],
+    colors: [{ id: 'glow', label: 'Color', layer: 'tint', channel: 0, default: '#89dfe6' }],
     variants: [], outline: false, sides: ['left', 'right'], entrance: 'spin',
   },
   stardust_aura: { colors: [STARS], variants: [], outline: false, sides: [] },
