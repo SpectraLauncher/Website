@@ -10,6 +10,7 @@ const session = useAuthSession()
 const me = computed(() => session.value.data?.user as { username?: string, name?: string, image?: string, role?: string | null } | undefined)
 
 const { t } = useI18n()
+const accountName = computed(() => me.value?.username?.trim() || me.value?.name?.trim() || t('workspace.account'))
 
 const route = useRoute()
 
@@ -109,13 +110,13 @@ defineExpose({ items })
     <header class="spectra-navigation fixed z-100" :class="{ solid: scrolled || menuOpen, 'snow-cap': scrolled || menuOpen }">
         <div class="relative px-4 py-1 lg:px-5">
 
-            <div class="relative flex h-13 w-full items-center justify-between">
-                <NuxtLink :to="localePath('/')" class="brand">
-                    <img src="/logo-transparent.png" alt="" class="size-[30px]" />
+            <div class="navigation-row relative flex h-13 w-full items-center justify-between gap-3">
+                <NuxtLink :to="localePath('/')" class="brand shrink-0 whitespace-nowrap">
+                    <img src="/logo-transparent.png" alt="" class="size-[30px] shrink-0" />
                     Spectra
                 </NuxtLink>
 
-                <div id="nav" class="hidden lg:block">
+                <div id="nav" class="desktop-links">
                     <UNavigationMenu
                         :items="localized"
                         content-orientation="vertical"
@@ -123,13 +124,13 @@ defineExpose({ items })
                             viewport: 'sm:w-(--reka-navigation-menu-viewport-width) overflow-hidden',
                             content: 'min-w-72',
                             childLink: 'gap-3 p-3',
-                            childLinkDescription: 'text-wrap'
-                            ,link: 'px-3 py-2 rounded-[10px] text-[15px] font-semibold text-(--aero-soft) before:rounded-[10px] hover:text-white hover:before:bg-white/6 data-[active]:text-white data-[active]:before:bg-white/8'
+                            childLinkDescription: 'text-wrap',
+                            link: 'whitespace-nowrap px-2 py-2 rounded-[10px] text-[15px] font-semibold text-(--aero-soft) before:rounded-[10px] hover:text-white hover:before:bg-white/6 data-[active]:text-white data-[active]:before:bg-white/8 xl:px-3'
                         }"
                     />
                 </div>
 
-                <div class="hidden gap-2 items-center lg:flex">
+                <div class="desktop-actions min-w-0 items-center justify-end gap-2">
                     <UButton
                         v-if="!me"
                         :to="localePath('/launcher')"
@@ -137,7 +138,7 @@ defineExpose({ items })
                         icon="i-uil-download-alt"
                         variant="ghost"
                         color="neutral"
-                        class="rounded-xl"
+                        class="shrink-0 rounded-xl"
                     />
                     <UDropdownMenu
                         v-if="canPublish"
@@ -148,7 +149,7 @@ defineExpose({ items })
                         <UButton
                             color="primary"
                             variant="solid"
-                            class="rounded-xl"
+                            class="shrink-0 rounded-xl"
                             icon="i-uil-plus"
                             trailing-icon="i-uil-angle-down"
                             :label="t('nav.publish')"
@@ -160,6 +161,7 @@ defineExpose({ items })
                         :text="unread > 99 ? '99+' : unread"
                         size="xl"
                         color="primary"
+                        class="shrink-0"
                     >
                         <UButton
                             :to="localePath('/dashboard/notifications')"
@@ -177,13 +179,14 @@ defineExpose({ items })
                         :ui="{ content: 'w-56' }"
                     >
                         <UButton
-                            :label="me.username || me.name"
+                            :label="accountName"
+                            :title="accountName"
                             :avatar="me.image ? { src: me.image } : undefined"
                             :icon="me.image ? undefined : 'i-uil-user-circle'"
                             trailing-icon="i-uil-angle-down"
                             variant="ghost"
                             color="neutral"
-                            class="account rounded-xl cursor-pointer"
+                            class="account min-w-16 max-w-52 cursor-pointer rounded-xl"
                         />
                     </UDropdownMenu>
                     <UButton
@@ -193,11 +196,11 @@ defineExpose({ items })
                         variant="solid"
                         color="primary"
                         icon="i-uil-sign-in-alt"
-                        class="rounded-xl cursor-pointer"
+                        class="shrink-0 cursor-pointer rounded-xl"
                     />
                 </div>
 
-                <div class="flex items-center gap-1 lg:hidden">
+                <div class="compact-nav flex items-center gap-1">
                     <UButton
                         class="rounded-xl"
                         variant="ghost"
@@ -215,7 +218,7 @@ defineExpose({ items })
             <div
                 id="spectra-mobile-navigation"
                 :inert="!menuOpen"
-                class="relative grid overflow-hidden transition-[grid-template-rows] duration-300 ease-out lg:hidden"
+                class="compact-nav relative grid overflow-hidden transition-[grid-template-rows] duration-300 ease-out"
                 :class="menuOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
             >
                 <div class="min-h-0">
@@ -274,8 +277,8 @@ defineExpose({ items })
 <style scoped>
 .spectra-navigation {
   top: 14px;
-  left: max(14px, calc((100vw - 1240px) / 2));
-  right: max(14px, calc((100vw - 1240px) / 2));
+  left: max(14px, calc((100vw - 1400px) / 2));
+  right: max(14px, calc((100vw - 1400px) / 2));
   border: 1px solid transparent;
   border-radius: 16px;
   color: var(--aero-text);
@@ -304,8 +307,21 @@ defineExpose({ items })
   -webkit-backdrop-filter: blur(16px) saturate(140%);
 }
 @supports not (backdrop-filter: blur(1px)) { .spectra-navigation.solid::after { background: #12141b; } }
-.brand { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 800; letter-spacing: -.03em; }
+.brand { display: flex; align-items: center; justify-self: start; gap: 10px; font-size: 1.2rem; font-weight: 800; letter-spacing: -.03em; }
 .account { background: rgb(255 255 255 / 6%); box-shadow: inset 0 0 0 1px var(--aero-line-strong); }
+.desktop-links, .desktop-actions { display: none; }
+@media (width < 75rem) {
+  .spectra-navigation { max-height: calc(100dvh - 28px); overflow-y: auto; }
+}
+@media (min-width: 75rem) {
+  .navigation-row { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); }
+  .desktop-links { display: block; }
+  .desktop-actions { display: flex; }
+  .compact-nav { display: none; }
+}
+@media (min-width: 87.5rem) {
+  .navigation-row { grid-template-columns: minmax(max-content, 1fr) max-content minmax(0, 1fr); }
+}
 @media (max-width: 640px) {
   .spectra-navigation { top: 10px; left: 10px; right: 10px; border-radius: 15px; max-height: calc(100dvh - 20px); overflow-y: auto; }
   /* A scrolling header would carry the pseudo-element away with its content,

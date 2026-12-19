@@ -3254,6 +3254,51 @@
     "change": "Zmień wybór ciasteczek",
     "changed": "Wybierz ponownie na pasku na dole strony."
   },
+  "brand": {
+    "title": "Identyfikacja marki",
+    "description": "Logotypy, kolory i gotowe grafiki Spectra do opisów projektów i postów.",
+    "downloadKit": "Pobierz pakiet marki · ZIP",
+    "contents": "Na tej stronie",
+    "sections": {
+      "logos": "Logotypy",
+      "colors": "Kolory",
+      "type": "Typografia",
+      "badges": "Odznaki projektów",
+      "backgrounds": "Tła do postów"
+    },
+    "logosIntro": "Użyj poziomego logo, gdy jest miejsce na nazwę, samego symbolu na mniejszej powierzchni, a ikony aplikacji przy prezentacji launchera.",
+    "logos": {
+      "wordmark": "Logo poziome",
+      "symbol": "Symbol",
+      "desktop": "Ikona aplikacji desktopowej"
+    },
+    "outlineHint": "Wersja SVG zawiera sam obrys.",
+    "colorsIntro": "Wybierz próbkę, aby skopiować jej kod HEX.",
+    "outlineGradient": "Gradient obrysu",
+    "angle": "32,3° w Illustratorze",
+    "solids": {
+      "cube": "Klocek",
+      "shadow": "Cień klocka",
+      "appBackground": "Tło ikony aplikacji"
+    },
+    "typeIntro": "Napis Spectra wykorzystuje krój Inter ExtraBold o grubości 800.",
+    "badgeIntro": "Podlinkuj swój projekt w Spectra z opisu, pliku README lub własnej strony.",
+    "markdownTitle": "Odznaka z linkiem w Markdown",
+    "projectUrl": "Adres projektu w Spectra",
+    "projectUrlError": "Wpisz adres na stronie Spectra.",
+    "badgeSize": "Rozmiar odznaki",
+    "markdownCode": "Kod odznaki w Markdown",
+    "copyMarkdown": "Kopiuj Markdown",
+    "backgroundsIntro": "Użyj wzoru z sześciokątami jako bazy do ogłoszeń i postów.",
+    "backgroundAlt": "Ciemne tło Spectra ze wzorem sześciokątów i niebieską poświatą u dołu",
+    "wide": "Poziome",
+    "square": "Kwadratowe",
+    "portrait": "Pionowe",
+    "downloadFile": "Pobierz {name} ({size})",
+    "copyColor": "Kopiuj {hex}",
+    "copied": "Skopiowano do schowka",
+    "copyError": "Schowek jest niedostępny. Zaznacz tekst i skopiuj go ręcznie."
+  },
   "footer": {
     "product": "Produkt",
     "resources": "Zasoby",

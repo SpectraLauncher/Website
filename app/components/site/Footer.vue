@@ -19,6 +19,7 @@ const COLUMNS = computed(() => [
       { label: t('docs.title'), to: '/docs' },
       { label: t('news.title'), to: '/news' },
       { label: t('badges.title'), to: '/badges' },
+      { label: t('brand.title'), to: '/brand' },
     ],
   },
   {

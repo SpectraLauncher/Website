@@ -3254,6 +3254,51 @@
     "change": "Change my cookie choice",
     "changed": "Choose again in the bar at the bottom of the page."
   },
+  "brand": {
+    "title": "Brand identity",
+    "description": "Spectra logos, brand colors and ready-to-use artwork for project listings and social posts.",
+    "downloadKit": "Download brand kit · ZIP",
+    "contents": "On this page",
+    "sections": {
+      "logos": "Logos",
+      "colors": "Colors",
+      "type": "Typography",
+      "badges": "Project badges",
+      "backgrounds": "Post backgrounds"
+    },
+    "logosIntro": "Choose the horizontal logo when there’s room for the name, the symbol for smaller spaces, or the desktop icon for launcher listings.",
+    "logos": {
+      "wordmark": "Horizontal logo",
+      "symbol": "Symbol",
+      "desktop": "Desktop app icon"
+    },
+    "outlineHint": "The SVG contains the outline on its own.",
+    "colorsIntro": "Select a swatch to copy its hex code.",
+    "outlineGradient": "Outline gradient",
+    "angle": "32.3° in Illustrator",
+    "solids": {
+      "cube": "Cube",
+      "shadow": "Cube shadow",
+      "appBackground": "Desktop icon background"
+    },
+    "typeIntro": "The Spectra wordmark uses Inter ExtraBold at weight 800.",
+    "badgeIntro": "Link to your project on Spectra from a description, README or website.",
+    "markdownTitle": "Linked badge for Markdown",
+    "projectUrl": "Spectra project URL",
+    "projectUrlError": "Enter a URL on the Spectra website.",
+    "badgeSize": "Badge size",
+    "markdownCode": "Badge Markdown",
+    "copyMarkdown": "Copy Markdown",
+    "backgroundsIntro": "Use the hex pattern as a base for announcements and social posts.",
+    "backgroundAlt": "Dark Spectra hex pattern with a blue glow along the bottom",
+    "wide": "Landscape",
+    "square": "Square",
+    "portrait": "Portrait",
+    "downloadFile": "Download {name} ({size})",
+    "copyColor": "Copy {hex}",
+    "copied": "Copied to clipboard",
+    "copyError": "Clipboard unavailable. Select and copy the text manually."
+  },
   "footer": {
     "product": "Product",
     "resources": "Resources",
