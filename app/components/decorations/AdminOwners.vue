@@ -43,7 +43,7 @@ async function grant() {
 <template>
   <div class="grid gap-5">
     <form class="flex flex-wrap gap-3" @submit.prevent="grant">
-      <UInput v-model="username" placeholder="Spectra username" :aria-label="`Give ${item.title} to`" class="min-w-0 flex-1" />
+      <AccountUserInput v-model="username" placeholder="Spectra username" :aria-label="`Give ${item.title} to`" class="min-w-0 flex-1" :disabled="busy" />
       <UButton type="submit" icon="i-uil-gift" :loading="busy" :disabled="!username.trim()" label="Give decoration" />
     </form>
     <p v-if="problem" class="text-sm text-red-300" role="alert">{{ problem }}</p>

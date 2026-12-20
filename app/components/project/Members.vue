@@ -180,13 +180,13 @@ const remove = (member: Member) => act(member.userId, () =>
     <p v-else class="mb-5 text-sm text-dimmed">{{ t('projectMembers.none') }}</p>
 
     <div v-if="may('manage_invites')" class="flex flex-wrap gap-2 border-t border-raised-line pt-4">
-      <UInput
+      <AccountUserInput
         v-model="invitee"
         size="sm"
         class="min-w-0 flex-1"
-        icon="i-uil-at"
         :placeholder="t('auth.username')"
-        @keyup.enter="invite"
+        :aria-label="t('auth.username')"
+        @submit="invite"
       />
       <UButton
         size="sm"

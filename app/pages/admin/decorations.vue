@@ -63,7 +63,7 @@ async function approve(name: string, approved: boolean) {
       <h2 class="text-lg font-semibold">Approved creators</h2>
       <p class="mt-2 text-sm leading-relaxed text-muted">Administrators can always publish. An approved creator gets the creator studio and can publish their own decorations.</p>
       <form class="mt-5 flex max-w-lg flex-wrap gap-3" @submit.prevent="approve(username, true)">
-        <UInput v-model="username" placeholder="Spectra username" aria-label="Creator username" class="min-w-0 flex-1" />
+        <AccountUserInput v-model="username" placeholder="Spectra username" aria-label="Creator username" class="min-w-0 flex-1" :disabled="busy" />
         <UButton type="submit" :loading="busy" :disabled="!username.trim()" label="Approve creator" />
       </form>
       <p v-if="problem" class="mt-4 text-sm text-red-300" role="alert">{{ problem }}</p>

@@ -84,11 +84,7 @@ const STATUS_COLOR: Record<string, string> = {
 
       <form v-if="props.canInvite" class="mt-4 flex flex-wrap items-end gap-2" @submit.prevent="invite">
         <UFormField :label="t('staff.nick')" class="min-w-56 flex-1">
-          <UInput v-model="username" size="lg" class="w-full" placeholder="makotopd">
-            <template #leading>
-              <UIcon name="i-uil-user" class="size-4 text-dimmed" />
-            </template>
-          </UInput>
+          <AccountUserInput v-model="username" size="lg" class="w-full" placeholder="makotopd" :aria-label="t('staff.nick')" :disabled="!!busy" />
         </UFormField>
 
         <UFormField :label="t('staff.role')">

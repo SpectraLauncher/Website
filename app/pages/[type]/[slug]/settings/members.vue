@@ -230,11 +230,12 @@ async function transfer() {
       <div v-if="may('manage_invites')" class="mt-5 border-t border-raised-line pt-4">
         <p class="mb-2 text-sm text-muted">{{ t('catalog.addMemberHint') }}</p>
         <div class="flex flex-wrap gap-2">
-          <UInput
+          <AccountUserInput
             v-model="invitee"
             class="min-w-48 flex-1"
             :placeholder="t('catalog.org.username')"
-            @keyup.enter="add"
+            :aria-label="t('catalog.org.username')"
+            @submit="add"
           />
           <UButton
             class="rounded-xl"

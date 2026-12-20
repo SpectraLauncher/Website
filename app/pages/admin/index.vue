@@ -594,7 +594,7 @@ useSeoMeta({ title: () => title.value, robots: 'noindex, nofollow' })
                     placeholder="Choose a badge"
                     :items="badges.map(b => ({ label: b.name, value: b.slug }))"
                   />
-                  <UInput v-model="manual.username" size="sm" class="w-full" placeholder="username" />
+                  <AccountUserInput v-model="manual.username" size="sm" class="w-full" placeholder="username" aria-label="Badge recipient" />
 
                   <div class="flex gap-2 pt-1">
                     <UButton

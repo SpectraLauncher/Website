@@ -1,4 +1,11 @@
 {
+  "userLookup": {
+    "placeholder": "Spectra username",
+    "minimum": "Type at least 2 characters",
+    "loading": "Searching users…",
+    "empty": "No matching users. You can still enter the full username.",
+    "failed": "Suggestions could not load. You can still enter the full username."
+  },
   "workspace": {
     "pendingItems": "Pending items",
     "staff": {

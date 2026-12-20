@@ -1,4 +1,11 @@
 {
+  "userLookup": {
+    "placeholder": "Nick użytkownika Spectra",
+    "minimum": "Wpisz przynajmniej 2 znaki",
+    "loading": "Wyszukiwanie użytkowników…",
+    "empty": "Brak pasujących użytkowników. Nadal możesz wpisać pełny nick.",
+    "failed": "Nie udało się wczytać podpowiedzi. Nadal możesz wpisać pełny nick."
+  },
   "workspace": {
     "pendingItems": "Oczekujące sprawy",
     "staff": {

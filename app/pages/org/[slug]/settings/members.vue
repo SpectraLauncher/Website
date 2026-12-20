@@ -141,11 +141,12 @@ async function invite() {
       <p class="mt-1 text-sm text-muted">{{ t('catalog.org.inviteHint') }}</p>
 
       <div class="mt-4 flex flex-wrap gap-2">
-        <UInput
+        <AccountUserInput
           v-model="invitee"
           class="min-w-48 flex-1"
           :placeholder="t('catalog.org.username')"
-          @keyup.enter="invite"
+          :aria-label="t('catalog.org.username')"
+          @submit="invite"
         />
         <UButton
           class="rounded-xl"
