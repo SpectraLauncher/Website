@@ -1,5 +1,5 @@
 
-const RELEASES = 'https://github.com/MakotoPD/Spectra-Launcher/releases/latest'
+const RELEASES = 'https://github.com/SpectraLauncher/Spectra-Launcher/releases/latest'
 
 export interface LauncherDownloads {
   winInstaller: string

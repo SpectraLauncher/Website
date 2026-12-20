@@ -1,6 +1,6 @@
 # Spectra — website
 
-The site behind [Spectra Launcher](https://github.com/MakotoPD/Spectra-Launcher):
+The site behind [Spectra Launcher](https://github.com/SpectraLauncher/Spectra-Launcher):
 a landing page for the launcher, 22 browser tools for Minecraft players and
 server owners, public player profiles, a badge system, modpack share links and
 an admin panel. English and Polish, server-rendered.

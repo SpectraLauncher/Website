@@ -45,7 +45,7 @@ const COLUMNS = computed(() => [
           <p>{{ t('footer.tagline') }}</p>
           <div class="socials">
             <a :href="DISCORD_INVITE" target="_blank" rel="noopener" aria-label="Discord"><UIcon name="i-simple-icons-discord" /></a>
-            <a href="https://github.com/MakotoPD/Spectra-Launcher" target="_blank" rel="noopener" aria-label="GitHub"><UIcon name="i-simple-icons-github" /></a>
+            <a href="https://github.com/SpectraLauncher/Spectra-Launcher" target="_blank" rel="noopener" aria-label="GitHub"><UIcon name="i-simple-icons-github" /></a>
           </div>
         </div>
 

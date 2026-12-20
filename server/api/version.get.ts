@@ -1,8 +1,8 @@
 
 const LATEST_JSON
-  = 'https://github.com/MakotoPD/Spectra-Launcher/releases/latest/download/latest.json'
+  = 'https://github.com/SpectraLauncher/Spectra-Launcher/releases/latest/download/latest.json'
 const RELEASES_PAGE
-  = 'https://github.com/MakotoPD/Spectra-Launcher/releases/latest'
+  = 'https://github.com/SpectraLauncher/Spectra-Launcher/releases/latest'
 
 interface TauriUpdaterManifest {
   version?: string

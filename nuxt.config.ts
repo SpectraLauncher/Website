@@ -208,7 +208,7 @@ export default defineNuxtConfig({
       name: 'Spectra Launcher',
       url: process.env.NUXT_PUBLIC_SITE_URL || 'https://usespectra.app',
       logo: '/logo.png',
-      sameAs: ['https://github.com/MakotoPD/Spectra-Launcher']
+      sameAs: ['https://github.com/SpectraLauncher/Spectra-Launcher']
     }
   },
 
