@@ -14,7 +14,7 @@ RUN apk add --no-cache python3 make g++ && \
 COPY . .
 
 ARG NUXT_PUBLIC_CATALOG_PUBLIC=false
-RUN NUXT_PUBLIC_CATALOG_PUBLIC="$NUXT_PUBLIC_CATALOG_PUBLIC" pnpm build
+RUN NITRO_PRESET=node-listener NUXT_PUBLIC_CATALOG_PUBLIC="$NUXT_PUBLIC_CATALOG_PUBLIC" pnpm build
 
 # Stage 2: Production image
 FROM node:22-alpine AS production
@@ -22,6 +22,7 @@ FROM node:22-alpine AS production
 WORKDIR /app
 
 COPY --from=builder /app/.output ./.output
+COPY deployment ./deployment
 
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
@@ -29,4 +30,4 @@ ENV PORT=3000
 
 EXPOSE 3000
 
-CMD ["node", ".output/server/index.mjs"]
+CMD ["node", "deployment/server.mjs"]

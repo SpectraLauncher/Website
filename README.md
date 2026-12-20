@@ -55,6 +55,7 @@ environment (Docker, systemd unit, hosting panel).
 | `R2_QUARANTINE_BUCKET` | private storage for quarantine, new shares, and launcher cloud sync |
 | `R2_QUARANTINE_ACCESS_KEY_ID`, `R2_QUARANTINE_SECRET_ACCESS_KEY` | R2 credentials scoped to the private bucket |
 | `RATE_LIMIT_TRUSTED_PROXIES` | socket peer IPs or CIDRs trusted to forward `CF-Connecting-IP` |
+| `SPECTRA_ORIGIN_SECRET` | optional 32-byte lowercase hex secret shared with Cloudflare by the production Docker entrypoint |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | captcha on sign-up |
 | `SPECTRA_INGEST_KEY` | soft key the launcher sends with anonymous telemetry |
 | `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID` | the Discord tab in the admin panel |
@@ -81,7 +82,15 @@ uploads started before the change need a fresh upload ticket. Existing completed
 shares and snapshots still read from their original bucket until they are
 replaced. When revoking a previously public catalog file, purge its old CDN URL.
 
-Set `RATE_LIMIT_TRUSTED_PROXIES` to the addresses of the ingress proxies seen by
+For the Docker deployment, configure **Full (strict)** TLS and a Cloudflare
+request header transform rule for the application's hostname. Use **Set static**
+on `X-Spectra-Origin-Proof` so Cloudflare replaces incoming values. After the
+rule is active, set the same secret in `SPECTRA_ORIGIN_SECRET` at runtime. The
+origin then rejects requests without the matching header before routing and
+uses `CF-Connecting-IP` for verified requests. If using this setup, leave
+`RATE_LIMIT_TRUSTED_PROXIES` unset.
+
+For IP-based proxy trust, set `RATE_LIMIT_TRUSTED_PROXIES` to the addresses of the ingress proxies seen by
 the app only after confirming that the origin accepts traffic exclusively
 through trusted Cloudflare ingress and that these proxies cannot pass a
 client-supplied `CF-Connecting-IP`. With multiple app replicas, enforce shared

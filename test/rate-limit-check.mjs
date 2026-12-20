@@ -1,5 +1,6 @@
 // node --experimental-strip-types test/rate-limit-check.mjs
 import assert from 'node:assert/strict'
+import { protectOrigin } from '../deployment/origin.mjs'
 process.env.RATE_LIMIT_TRUSTED_PROXIES = '192.0.2.0/24,2001:db8:1::1'
 const { clientIp, take, resetRateLimits, limitFor } = await import('../server/utils/rateLimit.ts')
 
@@ -13,6 +14,23 @@ assert.equal(clientIp(request('198.51.100.10', headers)), '198.51.100.10')
 assert.equal(clientIp(request('::ffff:192.0.2.10', headers)), '203.0.113.2')
 assert.equal(clientIp(request('2001:0db8:1::1', headers)), '203.0.113.2')
 assert.equal(clientIp(request('192.0.2.10', { ...headers, 'cf-connecting-ip': '203.0.113.2, 203.0.113.3' })), '192.0.2.10')
+
+const originSecret = 'a'.repeat(64)
+const protectedIp = protectOrigin(req => {
+  assert.equal(req.headers['x-spectra-origin-proof'], undefined)
+  assert.equal(clientIp({ node: { req } }), '203.0.113.2')
+}, originSecret)
+const verifyRequest = (proof, expectedStatus) => {
+  let status
+  const { node: { req } } = request('198.51.100.10', { ...headers, 'x-spectra-origin-proof': proof })
+  protectedIp(req, { writeHead(code) { status = code; return this }, end() {} })
+  assert.equal(status, expectedStatus)
+}
+verifyRequest(undefined, 403)
+verifyRequest('b'.repeat(64), 403)
+verifyRequest(`${originSecret}, ${originSecret}`, 403)
+verifyRequest(originSecret, undefined)
+assert.throws(() => protectOrigin(() => {}, ''), /SPECTRA_ORIGIN_SECRET/)
 
 // Kod na odznake: jedna proba na minute.
 assert.equal(take('secret:a', 1, 60_000, now).allowed, true, 'pierwsza proba przechodzi')

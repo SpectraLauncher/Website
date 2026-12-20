@@ -13,6 +13,7 @@ const SWEEP_INTERVAL_MS = 10_000
 let nextSweep = 0
 
 const trustedProxies = new BlockList()
+const verifiedOrigin = Symbol.for('spectra.verifiedOrigin')
 for (const entry of (process.env.RATE_LIMIT_TRUSTED_PROXIES ?? '').split(',')) {
   const [address = '', prefix, ...extra] = entry.trim().split('/')
   if (!address && prefix === undefined) continue
@@ -43,7 +44,8 @@ function canonicalIp(address: string | undefined) {
 export function clientIp(event: H3Event): string {
   const peer = canonicalIp(event.node.req.socket.remoteAddress)
   if (!peer) return 'unknown'
-  if (!trustedProxies.check(peer, isIP(peer) === 4 ? 'ipv4' : 'ipv6')) return peer
+  const isVerifiedOrigin = Reflect.get(event.node.req, verifiedOrigin) === true
+  if (!isVerifiedOrigin && !trustedProxies.check(peer, isIP(peer) === 4 ? 'ipv4' : 'ipv6')) return peer
 
   const header = event.node.req.headers['cf-connecting-ip']
   return (typeof header === 'string' ? canonicalIp(header.trim()) : null) ?? peer
