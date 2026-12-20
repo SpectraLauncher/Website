@@ -31,7 +31,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'this pack is no longer stored' })
   }
 
-  const r2 = useR2()
+  const r2 = archiveStorage(row.object_key)
   if (!r2) throw createError({ statusCode: 501, statusMessage: 'pack storage is not configured' })
   const url = await r2SignedGet(r2, row.object_key)
   if (preview !== undefined) return { url, revision: row.revision }

@@ -19,11 +19,14 @@ beforeEach(() => {
   })
 })
 
+function launcherEvent(agent: string, remoteAddress: string) {
+  const headers = { 'user-agent': agent }
+  return { headers, node: { req: { socket: { remoteAddress }, headers } } } as any
+}
+
 describe('launcher sign-in', () => {
   it('creates a separate session with the device name and client IP', async () => {
-    const event = {
-      headers: { 'user-agent': 'Spectra-Launcher/0.8.2 (Windows)', 'cf-connecting-ip': '203.0.113.8' },
-    } as any
+    const event = launcherEvent('Spectra-Launcher/0.8.2 (Windows)', '203.0.113.8')
 
     const result = await redeemLauncherSession(event)
 
@@ -40,7 +43,7 @@ describe('launcher sign-in', () => {
   })
 
   it('accepts old launcher agents only on the legacy sign-in route', async () => {
-    const event = { headers: { 'user-agent': 'Spectra-Launcher/0.8.1' }, ip: '203.0.113.9' } as any
+    const event = launcherEvent('Spectra-Launcher/0.8.1', '203.0.113.9')
 
     await expect(redeemLauncherSession(event)).rejects.toMatchObject({ statusCode: 400 })
     expect((await redeemLauncherSession(event, true)).session.token).toBe('launcher-token')
@@ -52,7 +55,7 @@ describe('launcher sign-in', () => {
 
   it('answers a spent token with something other than 401, which signs the launcher out', async () => {
     verifyOneTimeToken.mockRejectedValueOnce(new Error('invalid token'))
-    const event = { headers: { 'user-agent': 'Spectra-Launcher/1.0.1 (Linux)' }, ip: '203.0.113.10' } as any
+    const event = launcherEvent('Spectra-Launcher/1.0.1 (Linux)', '203.0.113.10')
 
     await expect(redeemLauncherSession(event)).rejects.toMatchObject({ statusCode: 410 })
     expect(createSession).not.toHaveBeenCalled()

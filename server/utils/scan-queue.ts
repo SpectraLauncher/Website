@@ -17,7 +17,7 @@ import { contentKey, dropContent, moveContent, quarantineKey, readContent } from
 import { projectByIdOrSlug, refreshProjectFacets } from './catalog'
 import { platformPolicy } from './platform-policy'
 import { notifyFollowers, notifyStaff } from './project-notify'
-import { DECORATION_TYPES } from '../../shared/utils/catalog-types'
+import { DECORATION_TYPES, LINKABLE_STATUSES } from '../../shared/utils/catalog-types'
 
 // Decorations are images and models the team checks by eye, not code a game
 // runs, so the scanner and its gate leave them alone.
@@ -182,19 +182,20 @@ async function holdOrRelease(fileId: string): Promise<string | null> {
 
 /**
  * Move each of the version's files to where it belongs now. A file is public
- * once it scanned clean, or once a moderator let its version out of an approved
- * project with the scan in view; never while a moderator holds it malicious.
+ * once it belongs to a released version of an approved, accessible project.
+ * Malicious verdicts override release and approval.
  * Rows that share an object share its fate, so the question is asked per object.
  */
 export async function placeVersion(versionId: string): Promise<void> {
   const objects = await q<{ object_key: string, sha512: string, public: boolean }>(
     `SELECT f.object_key, min(f.sha512) AS sha512,
-            bool_or(f.scan_verdict = 'clean' OR (NOT v.held AND p.approved IS NOT NULL))
+            bool_or(NOT v.held AND p.approved IS NOT NULL AND p.status = ANY($2)
+              AND (f.scan_verdict IS NOT NULL OR p.type = ANY($3)))
               AND NOT bool_or(f.malicious) AS public
      FROM version_file f JOIN version v ON v.id = f.version_id JOIN project p ON p.id = v.project_id
      WHERE f.object_key IN (SELECT object_key FROM version_file WHERE version_id = $1)
        AND (f.object_key LIKE 'content/%' OR f.object_key LIKE 'quarantine/%')
-     GROUP BY f.object_key`, [versionId])
+     GROUP BY f.object_key`, [versionId, LINKABLE_STATUSES, UNSCANNED_TYPES])
 
   for (const object of objects) {
     const filename = object.object_key.split('/').pop()!

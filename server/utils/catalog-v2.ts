@@ -25,7 +25,7 @@ function iso(value: string | number | null): string | null {
 export function v2File(row: FileRow) {
   return {
     hashes: { sha1: row.sha1, sha512: row.sha512 },
-    url: publicContentUrl(row.object_key),
+    url: row.malicious ? null : publicContentUrl(row.object_key),
     filename: row.filename,
     primary: row.is_primary,
     size: num(row.size),

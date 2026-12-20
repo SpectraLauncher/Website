@@ -32,7 +32,7 @@ export async function versionsByHash(
   const rows = await q<Record<string, any>>(
     `SELECT ${column} AS hash,
             f.id AS f_id, f.version_id AS f_version, f.filename, f.size,
-            f.sha1, f.sha512, f.is_primary, f.object_key, f.created AS f_created,
+            f.sha1, f.sha512, f.is_primary, f.object_key, f.malicious, f.created AS f_created,
             v.id AS v_id, v.project_id AS v_project, v.number, v.name,
             v.changelog, v.channel, v.game_versions AS v_game_versions,
             v.loaders AS v_loaders, v.meta AS v_meta, v.downloads AS v_downloads,
@@ -54,7 +54,7 @@ export async function versionsByHash(
     file: {
       id: row.f_id, version_id: row.f_version, filename: row.filename, size: row.size,
       sha1: row.sha1, sha512: row.sha512, is_primary: row.is_primary,
-      object_key: row.object_key, created: row.f_created,
+      object_key: row.object_key, malicious: row.malicious, created: row.f_created,
     },
     version: {
       id: row.v_id, project_id: row.v_project, number: row.number, name: row.name,

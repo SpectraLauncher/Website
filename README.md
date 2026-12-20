@@ -51,7 +51,10 @@ environment (Docker, systemd unit, hosting panel).
 | `ADMIN_EMAILS` | comma-separated allowlist for `/admin`; falls back to the owner's address |
 | `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` | verification and password-reset mail (`SMTP_PORT` defaults to 465, `SMTP_SECURE` follows from the port) |
 | `DISCORD_*`, `GOOGLE_*`, `GITHUB_*`, `MICROSOFT_*` | social sign-in |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, `R2_PUBLIC_URL` | avatars, badge art, shared modpacks |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, `R2_PUBLIC_URL` | avatars, badge art, approved catalog files |
+| `R2_QUARANTINE_BUCKET` | private storage for quarantine, new shares, and launcher cloud sync |
+| `R2_QUARANTINE_ACCESS_KEY_ID`, `R2_QUARANTINE_SECRET_ACCESS_KEY` | R2 credentials scoped to the private bucket |
+| `RATE_LIMIT_TRUSTED_PROXIES` | socket peer IPs or CIDRs trusted to forward `CF-Connecting-IP` |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | captcha on sign-up |
 | `SPECTRA_INGEST_KEY` | soft key the launcher sends with anonymous telemetry |
 | `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID` | the Discord tab in the admin panel |
@@ -60,6 +63,36 @@ environment (Docker, systemd unit, hosting panel).
 
 `R2_PUBLIC_URL` must be the public CDN domain (`https://cdn.…`), not the S3
 signing endpoint — files served from the signing endpoint 403 in the browser.
+
+Before deploying the private storage change, provision a separate R2 bucket in
+the same account with public access disabled. Set `R2_QUARANTINE_BUCKET` and the
+two private-bucket credential variables to an Object Read & Write token scoped
+to that bucket. If both credential variables are blank, the app uses the
+existing R2 key for both buckets and that key needs access to both. Add a
+one-day lifecycle rule for `pending/` to remove temporary objects that reappear
+after cleanup while their upload links are valid.
+
+Pause catalog writes and scan jobs at cutover and list the source
+`quarantine/` prefix again. Copy any objects into the new bucket and preserve
+their keys. Verify the copies before removing the old objects and purging any
+cached URLs from the public CDN. Resume the jobs after switching the app to
+the new bucket. In-progress share and sync
+uploads started before the change need a fresh upload ticket. Existing completed
+shares and snapshots still read from their original bucket until they are
+replaced. When revoking a previously public catalog file, purge its old CDN URL.
+
+Set `RATE_LIMIT_TRUSTED_PROXIES` to the addresses of the ingress proxies seen by
+the app only after confirming that the origin accepts traffic exclusively
+through trusted Cloudflare ingress and that these proxies cannot pass a
+client-supplied `CF-Connecting-IP`. With multiple app replicas, enforce shared
+limits at the edge as well. See [Cloudflare origin and visitor IP guidance](https://developers.cloudflare.com/fundamentals/reference/http-headers/#trust-visitor-ip-headers).
+
+To index the public catalog, set `NUXT_PUBLIC_CATALOG_PUBLIC=true` as both a
+Docker build argument and a runtime environment variable. In Dokploy, set the
+build argument in **Environment → Build-time Arguments** and build a new image.
+Nuxt generates robots and sitemap rules during the build. After deployment,
+check that `/robots.txt` permits `/mod` and `/pack`, and that those pages omit
+`noindex` from their response headers.
 
 ## Layout
 

@@ -3,7 +3,8 @@ import { AUTHORSHIP_TERMS } from './catalog-licensing'
 import { exec, one, q, usePool } from './db'
 import { newId } from './ids'
 import { dropStoredImage, forgetImage, keyFromUrl } from './images'
-import { r2Delete, useR2 } from './r2'
+import { contentStorage } from './content-store'
+import { r2Delete } from './r2'
 import { previewKey } from './schematic-voxels'
 import { isPublicId } from '../../shared/utils/ids'
 import {
@@ -90,6 +91,7 @@ export interface FileRow {
   sha512: string
   is_primary: boolean
   object_key: string
+  malicious: boolean
   created: string | number
 }
 
@@ -115,7 +117,7 @@ const VERSION_COLUMNS = `id, project_id, number, name, changelog, channel,
   game_versions, loaders, meta, downloads, created, held, awaiting_scan`
 
 const FILE_COLUMNS = `id, version_id, filename, size, sha1, sha512,
-  is_primary, object_key, created`
+  is_primary, object_key, malicious, created`
 
 export async function projectBySlug(slug: string): Promise<ProjectRow | undefined> {
   // sql-safe: PROJECT_COLUMNS is a constant column list
@@ -433,9 +435,9 @@ export async function unusedFileKeys(files: StoredFile[], previews: boolean): Pr
 }
 
 export async function removeObjects(keys: string[]) {
-  const r2 = useR2()
-  if (!r2) return
   for (const key of new Set(keys)) {
+    const r2 = contentStorage(key)
+    if (!r2) continue
     try {
       await r2Delete(r2, key)
       await forgetImage(key)

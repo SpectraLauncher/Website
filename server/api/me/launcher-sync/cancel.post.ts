@@ -10,9 +10,6 @@ export default defineEventHandler(async (event) => {
      RETURNING pending_key`,
     [user.id, body.baseRevision, body.key],
   )
-  if (row) {
-    const r2 = useR2()
-    if (r2) await r2Delete(r2, row.pending_key)
-  }
+  if (row) await deleteArchive(row.pending_key)
   return { canceled: Boolean(row) }
 })

@@ -1,6 +1,7 @@
 
+import { randomUUID } from 'node:crypto'
 import { q, exec } from './db'
-import { useR2, r2Delete, UPLOAD_URL_TTL } from './r2'
+import { deleteArchive, UPLOAD_URL_TTL } from './r2'
 
 export const TTL_DAYS = 7
 
@@ -18,7 +19,6 @@ const HISTORY_DAYS = 90
 
 export async function pruneShares(): Promise<number> {
   const now = Date.now()
-  const r2 = useR2()
   let freed = 0
 
   const stale = await q<{ code: string, object_key: string }>(
@@ -26,8 +26,8 @@ export async function pruneShares(): Promise<number> {
     [now],
   )
   for (const row of stale) {
-    if (r2 && !(await r2Delete(r2, row.object_key))) continue
-    await exec('UPDATE shares SET object_key = NULL WHERE code = $1', [row.code])
+    if (!await deleteArchive(row.object_key)) continue
+    await exec('UPDATE shares SET object_key = NULL WHERE code = $1 AND object_key = $2', [row.code, row.object_key])
     freed++
   }
 
@@ -36,8 +36,9 @@ export async function pruneShares(): Promise<number> {
     [now - UPLOAD_URL_TTL * 1000],
   )
   for (const row of abandoned) {
-    if (r2 && !(await r2Delete(r2, row.pending_key))) continue
-    await exec('UPDATE shares SET pending_key = NULL, pending_at = NULL, pending_by = NULL WHERE code = $1', [row.code])
+    if (!await deleteArchive(row.pending_key)) continue
+    await exec(`UPDATE shares SET pending_key = NULL, pending_at = NULL, pending_by = NULL, pending_size = NULL
+      WHERE code = $1 AND pending_key = $2`, [row.code, row.pending_key])
     freed++
   }
 
@@ -65,8 +66,9 @@ export function normalizeCode(raw: unknown): string {
   return String(raw ?? '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(-CODE_LEN)
 }
 
-export function packKey(code: string, revision: number) {
-  return `packs/${code}/${revision}.zip`
+export function packKey(code: string, revision: number, pending = false) {
+  const prefix = pending ? 'pending/packs' : 'private/packs'
+  return `${prefix}/${code}/${revision}/${randomUUID()}.zip`
 }
 
 export type ShareRole = 'owner' | 'collaborator'

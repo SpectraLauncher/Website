@@ -13,7 +13,8 @@ RUN apk add --no-cache python3 make g++ && \
 
 COPY . .
 
-RUN pnpm build
+ARG NUXT_PUBLIC_CATALOG_PUBLIC=false
+RUN NUXT_PUBLIC_CATALOG_PUBLIC="$NUXT_PUBLIC_CATALOG_PUBLIC" pnpm build
 
 # Stage 2: Production image
 FROM node:22-alpine AS production

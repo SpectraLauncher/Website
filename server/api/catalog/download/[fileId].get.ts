@@ -21,11 +21,12 @@ export default defineEventHandler(async (event) => {
     return sendRedirect(event, url, 302)
   }
 
-  await countDownload(found.version.id, found.project.id)
-  await recordDownload(found.project.id).catch(e => console.error('[attribution] download', e))
-
+  if (found.file.malicious) throw createError({ statusCode: 404, statusMessage: 'no such file' })
   const url = publicContentUrl(found.file.object_key)
   if (!url) throw createError({ statusCode: 501, statusMessage: 'content storage is not configured' })
+
+  await countDownload(found.version.id, found.project.id)
+  await recordDownload(found.project.id).catch(e => console.error('[attribution] download', e))
 
   return sendRedirect(event, url, 302)
 })

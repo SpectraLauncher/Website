@@ -1,7 +1,7 @@
 
 import { leaveAllChats } from './chat'
 import { exec, q } from './db'
-import { r2Delete, useR2 } from './r2'
+import { deleteArchive, r2Delete, useR2 } from './r2'
 import { deleteLauncherCloudObjects } from './launcher-cloud-sync'
 import { deleteCapeUploadObjects, queueCapeCleanup } from './decoration-capes'
 
@@ -11,19 +11,15 @@ export async function deleteAccount(id: string): Promise<void> {
   await deleteCapeUploadObjects(id)
   await deleteLauncherCloudObjects(id)
   await leaveAllChats(id)
+  const packs = await q<{ object_key: string | null, pending_key: string | null }>(
+    'SELECT object_key, pending_key FROM shares WHERE owner_id = $1', [id])
+  for (const { object_key, pending_key } of packs) {
+    if (object_key) await deleteArchive(object_key)
+    if (pending_key) await deleteArchive(pending_key)
+  }
   const r2 = useR2()
   if (r2) {
-    const packs = await q<{ object_key: string | null, pending_key: string | null }>(
-      'SELECT object_key, pending_key FROM shares WHERE owner_id = $1', [id])
-
-    const keys = [
-      ...packs.flatMap(p => [p.object_key, p.pending_key]),
-      ...AVATAR_EXTENSIONS.map(ext => `avatars/${id}.${ext}`),
-    ].filter((k): k is string => !!k)
-
-    for (const key of keys) {
-      await r2Delete(r2, key).catch(e => console.error('[account] r2 delete', key, e))
-    }
+    for (const ext of AVATAR_EXTENSIONS) await r2Delete(r2, `avatars/${id}.${ext}`)
   }
 
   await exec('DELETE FROM shares WHERE owner_id = $1', [id])

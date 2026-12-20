@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const r2 = useR2()
+  const r2 = useQuarantineR2()
   if (!r2) throw createError({ statusCode: 501, statusMessage: 'pack storage is not configured' })
 
   const q1 = getQuery(event)
@@ -37,8 +37,8 @@ export default defineEventHandler(async (event) => {
   }
 
   const existing = instanceId
-    ? await one<{ code: string, revision: number, object_key: string | null }>(
-      'SELECT code, revision, object_key FROM shares WHERE owner_id = $1 AND instance_id = $2',
+    ? await one<{ code: string, revision: number, object_key: string | null, expires: string }>(
+      'SELECT code, revision, object_key, expires FROM shares WHERE owner_id = $1 AND instance_id = $2',
       [owner.id, instanceId],
     )
     : undefined
@@ -48,15 +48,22 @@ export default defineEventHandler(async (event) => {
   const key = packKey(code, revision)
   const expires = expiryFor(now)
 
-  await r2Put(r2, key, body, 'application/zip')
+  await r2Put(r2, key, body, 'application/zip', 'private, no-store')
 
   if (existing) {
-    await exec(
+    const updated = await exec(
       `UPDATE shares SET name = $1, mc_version = $2, loader = $3, mods = $4, size = $5,
-              object_key = $6, revision = $7, expires = $8, uploaded = TRUE WHERE code = $9`,
-      [meta.name, meta.mc_version, meta.loader, meta.mods, body.length, key, revision, expires, code],
+              object_key = $6, revision = $7, expires = $8, uploaded = TRUE,
+              pending_key = NULL, pending_at = NULL, pending_by = NULL, pending_size = NULL
+       WHERE code = $9 AND revision = $10 AND expires = $11 AND owner_id = $12`,
+      [meta.name, meta.mc_version, meta.loader, meta.mods, body.length, key, revision, expires, code,
+        existing.revision, existing.expires, owner.id],
     )
-    if (existing.object_key && existing.object_key !== key) await r2Delete(r2, existing.object_key)
+    if (!updated) {
+      await r2Delete(r2, key)
+      throw createError({ statusCode: 409, statusMessage: 'this share changed during upload' })
+    }
+    if (existing.object_key) await deleteArchive(existing.object_key)
 
     const recipients = await q<{ user_id: string }>(
       'SELECT user_id FROM share_recipient WHERE code = $1', [code])

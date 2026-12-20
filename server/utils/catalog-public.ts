@@ -70,6 +70,7 @@ export async function downloadTarget(fileId: string): Promise<DownloadTarget | u
     project_id: string
     filename: string
     object_key: string
+    malicious: boolean
     status: string
     updated: string
     type: string
@@ -78,7 +79,7 @@ export async function downloadTarget(fileId: string): Promise<DownloadTarget | u
     held: boolean
   }>(
     `SELECT f.id AS file_id, f.version_id, v.project_id, v.held,
-            f.filename, f.object_key, p.status, p.updated,
+            f.filename, f.object_key, f.malicious, p.status, p.updated,
             p.type, p.owner_id, p.org_id
      FROM version_file f
      JOIN version v ON v.id = f.version_id
@@ -89,7 +90,7 @@ export async function downloadTarget(fileId: string): Promise<DownloadTarget | u
   if (!row) return undefined
 
   return {
-    file: { object_key: row.object_key, filename: row.filename, id: row.file_id } as FileRow,
+    file: { object_key: row.object_key, filename: row.filename, id: row.file_id, malicious: row.malicious } as FileRow,
     version: { id: row.version_id, project_id: row.project_id, held: row.held } as VersionRow,
     project: {
       id: row.project_id,

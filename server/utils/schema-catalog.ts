@@ -183,10 +183,7 @@ export async function ensureCatalogSchema() {
     CREATE INDEX IF NOT EXISTS idx_collection_project ON collection_project (project_id);
   `)
 
-  // Daily attribution per project. Views and downloads are what a revenue split
-  // is computed from, and they cannot be reconstructed after the fact, so they
-  // are collected from the day the catalog opens rather than from the day a
-  // payout system exists.
+  // Daily catalog traffic per project. Downloads here count redirects.
   await pool.query(`
     CREATE TABLE IF NOT EXISTS project_metric (
       project_id TEXT NOT NULL REFERENCES project(id) ON DELETE CASCADE,

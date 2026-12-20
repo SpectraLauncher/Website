@@ -59,6 +59,8 @@ export async function recordView(event: H3Event, projectId: string): Promise<boo
   return true
 }
 
+// A download redirect is a traffic metric. Settlement requires a separate event
+// whose qualification and deduplication can be audited.
 export async function recordDownload(projectId: string) {
   await exec(
     `INSERT INTO project_metric (project_id, day, downloads) VALUES ($1, $2, 1)

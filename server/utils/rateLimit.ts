@@ -1,3 +1,4 @@
+import { BlockList, isIP, SocketAddress } from 'node:net'
 import type { H3Event } from 'h3'
 
 interface Bucket {
@@ -8,6 +9,21 @@ interface Bucket {
 const buckets = new Map<string, Bucket>()
 
 const MAX_BUCKETS = 50_000
+const SWEEP_INTERVAL_MS = 10_000
+let nextSweep = 0
+
+const trustedProxies = new BlockList()
+for (const entry of (process.env.RATE_LIMIT_TRUSTED_PROXIES ?? '').split(',')) {
+  const [address = '', prefix, ...extra] = entry.trim().split('/')
+  if (!address && prefix === undefined) continue
+  const version = isIP(address)
+  const family = version === 4 ? 'ipv4' : 'ipv6'
+  if (!version || extra.length || (prefix !== undefined && !/^\d+$/.test(prefix))) {
+    throw new Error('Invalid address in RATE_LIMIT_TRUSTED_PROXIES')
+  }
+  if (prefix === undefined) trustedProxies.addAddress(address, family)
+  else trustedProxies.addSubnet(address, Number(prefix), family)
+}
 
 function sweep(now: number) {
   for (const [key, bucket] of buckets) {
@@ -15,14 +31,22 @@ function sweep(now: number) {
   }
 }
 
+function canonicalIp(address: string | undefined) {
+  if (!address || address.includes('%')) return null
+  const version = isIP(address)
+  if (version === 4) return address
+  if (version !== 6) return null
+  const normalized = new SocketAddress({ address, family: 'ipv6' }).address
+  return normalized.startsWith('::ffff:') ? normalized.slice(7) : normalized
+}
+
 export function clientIp(event: H3Event): string {
-  const cf = getHeader(event, 'cf-connecting-ip')
-  if (cf) return cf.trim()
+  const peer = canonicalIp(event.node.req.socket.remoteAddress)
+  if (!peer) return 'unknown'
+  if (!trustedProxies.check(peer, isIP(peer) === 4 ? 'ipv4' : 'ipv6')) return peer
 
-  const forwarded = getHeader(event, 'x-forwarded-for')
-  if (forwarded) return forwarded.split(',')[0]!.trim()
-
-  return getRequestIP(event, { xForwardedFor: false }) ?? 'unknown'
+  const header = event.node.req.headers['cf-connecting-ip']
+  return (typeof header === 'string' ? canonicalIp(header.trim()) : null) ?? peer
 }
 
 export interface RateLimitResult {
@@ -31,11 +55,17 @@ export interface RateLimitResult {
 }
 
 export function take(key: string, limit: number, windowMs: number, now = Date.now()): RateLimitResult {
-  if (buckets.size > MAX_BUCKETS) sweep(now)
+  if (now >= nextSweep) {
+    sweep(now)
+    nextSweep = now + SWEEP_INTERVAL_MS
+  }
 
   const bucket = buckets.get(key)
 
   if (!bucket || bucket.resetAt <= now) {
+    if (!bucket && buckets.size >= MAX_BUCKETS) {
+      return { allowed: false, retryAfter: Math.ceil((nextSweep - now) / 1000) }
+    }
     buckets.set(key, { hits: 1, resetAt: now + windowMs })
     return { allowed: true, retryAfter: 0 }
   }
@@ -127,4 +157,5 @@ export function limitFor(path: string, method: string): { name: string, limit: n
 
 export function resetRateLimits() {
   buckets.clear()
+  nextSweep = 0
 }

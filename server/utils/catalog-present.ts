@@ -14,13 +14,16 @@ export interface PublicFile {
 }
 
 export function publicFile(row: FileRow): PublicFile {
+  const url = row.object_key?.startsWith('cosmetics:')
+    ? `/api/catalog/decorations/files/${row.sha512}/bundle.spectra-cosmetic`
+    : publicContentUrl(row.object_key)
   return {
     id: row.id,
     filename: row.filename,
     size: num(row.size),
     hashes: { sha1: row.sha1, sha512: row.sha512 },
     primary: row.is_primary,
-    url: row.object_key?.startsWith('cosmetics:') ? `/api/catalog/decorations/files/${row.sha512}/bundle.spectra-cosmetic` : publicContentUrl(row.object_key),
+    url: row.malicious ? null : url,
   }
 }
 

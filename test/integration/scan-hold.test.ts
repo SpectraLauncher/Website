@@ -403,6 +403,17 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
       expect(await keyOf(file)).toBe(`content/${sha}/m.jar`)
     })
 
+    it('keeps clean files private while the project or version awaits moderation', async () => {
+      await pool.query(`INSERT INTO project (id, slug, type, owner_id, title, summary, description, status, meta, created, updated)
+        VALUES ('in-review', 'in-review', 'addon', 'maker', 'pending', 's', 'd', 'pending', '{}', 1, 1)`)
+      const draft = await upload('in-review', 'clean', null)
+      const held = await upload('p1', 'clean', 'review')
+      await scans.placeVersion(draft.version)
+      await scans.placeVersion(held.version)
+      expect(await keyOf(draft.file)).toBe(`quarantine/secret-${draft.sha}/m.jar`)
+      expect(await keyOf(held.file)).toBe(`quarantine/secret-${held.sha}/m.jar`)
+    })
+
     it('goes back in when a moderator calls it malicious', async () => {
       const { version, file, sha } = await upload('p1', 'clean', null)
       await scans.placeVersion(version)

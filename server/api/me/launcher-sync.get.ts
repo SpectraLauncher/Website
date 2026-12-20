@@ -5,7 +5,7 @@ export default defineEventHandler(async (event) => {
     'SELECT revision, object_key, size, updated FROM launcher_cloud_sync WHERE user_id = $1', [user.id],
   )
   if (!row?.object_key) return { revision: 0, size: 0, updated: null, downloadUrl: null }
-  const r2 = useR2()
+  const r2 = archiveStorage(row.object_key)
   if (!r2) throw createError({ statusCode: 501, statusMessage: 'cloud storage is not configured' })
   return {
     revision: Number(row.revision), size: Number(row.size), updated: Number(row.updated),

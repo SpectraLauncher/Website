@@ -1,7 +1,7 @@
 
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 
-import { type R2Config, r2Delete, r2ObjectUrl, r2Put, r2SignedGet, r2Size, useR2 } from './r2'
+import { type R2Config, r2Delete, r2ObjectUrl, r2Put, r2SignedGet, r2Size, useQuarantineR2, useR2 } from './r2'
 
 // What the Cloudflare proxy lets through, and what the legacy share.post.ts
 // route already accepts.
@@ -74,10 +74,8 @@ export function contentKey(sha512: string, filename: string): string {
 const QUARANTINE = 'quarantine/'
 const PRIVATE_CACHE = 'private, no-store'
 
-// Uploads land here first and move to contentKey() once they scan clean or a
-// moderator lets them out. The bucket is served whole from the public domain,
-// so what keeps an uploader from handing out our link to a file nobody has
-// checked is a name only the server can work out.
+// Keep existing keys so quarantined objects can be moved between buckets
+// without updating their database references or outstanding upload descriptors.
 export function quarantineKey(sha512: string, filename: string): string {
   const name = createHmac('sha256', uploadSecret()).update(`quarantine:${sha512}`).digest('hex')
   return `${QUARANTINE}${name}/${safeFilename(filename)}`
@@ -85,6 +83,10 @@ export function quarantineKey(sha512: string, filename: string): string {
 
 export function isQuarantined(key: string): boolean {
   return key.startsWith(QUARANTINE)
+}
+
+export function contentStorage(key: string) {
+  return isQuarantined(key) ? useQuarantineR2() : useR2()
 }
 
 export function contentUrl(cfg: R2Config, key: string): string {
@@ -161,8 +163,10 @@ export async function storeContent(body: Uint8Array, filename: string): Promise<
   if (await r2Size(r2, stored.key) === stored.size) return stored
 
   const key = quarantineKey(stored.sha512, stored.filename)
-  if (await r2Size(r2, key) === null) {
-    await r2Put(r2, key, body, type, PRIVATE_CACHE)
+  const quarantine = useQuarantineR2()
+  if (!quarantine) throw createError({ statusCode: 501, statusMessage: 'quarantine storage is not configured' })
+  if (await r2Size(quarantine, key) === null) {
+    await r2Put(quarantine, key, body, type, PRIVATE_CACHE)
   }
 
   return { ...stored, key }
@@ -178,7 +182,7 @@ export async function locateContent(sha512: string, filename: string, size: numb
 
 /** Copy, then drop the old object: a failed copy leaves the file where it was. */
 export async function moveContent(from: string, to: string): Promise<boolean> {
-  const r2 = useR2()
+  const r2 = contentStorage(to)
   if (!r2) return false
   const body = await readContent(from)
   if (!body) return false
@@ -187,18 +191,18 @@ export async function moveContent(from: string, to: string): Promise<boolean> {
 }
 
 export async function dropContent(key: string): Promise<void> {
-  const r2 = useR2()
+  const r2 = contentStorage(key)
   if (r2) await r2Delete(r2, key)
 }
 
 /** A short-lived link for a moderator to fetch a file that is not public yet. */
 export async function privateContentUrl(key: string): Promise<string | null> {
-  const r2 = useR2()
+  const r2 = contentStorage(key)
   return r2 ? r2SignedGet(r2, key) : null
 }
 
 export async function contentExists(key: string, size: number): Promise<boolean> {
-  const r2 = useR2()
+  const r2 = contentStorage(key)
   if (!r2) return false
   return await r2Size(r2, key) === size
 }
@@ -228,7 +232,7 @@ export async function storeDerived(
 // the bytes from; the first scan of an upload works on the buffer it already
 // has and never comes through here.
 export async function readContent(key: string): Promise<Uint8Array | null> {
-  const r2 = useR2()
+  const r2 = contentStorage(key)
   if (!r2) return null
 
   const res = await r2.client.fetch(r2ObjectUrl(r2, key), { method: 'GET' })

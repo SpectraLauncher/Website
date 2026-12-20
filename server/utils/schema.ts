@@ -78,6 +78,7 @@ export async function ensureSchema() {
     -- pending_by keeps two people from uploading over each other.
     ALTER TABLE share_recipient ADD COLUMN IF NOT EXISTS can_push BOOLEAN NOT NULL DEFAULT FALSE;
     ALTER TABLE shares ADD COLUMN IF NOT EXISTS pending_by TEXT;
+    ALTER TABLE shares ADD COLUMN IF NOT EXISTS pending_size BIGINT;
 
     -- Odznaki. Kolumna rule wybiera warunek z rejestru BADGE_RULES, a rule_value
     -- niesie jego parametr — liczbe, date albo tekst (patrz server/utils/badges.ts).

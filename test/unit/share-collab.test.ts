@@ -59,7 +59,7 @@ describe('konflikt rewizji', () => {
     const ticket = readFileSync('server/api/share/upload-url.post.ts', 'utf8')
     expect(ticket).toContain('OR pending_at IS NULL OR pending_at < $10')
     for (const file of ['server/utils/share.ts', 'server/api/share/[code]/complete.post.ts']) {
-      const cleanups = readFileSync(file, 'utf8').match(/SET pending_key = NULL[^`']*WHERE code/g) ?? []
+      const cleanups = readFileSync(file, 'utf8').match(/SET [^`']*pending_key = NULL[^`']*WHERE code/g) ?? []
       expect(cleanups.length).toBeGreaterThan(0)
       for (const sql of cleanups) expect(sql).toContain('pending_by = NULL')
     }
@@ -90,7 +90,7 @@ describe('trasy udostepniania', () => {
 
     const complete = read('share/[code]/complete.post.ts')
     expect(complete).toContain('shareRole(row.owner_id, me.id, row.can_push)')
-    expect(complete).toContain('(row.pending_by ?? row.owner_id) !== me.id')
+    expect(complete).toContain('row.pending_by !== me.id')
     expect(complete).toContain('updateAudience(row.owner_id')
   })
 

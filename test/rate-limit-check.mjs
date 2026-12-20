@@ -1,10 +1,18 @@
 // node --experimental-strip-types test/rate-limit-check.mjs
 import assert from 'node:assert/strict'
-import { take, resetRateLimits, limitFor } from '../server/utils/rateLimit.ts'
+process.env.RATE_LIMIT_TRUSTED_PROXIES = '192.0.2.0/24,2001:db8:1::1'
+const { clientIp, take, resetRateLimits, limitFor } = await import('../server/utils/rateLimit.ts')
 
 resetRateLimits()
 
 const now = 1_000_000
+
+const request = (remoteAddress, headers) => ({ node: { req: { socket: { remoteAddress }, headers } } })
+const headers = { 'cf-connecting-ip': '203.0.113.2', 'x-forwarded-for': '203.0.113.3' }
+assert.equal(clientIp(request('198.51.100.10', headers)), '198.51.100.10')
+assert.equal(clientIp(request('::ffff:192.0.2.10', headers)), '203.0.113.2')
+assert.equal(clientIp(request('2001:0db8:1::1', headers)), '203.0.113.2')
+assert.equal(clientIp(request('192.0.2.10', { ...headers, 'cf-connecting-ip': '203.0.113.2, 203.0.113.3' })), '192.0.2.10')
 
 // Kod na odznake: jedna proba na minute.
 assert.equal(take('secret:a', 1, 60_000, now).allowed, true, 'pierwsza proba przechodzi')
@@ -26,6 +34,15 @@ assert.ok(over.retryAfter > 0 && over.retryAfter <= 60, `retry-after w sekundach
 
 // Inny adres nie dziedziczy cudzego licznika.
 assert.equal(take('render:5.6.7.8', 300, 60_000, now).allowed, true, 'inny adres ma wlasny licznik')
+
+resetRateLimits()
+for (let i = 0; i < 50_000; i++) {
+  assert.equal(take(`bucket:${i}`, 2, 60_000, now).allowed, true)
+}
+assert.equal(take('overflow', 2, 60_000, now).allowed, false)
+assert.equal(take('bucket:0', 2, 60_000, now).allowed, true)
+assert.equal(take('bucket:0', 2, 60_000, now).allowed, false)
+assert.equal(take('overflow', 2, 60_000, now + 60_000).allowed, true)
 
 // Publiczne wejscia: ktora regula lapie ktora sciezke.
 const rule = (path, method = 'GET') => limitFor(path, method)?.name ?? null

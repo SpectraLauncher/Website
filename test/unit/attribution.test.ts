@@ -37,7 +37,7 @@ describe('looksAutomated', () => {
 
 describe('visitorKey', () => {
   const event = (ip: string, agent: string) =>
-    ({ headers: { 'cf-connecting-ip': ip, 'user-agent': agent } }) as never
+    ({ headers: { 'user-agent': agent }, node: { req: { socket: { remoteAddress: ip }, headers: {} } } }) as never
 
   it('ten sam odwiedzajacy tego samego dnia daje ten sam klucz', () => {
     const a = visitorKey(event('1.2.3.4', 'Mozilla/5.0'), '2026-01-05')
