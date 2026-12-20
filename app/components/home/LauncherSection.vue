@@ -49,7 +49,7 @@ const bullets = computed(() => (tm('home.launcherBullets') as unknown[]).map(b =
               Linux
             </span>
             <span style="color:#3f4d63;">·</span>
-            <span class="font-mono">GPLv3</span>
+            <span class="font-mono">AGPLv3</span>
           </div>
         </div>
 

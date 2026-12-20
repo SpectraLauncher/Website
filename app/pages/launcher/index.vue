@@ -142,7 +142,7 @@ useSchemaOrg(computed(() => [
             <AeroButton :href="primaryHref" variant="primary" size="lg" icon="i-uil-download-alt">{{ t('hero.downloadFor', { os }) }}</AeroButton>
             <AeroButton href="#downloads" variant="ghost" size="lg" icon="i-uil-arrow-down">{{ t('hero.allPlatforms') }}</AeroButton>
           </div>
-          <p class="facts"><span v-if="release?.version" class="mono">{{ release.version }}</span><span>Windows · macOS · Linux</span><span class="mono">GPLv3</span><span>{{ t('launcherPage.free') }}</span></p>
+          <p class="facts"><span v-if="release?.version" class="mono">{{ release.version }}</span><span>Windows · macOS · Linux</span><span class="mono">AGPLv3</span><span>{{ t('launcherPage.free') }}</span></p>
         </div>
         <AeroWindow title="Spectra Launcher" src="/screenshots/MainMenu.png?v=1.1.0" alt="Spectra Launcher" :width="1280" :height="800" class="hero-shot" />
       </div>

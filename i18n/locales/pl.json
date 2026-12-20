@@ -2359,7 +2359,7 @@
     "faq": [
       {
         "q": "Czy launcher jest darmowy?",
-        "a": "Tak, w całości i na zawsze. Nie ma wersji premium, reklam ani niczego do kupienia w środku. Kod jest otwarty na licencji GPLv3, więc możesz sprawdzić, co program robi, zanim go uruchomisz."
+        "a": "Tak, w całości i na zawsze. Nie ma wersji premium, reklam ani niczego do kupienia w środku. Kod jest otwarty na licencji AGPLv3, więc możesz sprawdzić, co program robi, zanim go uruchomisz."
       },
       {
         "q": "Czy potrzebuję kupionego Minecrafta?",
@@ -2411,7 +2411,7 @@
       },
       {
         "q": "Czy kod jest otwarty?",
-        "a": "Tak, GPLv3 na GitHubie. Możesz go czytać, zbudować samodzielnie albo wysłać pull request."
+        "a": "Tak, AGPLv3 na GitHubie. Możesz go czytać, zbudować samodzielnie albo wysłać pull request."
       },
       {
         "q": "Jak dostaję aktualizacje?",
@@ -2422,7 +2422,7 @@
     "ctaSub": "Instalator waży tyle co nic, a pierwsza instancja powstaje w kilka kliknięć. Java i pliki gry dociągną się same.",
     "dlTitle": "Wszystkie instalatory",
     "dlSub": "Wybierz plik pasujący do Twojego systemu. Każdy build pochodzi prosto z GitHub Releases.",
-    "dlNote": "Wolisz zbudować samodzielnie? Pełny kod źródłowy jest na GitHubie na licencji GPLv3.",
+    "dlNote": "Wolisz zbudować samodzielnie? Pełny kod źródłowy jest na GitHubie na licencji AGPLv3.",
     "linuxInstall": {
       "title": "Instalacja na Linuksie jedną linijką",
       "sub": "Wklej to do terminala. Skrypt sam dobierze paczkę do Twojego systemu.",
@@ -3136,7 +3136,7 @@
       {
         "title": "Licencja launchera",
         "body": [
-          "Spectra Launcher jest oprogramowaniem otwartym na licencji GPLv3. Kod jest publicznie dostępny i możesz z niego korzystać na warunkach tej licencji.",
+          "Spectra Launcher jest oprogramowaniem otwartym na licencji AGPLv3. Kod jest publicznie dostępny i możesz z niego korzystać na warunkach tej licencji.",
           "Znaki towarowe Minecraft i Mojang należą do Mojang Studios i Microsoftu. Nazwy Modrinth i CurseForge należą do ich właścicieli."
         ]
       },
@@ -5116,7 +5116,7 @@
       "seeLauncher": "Zobacz launcher",
       "trustFree": "Za darmo, bez reklam",
       "trustPlatforms": "Windows, macOS, Linux",
-      "trustOpen": "Open source, GPLv3",
+      "trustOpen": "Open source, AGPLv3",
       "shotAlt": "Ekran główny Spectra Launchera z ostatnimi instancjami i przyciskiem Graj",
       "launcherTitle": "Launcher, w którym {hl} ma swoje miejsce.",
       "launcherHl": "wszystko",

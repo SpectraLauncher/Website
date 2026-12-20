@@ -2359,7 +2359,7 @@
     "faq": [
       {
         "q": "Is the launcher free?",
-        "a": "Yes, entirely and permanently. There is no premium tier, no ads and nothing to buy inside. The code is open under GPLv3, so you can check what the program does before you run it."
+        "a": "Yes, entirely and permanently. There is no premium tier, no ads and nothing to buy inside. The code is open under AGPLv3, so you can check what the program does before you run it."
       },
       {
         "q": "Do I need to own Minecraft?",
@@ -2411,7 +2411,7 @@
       },
       {
         "q": "Is the source open?",
-        "a": "Yes, GPLv3 on GitHub. You can read it, build it yourself or open a pull request."
+        "a": "Yes, AGPLv3 on GitHub. You can read it, build it yourself or open a pull request."
       },
       {
         "q": "How do I get updates?",
@@ -2422,7 +2422,7 @@
     "ctaSub": "The installer is tiny and your first instance is a few clicks away. Java and the game files download themselves.",
     "dlTitle": "All installers",
     "dlSub": "Pick the file that matches your system. Every build comes straight from GitHub Releases.",
-    "dlNote": "Prefer to compile it yourself? The full source is on GitHub under GPLv3.",
+    "dlNote": "Prefer to compile it yourself? The full source is on GitHub under AGPLv3.",
     "linuxInstall": {
       "title": "Install on Linux with one line",
       "sub": "Paste this into a terminal. It picks the right package for your system.",
@@ -3136,7 +3136,7 @@
       {
         "title": "Launcher licence",
         "body": [
-          "Spectra Launcher is open source under GPLv3. The code is public and you may use it on that licence\\u2019s terms.",
+          "Spectra Launcher is open source under AGPLv3. The code is public and you may use it on that licence\\u2019s terms.",
           "The Minecraft and Mojang trademarks belong to Mojang Studios and Microsoft. Modrinth and CurseForge belong to their respective owners."
         ]
       },
@@ -5116,7 +5116,7 @@
       "seeLauncher": "See the launcher",
       "trustFree": "Free, no ads",
       "trustPlatforms": "Windows, macOS, Linux",
-      "trustOpen": "Open source, GPLv3",
+      "trustOpen": "Open source, AGPLv3",
       "shotAlt": "The Spectra Launcher home screen with recent instances and a Play button",
       "launcherTitle": "A launcher that keeps {hl} in its place.",
       "launcherHl": "everything",
