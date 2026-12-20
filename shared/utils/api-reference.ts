@@ -26,6 +26,8 @@ export function isCatalogEndpoint(route: string): boolean {
 }
 
 export const API_ENDPOINTS: ApiEndpoint[] = [
+  { route: 'GET /api/catalog/decorations/{id}/versions', group: 'projects', auth: 'session', summary: 'Current decoration files and version history, for its approved creator or an administrator' },
+  { route: 'POST /api/catalog/decorations/{id}/versions', group: 'projects', auth: 'session', summary: 'Validate a replacement preview or publish corrected decoration files as a new immutable version' },
   { route: 'GET /api/catalog/search', group: 'catalog', auth: 'none', summary: 'Search projects, with filters and sorting' },
   { route: 'GET /api/catalog/facets', group: 'catalog', auth: 'none', summary: 'Counts per filter value for the current search' },
   { route: 'GET /api/catalog/gate', group: 'catalog', auth: 'none', summary: 'Whether the catalog is open to everyone yet' },

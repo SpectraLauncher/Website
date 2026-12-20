@@ -10,7 +10,7 @@ export async function updateBuiltinWisp(projectId: string, files: Record<string,
     await client.query('BEGIN')
     const project = (await client.query<{ slug: string, meta: Record<string, any> }>(
       `SELECT slug, meta FROM project WHERE id = $1 AND type = 'cosmetic' AND meta->>'builtinId' = 'wisp' FOR UPDATE`, [projectId])).rows[0]
-    if (!project || String(project.meta.builtinAssetRevision) === WISP_ASSET_REVISION) {
+    if (!project || project.meta.builtinAssetsCustom === true || String(project.meta.builtinAssetRevision) === WISP_ASSET_REVISION) {
       await client.query('COMMIT')
       return
     }

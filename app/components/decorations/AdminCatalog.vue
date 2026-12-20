@@ -13,6 +13,8 @@ const problem = ref('')
 const previewing = ref<Decoration | null>(null)
 const owning = ref<Decoration | null>(null)
 const editing = ref<Decoration | null>(null)
+const updating = ref<Decoration | null>(null)
+const versionBusy = ref(false)
 const draft = reactive({ title: '', summary: '', slug: '' })
 
 const statuses = [{ value: 'all', label: 'Any status' }, { value: 'published', label: 'Published' }, { value: 'draft', label: 'Drafts' }]
@@ -98,6 +100,7 @@ async function publishShown() {
           <NuxtLink v-if="published(item)" :to="localePath(`/decorations/${item.slug}`)" class="block truncate text-sm font-semibold hover:text-primary">{{ item.title }}</NuxtLink>
           <p v-else class="truncate text-sm font-semibold">{{ item.title }}</p>
           <p class="mt-0.5 truncate text-xs text-muted">{{ categoryOf(item) }} · {{ item.slug }}<template v-if="item.builtinId"> · built in</template></p>
+          <UButton size="xs" color="neutral" variant="link" icon="i-lucide-upload" label="New version" class="mt-1 px-0" :aria-label="`Upload a new version of ${item.title}`" :disabled="!!saving" @click="updating = item" />
         </div>
         <div class="admin-controls">
         <UBadge :color="published(item) ? 'success' : 'neutral'" variant="subtle" :label="published(item) ? 'Published' : 'Draft'" class="justify-self-start" />
@@ -152,6 +155,7 @@ async function publishShown() {
         </div>
       </template>
     </UModal>
+    <UModal :open="!!updating" :title="updating ? `New version · ${updating.title}` : undefined" description="Replace the files of an existing decoration." :dismissible="!versionBusy" :ui="{ content: 'max-w-4xl' }" @update:open="value => { if (!value && !versionBusy) updating = null }"><template #body><DecorationsVersionEditor v-if="updating" :item="updating" @busy="versionBusy = $event" @saved="updating = null; emit('changed')" /></template></UModal>
   </UiPanel>
 </template>
 

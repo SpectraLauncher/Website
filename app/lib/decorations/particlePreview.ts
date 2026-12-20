@@ -18,14 +18,15 @@ type Rgb = [number, number, number]
 export async function wearParticlePreview({ textureUrl, file }: Preview, skin: Object3D, tint: ((rgb: Rgb) => Rgb) | null = null): Promise<Omit<WornCosmetic, 'play'>> {
   const three = await import('three')
   // Built-in and uploaded textures both sit at URLs whose content never changes.
-  let loading = textures.get(textureUrl)
+  const transient = textureUrl.startsWith('data:')
+  let loading = transient ? undefined : textures.get(textureUrl)
   if (!loading) {
     loading = new three.TextureLoader().loadAsync(textureUrl).then(texture => {
       texture.magFilter = texture.minFilter = three.NearestFilter
       texture.generateMipmaps = false
       return texture
     })
-    textures.set(textureUrl, loading)
+    if (!transient) textures.set(textureUrl, loading)
     loading.catch(() => textures.delete(textureUrl))
   }
   const texture = await loading
@@ -112,6 +113,8 @@ export async function wearParticlePreview({ textureUrl, file }: Preview, skin: O
     remove() {
       root.removeFromParent()
       for (const { sprite } of alive.values()) sprite.material.dispose()
-      alive.clear()    },
+      alive.clear()
+      if (transient) texture.dispose()
+    },
   }
 }

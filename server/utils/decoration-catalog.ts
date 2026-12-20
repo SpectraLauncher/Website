@@ -122,14 +122,14 @@ export async function ensureBuiltinDecorations() {
   if (seeding) return seeding
   seeding = (async () => {
     const count = await one<{ n: number }>(`SELECT COUNT(*)::int AS n FROM project WHERE type = 'cosmetic' AND meta->>'builtinId' = ANY($1)
-      AND (meta->>'builtinId' <> 'wisp' OR meta->>'builtinAssetRevision' = $2)`, [BUILTIN_DECORATIONS.map(item => item.id), WISP_ASSET_REVISION])
+      AND (meta->>'builtinId' <> 'wisp' OR meta->>'builtinAssetRevision' = $2 OR meta->>'builtinAssetsCustom' = 'true')`, [BUILTIN_DECORATIONS.map(item => item.id), WISP_ASSET_REVISION])
     if (count?.n === BUILTIN_DECORATIONS.length) return
     const owner = await one<{ id: string }>(`SELECT id FROM "user" WHERE role IN ('owner','admin') AND banned IS NOT TRUE ORDER BY CASE WHEN role = 'owner' THEN 0 ELSE 1 END, id LIMIT 1`)
     if (!owner) return
     const storage = useStorage('assets:cosmetics')
     for (const item of BUILTIN_DECORATIONS) {
       const previous = await one<{ id: string, meta: Record<string, unknown> }>(`SELECT id, meta FROM project WHERE type = 'cosmetic' AND meta->>'builtinId' = $1`, [item.id])
-      if (previous && (item.id !== 'wisp' || String(previous.meta.builtinAssetRevision) === WISP_ASSET_REVISION)) continue
+      if (previous && (item.id !== 'wisp' || previous.meta.builtinAssetsCustom === true || String(previous.meta.builtinAssetRevision) === WISP_ASSET_REVISION)) continue
       const files: Record<string, unknown> = {}
       const names = item.slot === 'particles' ? ['particle.json', 'particle.png'] : ['geometry.json', 'animations.json', 'texture.png', ...(item.id === 'fox_tail' ? [] : ['emissive.png']), ...(item.id === 'wisp' ? ['channels.json'] : [])]
       for (const name of names) {

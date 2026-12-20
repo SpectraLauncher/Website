@@ -22,6 +22,7 @@ const { drafts } = useCapeDrafts()
 const customCapeImage = computed(() => {
   const item = customCape.value
   if (!item || typeof item === 'string') return null
+  if (item.previewBundle) return `data:image/png;base64,${item.previewBundle.bundle.files['texture.png']}`
   const hash = item.settings?.cape?.match(CAPE_UPLOAD_HASH)?.[1]
   return (hash && drafts.value[hash]?.image) || decorationCapeUrl(item, item.settings?.cape)
 })

@@ -70,4 +70,11 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('published Wisp as
     expect((await postgres.pool.query('SELECT meta FROM project WHERE id=\'project-wisp\'')).rows[0].meta.builtinAssetRevision).toBeUndefined()
     expect((await postgres.pool.query('SELECT sha512 FROM version_file')).rows[0].sha512).toBe(originalHash)
   })
+  it('leaves a manually uploaded built-in version in place', async () => {
+    await postgres.pool.query("UPDATE project SET meta=meta || '{\"builtinAssetsCustom\":true}'::jsonb WHERE id='project-wisp'")
+    await ensureBuiltinDecorations()
+    await updateBuiltinWisp('project-wisp', files)
+    expect((await postgres.pool.query('SELECT COUNT(*)::int AS n FROM version')).rows[0].n).toBe(1)
+    expect((await postgres.pool.query('SELECT sha512 FROM version_file')).rows[0].sha512).toBe(originalHash)
+  })
 })

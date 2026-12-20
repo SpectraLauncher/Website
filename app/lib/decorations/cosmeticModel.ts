@@ -5,6 +5,7 @@ import { loadParticlePreview, wearParticlePreview } from './particlePreview'
 import { createPetFollower } from './follower'
 import { holdPlayerVisibility } from './playerVisibility'
 import { bakeTints, channelMap, mirrorGeometry, parseGeometry, parseAnimation, poseBone, PART_PIVOT, type BedrockBone, type BedrockAnimation } from './bedrock'
+import type { DecorationVersionPreview } from '../../../shared/utils/decoration-version'
 
 export const COSMETICS_VERSION = '0.7.2'
 
@@ -18,7 +19,7 @@ export const COSMETICS = [
 ] as const
 
 export type CosmeticId = typeof COSMETICS[number]['id']
-export type CosmeticSelection = CosmeticId | { id: string, slot: string, builtinId?: string, assetUrl?: string, assetFiles?: string[], channels?: { label: string, default: string }[], allowOutline?: boolean, variants?: { id: string, label: string, hide?: string[] }[], side?: 'left' | 'right', cape?: import('../../../shared/utils/cape-design').CapeDesign, settings?: DecorationSettings }
+export type CosmeticSelection = CosmeticId | { id: string, slot: string, builtinId?: string, assetUrl?: string, assetFiles?: string[], channels?: { label: string, default: string }[], allowOutline?: boolean, variants?: { id: string, label: string, hide?: string[] }[], side?: 'left' | 'right', cape?: import('../../../shared/utils/cape-design').CapeDesign, settings?: DecorationSettings, previewBundle?: DecorationVersionPreview }
 export type CosmeticSlot = DecorationSlot
 export const COSMETIC_SLOTS: CosmeticSlot[] = ['particles', 'head', 'hat', 'ears', 'face', 'headpet', 'back', 'arms', 'shoes', 'tail', 'companion', 'aura', 'cloak', 'cape', 'pet']
 
@@ -40,27 +41,29 @@ const OUTLINE_WIDTH = 0.2
 
 interface Files { geometry: unknown, bones: BedrockBone[], hulls: BedrockBone[], idle: BedrockAnimation | null, clips: Map<string, BedrockAnimation>, texture: Texture | null, emissive: Texture | null, particles: Awaited<ReturnType<typeof loadParticlePreview>> | null }
 const files = new Map<string, Promise<Files>>()
+const previews = new WeakMap<DecorationVersionPreview, Promise<Files>>()
 
 function load(selection: CosmeticSelection): Promise<Files> {
-  const source: { id: string, slot: string, assetUrl?: string, assetFiles?: string[] } = typeof selection === 'string' ? COSMETICS.find(item => item.id === selection)! : selection
-  const { id, slot, assetUrl, assetFiles } = source
+  const source: { id: string, slot: string, assetUrl?: string, assetFiles?: string[], previewBundle?: DecorationVersionPreview } = typeof selection === 'string' ? COSMETICS.find(item => item.id === selection)! : selection
+  const { id, slot, assetUrl, assetFiles, previewBundle } = source
   const entry = slot === 'particles' ? 'particle.json' : 'geometry.json'
   const sourceUrl = assetUrl || `/api/catalog/decorations/assets/${id}/${entry}`
   const urlFor = (name: string) => sourceUrl.slice(0, sourceUrl.lastIndexOf('/') + 1) + name
-  const custom = Boolean(assetUrl)
-  if (custom && !/^\/api\/catalog\/decorations\/files\/[a-f0-9]{128}\/bundle\.spectra-cosmetic$/.test(sourceUrl)) throw new Error('Invalid decoration asset location')
-  const has = (name: string) => custom ? assetFiles?.includes(name) === true : name !== 'emissive.png' || id !== 'fox_tail'
-  const known = files.get(sourceUrl)
+  const custom = Boolean(assetUrl || previewBundle)
+  if (custom && !previewBundle && !/^\/api\/catalog\/decorations\/files\/[a-f0-9]{128}\/bundle\.spectra-cosmetic$/.test(sourceUrl)) throw new Error('Invalid decoration asset location')
+  const has = (name: string) => previewBundle ? name in previewBundle.bundle.files : custom ? assetFiles?.includes(name) === true : name !== 'emissive.png' || id !== 'fox_tail'
+  const known = previewBundle ? previews.get(previewBundle) : files.get(sourceUrl)
   if (known) return known
   const loading = (async () => {
     const three = await import('three')
     const json = async (name: string) => {
+      if (previewBundle) return previewBundle.bundle.files[name]
       const res = await fetch(urlFor(name))
       if (!res.ok) throw new Error(`Missing cosmetic asset: ${id}/${name}`)
       return await res.json()
     }
     const picture = async (name: string) => {
-      const texture = await new three.TextureLoader().loadAsync(urlFor(name))
+      const texture = await new three.TextureLoader().loadAsync(previewBundle ? `data:image/png;base64,${previewBundle.bundle.files[name]}` : urlFor(name))
       texture.magFilter = texture.minFilter = three.NearestFilter
       texture.generateMipmaps = false
       texture.flipY = false
@@ -71,7 +74,7 @@ function load(selection: CosmeticSelection): Promise<Files> {
     const [geometry, animations, particles] = await Promise.all([
       particleOnly ? null : json('geometry.json'),
       particleOnly || !has('animations.json') ? null : json('animations.json'),
-      particleOnly ? loadParticlePreview(id, urlFor('particle.json'), custom) : null,
+      particleOnly ? previewBundle ? { id, textureUrl: `data:image/png;base64,${previewBundle.bundle.files['particle.png']}`, custom: true, file: previewBundle.bundle.files['particle.json'] } : loadParticlePreview(id, urlFor('particle.json'), custom) : null,
     ])
     const clips = new Map<string, BedrockAnimation>()
     for (const name of Object.keys(animations?.animations ?? {}).map(key => key.split('.').at(-1)!)) {
@@ -90,9 +93,10 @@ function load(selection: CosmeticSelection): Promise<Files> {
     }
   })()
   // Uploaded bundles live at a hash URL, so their files never change and every rebuild (each color change) reuses them.
-  files.set(sourceUrl, loading)
+  if (previewBundle) previews.set(previewBundle, loading)
+  else files.set(sourceUrl, loading)
   // Tried again the next time it is put on.
-  loading.catch(() => files.delete(sourceUrl))
+  loading.catch(() => previewBundle ? previews.delete(previewBundle) : files.delete(sourceUrl))
   return loading
 }
 
