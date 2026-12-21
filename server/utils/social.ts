@@ -10,6 +10,7 @@ export type NotificationKind =
   | 'project_comment' | 'comment_reply' | 'project_updated'
   | 'report_received' | 'report_closed'
   | 'staff_invite'
+  | 'creator_message' | 'creator_reply'
 
 export type Status = 'online' | 'in_game' | 'dnd' | 'offline'
 

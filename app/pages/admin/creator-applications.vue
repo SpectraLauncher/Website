@@ -2,6 +2,7 @@
 definePageMeta({ middleware: 'admin', layout: 'admin' })
 
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const toast = useToast()
 const { ask } = useConfirm()
 const offset = ref(0)
@@ -73,6 +74,7 @@ useSeoMeta({ title: () => t('creators.admin.title'), robots: 'noindex' })
         <a :href="entry.projectUrl" target="_blank" rel="noopener noreferrer" class="break-all text-sm text-primary hover:underline">{{ entry.projectUrl }}</a>
         <p v-if="entry.note" class="whitespace-pre-wrap break-words text-sm/relaxed">{{ entry.note }}</p>
         <div class="flex flex-wrap gap-2 pt-2">
+          <UButton :to="{ path: localePath('/admin/creator-messages'), query: { creator: entry.userId } }" size="sm" icon="i-uil-message" :label="t('creators.messages.write')" />
           <UButton :to="emailLink(entry.email)" external size="sm" variant="soft" icon="i-uil-envelope" :label="t('creators.admin.email')" />
           <UButton size="sm" color="neutral" variant="ghost" icon="i-uil-copy" :label="t('creators.admin.copyEmail')" @click="copyEmail(entry.email)" />
           <UButton size="sm" color="error" variant="ghost" icon="i-uil-trash-alt" :label="t('creators.admin.delete')" :loading="deleting === entry.userId" :disabled="deleting !== null" @click="removeApplication(entry)" />

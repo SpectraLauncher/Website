@@ -32,8 +32,13 @@ const publishMenu = usePublishMenu()
 
 const { unread, refresh: refreshNotifications } = useNotifications()
 
-watch(me, (user) => {
-    if (user) refreshNotifications()
+watch(me, (user, _, onCleanup) => {
+    if (!import.meta.client || !user) return
+    refreshNotifications()
+    const timer = window.setInterval(() => {
+        if (!document.hidden) refreshNotifications()
+    }, 45_000)
+    onCleanup(() => window.clearInterval(timer))
 }, { immediate: true })
 
 const items = computed<NavigationMenuItem[]>(() => [
@@ -64,7 +69,7 @@ const accountNav = useAccountNav()
 
 // Above the divider: yourself, and the two places you go to change something
 // about yourself. Everything else is what you make here.
-const ACCOUNT_FIRST = new Set(['overview', 'profile', 'notifications', 'settings'])
+const ACCOUNT_FIRST = new Set(['overview', 'profile', 'notifications', 'messages', 'settings'])
 
 const accountMenu = computed(() => {
     if (!me.value) return []

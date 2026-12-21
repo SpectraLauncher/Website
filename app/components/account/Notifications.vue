@@ -14,6 +14,11 @@ const rows = computed(() => props.compact ? items.value.slice(0, 3)
   : unreadOnly.value ? items.value.filter(n => !n.read) : items.value)
 
 function target(item: NotificationItem) {
+  if (item.kind === 'creator_message') return localePath('/dashboard/messages')
+  if (item.kind === 'creator_reply' && isAdmin(session.value.data?.user as { role?: string } | undefined)) {
+    const creator = item.data?.creatorId
+    if (typeof creator === 'string') return localePath({ path: '/admin/creator-messages', query: { creator } })
+  }
   if (item.kind === 'friend_request') return localePath('/dashboard/settings?tab=friends')
   if (item.kind === 'staff_invite') return localePath('/dashboard/notifications')
   if (item.kind === 'report_received' && canModerate(session.value.data?.user as { role?: string } | undefined)) {

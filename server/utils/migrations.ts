@@ -414,6 +414,23 @@ export const MIGRATIONS: readonly Migration[] = [
     `,
     down: `DROP TABLE IF EXISTS creator_application;`,
   },
+  {
+    id: '011-creator-messages',
+    up: `
+      CREATE TABLE IF NOT EXISTS creator_message (
+        id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        user_id TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+        author_id TEXT REFERENCES "user"(id) ON DELETE SET NULL,
+        from_staff BOOLEAN NOT NULL,
+        body TEXT NOT NULL CHECK (char_length(body) BETWEEN 1 AND 2000),
+        nonce UUID NOT NULL,
+        created BIGINT NOT NULL,
+        UNIQUE (user_id, from_staff, nonce)
+      );
+      CREATE INDEX IF NOT EXISTS idx_creator_message_user_id ON creator_message (user_id, id DESC);
+    `,
+    down: `DELETE FROM notification WHERE kind IN ('creator_message', 'creator_reply'); DROP TABLE IF EXISTS creator_message;`,
+  },
 ]
 
 // Chosen once and never changed: two instances booting together must queue on

@@ -43,6 +43,8 @@ export const NOTIFICATION_ICONS: Record<string, string> = {
   report_received: 'i-uil-exclamation-octagon',
   report_closed: 'i-uil-exclamation-octagon',
   staff_invite: 'i-uil-shield',
+  creator_message: 'i-uil-envelope',
+  creator_reply: 'i-uil-envelope',
 }
 
 export function notificationIcon(kind: string): string {

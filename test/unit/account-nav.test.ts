@@ -33,7 +33,7 @@ describe('nawigacja konta', () => {
 
   it('zamkniety katalog zostawia to, co nie jest katalogiem', () => {
     expect(ids({ signedIn: true, username: 'makotopd', catalogVisible: false }))
-      .toEqual(['profile', 'notifications', 'settings'])
+      .toEqual(['profile', 'notifications', 'messages', 'settings'])
   })
 
   it('adres profilu bierze sie z username', () => {

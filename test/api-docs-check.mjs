@@ -24,6 +24,7 @@ const PRIVATE = [
   /^\/api\/internal\//,
   // The launcher's chat: signed-in sessions only, never API tokens.
   /^\/api\/chats/,
+  /^\/api\/me\/creator-(application|messages)$/,
   // Development only: it answers 404 anywhere else.
   /^\/api\/dev-cache$/,
   // Importing from and publishing to Modrinth run on the signed-in session's Modrinth link, never an API token.

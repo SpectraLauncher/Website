@@ -22,6 +22,7 @@ export const ACCOUNT_ENTRIES: AccountEntry[] = [
   { id: 'profile', icon: 'i-uil-user', label: 'nav.account.profile', path: name => `/u/${name}` },
   { group: 'workspace.dashboard', id: 'overview', icon: 'i-uil-apps', label: 'workspace.overview', path: '/dashboard', catalog: true },
   { group: 'workspace.dashboard', id: 'notifications', icon: 'i-uil-bell', label: 'nav.account.notifications', path: '/dashboard/notifications' },
+  { group: 'workspace.dashboard', id: 'messages', icon: 'i-uil-envelope', label: 'nav.account.messages', path: '/dashboard/messages' },
   { group: 'workspace.dashboard', id: 'decorations', icon: 'i-uil-bag-alt', label: 'workspace.wardrobe', path: '/dashboard/decorations', catalog: true },
   { group: 'workspace.dashboard', id: 'collections', icon: 'i-uil-bookmark', label: 'nav.account.collections', path: '/dashboard/collections', catalog: true },
   { group: 'workspace.dashboard', id: 'reports', icon: 'i-uil-exclamation-octagon', label: 'reports.mine', path: '/dashboard/reports', catalog: true },

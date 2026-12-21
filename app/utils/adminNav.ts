@@ -28,6 +28,7 @@ export const ADMIN_NAV: readonly AdminNavEntry[] = [
   { id: 'users', icon: 'i-uil-users-alt', label: 'workspace.staff.users', group: 'workspace.staff.Administration', need: 'admin' },
   { id: 'catalog', icon: 'i-uil-package', label: 'workspace.staff.catalog', group: 'workspace.staff.Content', to: '/admin/catalog', need: 'moderator' },
   { id: 'creator-applications', icon: 'i-uil-users-alt', label: 'creators.admin.title', group: 'workspace.staff.Content', to: '/admin/creator-applications', need: 'admin' },
+  { id: 'creator-messages', icon: 'i-uil-envelope', label: 'creators.messages.adminTitle', group: 'workspace.staff.Content', to: '/admin/creator-messages', need: 'admin' },
   { id: 'verification', icon: 'i-uil-check-circle', label: 'workspace.staff.verification', group: 'workspace.staff.Content', to: '/admin/verification', need: 'moderator' },
   { id: 'decorations', icon: 'i-uil-star', label: 'workspace.staff.decorations', group: 'workspace.staff.Content', to: '/admin/decorations', need: 'admin' },
   { id: 'shares', icon: 'i-uil-archive', label: 'workspace.staff.shares', group: 'workspace.staff.Content', need: 'admin' },
