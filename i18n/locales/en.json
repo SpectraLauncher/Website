@@ -140,6 +140,17 @@
     "admin": {
       "title": "Creator applications",
       "description": "Applications from people who want to publish their projects on Spectra.",
+      "email": "Write an email",
+      "emailSubject": "Your Spectra creator application",
+      "copyEmail": "Copy email address",
+      "emailCopied": "Email address copied.",
+      "emailCopyError": "Could not copy the email address.",
+      "delete": "Delete application",
+      "deleteTitle": "Delete the application from {name}?",
+      "deleteBody": "This removes the application from the list. The creator can apply again.",
+      "deleted": "Application deleted.",
+      "applicationChanged": "The application has changed or was already deleted.",
+      "deleteError": "Could not delete the application. Please try again.",
       "empty": "No applications on this page.",
       "previous": "Previous",
       "next": "Next"

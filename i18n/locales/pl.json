@@ -140,6 +140,17 @@
     "admin": {
       "title": "Zgłoszenia twórców",
       "description": "Zgłoszenia osób zainteresowanych publikowaniem projektów na Spectrze.",
+      "email": "Napisz e-mail",
+      "emailSubject": "Twoje zgłoszenie do grona twórców Spectry",
+      "copyEmail": "Kopiuj adres e-mail",
+      "emailCopied": "Skopiowano adres e-mail.",
+      "emailCopyError": "Nie udało się skopiować adresu e-mail.",
+      "delete": "Usuń zgłoszenie",
+      "deleteTitle": "Usunąć zgłoszenie od {name}?",
+      "deleteBody": "Zgłoszenie zniknie z listy. Twórca będzie mógł zgłosić się ponownie.",
+      "deleted": "Zgłoszenie zostało usunięte.",
+      "applicationChanged": "Zgłoszenie zmieniło się lub zostało już usunięte.",
+      "deleteError": "Nie udało się usunąć zgłoszenia. Spróbuj ponownie.",
       "empty": "Brak zgłoszeń na tej stronie.",
       "previous": "Wstecz",
       "next": "Dalej"
