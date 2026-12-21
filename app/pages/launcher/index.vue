@@ -108,7 +108,7 @@ useSchemaOrg(computed(() => [
     applicationCategory: 'GameApplication',
     operatingSystem: 'Windows, macOS, Linux',
     isAccessibleForFree: true,
-    license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+    license: 'https://www.gnu.org/licenses/agpl-3.0.html',
     ...(release.value?.version ? { softwareVersion: release.value.version } : {}),
     downloadUrl: release.value?.releasesUrl || GITHUB_REPO,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }

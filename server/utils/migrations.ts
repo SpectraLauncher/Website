@@ -402,6 +402,18 @@ export const MIGRATIONS: readonly Migration[] = [
       DROP TABLE IF EXISTS cosmetic_grant;
     `,
   },
+  {
+    id: '010-creator-applications',
+    up: `
+      CREATE TABLE IF NOT EXISTS creator_application (
+        user_id TEXT PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE,
+        project_url TEXT NOT NULL,
+        note TEXT NOT NULL DEFAULT '',
+        created BIGINT NOT NULL
+      );
+    `,
+    down: `DROP TABLE IF EXISTS creator_application;`,
+  },
 ]
 
 // Chosen once and never changed: two instances booting together must queue on

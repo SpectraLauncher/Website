@@ -158,6 +158,16 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
         </div>
       </section>
 
+      <section v-if="catalogOpen" class="aero-wrap py-8" aria-labelledby="creators-home-title">
+        <AeroPanel tag="div" pad="lg" class="flex flex-wrap items-center justify-between gap-5">
+          <div class="space-y-2">
+            <h2 id="creators-home-title" class="aero-title">{{ t('creators.homeTitle') }}</h2>
+            <p class="aero-muted">{{ t('creators.homeDescription') }}</p>
+          </div>
+          <AeroButton :to="localePath('/creators')" variant="violet" icon="i-uil-arrow-right">{{ t('creators.nav') }}</AeroButton>
+        </AeroPanel>
+      </section>
+
       <HomeNewsSection />
       <HomeNewsletterSection />
 

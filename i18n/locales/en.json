@@ -82,8 +82,68 @@
     "goBack": "Back to queue"
   },
   "meta": {
-    "title": "Spectra Launcher — The modern launcher for modded Minecraft",
-    "description": "The modern desktop launcher for modded Minecraft. Instances, mods, worlds and skins — with built-in Modrinth & CurseForge browsers and every major loader, in one fast app."
+    "title": "Spectra — Free Minecraft Launcher, Mods & Tools",
+    "description": "Play modded Minecraft with a free, open-source launcher. Discover mods, manage and share modpacks, and use free Minecraft tools in your browser."
+  },
+  "catalogSeo": {
+    "mod": "Minecraft Mods to Download",
+    "pack": "Minecraft Modpacks to Download",
+    "plugin": "Minecraft Server Plugins to Download",
+    "shader": "Minecraft Shaders to Download",
+    "resourcepack": "Minecraft Resource Packs to Download",
+    "datapack": "Minecraft Data Packs to Download",
+    "schematic": "Minecraft Schematics & Builds",
+    "addon": "Spectra Launcher Addons for Minecraft",
+    "decorations": "Minecraft Cosmetics, Wings, Hats & Pets",
+    "decorationsDescription": "Explore animated Minecraft cosmetics, discover decoration sets and try wings, hats and pets on your character in 3D."
+  },
+  "creators": {
+    "nav": "For creators",
+    "metaTitle": "Publish Minecraft Mods and Modpacks",
+    "metaDescription": "Publish Minecraft mods and modpacks on Spectra, import projects you own on Modrinth, or apply to join the first group of Spectra creators.",
+    "title": "Publish your Minecraft projects on Spectra",
+    "intro": "Bring over a project you already own on Modrinth or start publishing from scratch. Players can discover your work on the web and install it through Spectra Launcher.",
+    "homeTitle": "Do you make Minecraft mods or modpacks?",
+    "homeDescription": "Import your projects from Modrinth and apply to join the first group of creators on Spectra.",
+    "import": {
+      "title": "How to import from Modrinth",
+      "cta": "See the import guide",
+      "intro": "You can import projects you own using the Modrinth account that owns them. Your existing Modrinth listing stays in place.",
+      "openProjects": "Open your projects",
+      "steps": {
+        "connect": { "title": "Connect your Modrinth account", "body": "Sign in to Spectra, open Projects and choose Import from Modrinth. If your account is not linked yet, use Connect Modrinth and approve the connection." },
+          "import": { "title": "Choose projects and versions", "body": "Select the projects you own and confirm authorship. Spectra imports up to 20 recent versions by default. Choose all versions to bring the full history. If you also select an organization, Spectra imports it before its projects." },
+        "publish": { "title": "Review your project and submit it", "body": "Open the imported project to review its description, links and versions. File imports run in the background. Once everything is ready, submit the project for moderation from its settings." }
+      }
+    },
+    "apply": {
+      "title": "Founding Creators",
+      "cta": "Apply as a creator",
+      "intro": "Tell us what you make and where you could use help. We’re looking for early creators to try publishing on Spectra and help shape the tools for authors.",
+      "account": "Sign in with a Spectra account to submit an application.",
+      "signIn": "Sign in to apply",
+      "loading": "Checking your application…",
+      "projectUrl": "Project link",
+      "projectHint": "Link to a public page for a project you make.",
+      "note": "What would help you publish? (optional)",
+      "noteHint": "For example, help importing releases or publishing a modpack.",
+      "privacyNote": "We use the email on your Spectra account to contact you about this application.",
+      "submit": "Send application",
+      "sending": "Sending…",
+      "received": "We received your application. If we have a follow-up, we’ll use the email on your Spectra account.",
+      "error": "We couldn’t send your application. Please try again.",
+      "statusError": "We couldn’t check your previous application. You can still submit this form.",
+      "invalidUrl": "Enter a valid HTTPS link to your project.",
+      "invalidNote": "Keep your note to 1,000 characters or fewer.",
+      "rateLimit": "You have tried to apply several times. Please try again later."
+    },
+    "admin": {
+      "title": "Creator applications",
+      "description": "Applications from people who want to publish their projects on Spectra.",
+      "empty": "No applications on this page.",
+      "previous": "Previous",
+      "next": "Next"
+    }
   },
   "og": {
     "tool": "Tool",
@@ -160,7 +220,8 @@
     "p3cta": "Join us",
     "toolsTitle": "Tools that do one thing well",
     "toolsSub": "Each one does a single job and gets out of the way. Works in the browser, works on a phone.",
-    "seeAll": "All 18 tools",
+    "seeAll": "All tools",
+    "seeAllNews": "All news",
     "launcherKicker": "Spectra Launcher",
     "launcherTitle": "Mods without the guesswork",
     "launcherSub": "Search Modrinth and CurseForge from inside the launcher, install with one click, and keep every instance separate and stable.",
@@ -182,7 +243,8 @@
   },
   "toolsPage": {
     "title": "Tools",
-    "sub": "Eighteen small utilities for players, builders and server owners. No sign-up needed, works on mobile.",
+    "sub": "{count} free Minecraft tools for players, builders and server owners. They work on mobile with no sign-up.",
+    "seoTitle": "{count} Free Minecraft Tools & Generators",
     "searchPh": "Search tools…",
     "empty": "Nothing matched that search",
     "soon": "Soon"
@@ -2287,7 +2349,7 @@
     ]
   },
   "launcherPage": {
-    "metaTitle": "Launcher",
+    "metaTitle": "Free Minecraft Mod Launcher for Windows, macOS & Linux",
     "kicker": "Spectra Launcher",
     "title1": "Play.",
     "title2": "The launcher does the rest.",

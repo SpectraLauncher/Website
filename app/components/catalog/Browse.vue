@@ -148,13 +148,15 @@ function clearFilters() {
   for (const key of keys.value) picked[key] = []
 }
 
+const seoTitle = computed(() => te(`catalogSeo.${props.prefix}`) ? t(`catalogSeo.${props.prefix}`) : props.title)
 useSeoMeta({
-  title: () => props.title,
+  title: () => seoTitle.value,
   description: () => props.sub,
   // A filtered or paged listing is the same content sliced differently, so only
   // the bare listing is worth indexing.
   robots: () => (activeCount.value || page.value > 1 || query.value ? 'noindex, follow' : 'index, follow'),
 })
+defineOgImage('Spectra', { title: () => seoTitle.value, description: () => props.sub })
 </script>
 
 <template>

@@ -10,7 +10,7 @@ import { TOOLS } from '../app/utils/tools.ts'
 const BASE = (process.env.SEO_BASE || 'http://[::1]:3000').replace(/\/$/, '')
 const PROD = 'mockProductionEnv'
 
-const PRIVATE = ['/admin', '/account', '/login', '/reset-password', '/secret', '/launcher/auth', '/s/']
+const PRIVATE = ['/admin', '/account', '/auth/login', '/auth/reset-password', '/secret', '/launcher/auth', '/s/']
 
 const get = async (path) => {
   const url = `${BASE}${path}${path.includes('?') ? '&' : '?'}${PROD}`
@@ -51,6 +51,7 @@ async function page(path, expect = {}) {
 
   assert.ok(description(body).length > 40, `${path}: opis za krotki`)
   assert.ok(canonical(body).startsWith('http'), `${path}: brak canonical`)
+  if (expect.canonical) assert.equal(new URL(canonical(body)).pathname, path, `${path}: nieprawidlowy canonical`)
   assert.match(body, /hreflang="pl-PL"/, `${path}: brak hreflang pl`)
   assert.match(body, /hreflang="x-default"/, `${path}: brak x-default`)
 
@@ -77,9 +78,11 @@ await page('/tools', { schema: ['CollectionPage', 'ItemList', 'BreadcrumbList'] 
 await page('/tools/gradient', { schema: ['WebApplication', 'BreadcrumbList', 'HowTo', 'FAQPage', 'Question'] })
 await page('/pl/tools/gradient', { schema: ['WebApplication', 'FAQPage'] })
 await page('/launcher', { schema: ['SoftwareApplication', 'BreadcrumbList'] })
+await page('/creators', { schema: ['WebPage', 'BreadcrumbList'], canonical: true })
+await page('/pl/creators', { schema: ['WebPage', 'BreadcrumbList'], canonical: true })
 await page('/badges', { schema: ['CollectionPage', 'ItemList'] })
 await page('/privacy', {})
-await page('/login', { noindex: true, unique: false, og: false })
+await page('/auth/login', { noindex: true, unique: false, og: false })
 await page('/account', { noindex: true, unique: false, og: false })
 console.log(`strony: ${checked} ok (tytul, opis, canonical, hreflang, schema, og:image)`)
 
@@ -97,6 +100,9 @@ for (const locale of ['en-US', 'pl-PL']) {
 
 const sitemap = (await get('/__sitemap__/en-US.xml')).body
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
+const polishSitemap = (await get('/__sitemap__/pl-PL.xml')).body
+assert.ok(locs.some(loc => new URL(loc).pathname === '/creators'), 'sitemap: brak /creators')
+assert.ok([...polishSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].some(([, loc]) => new URL(loc).pathname === '/pl/creators'), 'sitemap: brak /pl/creators')
 for (const tool of TOOLS.filter(t => t.page)) {
   assert.ok(locs.some(loc => loc.endsWith(`/tools/${tool.id}`)), `sitemap: brak ${tool.id}`)
 }

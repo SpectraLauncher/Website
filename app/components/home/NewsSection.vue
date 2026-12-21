@@ -32,7 +32,7 @@ const when = (ms: number | null) =>
         :to="localePath('/news')"
         class="group flex items-center gap-1.5 pb-1.5 text-sm text-muted transition-colors hover:text-default"
       >
-        {{ t('home.seeAll') }}
+        {{ t('home.seeAllNews') }}
         <UIcon name="i-uil-arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-1" />
       </NuxtLink>
     </div>

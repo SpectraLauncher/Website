@@ -5,18 +5,19 @@ const localePath = useLocalePath()
 const siteUrl = String(useRuntimeConfig().public.siteUrl).replace(/\/$/, '')
 const listUrl = computed(() => `${siteUrl}${localePath('/tools')}`)
 
-const seoTitle = computed(() => `${t('toolsPage.title')}`)
+const seoTitle = computed(() => t('toolsPage.seoTitle', { count: TOOLS.length }))
+const description = computed(() => t('toolsPage.sub', { count: TOOLS.length }))
 
 defineOgImage('Spectra', {
   title: () => t('toolsPage.title'),
-  description: () => t('toolsPage.sub')
+  description: () => description.value
 })
 
 useSeoMeta({
   title: () => seoTitle.value,
-  description: () => t('toolsPage.sub'),
+  description: () => description.value,
   ogTitle: () => seoTitle.value,
-  ogDescription: () => t('toolsPage.sub'),
+  ogDescription: () => description.value,
   ogUrl: () => listUrl.value
 })
 
@@ -71,7 +72,7 @@ const groups = computed(() =>
         <div class="mb-3 flex items-center gap-3">
           <h1 class="text-[28px] font-semibold tracking-tight">{{ t('toolsPage.title') }}</h1>
         </div>
-        <p class="max-w-[62ch] text-sm text-muted">{{ t('toolsPage.sub') }}</p>
+        <p class="max-w-[62ch] text-sm text-muted">{{ description }}</p>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <UInput

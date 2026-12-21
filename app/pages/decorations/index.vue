@@ -3,8 +3,9 @@ import { decorationPrice, DECORATION_CATEGORIES, DECORATION_TAGS, filterDecorati
 import { COLLECTION_TINT, DECORATION_TAG_TONE, decorationCollections } from '../../utils/decoration-collections'
 
 definePageMeta({ middleware: 'decorations' })
-useSeoMeta({ title: 'Decorations', description: 'Explore animated decorations, discover sets and try them on in 3D.' })
-defineOgImage('Spectra', { title: 'Decorations', description: 'Explore animated decorations, discover sets and try them on in 3D.' })
+const { t } = useI18n()
+useSeoMeta({ title: () => t('catalogSeo.decorations'), description: () => t('catalogSeo.decorationsDescription') })
+defineOgImage('Spectra', { title: () => t('catalogSeo.decorations'), description: () => t('catalogSeo.decorationsDescription') })
 const route = useRoute()
 const router = useRouter()
 const localePath = useLocalePath()

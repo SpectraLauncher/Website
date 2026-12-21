@@ -20,6 +20,7 @@ const COLUMNS = computed(() => [
     links: [
       { label: t('docs.title'), to: '/docs' },
       { label: t('news.title'), to: '/news' },
+      { label: t('creators.nav'), to: '/creators' },
       { label: t('badges.title'), to: '/badges' },
       { label: t('brand.title'), to: '/brand' },
     ],

@@ -82,8 +82,68 @@
     "goBack": "Wróć do kolejki"
   },
   "meta": {
-    "title": "Spectra Launcher — nowoczesny launcher do moddowanego Minecrafta",
-    "description": "Nowoczesny launcher na komputer do moddowanego Minecrafta. Instancje, mody, światy i skiny — z wbudowanymi przeglądarkami Modrinth i CurseForge oraz każdym popularnym loaderem, w jednej szybkiej aplikacji."
+    "title": "Spectra — darmowy launcher Minecraft, mody i narzędzia",
+    "description": "Graj w Minecrafta z modami w darmowym launcherze open source. Pobieraj mody, zarządzaj paczkami i udostępniaj je znajomym. Korzystaj z darmowych narzędzi w przeglądarce."
+  },
+  "catalogSeo": {
+    "mod": "Mody do Minecrafta do pobrania",
+    "pack": "Modpacki do Minecrafta do pobrania",
+    "plugin": "Pluginy do serwerów Minecraft do pobrania",
+    "shader": "Shadery do Minecrafta do pobrania",
+    "resourcepack": "Paczki zasobów do Minecrafta do pobrania",
+    "datapack": "Datapacki do Minecrafta do pobrania",
+    "schematic": "Schematy i budowle do Minecrafta",
+    "addon": "Dodatki do launchera Spectra",
+    "decorations": "Dekoracje do Minecrafta, skrzydła, czapki i zwierzaki",
+    "decorationsDescription": "Odkrywaj animowane dekoracje i zestawy do Minecrafta. Przymierz skrzydła, czapki i zwierzaki na swojej postaci w podglądzie 3D."
+  },
+  "creators": {
+    "nav": "Dla twórców",
+    "metaTitle": "Publikuj mody i modpacki do Minecrafta",
+    "metaDescription": "Publikuj mody i modpacki do Minecrafta na Spectrze, importuj własne projekty z Modrinth lub zgłoś się do pierwszej grupy twórców.",
+    "title": "Publikuj swoje projekty do Minecrafta na Spectrze",
+    "intro": "Przenieś własny projekt z Modrinth albo opublikuj go od podstaw. Gracze znajdą Twoją pracę na stronie i zainstalują ją w launcherze Spectra.",
+    "homeTitle": "Tworzysz mody lub modpacki do Minecrafta?",
+    "homeDescription": "Zaimportuj projekty z Modrinth i zgłoś się do pierwszej grupy twórców na Spectrze.",
+    "import": {
+      "title": "Jak zaimportować projekt z Modrinth",
+      "cta": "Zobacz instrukcję importu",
+      "intro": "Możesz importować własne projekty z konta Modrinth, do którego należą. Dotychczasowa strona projektu na Modrinth pozostaje dostępna.",
+      "openProjects": "Otwórz swoje projekty",
+      "steps": {
+        "connect": { "title": "Połącz konto Modrinth", "body": "Zaloguj się do Spectry, otwórz Projekty i wybierz Importuj z Modrinth. Jeśli konto nie jest jeszcze połączone, wybierz Połącz Modrinth i zaakceptuj połączenie." },
+          "import": { "title": "Wybierz projekty i wersje", "body": "Zaznacz własne projekty i potwierdź autorstwo. Spectra domyślnie importuje do 20 najnowszych wersji. Zaznacz wszystkie wersje, żeby przenieść całą historię. Jeśli zaznaczysz też organizację, Spectra zaimportuje ją przed projektami." },
+        "publish": { "title": "Sprawdź projekt i wyślij go do moderacji", "body": "Otwórz zaimportowany projekt i sprawdź opis, linki oraz wersje. Import plików działa w tle. Gdy wszystko będzie gotowe, wyślij projekt do moderacji z poziomu ustawień projektu." }
+      }
+    },
+    "apply": {
+      "title": "Pierwsi twórcy Spectry",
+      "cta": "Zgłoś się jako twórca",
+      "intro": "Pokaż, co tworzysz i w czym możemy pomóc. Szukamy pierwszych twórców, którzy wypróbują publikację na Spectrze i pomogą nam dopracować narzędzia dla autorów.",
+      "account": "Zaloguj się na konto Spectra, żeby wysłać zgłoszenie.",
+      "signIn": "Zaloguj się, żeby się zgłosić",
+      "loading": "Sprawdzamy Twoje zgłoszenie…",
+      "projectUrl": "Link do projektu",
+      "projectHint": "Podaj link do publicznej strony projektu, który tworzysz.",
+      "note": "Co ułatwiłoby Ci publikację? (opcjonalnie)",
+      "noteHint": "Na przykład pomoc przy imporcie wersji lub publikacji modpacka.",
+      "privacyNote": "W sprawie zgłoszenia użyjemy adresu e-mail z Twojego konta Spectra.",
+      "submit": "Wyślij zgłoszenie",
+      "sending": "Wysyłanie…",
+      "received": "Otrzymaliśmy Twoje zgłoszenie. Jeśli będziemy potrzebować dodatkowych informacji, napiszemy na adres e-mail z Twojego konta Spectra.",
+      "error": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.",
+      "statusError": "Nie udało się sprawdzić poprzedniego zgłoszenia. Nadal możesz wysłać formularz.",
+      "invalidUrl": "Wpisz poprawny adres HTTPS projektu.",
+      "invalidNote": "Notatka może mieć maksymalnie 1000 znaków.",
+      "rateLimit": "Zbyt wiele prób wysłania zgłoszenia. Spróbuj później."
+    },
+    "admin": {
+      "title": "Zgłoszenia twórców",
+      "description": "Zgłoszenia osób zainteresowanych publikowaniem projektów na Spectrze.",
+      "empty": "Brak zgłoszeń na tej stronie.",
+      "previous": "Wstecz",
+      "next": "Dalej"
+    }
   },
   "og": {
     "tool": "Narzędzie",
@@ -160,7 +220,8 @@
     "p3cta": "Dołącz",
     "toolsTitle": "Narzędzia, które robią jedną rzecz dobrze",
     "toolsSub": "Każde robi jedną rzecz i nie zawraca głowy. Działa w przeglądarce, działa na telefonie.",
-    "seeAll": "Wszystkie 18",
+    "seeAll": "Wszystkie narzędzia",
+    "seeAllNews": "Wszystkie aktualności",
     "launcherKicker": "Spectra Launcher",
     "launcherTitle": "Mody bez zgadywania",
     "launcherSub": "Przeszukuj Modrinth i CurseForge z wnętrza launchera, instaluj jednym klikiem i trzymaj każdą instancję osobno i stabilnie.",
@@ -182,7 +243,8 @@
   },
   "toolsPage": {
     "title": "Narzędzia",
-    "sub": "Osiemnaście małych narzędzi dla graczy, budowniczych i właścicieli serwerów. Bez rejestracji, działają na telefonie.",
+    "sub": "{count} darmowych narzędzi Minecraft dla graczy, budowniczych i właścicieli serwerów. Działają na telefonie bez rejestracji.",
+    "seoTitle": "{count} darmowych narzędzi i generatorów Minecraft",
     "searchPh": "Szukaj narzędzia…",
     "empty": "Nic nie pasuje do tego wyszukiwania",
     "soon": "Wkrótce"
@@ -2287,7 +2349,7 @@
     ]
   },
   "launcherPage": {
-    "metaTitle": "Launcher",
+    "metaTitle": "Darmowy launcher Minecraft z modami na Windows, macOS i Linux",
     "kicker": "Spectra Launcher",
     "title1": "Graj.",
     "title2": "Resztą zajmie się launcher.",
