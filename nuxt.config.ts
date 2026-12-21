@@ -129,6 +129,8 @@ export default defineNuxtConfig({
   ],
 
   nitro: {
+    // The Docker entrypoint uses node-listener, which has no static handler by default.
+    serveStatic: true,
     serverAssets: [{ baseName: 'cosmetics', dir: './assets/cosmetics' }, { baseName: 'skins', dir: '../public/skins' }],
     // Nitro compiles the server down to es2019 by default, which predates
     // BigInt. Schematic unpacking is built on 64-bit literals (1n, 63n) because
