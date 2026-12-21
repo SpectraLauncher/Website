@@ -101,13 +101,15 @@ for (const locale of ['en-US', 'pl-PL']) {
 const sitemap = (await get('/__sitemap__/en-US.xml')).body
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
 const polishSitemap = (await get('/__sitemap__/pl-PL.xml')).body
+const polishLocs = [...polishSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
 assert.ok(locs.some(loc => new URL(loc).pathname === '/creators'), 'sitemap: brak /creators')
-assert.ok([...polishSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].some(([, loc]) => new URL(loc).pathname === '/pl/creators'), 'sitemap: brak /pl/creators')
+assert.ok(polishLocs.some(loc => new URL(loc).pathname === '/pl/creators'), 'sitemap: brak /pl/creators')
 for (const tool of TOOLS.filter(t => t.page)) {
   assert.ok(locs.some(loc => loc.endsWith(`/tools/${tool.id}`)), `sitemap: brak ${tool.id}`)
 }
-for (const path of PRIVATE) {
-  assert.ok(!locs.some(loc => loc.includes(path)), `sitemap: prywatna sciezka ${path}`)
+for (const loc of [...locs, ...polishLocs]) {
+  const path = new URL(loc).pathname.replace(/^\/pl(?=\/|$)/, '')
+  assert.ok(!PRIVATE.some(p => path === p.replace(/\/$/, '') || path.startsWith(p.endsWith('/') ? p : `${p}/`)), `sitemap: prywatna sciezka ${loc}`)
 }
 assert.equal(new Set(locs).size, locs.length, 'sitemap: powtorzone adresy')
 assert.match(sitemap, /hreflang="pl-PL"/, 'sitemap: brak alternatyw jezykowych')
