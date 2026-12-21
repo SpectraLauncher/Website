@@ -4,6 +4,7 @@ const localePath = useLocalePath()
 const props = defineProps<{ tool: Tool }>()
 
 const { t } = useI18n()
+const { toolArtworkVersion } = useRuntimeConfig().public
 
 const blocks = computed(() => {
   let seed = 0
@@ -30,8 +31,8 @@ const blocks = computed(() => {
 
     <img
       v-if="tool.bg"
-      :src="tool.bg"
-      class="pointer-events-none absolute -bottom-4 right-0 size-56 opacity-45"
+      :src="`${tool.bg}?v=${toolArtworkVersion}`"
+      class="tool-artwork pointer-events-none absolute z-0 object-contain object-right"
       alt=""
       aria-hidden="true"
     >
@@ -58,7 +59,7 @@ const blocks = computed(() => {
       />
     </svg>
 
-    <div class="relative flex flex-1 flex-col p-4">
+    <div class="relative z-10 flex flex-1 flex-col p-4">
       <div class="flex items-start justify-between gap-3">
         <UIcon :name="tool.icon" class="size-5 text-muted transition-colors group-hover:text-default" />
         <UBadge v-if="!tool.live" variant="subtle" size="sm" :label="t('toolsPage.soon')" />
@@ -71,6 +72,15 @@ const blocks = computed(() => {
 </template>
 
 <style scoped>
+.tool-artwork {
+  top: 0.75rem;
+  right: 0.75rem;
+  width: min(52%, 11rem);
+  height: calc(100% - 1.5rem);
+  opacity: 0.7;
+  mask-image: linear-gradient(to right, transparent, black 44%);
+}
+
 .tc-block {
     animation-name: tc-drift;
     animation-timing-function: ease-in-out;

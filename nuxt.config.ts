@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { TOOLS } from './app/utils/tools'
 import { docPages } from './shared/utils/docs'
 import { LAUNCHER_REPO_URL } from './shared/utils/launcher-links'
@@ -18,6 +20,12 @@ import { LAUNCHER_REPO_URL } from './shared/utils/launcher-links'
 // but not indexed. Opening it to crawlers as well needs a rebuild with this
 // variable set.
 const CATALOG_PUBLIC = process.env.NUXT_PUBLIC_CATALOG_PUBLIC === 'true'
+
+const toolArtworkHash = createHash('sha256')
+for (const { bg } of TOOLS) {
+  if (bg) toolArtworkHash.update(readFileSync(new URL(`./public${bg}`, import.meta.url)))
+}
+const TOOL_ARTWORK_VERSION = toolArtworkHash.digest('hex').slice(0, 12)
 
 // Every URL prefix the catalog owns. While CATALOG_PUBLIC is off these join
 // PRIVATE_PATHS, which is what keeps them out of robots.txt and the sitemap.
@@ -87,6 +95,7 @@ export default defineNuxtConfig({
     public: {
 
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://usespectra.app',
+      toolArtworkVersion: TOOL_ARTWORK_VERSION,
       // One flag for the whole catalog, and it lives in the public config so the
       // navigation can avoid linking at routes that would answer 404. It is not a
       // secret: what protects the catalog is the server guard, not the absence
