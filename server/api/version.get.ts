@@ -1,8 +1,7 @@
 
-const LATEST_JSON
-  = 'https://github.com/SpectraLauncher/Spectra-Launcher/releases/latest/download/latest.json'
-const RELEASES_PAGE
-  = 'https://github.com/SpectraLauncher/Spectra-Launcher/releases/latest'
+import { LAUNCHER_RELEASES_URL as RELEASES_PAGE } from '../../shared/utils/launcher-links'
+
+const LATEST_JSON = `${RELEASES_PAGE}/download/latest.json`
 
 interface TauriUpdaterManifest {
   version?: string

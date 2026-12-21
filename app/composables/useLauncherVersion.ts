@@ -1,5 +1,5 @@
 
-const RELEASES = 'https://github.com/SpectraLauncher/Spectra-Launcher/releases/latest'
+import { LAUNCHER_RELEASES_URL as RELEASES, LAUNCHER_REPO_URL } from '~~/shared/utils/launcher-links'
 
 export interface LauncherDownloads {
   winInstaller: string
@@ -39,4 +39,4 @@ export function useLauncherVersion() {
   })
 }
 
-export const GITHUB_REPO = 'https://github.com/SpectraLauncher/Launcher/'
+export const GITHUB_REPO = LAUNCHER_REPO_URL

@@ -1,6 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { TOOLS } from './app/utils/tools'
 import { docPages } from './shared/utils/docs'
+import { LAUNCHER_REPO_URL } from './shared/utils/launcher-links'
 
 // Named NUXT_PUBLIC_CATALOG_PUBLIC because the value has to survive two
 // different moments, and only that prefix works for the later one.
@@ -210,7 +211,7 @@ export default defineNuxtConfig({
       name: 'Spectra Launcher',
       url: process.env.NUXT_PUBLIC_SITE_URL || 'https://usespectra.app',
       logo: '/logo.png',
-      sameAs: ['https://github.com/SpectraLauncher/Spectra-Launcher']
+      sameAs: [LAUNCHER_REPO_URL]
     }
   },
 

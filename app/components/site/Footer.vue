@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { LAUNCHER_REPO_URL } from '~~/shared/utils/launcher-links'
+
 const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const { t, locale, locales } = useI18n()
@@ -45,7 +47,7 @@ const COLUMNS = computed(() => [
           <p>{{ t('footer.tagline') }}</p>
           <div class="socials">
             <a :href="DISCORD_INVITE" target="_blank" rel="noopener" aria-label="Discord"><UIcon name="i-simple-icons-discord" /></a>
-            <a href="https://github.com/SpectraLauncher/Spectra-Launcher" target="_blank" rel="noopener" aria-label="GitHub"><UIcon name="i-simple-icons-github" /></a>
+            <a :href="LAUNCHER_REPO_URL" target="_blank" rel="noopener" aria-label="GitHub"><UIcon name="i-simple-icons-github" /></a>
           </div>
         </div>
 
