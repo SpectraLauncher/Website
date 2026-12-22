@@ -29,13 +29,14 @@ const hover = computed(() => props.state === 'off' ? 'hover:bg-white/5 hover:tex
       type="button"
       class="flex min-w-0 cursor-pointer items-center gap-1.5 px-2 transition-colors"
       :class="hover"
+      :style="{ color: loader && state !== 'excluded' ? CATALOG_LOADER_COLORS[loader] : undefined }"
       :aria-pressed="state === 'included'"
       @click="emit('toggle')"
     >
-      <UIcon v-if="state === 'included'" name="i-uil-check" class="size-3.5 shrink-0" />
+      <IconLoader v-if="loader && state !== 'excluded'" :name="loader" />
+      <UIcon v-else-if="icon && state !== 'excluded'" :name="icon" class="size-3.5 shrink-0" />
+      <UIcon v-else-if="state === 'included'" name="i-uil-check" class="size-3.5 shrink-0" />
       <UIcon v-else-if="state === 'excluded'" name="i-uil-ban" class="size-3.5 shrink-0" />
-      <IconLoader v-else-if="loader" :name="loader" />
-      <UIcon v-else-if="icon" :name="icon" class="size-3.5 shrink-0 text-dimmed" />
       <span class="truncate" :class="state === 'excluded' && 'line-through'">{{ label }}</span>
     </button>
     <button

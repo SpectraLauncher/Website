@@ -299,6 +299,7 @@ export function useAuth() {
           },
           async after(user) {
             try {
+              await ensureFollowedCollection(user.id)
               await syncBadges({ userId: user.id })
             }
             catch (e) {

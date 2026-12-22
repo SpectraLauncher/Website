@@ -4,6 +4,16 @@ import { fixture, hasFixtures } from '../fixtures'
 
 import { readArchiveInfo } from '../../server/utils/mod-manifest'
 import { parseManifest, parseToml } from '../../server/utils/toml'
+import { writeZip } from '../../server/utils/zip'
+
+it('rozpoznaje Vanilla shaders w projekcie shaderów z zachowaniem klasyfikacji resourcepacków', () => {
+  const zip = writeZip([
+    { name: 'pack.mcmeta', data: Buffer.from('{"pack":{"pack_format":46,"description":"Test"}}') },
+    { name: 'assets/minecraft/shaders/core/example.fsh', data: Buffer.from('void main() {}') },
+  ])
+  expect(readArchiveInfo(zip, true)).toMatchObject({ kind: 'shader', shaderEngines: ['vanilla'] })
+  expect(readArchiveInfo(zip)).toMatchObject({ kind: 'resourcepack', packFormat: 46 })
+})
 
 // Jade in three releases is the same mod on three loaders — modId has to come
 // out identical while the loader and version differ.

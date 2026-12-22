@@ -1,44 +1,21 @@
 <script setup lang="ts">
-const props = defineProps<{
-  hit: CatalogHit
-  fallbackIcon: string
-}>()
-
-const { t } = useI18n()
+defineProps<{ hit: CatalogHit, fallbackIcon: string }>()
+defineEmits<{ follow: [following: boolean] }>()
 const localePath = useLocalePath()
-const { count, when } = useCatalogFormat()
-
-const versions = computed(() => gameVersionRange(props.hit.gameVersions))
 </script>
 
 <template>
-  <UiPanel :to="localePath(hit.path)" class="flex flex-wrap items-start gap-x-5 gap-y-4 p-4 sm:p-5">
-    <CatalogThumb :src="hit.icon" :fallback="fallbackIcon" class="size-16 sm:size-20" />
-
-    <span class="min-w-0 flex-1 basis-60">
-      <span class="block text-lg font-bold tracking-tight text-highlighted">{{ hit.title }}</span>
-      <span class="mt-1.5 block text-pretty text-sm text-muted">{{ hit.summary }}</span>
-
-      <span v-if="hit.categories.length" class="mt-3 flex flex-wrap gap-1.5">
-        <span
-          v-for="category in hit.categories.slice(0, 5)"
-          :key="category"
-          class="inline-flex items-center gap-1.5 rounded-md border border-raised-line bg-raised px-2 py-0.5 text-xs font-semibold text-muted"
-        >
-          <IconCategory :name="category" />
-          {{ t(`catalog.categoryNames.${category}`) }}
-        </span>
+  <UiPanel class="relative flex flex-wrap items-start gap-4 p-4 hover:border-zinc-600 sm:p-5">
+    <NuxtLink :to="localePath(hit.path)"
+      class="flex min-w-0 flex-1 basis-60 items-start gap-4 rounded-lg focus-visible:outline-2 focus-visible:outline-primary sm:gap-5">
+      <CatalogThumb :src="hit.icon" :fallback="fallbackIcon" class="size-16 shrink-0 sm:size-20" />
+      <span class="min-w-0 flex-1">
+        <span class="block text-lg font-bold tracking-tight text-highlighted">{{ hit.title }}</span>
+        <span class="mt-1.5 block text-pretty text-sm text-muted">{{ hit.summary }}</span>
+        <CatalogResultBadges :hit="hit" class="mt-3" />
+        <CatalogResultStats :hit="hit" class="mt-3" />
       </span>
-
-      <span class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-dimmed">
-        <span class="text-default">{{ t('catalog.downloads', { n: count(hit.downloads) }) }}</span>
-        <span v-if="hit.follows">{{ t('catalog.follows', { n: count(hit.follows) }) }}</span>
-        <span v-if="versions" class="font-mono">{{ versions }}</span>
-        <span v-if="hit.loaders.length" class="flex items-center gap-1.5">
-          <IconLoader v-for="loader in hit.loaders.slice(0, 4)" :key="loader" :name="loader" />
-        </span>
-        <span>{{ t('catalog.updated') }} {{ when(hit.updated) }}</span>
-      </span>
-    </span>
+    </NuxtLink>
+    <CatalogQuickActions :hit="hit" class="ml-auto" @follow="$emit('follow', $event)" />
   </UiPanel>
 </template>

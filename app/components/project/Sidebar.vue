@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CatalogProjectData } from '~/types/catalog'
+import { compatibilityRanges } from '~~/shared/utils/game-version-groups'
 
 // The five cards Modrinth puts beside a project, in the same order and for the
 // same reason: compatibility is the first question, links are the second, and
@@ -9,12 +10,16 @@ const props = defineProps<{
   members?: Array<{ userId: string, username: string | null, name: string | null, image: string | null }>
 }>()
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const localePath = useLocalePath()
 
-const when = (ms: number) =>
-  new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium' }).format(new Date(ms))
-const count = (n: number) => new Intl.NumberFormat(locale.value).format(n)
+const gameBadges = computed(() => compatibilityRanges(props.project.gameVersions))
+const environments = computed(() => props.project.environment?.includes('client') && props.project.environment.includes('server')
+  ? [{ key: 'both', icons: ['i-uil-desktop', 'i-uil-server'] }]
+  : (props.project.environment ?? []).map(key => ({ key, icons: [key === 'server' ? 'i-uil-server' : 'i-uil-desktop'] })))
+const licenseLink = computed(() => safeUrl(props.project.licenseUrl)
+  ?? (props.project.license && isLicense(props.project.license) && !['other', 'ARR'].includes(props.project.license)
+    ? `https://spdx.org/licenses/${props.project.license}.html` : null))
 
 const latest = computed(() => props.project.versions[0] ?? null)
 const packFormat = computed(() => latest.value?.meta?.packFormat)
@@ -48,14 +53,14 @@ const owner = computed(() => props.project.owner)
 
       <div v-if="project.gameVersions.length" class="mb-3">
         <p class="mb-1.5 text-xs text-dimmed">{{ t('catalog.gameVersions') }}</p>
-        <div class="flex flex-wrap gap-1">
+        <div class="flex flex-wrap gap-1.5">
           <UBadge
-            v-for="version in project.gameVersions"
+            v-for="version in gameBadges"
             :key="version"
-            size="sm"
+            size="md"
             variant="subtle"
             color="neutral"
-            class="font-mono"
+            class="px-2 py-1 text-[13px] tabular-nums"
             :label="version"
           />
         </div>
@@ -63,29 +68,35 @@ const owner = computed(() => props.project.owner)
 
       <div v-if="project.loaders.length" class="mb-3">
         <p class="mb-1.5 text-xs text-dimmed">{{ t('catalog.loaders') }}</p>
-        <div class="flex flex-wrap gap-1">
+        <div class="flex flex-wrap gap-1.5">
           <UBadge
             v-for="loader in project.loaders"
             :key="loader"
-            size="sm"
+            size="md"
             variant="subtle"
             color="neutral"
-            :label="loader"
-          />
+            class="gap-1.5 px-2 py-1 text-[13px]"
+            :style="{ color: CATALOG_LOADER_COLORS[loader] }"
+          >
+            <IconLoader :name="loader" />{{ t(`catalog.loaderNames.${loader}`, loader) }}
+          </UBadge>
         </div>
       </div>
 
       <div v-if="project.environment?.length" class="mb-3">
         <p class="mb-1.5 text-xs text-dimmed">{{ t('catalog.environment') }}</p>
-        <div class="flex flex-wrap gap-1">
+        <div class="flex flex-wrap gap-1.5">
           <UBadge
-            v-for="side in project.environment"
-            :key="side"
-            size="sm"
+            v-for="side in environments"
+            :key="side.key"
+            size="md"
             variant="subtle"
             color="neutral"
-            :label="t(`catalog.environments.${side}`)"
-          />
+            class="gap-1.5 px-2 py-1 text-[13px]"
+          >
+            <UIcon v-for="icon in side.icons" :key="icon" :name="icon" class="size-4" aria-hidden="true" />
+            {{ t(side.key === 'both' ? 'catalog.projectActions.bothEnvironments' : `catalog.environments.${side.key}`) }}
+          </UBadge>
         </div>
       </div>
 
@@ -141,9 +152,10 @@ const owner = computed(() => props.project.owner)
         <UBadge
           v-for="category in project.categories"
           :key="category"
-          size="sm"
+          size="md"
           variant="subtle"
           color="neutral"
+          class="px-2 py-1 text-[13px]"
           :label="t(`catalog.categoryNames.${category}`)"
         />
       </div>
@@ -198,39 +210,32 @@ const owner = computed(() => props.project.owner)
       <h2 class="mb-3 text-sm font-semibold">{{ t('catalog.details') }}</h2>
       <dl class="space-y-2 text-sm">
         <div v-if="project.license" class="flex justify-between gap-4">
-          <dt class="shrink-0 text-dimmed">{{ t('catalog.license') }}</dt>
+          <dt class="flex items-center gap-2 text-dimmed"><UIcon name="i-uil-balance-scale" />{{ t('catalog.license') }}</dt>
           <dd class="text-right">
             <a
-              v-if="project.licenseUrl"
-              :href="project.licenseUrl"
+              v-if="licenseLink"
+              :href="licenseLink"
               target="_blank"
               rel="nofollow ugc noopener noreferrer"
-              class="text-primary hover:underline"
-            >{{ project.license }}</a>
+              class="inline-flex items-center gap-1 text-primary underline-offset-4 hover:underline"
+            >{{ project.license }} <UIcon name="i-uil-external-link-alt" class="size-3" /></a>
             <template v-else>{{ project.license }}</template>
           </dd>
         </div>
-        <div class="flex justify-between gap-4">
-          <dt class="shrink-0 text-dimmed">{{ t('catalog.downloadsLabel') }}</dt>
-          <dd>{{ count(project.downloads) }}</dd>
+        <div v-if="project.published" class="flex justify-between gap-3">
+          <dt class="flex items-center gap-2 text-dimmed"><UIcon name="i-uil-calendar-alt" />{{ t('catalog.created') }}</dt>
+          <dd class="text-right"><UiRelativeTime :at="project.published" /></dd>
         </div>
         <div class="flex justify-between gap-4">
-          <dt class="shrink-0 text-dimmed">{{ t('catalog.followers') }}</dt>
-          <dd>{{ count(project.follows) }}</dd>
+          <dt class="flex items-center gap-2 text-dimmed"><UIcon name="i-uil-clock" />{{ t('catalog.updated') }}</dt>
+          <dd class="text-right"><UiRelativeTime :at="project.updated" /></dd>
         </div>
         <div class="flex justify-between gap-4">
-          <dt class="shrink-0 text-dimmed">{{ t('catalog.created') }}</dt>
-          <dd>{{ when(project.created) }}</dd>
-        </div>
-        <div class="flex justify-between gap-4">
-          <dt class="shrink-0 text-dimmed">{{ t('catalog.updated') }}</dt>
-          <dd>{{ when(project.updated) }}</dd>
-        </div>
-        <div class="flex justify-between gap-4">
-          <dt class="shrink-0 text-dimmed">{{ t('catalog.projectId') }}</dt>
+          <dt class="flex items-center gap-2 text-dimmed"><UIcon name="i-uil-tag" />{{ t('catalog.projectId') }}</dt>
           <dd class="font-mono text-xs">{{ project.id }}</dd>
         </div>
       </dl>
     </div>
+    <ProjectInsights :project-id="project.id" :links="project.links" />
   </aside>
 </template>

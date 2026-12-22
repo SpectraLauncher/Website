@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import type pg from 'pg'
@@ -10,9 +11,14 @@ import { testPostgres } from '../helpers/postgres'
 const notifyFollowers = vi.fn(async () => [])
 const notifyStaff = vi.fn(async () => [])
 const policy = { scanGate: true }
+const modgrade = new Map<string, string>()
 
 vi.mock('../../server/utils/project-notify', () => ({ notifyFollowers, notifyStaff }))
 vi.mock('../../server/utils/platform-policy', () => ({ platformPolicy: async () => policy }))
+vi.mock('../../server/utils/modgrade-feed', async importOriginal => ({
+  ...await importOriginal<typeof import('../../server/utils/modgrade-feed')>(),
+  modgradeIndex: async () => modgrade,
+}))
 const contents = new Map<string, Uint8Array>()
 const moved: Array<[string, string]> = []
 vi.mock('../../server/utils/content-store', () => ({
@@ -79,6 +85,7 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
     notifyFollowers.mockClear()
     notifyStaff.mockClear()
     policy.scanGate = true
+    modgrade.clear()
   })
 
   let n = 0
@@ -157,6 +164,42 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('a release waits f
     await scans.settleVersion(files[0]!)
     expect(await state(id)).toEqual({ held: false, awaiting_scan: false })
     expect(notifyStaff).not.toHaveBeenCalled()
+  })
+
+  it('holds a ModGrade match even with the heuristic scan gate off', async () => {
+    policy.scanGate = false
+    const body = writeZip([{ name: 'data.txt', data: Buffer.from('synthetic sample') }])
+    const sha1 = createHash('sha1').update(body).digest('hex')
+    modgrade.set(sha1, 'https://modgrade.com/minecraft/mods/example')
+    const { id, files } = await release([null], null)
+    contents.set(files[0]!, body)
+
+    await scans.scanFile(files[0]!)
+
+    expect(await state(id)).toEqual({ held: true, awaiting_scan: false })
+    expect(notifyFollowers).not.toHaveBeenCalled()
+    const file = (await pool.query('SELECT malicious, scan_verdict, scan_findings FROM version_file WHERE id = $1', files)).rows[0]
+    expect(file).toMatchObject({ malicious: true, scan_verdict: 'flagged', scan_findings: [{ code: 'modgrade_malware', sha1 }] })
+    expect((await scans.projectScans('p1'))[files[0]!]!.findings[0]!.carries).toBe(false)
+    await expect(catalog.releaseVersion(id)).rejects.toMatchObject({ statusCode: 409 })
+    await expect(scans.assertNoModgradeBlocks('p1')).rejects.toMatchObject({ statusCode: 409 })
+
+    contents.delete(files[0]!)
+    await scans.scanFile(files[0]!)
+    expect(await state(id)).toEqual({ held: true, awaiting_scan: false })
+    await expect(catalog.releaseVersion(id)).rejects.toMatchObject({ statusCode: 409 })
+
+    const replacement = writeZip([{ name: 'data.txt', data: Buffer.from('replacement') }])
+    const key = `${files[0]!}-replacement`
+    contents.set(key, replacement)
+    await catalog.attachFile(id, {
+      filename: files[0]!, size: replacement.byteLength, key,
+      sha1: createHash('sha1').update(replacement).digest('hex'),
+      sha512: createHash('sha512').update(replacement).digest('hex'),
+    })
+    expect(await state(id)).toEqual({ held: true, awaiting_scan: false })
+    await scans.scanFile(files[0]!)
+    expect(await state(id)).toEqual({ held: false, awaiting_scan: false })
   })
 
   it('releasing by hand clears the wait as well', async () => {

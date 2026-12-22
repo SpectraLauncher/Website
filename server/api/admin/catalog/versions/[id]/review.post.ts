@@ -22,6 +22,9 @@ export default defineEventHandler(async (event) => {
   if (decision === 'approve') {
     await releaseVersion(version.id)
     await placeVersion(version.id)
+    if ((await filesOf(version.id)).some(file => !file.malicious)) {
+      await notifyFollowers(project, { actorId: moderator.id, version: version.number, versionId: version.id })
+    }
   }
   else await deleteVersion(version.id)
 

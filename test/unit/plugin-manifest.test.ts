@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 import { readArchiveInfo } from '../../server/utils/mod-manifest'
 import { parseYaml, yamlList, yamlString } from '../../server/utils/yaml'
+import { writeZip } from '../../server/utils/zip'
 
 const read = (name: string) => readArchiveInfo(readFileSync(`test/fixtures/${name}`))
 
@@ -49,6 +50,15 @@ describe('deskryptor pluginu', () => {
   it('plugin jest serwerowy', () => {
     expect(bukkit.environment).toBe('server')
     expect(velocity.environment).toBe('server')
+  })
+
+  it('czyta deskryptor Geyser, bez mylenia wersji jego API z wersją Minecrafta', () => {
+    const data = Buffer.from('id: example\nname: Example\nmain: org.example.Extension\napi: 2.9.0\nversion: 1.0.0\nauthors: [Alice]\n')
+    expect(readArchiveInfo(writeZip([{ name: 'extension.yml', data }]))).toMatchObject({
+      kind: 'plugin', loaders: ['geyser'], modId: 'example', name: 'Example',
+      version: '1.0.0', authors: ['Alice'], environment: 'server', gameVersionRange: null,
+    })
+    expect(readArchiveInfo(writeZip([{ name: 'extension.yml', data: Buffer.from('name: Unrelated') }])).kind).toBe('unknown')
   })
 })
 

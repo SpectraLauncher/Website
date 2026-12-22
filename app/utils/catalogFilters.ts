@@ -19,7 +19,7 @@ export interface FilterSection {
 }
 
 // Proxies rather than plugins: they get a heading of their own, as on Modrinth.
-const PLUGIN_PLATFORMS = ['bungeecord', 'velocity', 'waterfall']
+const PLUGIN_PLATFORMS = ['bungeecord', 'velocity', 'waterfall', 'geyser']
 
 const ENVIRONMENT_TYPES: readonly ProjectType[] = ['mod', 'modpack']
 
@@ -38,18 +38,19 @@ export const FILTER_PARAMS: Record<string, string> = {
   nd: 'notDisclosures',
   os: 'openSource',
   nos: 'openSource',
+  mg: 'modgradePassed',
 }
 
 const DISCLOSURE_ICONS: Record<string, string> = Object.fromEntries(DISCLOSURE_KEYS.map(key => [key, DISCLOSURES[key].icon]))
 
-export function filterSections(type: ProjectType): FilterSection[] {
+export function filterSections(type?: ProjectType): FilterSection[] {
   const sections: FilterSection[] = []
 
   if (type !== 'addon') {
     sections.push({ key: 'gameVersions', card: 'compatibility', title: 'catalog.filter.gameVersion', options: [], include: 'v', kind: 'versions' })
   }
 
-  const loaders = loadersForType(type === 'modpack' ? 'mod' : type)
+  const loaders = type ? loadersForType(type === 'modpack' ? 'mod' : type) : []
   const platforms = type === 'plugin' ? loaders.filter(l => PLUGIN_PLATFORMS.includes(l)) : []
   const own = loaders.filter(l => !platforms.includes(l))
   if (own.length > 1) {
@@ -68,11 +69,15 @@ export function filterSections(type: ProjectType): FilterSection[] {
     sections.push({ key: 'platforms', card: 'compatibility', title: 'catalog.filter.platform', options: platforms, include: 'l', exclude: 'nl', labelKey: 'catalog.loaderNames', marks: 'loader' })
   }
 
-  if (ENVIRONMENT_TYPES.includes(type)) {
-    sections.push({ key: 'environment', card: 'compatibility', title: 'catalog.environment', options: ['client', 'server'], include: 'e', labelKey: 'catalog.environments' })
+  if (type && ENVIRONMENT_TYPES.includes(type)) {
+    sections.push({
+      key: 'environment', card: 'compatibility', title: 'catalog.environment',
+      options: ['client', 'server'], include: 'e', labelKey: 'catalog.environments',
+      icons: { client: 'i-uil-desktop', server: 'i-uil-server' },
+    })
   }
 
-  const groups = CATEGORY_GROUPS[type] ?? { categories: categoriesFor(type) }
+  const groups = type ? (CATEGORY_GROUPS[type] ?? { categories: categoriesFor(type) }) : {}
   for (const [group, options] of Object.entries(groups)) {
     if (!options.length) continue
     // A pack has one resolution, so picking two means either, not both.
@@ -99,6 +104,7 @@ export function filterSections(type: ProjectType): FilterSection[] {
 
   sections.push(
     { key: 'openSource', card: 'advanced', title: 'catalog.filter.projectDetails', options: ['open_source'], include: 'os', exclude: 'nos', labelKey: 'catalog.filter' },
+    { key: 'modgrade', card: 'advanced', title: 'catalog.filter.security', options: ['modgrade_passed'], include: 'mg', labelKey: 'catalog.filter', icons: { modgrade_passed: 'i-uil-shield-check' } },
     { key: 'disclosures', card: 'advanced', title: 'catalog.filter.disclosures', options: DISCLOSURE_KEYS, exclude: 'nd', labelKey: 'disclosures', icons: DISCLOSURE_ICONS },
   )
 
@@ -121,6 +127,8 @@ export function searchFilters(picked: Record<string, string[]>): Record<string, 
   if (picked.os?.length) out.openSource = 'true'
   else if (picked.nos?.length) out.openSource = 'false'
   else delete out.openSource
+  if (picked.mg?.includes('modgrade_passed')) out.modgradePassed = 'true'
+  else delete out.modgradePassed
   return out
 }
 

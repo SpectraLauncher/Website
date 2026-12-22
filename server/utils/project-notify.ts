@@ -1,7 +1,7 @@
 
 import type { H3Event } from 'h3'
 import type { ProjectRow } from './catalog'
-import { isListed } from '../../shared/utils/catalog-types'
+import { isDecorationType, isLinkable } from '../../shared/utils/catalog-types'
 import { ORG_ROLE_RANK, rankOf } from '../../shared/utils/org-permissions'
 import { canModerate } from '../../shared/utils/staff-roles'
 import { q } from './db'
@@ -81,25 +81,25 @@ export function commentRateLimit(event: H3Event, userId: string) {
 /**
  * Tell everyone following a project that it has a new version.
  *
- * Only for a project the public can actually see: a version added to a draft or
- * to something under moderation is not news, and announcing it would leak that
- * the project exists. The author gets nothing — notifyOthers drops the actor.
+ * Only for a project its followers can open.
  */
 export async function notifyFollowers(project: ProjectRow, input: {
   actorId: string
   version: string
+  versionId: string
 }) {
-  if (!isListed(project.status)) return []
+  if (!isLinkable(project.status) || (project.approved === null && !isDecorationType(project.type))) return []
 
   const followers = await q<{ user_id: string }>(
     'SELECT user_id FROM project_follow WHERE project_id = $1',
     [project.id],
   )
 
-  return await notifyOthers(followers.map(row => row.user_id), {
+  return await Promise.all(followers.map(row => notify({
+    userId: row.user_id,
     kind: 'project_updated',
-    actorId: input.actorId,
+    actorId: input.actorId || null,
     projectId: project.id,
-    data: { version: input.version },
-  })
+    data: { version: input.version, versionId: input.versionId },
+  })))
 }

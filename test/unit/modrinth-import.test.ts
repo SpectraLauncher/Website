@@ -8,6 +8,7 @@ describe('typy z Modrinth', () => {
   it('rozpoznaje pluginy i datapacki po loaderach', () => {
     expect(importTypeOf({ project_type: 'mod', loaders: ['fabric', 'forge'] })).toBe('mod')
     expect(importTypeOf({ project_type: 'mod', loaders: ['paper', 'spigot'] })).toBe('plugin')
+    expect(importTypeOf({ project_type: 'mod', loaders: ['geyser'] })).toBe('plugin')
     expect(importTypeOf({ project_type: 'mod', loaders: ['datapack'] })).toBe('datapack')
     expect(importTypeOf({ project_type: 'mod', loaders: ['fabric', 'paper'] })).toBe('mod')
     expect(importTypeOf({ project_type: 'shader', loaders: ['iris'] })).toBe('shader')

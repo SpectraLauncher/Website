@@ -1,4 +1,4 @@
-import { ACTIVE_TYPES, projectPath } from '../../shared/utils/catalog-types'
+import { DECORATION_TYPES, PROJECT_CATALOG_TYPES, projectPath } from '../../shared/utils/catalog-types'
 import type { ProfileEvent } from '../../shared/utils/profile-events'
 
 const LIMIT = 12
@@ -26,7 +26,7 @@ async function releases(userId: string): Promise<ProfileEvent[]> {
      FROM version v JOIN project p ON p.id = v.project_id
      WHERE p.owner_id = $1 AND p.status = 'published' AND p.type = ANY($3) AND NOT v.held
      ORDER BY v.created DESC LIMIT $2`,
-    [userId, LIMIT, ACTIVE_TYPES],
+    [userId, LIMIT, PROJECT_CATALOG_TYPES],
   )
 
   return rows.map(row => ({
@@ -45,7 +45,7 @@ async function publications(userId: string): Promise<ProfileEvent[]> {
     `SELECT title, slug, type, published FROM project
      WHERE owner_id = $1 AND status = 'published' AND published IS NOT NULL AND type = ANY($3)
      ORDER BY published DESC LIMIT $2`,
-    [userId, LIMIT, ACTIVE_TYPES],
+    [userId, LIMIT, PROJECT_CATALOG_TYPES],
   )
 
   return rows.map(row => ({
@@ -69,9 +69,9 @@ async function comments(userId: string): Promise<ProfileEvent[]> {
   }>(
     `SELECT c.body, c.created, p.title, p.slug, p.type
      FROM project_comment c JOIN project p ON p.id = c.project_id
-     WHERE c.author_id = $1 AND NOT c.hidden AND p.status = 'published'
+     WHERE c.author_id = $1 AND NOT c.hidden AND p.status = 'published' AND NOT (p.type = ANY($3))
      ORDER BY c.created DESC LIMIT $2`,
-    [userId, LIMIT],
+    [userId, LIMIT, DECORATION_TYPES],
   )
 
   return rows.map(row => ({

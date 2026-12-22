@@ -20,12 +20,12 @@ const busy = ref('')
 const problem = ref('')
 
 const editing = ref<string | null>(null)
-const memberRole = ref('member')
+const roleLabel = ref('')
 const memberPermissions = ref<OrgPermission[]>([])
 
 function openMember(member: OrgMember) {
   editing.value = member.userId
-  memberRole.value = member.role
+  roleLabel.value = member.roleLabel ?? ''
   memberPermissions.value = [...member.permissions]
 }
 
@@ -34,17 +34,13 @@ const permissionChoices = computed(() =>
   ORG_PERMISSION_KEYS.filter(key => may(key))
     .map(key => ({ value: key, label: t(`catalog.org.permissions.${key}`) })))
 
-const roleChoices = computed(() =>
-  ORG_ROLES.filter(role => rankOf(role) <= myRank.value)
-    .map(role => ({ value: role, label: t(`catalog.org.roles.${role}`) })))
-
 async function saveMember(member: OrgMember) {
   busy.value = member.userId
   problem.value = ''
   try {
     await $fetch(`/api/org/${encodeURIComponent(slug.value)}/members/${member.userId}`, {
       method: 'PATCH',
-      body: { role: memberRole.value, permissions: memberPermissions.value },
+      body: { roleLabel: roleLabel.value, ...(member.role === 'owner' ? {} : { permissions: memberPermissions.value }) },
     })
     editing.value = null
     await refresh()
@@ -178,14 +174,16 @@ async function invite() {
               </span>
             </NuxtLink>
 
-            <UBadge variant="subtle" size="sm" :label="t(`catalog.org.roles.${member.role}`)" />
+            <UBadge variant="subtle" size="md" class="max-w-full break-words" :label="member.roleLabel || t(`catalog.org.roles.${member.role}`)" />
 
             <UButton
               v-if="canManage(member) && may('edit_member')"
               size="xs"
               variant="ghost"
               color="neutral"
-              icon="i-uil-setting"
+              :icon="editing === member.userId ? 'i-uil-angle-up' : 'i-uil-angle-down'"
+              :aria-expanded="editing === member.userId"
+              :aria-controls="`org-member-${member.userId}`"
               :aria-label="t('catalog.org.editMember')"
               @click="editing === member.userId ? editing = null : openMember(member)"
             />
@@ -203,20 +201,20 @@ async function invite() {
 
           <div
             v-if="editing === member.userId"
+            :id="`org-member-${member.userId}`"
             class="mt-2 rounded-xl border border-raised-line bg-raised p-4"
           >
-            <UFormField :label="t('catalog.org.role')" size="sm">
-              <USelect
-                v-model="memberRole"
-                :items="roleChoices"
-                value-key="value"
-                size="sm"
+            <UFormField :label="t('catalog.org.roleName')" :hint="t('catalog.org.roleNameHint')">
+              <UInput
+                v-model="roleLabel"
+                :maxlength="48"
+                :placeholder="t(`catalog.org.roles.${member.role}`)"
                 class="w-full"
               />
             </UFormField>
 
             <p class="mb-2 mt-4 text-xs font-semibold">{{ t('catalog.org.permissions.title') }}</p>
-            <p v-if="memberRole === 'owner'" class="text-xs text-dimmed">
+            <p v-if="member.role === 'owner'" class="text-xs text-dimmed">
               {{ t('catalog.org.ownerHasAll') }}
             </p>
             <UCheckboxGroup

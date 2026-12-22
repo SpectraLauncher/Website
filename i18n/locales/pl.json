@@ -201,7 +201,7 @@
     "datapacks": "Datapacki",
     "datapacksDesc": "Receptury, loot i generowanie świata.",
     "shaders": "Shadery",
-    "shadersDesc": "Iris, OptiFine i Canvas.",
+    "shadersDesc": "Iris, OptiFine, Canvas i Vanilla shaders.",
     "modpacks": "Modpacki",
     "modpacksDesc": "Gotowe zestawy do instalacji.",
     "schematics": "Schematy",
@@ -2684,6 +2684,8 @@
     "unverifiedBadge": "Niezweryfikowany",
     "verifyWhy": "Potwierdź go, żeby zachować dostęp do konta i móc zresetować hasło, gdybyś je kiedyś zgubił.",
     "projectsIntro": "Wszystko, co publikujesz — na własnym koncie i przez organizacje, do których należysz.",
+    "showDecorations": "Pokaż dekoracje",
+    "onlyDecorations": "Aby zobaczyć swoje dekoracje, włącz ich wyświetlanie.",
     "organizationsIntro": "Organizacje, do których należysz. Organizacja jest właścicielem swoich projektów.",
     "analyticsIntro": "Wyświetlenia i pobrania tego, co publikujesz. Boty i odświeżenia nie są liczone.",
     "noProjects": "Nic jeszcze nie opublikowano.",
@@ -3437,6 +3439,94 @@
     }
   },
   "catalog": {
+    "projectActions": {
+      "more": "Więcej opcji projektu",
+      "save": "Zapisz do kolekcji",
+      "unfollow": "Przestań obserwować",
+      "searchCollections": "Szukaj kolekcji",
+      "noCollections": "Brak pasujących kolekcji.",
+      "collectionName": "Nazwa kolekcji",
+      "create": "Utwórz",
+      "createCollection": "Utwórz kolekcję",
+      "dependents": "Zobacz projekty zależne",
+      "modpacks": "Zobacz modpacki",
+      "copyPermanent": "Kopiuj stały link",
+      "copyLink": "Kopiuj link do projektu",
+      "downloadLatest": "Pobierz najnowszy plik",
+      "copied": "Skopiowano do schowka",
+      "bothEnvironments": "Klient i serwer"
+    },
+    "searchTitle": "Wszystkie projekty",
+    "searchDescription": "Przeszukuj katalog Spectry we wszystkich kategoriach.",
+    "modgradeReview": {
+      "newProject": "Po utworzeniu projektu karta ModGrade pokaże status weryfikacji. Skrót do skanera znajdziesz w ustawieniach wersji.",
+      "title": "Weryfikacja w ModGrade",
+      "instructions": "Skopiuj link do pliku {filename} i wklej go w skanerze ModGrade, żeby zlecić weryfikację.",
+      "pending": "Link pojawi się, gdy projekt i co najmniej jeden plik będą publicznie dostępne.",
+      "copyLink": "Kopiuj link do pliku",
+      "openScanner": "Otwórz skaner ModGrade"
+    },
+    "insights": {
+      "repository": "Repozytorium",
+      "stars": "Gwiazdki: {count}",
+      "issues": "Otwarte zgłoszenia: {count}",
+      "pulls": "Otwarte pull requesty: {count}",
+      "forks": "Forki: {count}",
+      "discordJoin": "Otwórz zaproszenie na Discorda",
+      "discordMembers": "Członkowie: {count}",
+      "discordOnline": "{count} online",
+      "loading": "Wczytywanie…",
+      "unavailable": "Statystyki są chwilowo niedostępne.",
+      "noModgrade": "Brak publicznej weryfikacji w ModGrade.",
+      "scannedProject": "Sprawdzony projekt: {name}",
+      "security": {
+        "passed": "Nie wykryto problemów",
+        "warning": "Wykryto potencjalne problemy",
+        "malware": "Wykryto złośliwe oprogramowanie",
+        "not_checked": "Sprawdzanie nieukończone"
+      },
+      "filesChecked": "Sprawdzono {checked} z {total} najnowszych plików",
+      "lastChecked": "Ostatnie sprawdzenie",
+      "viewModgrade": "Zobacz w ModGrade"
+    },
+    "analytics": {
+      "period": "Okres",
+      "refresh": "Odśwież statystyki",
+      "from": "Data początkowa",
+      "to": "Data końcowa",
+      "apply": "Zastosuj daty",
+      "viewsOverTime": "Wyświetlenia w czasie",
+      "downloadsOverTime": "Pobrania w czasie",
+      "chartType": "Typ wykresu",
+      "chartHelp": "Wykres ruchu projektów. Użyj klawiszy strzałek, aby sprawdzić kolejne daty.",
+      "noTraffic": "Brak zarejestrowanego ruchu w tym okresie.",
+      "noSelected": "Wybierz projekt, aby wyświetlić jego dane.",
+      "selectAll": "Pokaż wszystkie projekty na wykresie",
+      "includeProject": "Pokaż na wykresie: {name}",
+      "breakdown": "Zestawienie projektów",
+      "project": "Projekt",
+      "charts": {
+        "line": "Linia",
+        "area": "Obszar",
+        "bar": "Słupki"
+      },
+      "buckets": {
+        "day": "Dziennie",
+        "week": "Tygodniowo",
+        "month": "Miesięcznie"
+      },
+      "periods": {
+        "7": "Ostatnie 7 dni",
+        "14": "Ostatnie 14 dni",
+        "30": "Ostatnie 30 dni",
+        "90": "Ostatnie 90 dni",
+        "today": "Dzisiaj",
+        "yesterday": "Wczoraj",
+        "year": "Ostatni rok",
+        "all": "Od publikacji",
+        "custom": "Własny zakres dat"
+      }
+    },
     "modrinthMatch": {
       "title": "Czy to {title} z Modrinth?",
       "hint": "Masz na Modrinth projekt o tej samej nazwie. Połącz je, a nowe wersje opublikujesz tam jednym kliknięciem.",
@@ -3495,11 +3585,11 @@
     },
     "shaders": {
       "title": "Shaderpacki",
-      "sub": "Shadery pod Iris, OptiFine i Canvas. Shaderpacki nie mają manifestu, więc silnik rozpoznajemy po zawartości archiwum."
+      "sub": "Shadery pod Iris, OptiFine i Canvas oraz shadery działające bez modów w Minecraft Java Edition."
     },
     "mods": {
       "title": "Mody",
-      "sub": "Mody na Fabric, Quilt, Forge i NeoForge. Loader i wersja pochodzą z jara, a nie z formularza, który ktoś wypełnił."
+      "sub": "Przeglądaj mody według wersji Minecrafta, loadera i środowiska."
     },
     "modpacks": {
       "title": "Modpacki",
@@ -3569,6 +3659,8 @@
       "sendInvite": "Wyślij zaproszenie",
       "projectsHint": "Wszystko, co należy do tej organizacji, razem ze szkicami.",
       "analyticsHint": "Ostatnie {n} dni ze wszystkich projektów organizacji.",
+      "roleName": "Nazwa roli",
+      "roleNameHint": "Ta nazwa wyświetla się przy członku. Dostęp określają uprawnienia poniżej.",
       "downloads": "Pobrania",
       "delete": "Usuń organizację",
       "deleteHint": "To usuwa organizację i każdy projekt, który do niej należy. Nic z tego nie wróci.",
@@ -3737,9 +3829,18 @@
       "quilt": "Quilt",
       "forge": "Forge",
       "neoforge": "NeoForge",
+      "modloader": "Risugami’s ModLoader",
+      "babric": "Babric",
+      "rift": "Rift",
+      "nilloader": "NilLoader",
+      "ornithe": "Ornithe",
+      "liteloader": "LiteLoader",
+      "legacy-fabric": "Legacy Fabric",
+      "java-agent": "Java Agent",
       "iris": "Iris",
       "optifine": "OptiFine",
       "canvas": "Canvas",
+      "vanilla": "Vanilla shaders",
       "minecraft": "Minecraft",
       "litematic": "Litematica",
       "sponge": "Sponge",
@@ -3752,7 +3853,8 @@
       "folia": "Folia",
       "bungeecord": "BungeeCord",
       "velocity": "Velocity",
-      "waterfall": "Waterfall"
+      "waterfall": "Waterfall",
+      "geyser": "Geyser Extension"
     },
     "owned": "Masz to w bibliotece",
     "categoryNames": {
@@ -3858,7 +3960,7 @@
     "gallery": "Galeria",
     "plugins": {
       "title": "Pluginy",
-      "sub": "Pluginy serwerowe pod Bukkit, Spigot, Paper, Purpur, Folia, Sponge i proxy. Platforma jest czytana z deskryptora pluginu, a nie z formularza."
+      "sub": "Pluginy serwerowe i proxy, w tym rozszerzenia Geyser. Platformę rozpoznajemy z deskryptora w pliku JAR."
     },
     "comments": "Komentarze",
     "comment": "Wyślij",
@@ -4022,6 +4124,24 @@
       "alpha": "Alpha"
     },
     "chooseFile": "Wybierz plik",
+    "serverPack": {
+      "client": "Paczka dla gracza",
+      "server": "Paczka serwerowa",
+      "chooseClient": "Wybierz plik .mrpack",
+      "clientFormat": "Paczka dla gracza musi być plikiem .mrpack.",
+      "choose": "Dodaj plik serwerowy",
+      "hint": "Opcjonalny plik .zip lub .mrpack do uruchomienia serwera.",
+      "remove": "Usuń plik serwerowy",
+      "replace": "Podmień plik serwerowy",
+      "confirmRemove": "Plik {filename} zniknie z opcji pobierania tej wersji.",
+      "clientReadOnly": "Paczka dla gracza jest przypisana do tej wersji. Paczkę serwerową możesz zmienić osobno.",
+      "scanning": "Przesyłanie i sprawdzanie paczki serwerowej…",
+      "scanRejected": "Nowa paczka nie przeszła skanu. Wybierz inny plik.",
+      "updated": "Paczka serwerowa jest dostępna do pobrania.",
+      "removed": "Paczka serwerowa została usunięta.",
+      "distinct": "Paczka serwerowa musi mieć inną nazwę i zawartość niż paczka dla gracza.",
+      "downloadFile": "Pobierz {filename}"
+    },
     "reading": "Czytam plik…",
     "dropFileHint": "Upuść tu jara, zipa albo schemat.",
     "readFromFile": "Odczytane z pliku. Popraw, jeśli czytnik się pomylił.",
@@ -4055,7 +4175,7 @@
       "idCopied": "ID skopiowane.",
       "noChanges": "Ta wersja nie ma changelogu.",
       "editTitle": "Edytuj wersję",
-      "editHint": "Numer, nazwa, na czym działa i co się zmieniło. Plików nie edytuje się tutaj — plik to nowa wersja.",
+      "editHint": "Edytuj numer, nazwę, zgodność i opis wydania.",
       "save": "Zapisz zmiany",
       "saved": "Zapisano.",
       "back": "Wróć do wersji",
@@ -4193,6 +4313,8 @@
       "advanced": "Zaawansowane",
       "projectDetails": "Szczegóły projektu",
       "open_source": "Licencja open source",
+      "security": "Bezpieczeństwo",
+      "modgrade_passed": "Zatwierdzone przez ModGrade",
       "disclosures": "Deklaracje",
       "exclude": "Wyklucz {option}",
       "more": "Więcej",
@@ -4276,6 +4398,7 @@
     "project_transferred": "{project} ma nowego właściciela po zgłoszeniu o własność"
   },
   "collections": {
+    "followed": "Obserwowane projekty",
     "create": "Nowa kolekcja",
     "titlePlaceholder": "Nazwa kolekcji",
     "summaryPlaceholder": "Co w niej jest?",
@@ -4413,6 +4536,7 @@
       "compression_bomb": "Bomba kompresyjna",
       "suspicious_host": "Podejrzany adres",
       "known_marker": "Znany marker złośliwego kodu",
+      "modgrade_malware": "Potwierdzone przez ModGrade",
       "entry_unreadable": "Nieczytelny wpis",
       "unreadable": "Nieczytelne archiwum",
       "missing": "Brak zapisanego obiektu"

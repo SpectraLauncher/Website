@@ -16,7 +16,7 @@ export const MAX_TITLE = 80
 export const MAX_SUMMARY = 300
 export const MAX_PROJECTS = 500
 
-export const COLLECTION_KINDS = ['favourites', 'custom'] as const
+export const COLLECTION_KINDS = ['favourites', 'followed', 'custom'] as const
 export type CollectionKind = typeof COLLECTION_KINDS[number]
 
 export interface CollectionRow {
@@ -51,17 +51,29 @@ export async function collectionById(id: string): Promise<CollectionRow | undefi
 }
 
 export async function collectionsOf(userId: string, viewerId: string | null) {
+  if (userId === viewerId) await ensureFollowedCollection(userId)
   // sql-safe: COLUMNS is a constant column list, prefixed with the alias
   const rows = await q<CollectionRow & { projects: number }>(
     `SELECT ${COLUMNS.split(', ').map(c => `c.${c}`).join(', ')},
-            (SELECT count(*)::int FROM collection_project cp WHERE cp.collection_id = c.id)
-              + (SELECT count(*)::int FROM collection_external e WHERE e.collection_id = c.id) AS projects
+            CASE WHEN c.kind = 'followed' THEN (
+              SELECT count(*)::int FROM project_follow f JOIN project p ON p.id = f.project_id
+              WHERE f.user_id = c.user_id AND p.status = ANY($3)
+            ) ELSE (SELECT count(*)::int FROM collection_project cp WHERE cp.collection_id = c.id)
+              + (SELECT count(*)::int FROM collection_external e WHERE e.collection_id = c.id) END AS projects
      FROM collection c
      WHERE c.user_id = $1 AND ($2 OR c.visibility = 'listed')
      ORDER BY c.updated DESC`,
-    [userId, userId === viewerId],
+    [userId, userId === viewerId, LINKABLE_STATUSES],
   )
   return rows
+}
+
+export async function ensureFollowedCollection(userId: string) {
+  const now = Date.now()
+  await exec(`INSERT INTO collection (id, user_id, title, kind, created, updated)
+     SELECT $1, $2, 'Followed projects', 'followed', $3, $3
+     WHERE NOT EXISTS (SELECT 1 FROM collection WHERE user_id = $2 AND kind = 'followed')
+     ON CONFLICT (user_id) WHERE kind = 'followed' DO NOTHING`, [newId(), userId, now])
 }
 
 export async function createCollection(userId: string, input: {
@@ -97,6 +109,7 @@ export async function updateCollection(id: string, input: {
 }): Promise<CollectionRow> {
   const current = await collectionById(id)
   if (!current) throw createError({ statusCode: 404, statusMessage: 'no such collection' })
+  if (current.kind === 'followed') throw createError({ statusCode: 409, statusMessage: 'this collection is managed by following projects' })
 
   // The built-in shelf is labelled from a translation, so renaming it would
   // change a string nobody ever sees.
@@ -121,7 +134,7 @@ export async function updateCollection(id: string, input: {
 }
 
 export function deleteCollection(id: string) {
-  return exec(`DELETE FROM collection WHERE id = $1 AND kind <> 'favourites'`, [id])
+  return exec(`DELETE FROM collection WHERE id = $1 AND kind = 'custom'`, [id])
 }
 
 // Created on the first star rather than at sign-up, so an account that never
@@ -177,6 +190,9 @@ export async function collectionProjects(
     `SELECT ${projectColumns('p')}
      FROM (
        SELECT project_id, added FROM collection_project WHERE collection_id = $1
+       UNION
+       SELECT f.project_id, f.created AS added FROM project_follow f
+       JOIN collection c ON c.user_id = f.user_id AND c.kind = 'followed' WHERE c.id = $1
        UNION
        SELECT l.project_id, e.added FROM collection_external e
        JOIN modrinth_link l ON l.modrinth_id = e.modrinth_id AND l.project_id IS NOT NULL

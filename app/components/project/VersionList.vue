@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CatalogVersion } from '~/types/catalog'
+import { compatibilityRanges } from '~~/shared/utils/game-version-groups'
 
 const props = defineProps<{
   versions: CatalogVersion[]
@@ -20,8 +21,7 @@ const CHANNEL_COLOR: Record<string, 'success' | 'warning' | 'error'> = {
   alpha: 'error',
 }
 
-const primary = (version: CatalogVersion) =>
-  version.files.find(file => file.primary) ?? version.files[0] ?? null
+const badges = computed(() => Object.fromEntries(props.versions.map(version => [version.id, compatibilityRanges(version.gameVersions)])))
 
 // Filtering happens here rather than on the server: the project page already
 // holds every version, so a round trip would fetch what is already in memory.
@@ -144,12 +144,12 @@ function clear() {
       <span class="flex flex-wrap gap-1.5">
         <ProjectLauncherRange :meta="version.meta" />
         <span
-          v-for="game in version.gameVersions.slice(0, 2)"
+          v-for="game in badges[version.id]?.slice(0, 2)"
           :key="game"
-          class="inline-flex items-center rounded-md border border-raised-line bg-raised px-2 py-0.5 font-mono text-xs text-muted"
+          class="inline-flex items-center rounded-md border border-raised-line bg-raised px-2 py-1 text-[13px] tabular-nums text-default"
         >{{ game }}</span>
-        <span v-if="version.gameVersions.length > 2" class="text-xs text-dimmed">
-          +{{ version.gameVersions.length - 2 }}
+        <span v-if="(badges[version.id]?.length ?? 0) > 2" class="text-xs text-dimmed">
+          +{{ (badges[version.id]?.length ?? 0) - 2 }}
         </span>
       </span>
 
@@ -157,7 +157,8 @@ function clear() {
         <span
           v-for="loader in version.loaders"
           :key="loader"
-          class="inline-flex items-center gap-1.5 rounded-md border border-raised-line bg-raised px-2 py-0.5 text-xs font-semibold text-muted"
+          class="inline-flex items-center gap-1.5 rounded-md border border-raised-line bg-raised px-2 py-1 text-[13px] font-semibold text-default"
+          :style="{ color: CATALOG_LOADER_COLORS[loader] }"
         >
           <IconLoader :name="loader" />
           {{ t(`catalog.loaderNames.${loader}`, loader) }}
@@ -168,16 +169,7 @@ function clear() {
       <span class="font-mono text-sm text-default lg:text-right">{{ count(version.downloads) }}</span>
 
       <span class="relative z-10 flex items-center justify-end gap-1">
-        <UButton
-          v-if="primary(version)"
-          size="sm"
-          color="primary"
-          variant="ghost"
-          icon="i-uil-download-alt"
-          :aria-label="t('catalog.download')"
-          :to="`/api/catalog/download/${primary(version)!.id}`"
-          external
-        />
+        <ProjectVersionDownload :version="version" compact />
         <UButton
           v-if="canEdit"
           size="sm"

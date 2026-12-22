@@ -26,6 +26,29 @@ const localePath = useLocalePath()
 
 const slug = computed(() => String(route.params.slug ?? ''))
 const { project, refresh } = useProjectEditor(slug)
+const origin = useRequestURL().origin
+const toast = useToast()
+
+const reviewFile = computed(() => {
+  const current = project.value
+  if (!current || !isListed(current.status)) return null
+
+  for (const version of current.versions) {
+    if (version.held || version.scanning) continue
+    const file = version.files.find(file => file.primary && file.url) ?? version.files.find(file => file.url)
+    if (file?.url) return { filename: file.filename, url: new URL(file.url, origin).href }
+  }
+  return null
+})
+
+async function copyReviewLink() {
+  if (!reviewFile.value) return
+  try {
+    await navigator.clipboard.writeText(reviewFile.value.url)
+    toast.add({ title: t('catalog.projectActions.copied'), icon: 'i-uil-check' })
+  }
+  catch { toast.add({ title: t('auth.genericError'), color: 'error' }) }
+}
 
 const busy = ref('')
 const problem = ref('')
@@ -45,7 +68,11 @@ const size = (bytes: number) => {
 // its loader, its game versions and its own version number, and it does not get
 // them wrong the way a person filling a form does.
 const upload = ref<Upload | null>(null)
+const serverUpload = ref<Upload | null>(null)
+const clientInput = useTemplateRef<HTMLInputElement>('clientInput')
+const serverInput = useTemplateRef<HTMLInputElement>('serverInput')
 const analysis = ref<Analysis | null>(null)
+const forModpack = computed(() => project.value?.type === 'modpack')
 
 const draft = reactive({
   number: '',
@@ -70,17 +97,37 @@ onMounted(async () => {
 
 const dropping = ref(0)
 
-async function take(file: File) {
-  busy.value = 'upload'
+async function take(file: File, forServer = false) {
+  if (busy.value) return
+  if (forModpack.value && !forServer && !/\.mrpack$/i.test(file.name)) {
+    problem.value = t('catalog.serverPack.clientFormat')
+    return
+  }
+  busy.value = forServer ? 'server-upload' : 'upload'
   problem.value = ''
   try {
-    const res = await $fetch<{ file: Upload, analysis: Analysis }>(
-      `${path.value}/analyze?filename=${encodeURIComponent(file.name)}`,
-      { method: 'POST', body: await file.arrayBuffer(), headers: { 'content-type': 'application/octet-stream' } },
+    const res = await $fetch<{ file: Upload, analysis: Analysis | null }>(
+      `${path.value}/analyze`,
+      {
+        method: 'POST',
+        query: { filename: file.name, serverPack: forServer ? '1' : undefined },
+        body: await file.arrayBuffer(),
+        headers: { 'content-type': 'application/octet-stream' },
+      },
     )
+    const other = forServer ? upload.value : serverUpload.value
+    if (res.file.filename.toLowerCase() === other?.filename.toLowerCase() || res.file.sha512 === other?.sha512) {
+      problem.value = t('catalog.serverPack.distinct')
+      return
+    }
+    if (forServer) {
+      serverUpload.value = res.file
+      return
+    }
 
     upload.value = res.file
     analysis.value = res.analysis
+    if (!res.analysis) return
 
     // Read out of the archive, and still editable: the reader is right almost
     // always, and "almost" is why the fields are not locked.
@@ -96,23 +143,24 @@ async function take(file: File) {
   finally { busy.value = '' }
 }
 
-async function pick(event: Event) {
+async function pick(event: Event, forServer = false) {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
-  if (file) await take(file)
+  if (file) await take(file, forServer)
   input.value = ''
 }
 
 async function dropFile(event: DragEvent) {
   dropping.value = 0
   const file = event.dataTransfer?.files?.[0]
-  if (file) await take(file)
+  if (file && !upload.value) await take(file)
 }
 
-const ready = computed(() => Boolean(upload.value) && Boolean(draft.number.trim()))
+const ready = computed(() => !busy.value && Boolean(upload.value) && Boolean(draft.number.trim()))
 const forLauncher = computed(() => isLauncherType(project.value?.type))
 
 async function create() {
+  if (!ready.value || !upload.value) return
   busy.value = 'create'
   problem.value = ''
   try {
@@ -126,11 +174,15 @@ async function create() {
         gameVersions: draft.gameVersions,
         loaders: draft.loaders,
         meta: analysis.value?.meta ?? {},
-        files: upload.value ? [{ ...upload.value, primary: true }] : [],
+        files: [
+          { ...upload.value, primary: true },
+          ...(serverUpload.value ? [{ ...serverUpload.value, primary: false, serverPack: true }] : []),
+        ],
       },
     })
 
     upload.value = null
+    serverUpload.value = null
     analysis.value = null
     draft.number = ''
     draft.name = ''
@@ -168,8 +220,8 @@ const channelOptions = computed(() =>
 
 // Only the loaders that make sense for this kind of project — offering Iris on
 // a plugin is offering a wrong answer.
-const loaderOptions = computed(() =>
-  loadersForType(project.value?.type as ProjectType).map(value => ({ value, label: value })))
+const loaderOptions = computed(() => loadersForType(project.value?.type === 'modpack' ? 'mod' : project.value?.type as ProjectType)
+  .map(value => ({ value, label: t(`catalog.loaderNames.${value}`, value) })))
 </script>
 
 <template>
@@ -183,35 +235,31 @@ const loaderOptions = computed(() =>
       :description="problem"
     />
 
-    <div
-      class="rounded-2xl border p-6  transition-colors"
-      :class="dropping ? 'border-primary bg-primary/5' : 'border-panel-line bg-panel'"
-      @dragenter.prevent="dropping++"
-      @dragover.prevent
-      @dragleave.prevent="dropping = Math.max(0, dropping - 1)"
-      @drop.prevent="dropFile"
-    >
+    <div class="rounded-2xl border border-panel-line bg-panel p-6">
       <h2 class="mb-1 text-lg font-semibold">{{ t('catalog.addVersion') }}</h2>
       <p class="mb-5 text-sm text-muted">{{ t('catalog.settingsHint.versions') }}</p>
 
-      <div v-if="!upload" class="rounded-2xl border border-dashed border-white/20 p-8 text-center">
+      <div v-if="!upload" class="rounded-2xl border border-dashed p-6 text-center transition-colors sm:p-8"
+        :class="dropping ? 'border-primary bg-primary/5' : 'border-raised-line'"
+        @dragenter.prevent="dropping++"
+        @dragover.prevent
+        @dragleave.prevent="dropping = Math.max(0, dropping - 1)"
+        @drop.prevent="dropFile">
         <UIcon name="i-uil-upload" class="mx-auto size-8 text-dimmed" />
         <p class="mt-3 text-sm text-muted">
           {{ dropping ? t('catalog.dropHere') : t('catalog.dropFileHint') }}
         </p>
-        <label
-          class="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-raised-line bg-raised px-3 py-2 text-sm transition-colors hover:border-zinc-600"
-        >
-          <UIcon :name="busy === 'upload' ? 'i-uil-spinner-alt' : 'i-uil-file'" class="size-4" />
-          {{ busy === 'upload' ? t('catalog.reading') : t('catalog.chooseFile') }}
-          <input type="file" class="hidden" @change="pick">
-        </label>
+        <input ref="clientInput" type="file" class="hidden" :accept="forModpack ? '.mrpack' : undefined" @change="pick($event)">
+        <UButton class="mt-4" color="neutral" variant="outline" icon="i-uil-file"
+          :label="t(forModpack ? 'catalog.serverPack.chooseClient' : 'catalog.chooseFile')"
+          :disabled="Boolean(busy)" :loading="busy === 'upload'" @click="clientInput?.click()" />
       </div>
 
       <template v-else>
         <div class="flex flex-wrap items-center gap-3 rounded-xl border border-raised-line bg-raised p-3">
           <UIcon name="i-uil-file" class="size-5 shrink-0 text-dimmed" />
           <span class="min-w-0 flex-1">
+            <span v-if="forModpack" class="block text-sm font-medium">{{ t('catalog.serverPack.client') }}</span>
             <span class="block break-all font-mono text-xs">{{ upload.filename }}</span>
             <span class="block text-xs text-dimmed">{{ size(upload.size) }}</span>
           </span>
@@ -221,10 +269,30 @@ const loaderOptions = computed(() =>
             color="neutral"
             icon="i-uil-times"
             :aria-label="t('catalog.cancel')"
+            :disabled="Boolean(busy)"
             @click="upload = null; analysis = null"
           />
         </div>
+      </template>
 
+      <div v-if="forModpack" class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-panel-line pt-4">
+        <UIcon name="i-uil-server" class="size-5 shrink-0 text-muted" aria-hidden="true" />
+        <div class="min-w-0 flex-1 basis-40">
+          <p class="text-sm font-medium text-highlighted">{{ t('catalog.serverPack.server') }}</p>
+          <p v-if="serverUpload" class="break-all text-xs text-muted">
+            {{ serverUpload.filename }} · {{ size(serverUpload.size) }}
+          </p>
+          <p v-else class="text-sm text-muted">{{ t('catalog.serverPack.hint') }}</p>
+        </div>
+        <input ref="serverInput" type="file" accept=".zip,.mrpack" class="hidden" @change="pick($event, true)">
+        <UButton v-if="serverUpload" size="sm" color="neutral" variant="ghost" icon="i-uil-times"
+          :disabled="Boolean(busy)" :aria-label="t('catalog.serverPack.remove')" @click="serverUpload = null" />
+        <UButton v-else size="sm" color="neutral" variant="outline" icon="i-uil-plus"
+          :label="t('catalog.serverPack.choose')" :disabled="Boolean(busy)" :loading="busy === 'server-upload'"
+          @click="serverInput?.click()" />
+      </div>
+
+      <template v-if="upload">
         <ul v-if="analysis?.warnings.length" class="mt-3 space-y-1">
           <li
             v-for="warning in analysis.warnings"
@@ -298,6 +366,32 @@ const loaderOptions = computed(() =>
           @click="create"
         />
       </template>
+    </div>
+
+    <div v-if="project" class="rounded-2xl border border-panel-line bg-panel p-6">
+      <h2 class="mb-1 flex items-center gap-2 text-lg font-semibold">
+        <UIcon name="i-uil-shield-check" class="size-5 text-muted" />
+        {{ t('catalog.modgradeReview.title') }}
+      </h2>
+      <p class="text-sm text-muted">
+        {{ reviewFile ? t('catalog.modgradeReview.instructions', { filename: reviewFile.filename }) : t('catalog.modgradeReview.pending') }}
+      </p>
+      <div v-if="reviewFile" class="mt-4 flex flex-wrap gap-2">
+        <UButton
+          color="neutral"
+          variant="outline"
+          icon="i-uil-copy"
+          :label="t('catalog.modgradeReview.copyLink')"
+          @click="copyReviewLink"
+        />
+        <UButton
+          to="https://modgrade.com/scanner"
+          target="_blank"
+          rel="noopener noreferrer"
+          icon="i-uil-external-link-alt"
+          :label="t('catalog.modgradeReview.openScanner')"
+        />
+      </div>
     </div>
 
     <div class="rounded-2xl border border-panel-line bg-panel p-6">

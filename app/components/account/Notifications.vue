@@ -24,6 +24,10 @@ function target(item: NotificationItem) {
   if (item.kind === 'report_received' && canModerate(session.value.data?.user as { role?: string } | undefined)) {
     return localePath('/admin?tab=queue&filter=reports')
   }
+  const versionId = item.data?.versionId
+  if (item.kind === 'project_updated' && item.project && !item.project.path.startsWith('/decorations/') && isPublicId(versionId)) {
+    return localePath(`${item.project.path}/version/${versionId}`)
+  }
   if (item.project) return localePath(item.project.path)
   if (item.actor?.username) return localePath(`/u/${item.actor.username}`)
 }

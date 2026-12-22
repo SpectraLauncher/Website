@@ -201,7 +201,7 @@
     "datapacks": "Data packs",
     "datapacksDesc": "Recipes, loot and world generation.",
     "shaders": "Shaders",
-    "shadersDesc": "Iris, OptiFine and Canvas.",
+    "shadersDesc": "Iris, OptiFine, Canvas and Vanilla shaders.",
     "modpacks": "Modpacks",
     "modpacksDesc": "Whole setups, ready to install.",
     "schematics": "Schematics",
@@ -2684,6 +2684,8 @@
     "unverifiedBadge": "Unverified",
     "verifyWhy": "Confirm it to keep access to your account and to reset your password if you ever lose it.",
     "projectsIntro": "Everything you publish, on your own account and through organizations you belong to.",
+    "showDecorations": "Show decorations",
+    "onlyDecorations": "Turn on Show decorations to see your decorations.",
     "organizationsIntro": "Organizations you belong to. An organization owns its projects.",
     "analyticsIntro": "Views and downloads for what you publish. Crawlers and refreshes are not counted.",
     "noProjects": "Nothing published yet.",
@@ -3437,6 +3439,94 @@
     }
   },
   "catalog": {
+    "projectActions": {
+      "more": "More project actions",
+      "save": "Save to collection",
+      "unfollow": "Unfollow",
+      "searchCollections": "Search collections",
+      "noCollections": "No matching collections.",
+      "collectionName": "Collection name",
+      "create": "Create",
+      "createCollection": "Create a collection",
+      "dependents": "View dependents",
+      "modpacks": "View modpacks",
+      "copyPermanent": "Copy permanent link",
+      "copyLink": "Copy project link",
+      "downloadLatest": "Download latest file",
+      "copied": "Copied to clipboard",
+      "bothEnvironments": "Client and server"
+    },
+    "searchTitle": "All projects",
+    "searchDescription": "Search the Spectra catalog across all categories.",
+    "modgradeReview": {
+      "newProject": "The project page will show its ModGrade verification status. The scanner shortcut lives in version settings.",
+      "title": "ModGrade verification",
+      "instructions": "Copy the link to {filename} and paste it into the ModGrade scanner to request a scan.",
+      "pending": "The link will appear when the project and at least one file are publicly available.",
+      "copyLink": "Copy file link",
+      "openScanner": "Open ModGrade scanner"
+    },
+    "insights": {
+      "repository": "Repository",
+      "stars": "Stars: {count}",
+      "issues": "Open issues: {count}",
+      "pulls": "Open pull requests: {count}",
+      "forks": "Forks: {count}",
+      "discordJoin": "Open Discord invite",
+      "discordMembers": "Members: {count}",
+      "discordOnline": "{count} online",
+      "loading": "Loading…",
+      "unavailable": "Statistics are currently unavailable.",
+      "noModgrade": "No public ModGrade verification.",
+      "scannedProject": "Scanned project: {name}",
+      "security": {
+        "passed": "No issues found",
+        "warning": "Potential issues found",
+        "malware": "Malware detected",
+        "not_checked": "Checks incomplete"
+      },
+      "filesChecked": "{checked} of {total} latest files checked",
+      "lastChecked": "Last checked",
+      "viewModgrade": "View on ModGrade"
+    },
+    "analytics": {
+      "period": "Period",
+      "refresh": "Refresh analytics",
+      "from": "Start date",
+      "to": "End date",
+      "apply": "Apply dates",
+      "viewsOverTime": "Views over time",
+      "downloadsOverTime": "Downloads over time",
+      "chartType": "Chart type",
+      "chartHelp": "Project traffic chart. Use the arrow keys to inspect dates.",
+      "noTraffic": "No recorded traffic in this period.",
+      "noSelected": "Select a project to display its data.",
+      "selectAll": "Show all projects on the chart",
+      "includeProject": "Show on chart: {name}",
+      "breakdown": "Project breakdown",
+      "project": "Project",
+      "charts": {
+        "line": "Line",
+        "area": "Area",
+        "bar": "Bar"
+      },
+      "buckets": {
+        "day": "Daily",
+        "week": "Weekly",
+        "month": "Monthly"
+      },
+      "periods": {
+        "7": "Last 7 days",
+        "14": "Last 14 days",
+        "30": "Last 30 days",
+        "90": "Last 90 days",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "year": "Last year",
+        "all": "Since publication",
+        "custom": "Custom fixed date range"
+      }
+    },
     "modrinthMatch": {
       "title": "Is this {title} from Modrinth?",
       "hint": "You have a Modrinth project with the same name. Link them to publish new versions there with one click.",
@@ -3495,11 +3585,11 @@
     },
     "shaders": {
       "title": "Shader packs",
-      "sub": "Shaders for Iris, OptiFine and Canvas. Shader packs carry no manifest, so the engine is worked out from what the archive contains."
+      "sub": "Shaders for Iris, OptiFine and Canvas, plus shaders that work without mods in Minecraft Java Edition."
     },
     "mods": {
       "title": "Mods",
-      "sub": "Mods for Fabric, Quilt, Forge and NeoForge. Loader and version come from the jar, not from a form someone filled in."
+      "sub": "Browse mods by Minecraft version, loader and environment."
     },
     "modpacks": {
       "title": "Modpacks",
@@ -3569,6 +3659,8 @@
       "sendInvite": "Send invite",
       "projectsHint": "Everything this organization owns, drafts included.",
       "analyticsHint": "The last {n} days across every project the organization owns.",
+      "roleName": "Role name",
+      "roleNameHint": "This name is shown to members. The checkboxes below control their access.",
       "downloads": "Downloads",
       "delete": "Delete organization",
       "deleteHint": "This removes the organization and every project it owns. Nothing here can be brought back.",
@@ -3737,9 +3829,18 @@
       "quilt": "Quilt",
       "forge": "Forge",
       "neoforge": "NeoForge",
+      "modloader": "Risugami’s ModLoader",
+      "babric": "Babric",
+      "rift": "Rift",
+      "nilloader": "NilLoader",
+      "ornithe": "Ornithe",
+      "liteloader": "LiteLoader",
+      "legacy-fabric": "Legacy Fabric",
+      "java-agent": "Java Agent",
       "iris": "Iris",
       "optifine": "OptiFine",
       "canvas": "Canvas",
+      "vanilla": "Vanilla shaders",
       "minecraft": "Minecraft",
       "litematic": "Litematica",
       "sponge": "Sponge",
@@ -3752,7 +3853,8 @@
       "folia": "Folia",
       "bungeecord": "BungeeCord",
       "velocity": "Velocity",
-      "waterfall": "Waterfall"
+      "waterfall": "Waterfall",
+      "geyser": "Geyser Extension"
     },
     "owned": "You own this",
     "categoryNames": {
@@ -3858,7 +3960,7 @@
     "gallery": "Gallery",
     "plugins": {
       "title": "Plugins",
-      "sub": "Server-side plugins for Bukkit, Spigot, Paper, Purpur, Folia, Sponge and the proxies. The platform is read from the plugin descriptor, not from a form."
+      "sub": "Server and proxy plugins, including Geyser extensions. The platform is read from the descriptor in the JAR."
     },
     "comments": "Comments",
     "comment": "Post",
@@ -4022,6 +4124,24 @@
       "alpha": "Alpha"
     },
     "chooseFile": "Choose a file",
+    "serverPack": {
+      "client": "Client pack",
+      "server": "Server pack",
+      "chooseClient": "Choose .mrpack file",
+      "clientFormat": "The client pack must be a .mrpack file.",
+      "choose": "Add server file",
+      "hint": "Optional .zip or .mrpack file for setting up a server.",
+      "remove": "Remove server file",
+      "replace": "Replace server file",
+      "confirmRemove": "{filename} will be removed from this version’s download options.",
+      "clientReadOnly": "The client pack belongs to this version. You can change the server pack separately.",
+      "scanning": "Uploading and scanning the server pack…",
+      "scanRejected": "The new pack failed its scan. Choose a different file.",
+      "updated": "The server pack is available to download.",
+      "removed": "The server pack has been removed.",
+      "distinct": "The server pack must have a different name and contents from the client pack.",
+      "downloadFile": "Download {filename}"
+    },
     "reading": "Reading the file…",
     "dropFileHint": "Drop the jar, zip or schematic here.",
     "readFromFile": "Read out of the file. Change anything the reader got wrong.",
@@ -4055,7 +4175,7 @@
       "idCopied": "ID copied.",
       "noChanges": "No changelog for this version.",
       "editTitle": "Edit version",
-      "editHint": "The number, the name, what it runs on and what changed. Files are not edited here — a file is a new version.",
+      "editHint": "Edit the version number, name, compatibility and changelog.",
       "save": "Save changes",
       "saved": "Saved.",
       "back": "Back to versions",
@@ -4193,6 +4313,8 @@
       "advanced": "Advanced",
       "projectDetails": "Project details",
       "open_source": "Open source license",
+      "security": "Security",
+      "modgrade_passed": "Approved by ModGrade",
       "disclosures": "Disclosures",
       "exclude": "Exclude {option}",
       "more": "More",
@@ -4276,6 +4398,7 @@
     "project_transferred": "{project} has a new owner after an ownership claim"
   },
   "collections": {
+    "followed": "Followed projects",
     "create": "New collection",
     "titlePlaceholder": "Collection name",
     "summaryPlaceholder": "What is in it?",
@@ -4413,6 +4536,7 @@
       "compression_bomb": "Compression bomb",
       "suspicious_host": "Suspicious host",
       "known_marker": "Known malware marker",
+      "modgrade_malware": "Confirmed by ModGrade",
       "entry_unreadable": "Unreadable entry",
       "unreadable": "Unreadable archive",
       "missing": "Stored object missing"

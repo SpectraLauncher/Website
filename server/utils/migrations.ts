@@ -431,6 +431,13 @@ export const MIGRATIONS: readonly Migration[] = [
     `,
     down: `DELETE FROM notification WHERE kind IN ('creator_message', 'creator_reply'); DROP TABLE IF EXISTS creator_message;`,
   },
+  {
+    id: '012-unique-project-release-notices',
+    up: `CREATE UNIQUE INDEX IF NOT EXISTS uniq_project_release_notice
+      ON notification (user_id, project_id, (data->>'versionId'))
+      WHERE kind = 'project_updated' AND data ? 'versionId';`,
+    down: 'DROP INDEX IF EXISTS uniq_project_release_notice;',
+  },
 ]
 
 // Chosen once and never changed: two instances booting together must queue on

@@ -6,6 +6,7 @@ export default defineEventHandler(async (event) => {
   const projectId = String(getQuery(event).projectId ?? '')
   if (!projectId) throw createError({ statusCode: 400, statusMessage: 'projectId is required' })
 
-  await removeFromCollection(collection.id, projectId)
+  if (collection.kind === 'followed') await unfollowProject(collection.user_id, projectId)
+  else await removeFromCollection(collection.id, projectId)
   return { removed: true }
 })

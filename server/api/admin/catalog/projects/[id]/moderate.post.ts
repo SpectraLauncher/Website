@@ -33,6 +33,7 @@ export default defineEventHandler(async (event) => {
 
   if (decision === 'approve') {
     requireLicense({ license: project.license, licenseUrl: project.license_url, links: project.links })
+    await assertNoModgradeBlocks(project.id)
   }
 
   if (decision === 'approve' && project.type === 'addon' && !addonReviewDone(body.review)) {

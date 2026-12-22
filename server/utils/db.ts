@@ -62,18 +62,37 @@ export function hasReadReplica(): boolean {
   return Boolean(process.env.DATABASE_READ_URL)
 }
 
-export async function q<T = any>(sql: string, params: unknown[] = []): Promise<T[]> {
-  const res = await usePool().query(sql, params)
+export type DbClient = Pick<pg.PoolClient, 'query'>
+
+export async function inTransaction<T>(work: (client: DbClient) => Promise<T>): Promise<T> {
+  const client = await usePool().connect()
+  try {
+    await client.query('BEGIN')
+    const result = await work(client)
+    await client.query('COMMIT')
+    return result
+  }
+  catch (error) {
+    await client.query('ROLLBACK').catch(() => {})
+    throw error
+  }
+  finally {
+    client.release()
+  }
+}
+
+export async function q<T = any>(sql: string, params: unknown[] = [], client?: DbClient): Promise<T[]> {
+  const res = await (client ?? usePool()).query(sql, params)
   return res.rows as T[]
 }
 
-export async function one<T = any>(sql: string, params: unknown[] = []): Promise<T | undefined> {
-  const rows = await q<T>(sql, params)
+export async function one<T = any>(sql: string, params: unknown[] = [], client?: DbClient): Promise<T | undefined> {
+  const rows = await q<T>(sql, params, client)
   return rows[0]
 }
 
-export async function exec(sql: string, params: unknown[] = []): Promise<number> {
-  const res = await usePool().query(sql, params)
+export async function exec(sql: string, params: unknown[] = [], client?: DbClient): Promise<number> {
+  const res = await (client ?? usePool()).query(sql, params)
   return res.rowCount ?? 0
 }
 

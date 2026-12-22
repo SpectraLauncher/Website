@@ -45,11 +45,13 @@ describe.skipIf(!url)('tworzenie projektu na prawdziwej bazie', () => {
       summary: 'Sprawdza, czy INSERT w ogole przechodzi.',
       visibility: 'unlisted',
       authorship: AUTHORSHIP_TERMS,
+      modgradeReview: true,
     }, 'u-create')
 
     expect(project.id).toBeTruthy()
     expect(project.status).toBe('draft')
     expect(project.requested_status).toBe('unlisted')
+    expect(project.modgrade_review).toBe(true)
 
     // The declaration is refused when absent, so it has to be readable after.
     const stored = await one<{ authorship_by: string, authorship_terms: string, authorship_at: string }>(
@@ -63,10 +65,12 @@ describe.skipIf(!url)('tworzenie projektu na prawdziwej bazie', () => {
     const hidden = await updateProject(project.id, { visibility: 'private' })
     expect(hidden.status).toBe('private')
     expect(hidden.requested_status).toBe('unlisted')
+    expect(hidden.modgrade_review).toBe(true)
 
-    const back = await updateProject(project.id, { visibility: 'public' })
+    const back = await updateProject(project.id, { visibility: 'public', modgradeReview: false })
     expect(back.status).toBe('draft')
     expect(back.requested_status).toBe('published')
+    expect(back.modgrade_review).toBe(false)
 
     await exec('DELETE FROM project WHERE id = $1', [project.id])
   })
@@ -95,6 +99,7 @@ describe.skipIf(!url)('tworzenie projektu na prawdziwej bazie', () => {
       [project.id, LISTED_STATUSES as unknown as string[]])
 
     expect(listed).toHaveLength(0)
+    expect(project.modgrade_review).toBe(false)
 
     await exec('DELETE FROM project WHERE id = $1', [project.id])
   })
@@ -160,5 +165,43 @@ describe.skipIf(!url)('tworzenie projektu na prawdziwej bazie', () => {
     expect(count?.n).toBe(1)
 
     await exec('DELETE FROM project WHERE id = $1', [project.id])
+  })
+
+  it('zapisuje paczkę serwerową bez zmiany pliku głównego i wycofuje niekompletną wersję', async () => {
+    const { exec, one, inTransaction } = await import('../server/utils/db')
+    const { attachFile, createProject, createVersion, filesOf } = await import('../server/utils/catalog')
+    const { AUTHORSHIP_TERMS } = await import('../server/utils/catalog-licensing')
+    const project = await createProject({
+      title: 'Paczka z serwerem', slug: `server-pack-test-${Date.now()}`, type: 'modpack',
+      authorship: AUTHORSHIP_TERMS,
+    }, 'u-create')
+
+    const clientFile = {
+      filename: 'client.mrpack', key: 'content/client.mrpack', size: 12, sha1: 'a'.repeat(40), sha512: 'b'.repeat(128),
+    }
+    const serverFile = {
+      filename: 'server.zip', key: 'content/server.zip', size: 20, sha1: 'c'.repeat(40), sha512: 'd'.repeat(128), serverPack: true,
+    }
+    try {
+      const version = await inTransaction(async (connection) => {
+        const row = await createVersion(project.id, { number: '1' }, null, connection)
+        await attachFile(row.id, clientFile, connection)
+        await attachFile(row.id, serverFile, connection)
+        return row
+      })
+      expect(await filesOf(version.id)).toMatchObject([
+        { filename: 'client.mrpack', is_primary: true, is_server_pack: false },
+        { filename: 'server.zip', is_primary: false, is_server_pack: true },
+      ])
+
+      await expect(inTransaction(async (connection) => {
+        const row = await createVersion(project.id, { number: '2' }, null, connection)
+        await attachFile(row.id, clientFile, connection)
+        await attachFile(row.id, serverFile, connection)
+        await attachFile(row.id, { ...serverFile, filename: 'second-server.zip' }, connection)
+      })).rejects.toMatchObject({ code: '23505' })
+      expect(await one('SELECT id FROM version WHERE project_id = $1 AND number = $2', [project.id, '2'])).toBeUndefined()
+    }
+    finally { await exec('DELETE FROM project WHERE id = $1', [project.id]) }
   })
 })

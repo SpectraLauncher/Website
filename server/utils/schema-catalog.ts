@@ -173,6 +173,13 @@ export async function ensureCatalogSchema() {
     ALTER TABLE collection ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'custom';
     CREATE UNIQUE INDEX IF NOT EXISTS uniq_collection_favourites
       ON collection (user_id) WHERE kind = 'favourites';
+    CREATE UNIQUE INDEX IF NOT EXISTS uniq_collection_followed
+      ON collection (user_id) WHERE kind = 'followed';
+    INSERT INTO collection (id, user_id, title, kind, created, updated)
+      SELECT gen_random_uuid()::text, u.id, 'Followed projects', 'followed',
+             (extract(epoch FROM now()) * 1000)::bigint, (extract(epoch FROM now()) * 1000)::bigint
+      FROM "user" u WHERE NOT EXISTS (SELECT 1 FROM collection c WHERE c.user_id = u.id AND c.kind = 'followed')
+      ON CONFLICT (user_id) WHERE kind = 'followed' DO NOTHING;
 
     CREATE TABLE IF NOT EXISTS collection_project (
       collection_id TEXT NOT NULL REFERENCES collection(id) ON DELETE CASCADE,
@@ -331,6 +338,12 @@ export async function ensureCatalogSchema() {
   await pool.query('ALTER TABLE version_file ADD COLUMN IF NOT EXISTS pack_tree JSONB')
 
   await pool.query(`
+    ALTER TABLE version_file ADD COLUMN IF NOT EXISTS is_server_pack BOOLEAN NOT NULL DEFAULT FALSE
+      CHECK (NOT is_server_pack OR NOT is_primary);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_version_file_server_pack ON version_file (version_id) WHERE is_server_pack;
+  `)
+
+  await pool.query(`
     CREATE INDEX IF NOT EXISTS idx_version_file_flagged
       ON version_file (scan_verdict) WHERE scan_verdict <> 'clean'
   `)
@@ -370,7 +383,8 @@ export async function ensureCatalogSchema() {
   `)
 
   await pool.query(`
-    ALTER TABLE project ADD COLUMN IF NOT EXISTS disclosures JSONB NOT NULL DEFAULT '{}'
+    ALTER TABLE project ADD COLUMN IF NOT EXISTS disclosures JSONB NOT NULL DEFAULT '{}';
+    ALTER TABLE project ADD COLUMN IF NOT EXISTS modgrade_review BOOLEAN NOT NULL DEFAULT FALSE
   `)
 
   // The wide picture at the top of a project, uploaded as itself.
@@ -447,7 +461,8 @@ export async function ensureCatalogSchema() {
   // Per-member rights inside an organization. NULL means "whatever the role is
   // worth by default", so existing rows keep working without a backfill.
   await pool.query(`
-    ALTER TABLE member ADD COLUMN IF NOT EXISTS permissions BIGINT
+    ALTER TABLE member ADD COLUMN IF NOT EXISTS permissions BIGINT;
+    ALTER TABLE member ADD COLUMN IF NOT EXISTS role_label TEXT
   `)
 
   // Both flags are columns rather than fields inside metadata, and deliberately:

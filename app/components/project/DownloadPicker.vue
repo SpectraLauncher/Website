@@ -1,39 +1,53 @@
 <script setup lang="ts">
 import type { CatalogVersion } from '~/types/catalog'
+import type { DropdownMenuItem } from '@nuxt/ui'
 
 const props = defineProps<{
   versions: CatalogVersion[]
-  path: string
-  /** Falls back to the newest file when the project supports only one setup. */
-  fallbackFileId: string | null
 }>()
 
 const { t } = useI18n()
-const localePath = useLocalePath()
+const fallbackVersion = computed(() => props.versions.find(clientDownload))
+const fallback = computed(() => clientDownload(fallbackVersion.value))
+const compatibleClients = computed(() => versionPicks(props.versions.filter(clientDownload)))
+const servers = computed(() => {
+  const versions = props.versions.filter(serverDownload)
+  const picks = versionPicks(versions).map(pick => pick.version)
+  return [...new Set(picks.length ? picks : versions.slice(0, 1))]
+})
 
-const picks = computed(() => versionPicks(props.versions))
+const items = computed<DropdownMenuItem[][]>(() => {
+  const client: DropdownMenuItem[] = compatibleClients.value.length > 1
+    ? compatibleClients.value.map(({ version, gameVersion, loader }) => ({
+        label: `${gameVersion} · ${t(`catalog.loaderNames.${loader}`, loader)}`,
+        description: version.number,
+        icon: 'i-uil-download-alt',
+        to: `/api/catalog/download/${clientDownload(version)!.id}`,
+        external: true,
+      }))
+    : fallback.value ? [{
+        label: t('catalog.serverPack.client'),
+        description: fallbackVersion.value?.number,
+        icon: 'i-uil-desktop',
+        to: `/api/catalog/download/${fallback.value.id}`,
+        external: true,
+      }] : []
+  if (servers.value.length && client.length > 1) client.unshift({ type: 'label', label: t('catalog.serverPack.client') })
 
-// One choice is not a choice: a project that ships for a single game version and
-// a single platform gets the plain button it had before.
-const choose = computed(() => picks.value.length > 1)
-
-const fileOf = (version: CatalogVersion) =>
-  version.files.find(file => file.primary) ?? version.files[0] ?? null
-
-const items = computed(() => picks.value
-  .filter(pick => fileOf(pick.version))
-  .map(pick => ({
-    label: `${pick.gameVersion} · ${t(`catalog.loaderNames.${pick.loader}`, pick.loader)}`,
-    // The version number earns its place here: two rows can differ only by it.
-    description: pick.version.number,
-    icon: 'i-uil-download-alt',
-    to: `/api/catalog/download/${fileOf(pick.version)!.id}`,
+  const server: DropdownMenuItem[] = servers.value.map(version => ({
+    label: servers.value.length === 1 ? t('catalog.serverPack.server') : version.name,
+    description: servers.value.length === 1 ? version.number : version.gameVersions.join(', '),
+    icon: 'i-uil-server',
+    to: `/api/catalog/download/${serverDownload(version)!.id}`,
     external: true,
-  })))
+  }))
+  if (server.length > 1) server.unshift({ type: 'label', label: t('catalog.serverPack.server') })
+  return [client, server].filter(group => group.length)
+})
 </script>
 
 <template>
-  <UDropdownMenu v-if="choose" :items="[items]" :content="{ align: 'start' }">
+  <UDropdownMenu v-if="servers.length || compatibleClients.length > 1" :items="items" :content="{ align: 'start' }">
     <UButton
       size="lg"
       color="primary"
@@ -44,12 +58,12 @@ const items = computed(() => picks.value
   </UDropdownMenu>
 
   <UButton
-    v-else-if="fallbackFileId"
+    v-else-if="fallback"
     size="lg"
     color="primary"
     icon="i-uil-download-alt"
     :label="t('catalog.download')"
-    :to="`/api/catalog/download/${fallbackFileId}`"
+    :to="`/api/catalog/download/${fallback.id}`"
     external
   />
 </template>

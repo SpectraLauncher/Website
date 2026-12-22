@@ -33,7 +33,7 @@ const TOOL_ARTWORK_VERSION = toolArtworkHash.digest('hex').slice(0, 12)
 // markdown mirrors nuxt-ai-ready writes for prerendered pages.
 const CATALOG_PATHS = [
   '/mod', '/plugin', '/pack', '/shader', '/resourcepack', '/datapack', '/schematic', '/addon', '/org', '/project',
-  '/collection', '/decorations'
+  '/collection', '/decorations', '/search'
 ]
 
 // One person's own pages. These never belong in a sitemap, whatever the catalog

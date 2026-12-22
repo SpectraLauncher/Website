@@ -83,3 +83,18 @@ export function gameVersionRange(versions: string[]): string {
   if (!others) return span
   return span ? `${span} +${others}` : `+${others}`
 }
+
+/** Join releases only where every patch between the endpoints is supported. */
+export function compatibilityRanges(versions: string[]): string[] {
+  const distinct = [...new Set(versions)]
+  const releases = distinct.filter(version => RELEASE.test(version)).sort(byRelease)
+  const groups: string[][] = []
+  for (const version of releases) {
+    const last = groups.at(-1)?.at(-1)
+    if (last && ordinal(last, 0) === ordinal(version, 0) && ordinal(last, 1) === ordinal(version, 1)
+      && ordinal(version, 2) === ordinal(last, 2) + 1) groups.at(-1)!.push(version)
+    else groups.push([version])
+  }
+  return [...groups.reverse().map(group => group.length > 1 ? `${group[0]}-${group.at(-1)}` : group[0]!),
+    ...distinct.filter(version => !RELEASE.test(version))]
+}

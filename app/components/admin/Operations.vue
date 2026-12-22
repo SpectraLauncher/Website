@@ -1,5 +1,5 @@
 <script setup lang="ts">
-interface Finding { code: string, severity: string, detail: string }
+interface Finding { code: string, severity: string, detail: string, sourceUrl?: string }
 
 interface FlaggedFile {
   id: string
@@ -180,6 +180,7 @@ const megabytes = (bytes: number) => (bytes / 1024 / 1024).toFixed(1)
                 :label="t(`ops.findings.${finding.code}`)"
               />
               <span class="break-all text-dimmed">{{ finding.detail }}</span>
+              <a v-if="finding.sourceUrl" :href="finding.sourceUrl" target="_blank" rel="noopener noreferrer" class="underline">ModGrade</a>
             </li>
           </ul>
         </li>

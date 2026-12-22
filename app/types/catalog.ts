@@ -14,6 +14,8 @@ export interface CatalogVersionFile {
   size: number
   hashes: { sha1: string, sha512: string }
   primary: boolean
+  serverPack?: true
+  url?: string | null
 }
 
 export interface CatalogVersion {
@@ -65,6 +67,7 @@ export interface CatalogProjectData {
   downloads: number
   created: number
   updated: number
+  published?: number | null
   versions: CatalogVersion[]
   follows: number
   following?: boolean

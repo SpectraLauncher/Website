@@ -80,6 +80,23 @@ describe('feed profilu', () => {
     expect(feed.map(e => e.kind)).toEqual(['release'])
   })
 
+  it('filtruje dekoracje we wszystkich zapytaniach o projekty przed limitem', async () => {
+    const q = vi.fn(async (_sql: string, _args: unknown[]) => [])
+    g.q = q
+    await profileFeed('u1', true)
+
+    for (const table of ['FROM version v', 'FROM project\n']) {
+      const [sql, args] = q.mock.calls.find(([query]) => query.includes(table))!
+      expect(sql).toMatch(/type = ANY\(\$3\)[\s\S]*LIMIT \$2/)
+      expect(args[2]).toContain('mod')
+      expect(args[2]).not.toContain('cosmetic')
+    }
+
+    const [sql, args] = q.mock.calls.find(([query]) => query.includes('FROM project_comment'))!
+    expect(sql).toMatch(/NOT \(p\.type = ANY\(\$3\)\)[\s\S]*LIMIT \$2/)
+    expect(args[2]).toContain('cosmetic')
+  })
+
   it('sciaga dlugi komentarz do jednej linii', async () => {
     g.q = db({
       comment: [{

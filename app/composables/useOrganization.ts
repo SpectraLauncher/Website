@@ -1,6 +1,7 @@
 export interface OrgMember {
   userId: string
   role: string
+  roleLabel: string | null
   username: string | null
   name: string | null
   image: string | null

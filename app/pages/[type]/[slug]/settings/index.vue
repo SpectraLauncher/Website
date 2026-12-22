@@ -250,6 +250,7 @@ async function uploadIcon(event: Event) {
         >
           <UiChoiceRow v-model="form.visibility" :options="visibilityOptions" />
         </UFormField>
+
       </div>
 
       <div class="mt-5 flex items-center gap-3">

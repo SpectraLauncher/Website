@@ -20,12 +20,12 @@ const CHANNEL_COLOR: Record<string, 'success' | 'warning' | 'error'> = {
   alpha: 'error',
 }
 
-const primary = computed(() =>
-  props.version.files.find(file => file.primary) ?? props.version.files[0] ?? null)
+const primary = computed(() => clientDownload(props.version))
+const hasServerPack = computed(() => props.version.files.some(file => file.serverPack))
 
 const body = computed(() => renderMarkdown(props.version.changelog ?? ''))
 
-const isPack = computed(() => props.version.files.some(file => file.filename.toLowerCase().endsWith('.mrpack')))
+const isPack = computed(() => props.version.files.some(file => !file.serverPack && file.filename.toLowerCase().endsWith('.mrpack')))
 const { data: contents, status: contentsStatus } = useFetch<{ entries: PackTreeEntry[] }>(
   () => `/api/catalog/project/${props.path.split('/').pop()}/versions/${props.version.id}/files`,
   { server: false, lazy: true, immediate: isPack.value, watch: [isPack] },
@@ -66,15 +66,7 @@ const tree = computed(() => buildPackTree(contents.value?.entries ?? []))
         </div>
 
         <div class="flex items-center gap-1.5">
-          <UButton
-            v-if="primary"
-            size="lg"
-            color="primary"
-            icon="i-uil-download-alt"
-            :label="t('catalog.download')"
-            :to="`/api/catalog/download/${primary.id}`"
-            external
-          />
+          <ProjectVersionDownload :version="version" />
           <UButton
             v-if="canEdit"
             size="lg"
@@ -127,6 +119,7 @@ const tree = computed(() => buildPackTree(contents.value?.entries ?? []))
               v-for="loader in version.loaders"
               :key="loader"
               class="inline-flex items-center gap-1.5 rounded-md border border-panel-line bg-panel px-2 py-0.5 text-xs font-semibold text-muted"
+              :style="{ color: CATALOG_LOADER_COLORS[loader] }"
             >
               <IconLoader :name="loader" />
               {{ t(`catalog.loaderNames.${loader}`, loader) }}
@@ -159,14 +152,16 @@ const tree = computed(() => buildPackTree(contents.value?.entries ?? []))
         >
           <UIcon name="i-uil-file" class="size-4 shrink-0 text-dimmed" />
           <span class="min-w-0 flex-1 break-all font-mono text-xs text-default">{{ file.filename }}</span>
-          <UBadge v-if="file.primary" size="sm" variant="subtle" :label="t('catalog.primary')" />
+          <UBadge v-if="file.serverPack || file.primary" size="sm" variant="subtle"
+            :label="t(file.serverPack ? 'catalog.serverPack.server' : hasServerPack ? 'catalog.serverPack.client' : 'catalog.primary')" />
           <span class="font-mono text-xs text-dimmed">{{ fileSize(file.size) }}</span>
           <UButton
+            v-if="file.url !== null"
             size="xs"
             variant="ghost"
             color="neutral"
             icon="i-uil-download-alt"
-            :aria-label="t('catalog.download')"
+            :aria-label="t('catalog.serverPack.downloadFile', { filename: file.filename })"
             :to="`/api/catalog/download/${file.id}`"
             external
           />

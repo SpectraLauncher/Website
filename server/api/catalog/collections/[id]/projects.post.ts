@@ -3,6 +3,7 @@ export default defineEventHandler(async (event) => {
   await requireCatalogRead(event)
   const user = await requireUser(event)
   const collection = await requireOwnCollection(event)
+  if (collection.kind === 'followed') throw createError({ statusCode: 409, statusMessage: 'follow the project to add it here' })
 
   const { projectId } = await readBody<{ projectId?: unknown }>(event) ?? {}
   const project = await projectByIdOrSlug(String(projectId ?? ''))

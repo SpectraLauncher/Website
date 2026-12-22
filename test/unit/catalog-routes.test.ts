@@ -15,9 +15,7 @@ const GATED_DIRS = [
   'server/api/v2',
 ]
 
-// memberContext and editableProject are guards of their own — each calls
-// requireCatalogRead and then resolves what the caller may do. They are accepted
-// here only because the tests below pin that they really do call one.
+// The tests below check that each guard wrapper delegates to a catalog guard.
 const GATES = [
   'requireDecorationsRead(event)',
   'requireDecorationCreator(event)',
@@ -29,6 +27,7 @@ const GATES = [
   'requireAdmin(event)',
   'memberContext(event)',
   'editableProject(event,',
+  'editableServerPack(event)',
 ]
 
 // A CORS preflight has no credentials to check, so it cannot call a user guard.
@@ -95,5 +94,13 @@ describe('opakowania straznikow same wolaja straznika', () => {
     const body = source.slice(start, start + 900)
     expect(body).toContain('requireCatalogRead(event)')
     expect(body).toContain('requireProjectPermission(')
+  })
+
+  it('editableServerPack sprawdza uprawnienie do wysyłania wersji', () => {
+    const source = readFileSync('server/utils/server-pack-edit.ts', 'utf8')
+    const start = source.indexOf('export async function editableServerPack')
+    expect(start).toBeGreaterThan(-1)
+    const body = source.slice(start, start + 650)
+    expect(body).toContain("editableProject(event, 'upload_version')")
   })
 })

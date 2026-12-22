@@ -6,7 +6,7 @@ import { parseYaml, yamlList, yamlString } from './yaml'
 export type Loader =
   | 'fabric' | 'quilt' | 'forge' | 'neoforge'
   | 'bukkit' | 'spigot' | 'paper' | 'purpur' | 'folia'
-  | 'sponge' | 'bungeecord' | 'velocity' | 'waterfall'
+  | 'sponge' | 'bungeecord' | 'velocity' | 'waterfall' | 'geyser'
 export type PackKind =
   | 'mod' | 'plugin' | 'modpack' | 'resourcepack' | 'shader' | 'datapack' | 'unknown'
 
@@ -201,19 +201,24 @@ const PLUGIN_MANIFESTS: Array<{ entry: string, loaders: Loader[], format: 'yaml'
   { entry: 'META-INF/sponge_plugins.json', loaders: ['sponge'], format: 'json' },
   { entry: 'paper-plugin.yml', loaders: ['paper', 'purpur'], format: 'yaml' },
   { entry: 'plugin.yml', loaders: ['bukkit', 'spigot', 'paper', 'purpur'], format: 'yaml' },
+  { entry: 'extension.yml', loaders: ['geyser'], format: 'yaml' },
 ]
 
-function fromPluginYaml(zip: Zip, entry: string, loaders: Loader[]): ModInfo {
+function fromPluginYaml(zip: Zip, entry: string, loaders: Loader[]): ModInfo | null {
   const info = empty('plugin')
   const doc = parseYaml(zip.readText(entry) ?? '')
+  const isGeyser = entry === 'extension.yml'
+  const name = yamlString(doc.name)
+  const id = isGeyser ? yamlString(doc.id) : name
+  if (isGeyser && !(id && name && yamlString(doc.main) && yamlString(doc.api))) return null
 
   info.loaders = [...loaders]
-  info.modId = yamlString(doc.name)
-  info.name = yamlString(doc.name)
+  info.modId = id
+  info.name = name
   info.version = yamlString(doc.version)
   info.description = yamlString(doc.description)
   info.authors = yamlList(doc.authors ?? doc.author)
-  info.gameVersionRange = yamlString(doc['api-version'])
+  info.gameVersionRange = isGeyser ? null : yamlString(doc['api-version'])
   info.environment = 'server'
 
   const website = yamlString(doc.website)
@@ -221,7 +226,7 @@ function fromPluginYaml(zip: Zip, entry: string, loaders: Loader[]): ModInfo {
 
   // Folia runs plugins on several region threads at once, so it only accepts a
   // plugin that says it was written for that.
-  if (doc['folia-supported'] === true) info.loaders.push('folia')
+  if (!isGeyser && doc['folia-supported'] === true) info.loaders.push('folia')
 
   return info
 }
@@ -276,17 +281,22 @@ function readPackMeta(zip: Zip): PackMeta {
 // Shaderpacks have no manifest. The engine is recognised by what the archive
 // contains: a shaders/ directory is the necessary condition, and the .properties
 // files inside separate OptiFine/Iris from Canvas.
-function shaderEngines(zip: Zip): string[] {
+function shaderEngines(zip: Zip, allowVanillaShaders: boolean): string[] {
   const names = zip.entries.map(e => e.name)
   const inShaders = names.filter(n => n.startsWith('shaders/'))
-  if (!inShaders.length) return []
-
   const engines = new Set<string>()
   if (inShaders.some(n => n.endsWith('.properties') || n.endsWith('.fsh') || n.endsWith('.vsh'))) {
     engines.add('optifine')
     engines.add('iris')
   }
-  if (names.some(n => n.startsWith('pipelines/') || n.endsWith('.json5'))) engines.add('canvas')
+  if (inShaders.length && names.some(n => n.startsWith('pipelines/') || n.endsWith('.json5'))) engines.add('canvas')
+
+  // Vanilla shaders are packaged as resource packs. Only suggest the shader
+  // loader when the project is already filed under shaders.
+  if (allowVanillaShaders && zip.has('pack.mcmeta')
+    && names.some(n => /^assets\/minecraft\/shaders\/.+\.(?:vsh|fsh|glsl)$/.test(n))) {
+    engines.add('vanilla')
+  }
 
   return [...engines].sort()
 }
@@ -320,6 +330,7 @@ function readPluginDescriptor(zip: Zip): ModInfo | null {
     const parsed = format === 'yaml'
       ? fromPluginYaml(zip, entry, platforms)
       : fromPluginJson(zip, entry, platforms)
+    if (!parsed) continue
 
     for (const loader of parsed.loaders) loaders.add(loader)
     // The first descriptor found wins on metadata; the rest only add platforms.
@@ -331,7 +342,7 @@ function readPluginDescriptor(zip: Zip): ModInfo | null {
   return info
 }
 
-export function readArchiveInfo(body: Uint8Array): ModInfo {
+export function readArchiveInfo(body: Uint8Array, allowVanillaShaders = false): ModInfo {
   const zip = openZip(body)
 
   if (zip.has('modrinth.index.json')) {
@@ -354,7 +365,7 @@ export function readArchiveInfo(body: Uint8Array): ModInfo {
   if (mod) return mod
   if (plugin) return plugin
 
-  const engines = shaderEngines(zip)
+  const engines = shaderEngines(zip, allowVanillaShaders)
   if (engines.length) {
     const info = empty('shader')
     info.shaderEngines = engines

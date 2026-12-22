@@ -11,7 +11,8 @@ export default defineEventHandler(async (event) => {
   await requireHeadroom(project.id, 'versionsPerDay', project.owner_id ?? admin.id)
 
   const body = await readBody<VersionInput>(event) ?? {}
-  const version = await createVersion(project.id, body)
+  const waitForFiles = project.approved !== null && isLinkable(project.status) && !isDecorationType(project.type)
+  const version = await createVersion(project.id, body, waitForFiles ? 'scan' : null)
 
   setResponseStatus(event, 201)
   return { version: shortVersion(version, []) }

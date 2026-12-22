@@ -226,6 +226,11 @@ async function create() {
       </UFormField>
 
       <div class="flex flex-col gap-4 border-t border-panel-line pt-5">
+        <p class="flex items-start gap-2 text-sm text-muted">
+          <UIcon name="i-uil-shield-question" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          {{ t('catalog.modgradeReview.newProject') }}
+        </p>
+
         <label class="flex cursor-pointer items-start gap-3">
           <input v-model="authorship" type="checkbox" class="mt-0.5 size-4 shrink-0 accent-primary">
           <span class="text-sm/relaxed text-muted">{{ t('create.project.authorship') }}</span>

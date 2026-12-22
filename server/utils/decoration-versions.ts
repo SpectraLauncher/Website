@@ -68,7 +68,7 @@ export async function saveDecorationVersion(actor: Actor, id: string, input: Rec
     const meta = { assetFiles: Object.keys(files), channels: files['channels.json'] ?? [], variants: files['variants.json'] ?? [], allowOutline: parsed.bundle.allowOutline ?? true, side: files['geometry.json'] ? authoredSide(files['geometry.json']) ?? null : null, ...(parsed.bundle.slot === 'cloak' ? { cape: capeMetadata(files) } : {}), ...(project.meta.builtinId ? { builtinAssetsCustom: true, ...(project.meta.builtinId === 'wisp' ? { builtinAssetRevision: WISP_ASSET_REVISION } : {}) } : {}) }
     await client.query('UPDATE project SET meta=meta || $2::jsonb,updated=$3 WHERE id=$1', [id,JSON.stringify(meta),now])
     await client.query('COMMIT')
-    return { id, number: input.number, sha512: parsed.sha512, status: project.status }
+    return { id, versionId: version, number: input.number, sha512: parsed.sha512, status: project.status }
   } catch (error) {
     await client.query('ROLLBACK')
     if ((error as { code?: string }).code === '23505') throw createError({ statusCode: 409, statusMessage: 'That version number already exists' })

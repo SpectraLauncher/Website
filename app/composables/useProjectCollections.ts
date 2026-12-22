@@ -1,7 +1,9 @@
 
+import { watch } from 'vue'
+
 export interface CollectionSummary {
   id: string
-  kind: 'favourites' | 'custom'
+  kind: 'favourites' | 'followed' | 'custom'
   title: string
   projects: number
 }
@@ -15,6 +17,7 @@ export function useProjectCollections(project: Ref<{ id: string, slug: string }>
   const loaded = ref(false)
   const favourited = ref(false)
   const busy = ref(false)
+  watch(() => project.value.id, () => { loaded.value = false; holding.value = [] })
 
   const shelfId = computed(() =>
     collections.value.find(collection => collection.kind === 'favourites')?.id ?? null)

@@ -7,6 +7,7 @@ interface UploadDescriptor {
   sha512?: unknown
   token?: unknown
   primary?: unknown
+  serverPack?: unknown
 }
 
 // A version and its file in one request. Splitting them left half-made versions
@@ -37,7 +38,8 @@ export default defineEventHandler(async (event) => {
 
     return {
       ...descriptor,
-      primary: upload.primary !== false,
+      primary: upload.serverPack !== true && upload.primary !== false,
+      serverPack: upload.serverPack === true,
       key: '',
     }
   })

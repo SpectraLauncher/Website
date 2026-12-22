@@ -1,6 +1,4 @@
 <script setup lang="ts">
-const props = defineProps<{ type: string }>()
-
 const picked = defineModel<string[]>({ required: true })
 
 const { t } = useI18n()
@@ -14,15 +12,15 @@ let asked = 0
 
 watch(search, (value) => {
   clearTimeout(timer)
+  const ticket = ++asked
   const needle = value.trim()
   if (!needle) {
     hits.value = []
     return
   }
   timer = setTimeout(async () => {
-    const ticket = ++asked
     const result = await $fetch<{ hits: CatalogHit[] }>('/api/catalog/search', {
-      query: { type: props.type, q: needle, sort: 'relevance', limit: 6 },
+      query: { q: needle, sort: 'relevance', limit: 6 },
     }).catch(() => ({ hits: [] }))
     if (ticket === asked) hits.value = result.hits.filter(hit => !picked.value.includes(hit.slug))
   }, 250)

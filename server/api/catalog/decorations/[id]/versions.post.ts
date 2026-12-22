@@ -11,6 +11,10 @@ export default defineEventHandler(async (event) => {
   if (body.action !== 'publish') throw createError({ statusCode: 400, statusMessage: 'Choose preview or publish' })
   const result = await saveDecorationVersion(user, id, body)
   forgetGameCatalog()
+  if (isLinkable(result.status)) {
+    const project = await projectByIdOrSlug(id)
+    if (project) await notifyFollowers(project, { actorId: user.id, version: result.number, versionId: result.versionId })
+  }
   if (isAdmin(user)) await recordStaffAction({ actor: user, action: 'cosmetic.version', subjectKind: 'project', subjectId: id, summary: `Uploaded decoration version ${result.number}` })
   setResponseStatus(event, 201)
   return result

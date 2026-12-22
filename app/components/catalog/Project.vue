@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CatalogProjectData, GalleryImage } from '~/types/catalog'
+import type { DropdownMenuItem } from '@nuxt/ui'
 
 const props = defineProps<{
   project: CatalogProjectData
@@ -18,6 +19,33 @@ const session = useAuthSession()
 
 const body = computed(() => renderMarkdown(props.project.description))
 const count = (n: number) => new Intl.NumberFormat(locale.value).format(n)
+const origin = useRequestURL().origin
+const toast = useToast()
+const reportOpen = ref(false)
+const followLabel = computed(() => t(following.value ? 'catalog.projectActions.unfollow' : 'catalog.follow'))
+
+async function copyProject(value: string) {
+  try {
+    await navigator.clipboard.writeText(value)
+    toast.add({ title: t('catalog.projectActions.copied'), icon: 'i-uil-check' })
+  }
+  catch { toast.add({ title: t('auth.genericError'), color: 'error' }) }
+}
+
+const actions = computed<DropdownMenuItem[][]>(() => [[
+  { label: t('catalog.projectActions.dependents'), icon: 'i-uil-layer-group', to: localePath({ path: '/search', query: { dep: props.project.slug } }) },
+  { label: t('catalog.projectActions.modpacks'), icon: 'i-uil-archive', to: localePath({ path: '/pack', query: { dep: props.project.slug } }) },
+], [
+  { label: t('reports.title'), icon: 'i-uil-exclamation-octagon', color: 'error', onSelect: () => {
+    if (account.value) reportOpen.value = true
+    else void navigateTo(localePath('/auth/login'))
+  } },
+  { label: t('catalog.version.copyId'), icon: 'i-uil-copy', onSelect: () => copyProject(props.project.id) },
+  { label: t('catalog.projectActions.copyPermanent'), icon: 'i-uil-link', onSelect: () => {
+    const prefix = props.project.path.split('/')[1]
+    return copyProject(new URL(localePath(`/${prefix}/${props.project.id}`), origin).href)
+  } },
+]])
 
 // The settings area answers 404 to anybody with no rights on the project, so
 // asking it is both the check and the answer.
@@ -49,8 +77,8 @@ const canEdit = computed(() => Boolean(editor.value?.permissions.length))
 // The one file somebody actually wants. A project whose newest version has no
 // primary file has nothing to offer behind a download button, so there is none.
 const latest = computed(() => props.project.versions[0] ?? null)
-const primaryFile = computed(() =>
-  latest.value?.files.find(file => file.primary) ?? latest.value?.files[0] ?? null)
+const primaryFile = computed(() => clientDownload(latest.value))
+const hasDownload = computed(() => props.project.versions.some(version => clientDownload(version) || serverDownload(version)))
 
 const gallery = computed(() => props.gallery ?? [])
 
@@ -104,7 +132,7 @@ async function toggleFollow() {
     following.value = next
     followCount.value += next ? 1 : -1
   }
-  catch { /* the count is cosmetic; a failure leaves it as it was */ }
+  catch { toast.add({ title: t('auth.genericError'), color: 'error' }) }
   finally { followBusy.value = false }
 }
 </script>
@@ -141,7 +169,6 @@ async function toggleFollow() {
               <UIcon name="i-uil-heart" class="size-4" />
               {{ t('catalog.follows', { n: count(followCount) }) }}
             </span>
-            <ProjectReportButton item-type="project" :item-id="project.id" size="xs" />
           </div>
         </div>
 
@@ -159,10 +186,8 @@ async function toggleFollow() {
           <!-- A project that ships for several game versions or loaders offers
                the choice here rather than making somebody read the table. -->
           <ProjectDownloadPicker
-            v-if="primaryFile"
+            v-if="hasDownload"
             :versions="project.versions"
-            :path="project.path"
-            :fallback-file-id="primaryFile.id"
           />
           <UTooltip v-else :text="t('catalog.noReleaseYet')">
             <UButton
@@ -174,16 +199,16 @@ async function toggleFollow() {
               disabled
             />
           </UTooltip>
-          <UButton
-            size="lg"
-            :variant="following ? 'subtle' : 'outline'"
-            :color="following ? 'primary' : 'neutral'"
-            icon="i-uil-heart"
-            :label="t(following ? 'catalog.following' : 'catalog.follow')"
-            :loading="followBusy"
-            :aria-pressed="following"
-            @click="toggleFollow"
-          />
+          <UTooltip :text="followLabel">
+            <UButton size="lg" :variant="following ? 'subtle' : 'outline'"
+              :color="following ? 'primary' : 'neutral'" icon="i-uil-heart"
+              :aria-label="followLabel" :loading="followBusy" :aria-pressed="following" @click="toggleFollow" />
+          </UTooltip>
+          <ProjectCollectionPicker :project="project" />
+          <UDropdownMenu :items="actions" :content="{ align: 'end', sideOffset: 8 }">
+            <UButton size="lg" color="neutral" variant="outline" icon="i-uil-ellipsis-v"
+              :aria-label="t('catalog.projectActions.more')" />
+          </UDropdownMenu>
           <UButton
             v-if="canEdit"
             size="lg"
@@ -210,6 +235,8 @@ async function toggleFollow() {
         </NuxtLink>
       </nav>
     </UiPanel>
+
+    <ProjectReportButton v-model:open="reportOpen" item-type="project" :item-id="project.id" external-trigger />
 
     <div class="mt-5 grid gap-5 lg:grid-cols-[1fr_320px] lg:items-start">
       <div class="flex min-w-0 flex-col gap-5">

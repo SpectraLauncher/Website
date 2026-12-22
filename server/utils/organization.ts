@@ -18,6 +18,7 @@ export interface OrgRow {
 export interface OrgMember {
   userId: string
   role: string
+  roleLabel: string | null
   username: string | null
   name: string | null
   image: string | null
@@ -65,13 +66,14 @@ export async function orgMembers(orgId: string): Promise<OrgMember[]> {
   const rows = await q<{
     userId: string
     role: string
+    roleLabel: string | null
     permissions: string | number | null
     username: string | null
     name: string | null
     image: string | null
     createdAt: string | Date
   }>(
-    `SELECT m."userId", m.role, m.permissions, u.username, u.name, u.image, m."createdAt"
+    `SELECT m."userId", m.role, m.role_label AS "roleLabel", m.permissions, u.username, u.name, u.image, m."createdAt"
      FROM member m JOIN "user" u ON u.id = m."userId"
      WHERE m."organizationId" = $1
      ORDER BY CASE m.role WHEN 'owner' THEN 0 WHEN 'admin' THEN 1 ELSE 2 END, u.username`,
@@ -81,6 +83,7 @@ export async function orgMembers(orgId: string): Promise<OrgMember[]> {
   return rows.map(row => ({
     userId: row.userId,
     role: row.role,
+    roleLabel: row.roleLabel,
     username: row.username,
     name: row.name,
     image: row.image,
@@ -235,16 +238,6 @@ export async function ownerCount(orgId: string): Promise<number> {
     [orgId],
   )
   return row?.n ?? 0
-}
-
-export function setMemberRole(orgId: string, userId: string, role: string) {
-  return exec('UPDATE member SET role = $3 WHERE "organizationId" = $1 AND "userId" = $2',
-    [orgId, userId, role])
-}
-
-export function setMemberPermissions(orgId: string, userId: string, mask: number | null) {
-  return exec('UPDATE member SET permissions = $3 WHERE "organizationId" = $1 AND "userId" = $2',
-    [orgId, userId, mask])
 }
 
 export function removeMember(orgId: string, userId: string) {

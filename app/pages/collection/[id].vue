@@ -10,7 +10,7 @@ const id = computed(() => String(route.params.id))
 const { data, error: loadError, refresh } = await useFetch<{
   collection: {
     id: string
-    kind: 'favourites' | 'custom'
+    kind: 'favourites' | 'followed' | 'custom'
     title: string
     summary: string
     visibility: 'private' | 'unlisted' | 'listed'
@@ -34,7 +34,7 @@ const { data, error: loadError, refresh } = await useFetch<{
 const title = computed(() => {
   const collection = data.value?.collection
   if (!collection) return t('nav.account.collections')
-  return collection.kind === 'favourites' ? t('collections.favourites') : collection.title
+  return collection.kind === 'custom' ? collection.title : t(`collections.${collection.kind}`)
 })
 
 useHead({ title })

@@ -106,11 +106,11 @@ describe('kiedy wersja trafia do przegladu', () => {
     expect(route).toContain("project.type === 'addon'")
     expect(route).toContain('project.approved !== null')
     expect(route).toContain('newAddonAsks(')
-    expect(route).toContain("createVersion(project.id, body, held ? 'review' : awaitingScan ? 'scan' : null)")
+    expect(route).toContain("createVersion(project.id, body, held ? 'review' : awaitingScan ? 'scan' : null, client)")
   })
 
   it('obserwujacy nie dostaja powiadomienia o wersji, ktorej nie widac', () => {
-    expect(route).toMatch(/if \(held\)[^\n]*notifyStaff[\s\S]*else if \(!awaitingScan\) await notifyFollowers/)
+    expect(route).toMatch(/if \(held\)[^\n]*notifyStaff[\s\S]*else if \(!awaitingScan && attached\.length\) await notifyFollowers/)
   })
 
   it('plik innego projektu jest odrzucany, zanim powstanie wiersz wersji', () => {

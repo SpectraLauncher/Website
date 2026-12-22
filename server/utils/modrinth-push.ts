@@ -69,7 +69,8 @@ export async function pushVersion(project: ProjectRow, versionId: string, token:
   if (!claimed) refuse(409, 'this version is already on Modrinth')
 
   try {
-    const files = (await filesOf(version.id)).sort((a, b) => Number(b.is_primary) - Number(a.is_primary))
+    const files = (await filesOf(version.id)).filter(file => !file.is_server_pack)
+      .sort((a, b) => Number(b.is_primary) - Number(a.is_primary))
     const { dependencies, skipped } = await modrinthDependencies(version.id)
 
     const form = new FormData()

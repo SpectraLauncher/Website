@@ -262,7 +262,7 @@ export async function importVersion(projectId: string, userId: string, remote: M
     const body = await modrinthDownload(file.url, MAX_CONTENT_BYTES)
     const stored = await storeContent(body, file.filename)
     if (stored.sha512 !== file.hashes.sha512) throw new Error(`${file.filename} does not match the hash Modrinth published`)
-    analysis ??= await analyzeUpload(body, stored.filename, stored.sha512)
+    analysis ??= await analyzeUpload(body, stored.filename, stored.sha512, project.type)
     files.push({ ...stored, primary: files.length === 0 })
   }
   if (!files.length) return

@@ -1,6 +1,6 @@
 import { readContent, publicContentUrl } from './content-store'
 import type { PackFile } from './mod-manifest'
-import { openZip, unsafeEntryName, ZipError } from './zip'
+import { openZip, unsafeEntryName, ZipError, type Zip } from './zip'
 
 // Hosts a modpack may send the launcher to for its files, the same set Modrinth
 // accepts, plus our own storage. Every file a pack lists is downloaded onto the
@@ -134,6 +134,10 @@ export async function readModpackFile(key: string): Promise<PackFile[] | null> {
     if (e instanceof ZipError) return null
     throw e
   }
+  return readPackIndex(zip)
+}
+
+function readPackIndex(zip: Zip): PackFile[] | null {
   if (!zip.has('modrinth.index.json')) return null
 
   let index: unknown
@@ -158,6 +162,23 @@ export async function readModpackFile(key: string): Promise<PackFile[] | null> {
     downloads: file.downloads,
     env: file.env ?? null,
   }))
+}
+
+export function serverPackDependencies(body: Uint8Array, filename: string): PackFile[] {
+  if (!/\.(?:zip|mrpack)$/i.test(filename)) {
+    throw createError({ statusCode: 400, statusMessage: 'A server pack must be a .zip or .mrpack file' })
+  }
+  let zip: Zip
+  try { zip = openZip(body) }
+  catch { throw createError({ statusCode: 400, statusMessage: 'The server pack is not a readable archive' }) }
+  if (!zip.entries.some(entry => !entry.name.endsWith('/')) || zip.entries.some(entry => unsafeEntryName(entry.name))) {
+    throw createError({ statusCode: 400, statusMessage: 'The server pack is empty or contains an unsafe path' })
+  }
+  const dependencies = readPackIndex(zip)
+  if (dependencies === null && /\.mrpack$/i.test(filename)) {
+    throw createError({ statusCode: 400, statusMessage: 'The server .mrpack needs a Modrinth index' })
+  }
+  return dependencies ?? []
 }
 
 export interface PackEntry {

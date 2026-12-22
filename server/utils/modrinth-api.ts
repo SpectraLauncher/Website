@@ -1,5 +1,5 @@
 import type { H3Event } from 'h3'
-import type { ProjectType } from '../../shared/utils/catalog-types'
+import { loadersForType, type ProjectType } from '../../shared/utils/catalog-types'
 import { one } from './db'
 
 // Modrinth asks every client to name itself; a generic agent can be rate limited harder.
@@ -87,7 +87,7 @@ export async function modrinthToken(event: H3Event, userId: string): Promise<str
 
 // Modrinth files plugins and data packs under "mod" and tells them apart by loader.
 // To recognise another platform, add its loader to the list it belongs to.
-const PLUGIN_LOADERS = ['bukkit', 'spigot', 'paper', 'purpur', 'folia', 'sponge', 'velocity', 'bungeecord', 'waterfall']
+const PLUGIN_LOADERS = loadersForType('plugin')
 const TYPES: Record<string, ProjectType> = { mod: 'mod', modpack: 'modpack', resourcepack: 'resourcepack', shader: 'shader', datapack: 'datapack', plugin: 'plugin' }
 
 export function importTypeOf(project: Pick<ModrinthProject, 'project_type' | 'loaders'>): ProjectType | null {

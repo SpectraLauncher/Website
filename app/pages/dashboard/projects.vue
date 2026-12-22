@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { isDecorationType } from '~~/shared/utils/catalog-types'
+
 definePageMeta({ middleware: 'catalog', layout: 'account' })
 
 const { t } = useI18n()
@@ -20,6 +22,7 @@ interface Item {
 }
 
 const importing = ref(false)
+const showDecorations = ref(false)
 
 const { data, refresh } = await useFetch<{
   projects: Item[]
@@ -29,8 +32,12 @@ const { data, refresh } = await useFetch<{
 const orgName = (id: string | null) =>
   data.value?.organizations.find((org: { id: string }) => org.id === id)?.name ?? null
 
-const totalDownloads = computed(() =>
-  data.value?.projects.reduce((sum: number, project: Item) => sum + project.downloads, 0) ?? 0)
+const hasDecorations = computed(() => data.value?.projects.some(project => isDecorationType(project.type)))
+const projects = computed(() => {
+  const all = data.value?.projects ?? []
+  return showDecorations.value ? all : all.filter(project => !isDecorationType(project.type))
+})
+const totalDownloads = computed(() => projects.value.reduce((sum, project) => sum + project.downloads, 0))
 
 const STATUS_COLOR: Record<string, 'success' | 'warning' | 'error' | 'neutral'> = {
   published: 'success',
@@ -44,8 +51,8 @@ useSeoMeta({ title: () => t('nav.account.projects'), robots: 'noindex' })
 <template>
   <div>
     <UiPageHeader :title="t('nav.account.projects')" :description="t('account.projectsIntro')">
-      <div v-if="data?.projects.length" class="flex gap-8 pb-1.5">
-        <UiStat :label="t('catalog.org.projects')" :value="count(data.projects.length)" />
+      <div v-if="projects.length" class="flex gap-8 pb-1.5">
+        <UiStat :label="t('catalog.org.projects')" :value="count(projects.length)" />
         <UiStat :label="t('catalog.downloadsLabel')" :value="count(totalDownloads)" />
       </div>
       <UButton icon="i-simple-icons-modrinth" color="neutral" variant="subtle" :label="t('create.modrinth.open')" @click="importing = true" />
@@ -54,7 +61,9 @@ useSeoMeta({ title: () => t('nav.account.projects'), robots: 'noindex' })
 
     <CatalogModrinthImport v-model:open="importing" @imported="refresh" />
 
-    <UiPanel v-if="data?.projects.length" class="overflow-x-auto">
+    <USwitch v-if="hasDecorations" v-model="showDecorations" :label="t('account.showDecorations')" class="mb-4" />
+
+    <UiPanel v-if="projects.length" class="overflow-x-auto">
       <div class="min-w-[680px]">
         <div class="grid grid-cols-[minmax(0,2.4fr)_1fr_0.9fr_0.9fr] gap-4 border-b border-raised-line px-5 py-3 text-[11px] font-bold uppercase tracking-[0.09em] text-dimmed">
           <span>{{ t('catalog.org.projects') }}</span>
@@ -64,7 +73,7 @@ useSeoMeta({ title: () => t('nav.account.projects'), robots: 'noindex' })
         </div>
 
         <NuxtLink
-          v-for="project in data.projects"
+          v-for="project in projects"
           :key="project.id"
           :to="localePath(project.path)"
           class="grid grid-cols-[minmax(0,2.4fr)_1fr_0.9fr_0.9fr] items-center gap-4 border-b border-raised-line px-5 py-3.5 transition-colors last:border-b-0 hover:bg-white/5"
@@ -97,7 +106,7 @@ useSeoMeta({ title: () => t('nav.account.projects'), robots: 'noindex' })
 
     <UiPanel v-else class="p-12 text-center">
       <UIcon name="i-uil-package" class="mx-auto size-10 text-dimmed" />
-      <p class="mt-3 text-sm text-muted">{{ t('account.noProjects') }}</p>
+      <p class="mt-3 text-sm text-muted">{{ t(hasDecorations ? 'account.onlyDecorations' : 'account.noProjects') }}</p>
     </UiPanel>
   </div>
 </template>

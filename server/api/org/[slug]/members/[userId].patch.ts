@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 403, statusMessage: 'you cannot edit members here' })
   }
 
-  const body = await readBody<{ role?: unknown, permissions?: unknown }>(event) ?? {}
+  const body = await readBody<{ role?: unknown, roleLabel?: unknown, permissions?: unknown }>(event) ?? {}
   const role = body.role === undefined ? target.role : String(body.role)
 
   if (!isOrgRole(role)) throw createError({ statusCode: 400, statusMessage: 'unknown role' })
@@ -33,8 +33,14 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 409, statusMessage: 'an organization needs an owner' })
   }
 
-  if (role !== target.role) await setMemberRole(org.id, target.userId, role)
-  if (body.permissions !== undefined) await setMemberPermissions(org.id, target.userId, mask)
+  if (body.roleLabel !== undefined && (typeof body.roleLabel !== 'string' || body.roleLabel.trim().length > 48 || /[\u0000-\u001f\u007f]/.test(body.roleLabel))) {
+    throw createError({ statusCode: 400, statusMessage: 'role names must have at most 48 characters' })
+  }
+  const roleLabel = typeof body.roleLabel === 'string' ? body.roleLabel.trim() || null : target.roleLabel
+  await exec(`UPDATE member SET role = $3, role_label = $4,
+       permissions = CASE WHEN $5 THEN $6::bigint ELSE permissions END
+     WHERE "organizationId" = $1 AND "userId" = $2`,
+  [org.id, target.userId, role, roleLabel, body.permissions !== undefined, mask])
 
   return { members: await orgMembers(org.id) }
 })

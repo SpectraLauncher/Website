@@ -92,12 +92,12 @@ describe('kazdy upload mowi, czego oczekuje', () => {
   const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
     .flatMap(entry => (entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)]))
 
-  // Not every file input is a picture: a skin editor and a rank tool read the
-  // file in the browser and never upload it.
-  const NOT_UPLOADS = [
+  // These inputs read a file in the browser or upload project archives.
+  const NOT_IMAGE_UPLOADS = [
     'app/pages/tools/skin-editor.vue',
     'app/pages/tools/rank.vue',
     'app/pages/[type]/[slug]/settings/versions.vue',
+    'app/pages/[type]/[slug]/settings/version/[version].vue',
     'app/components/ui/MarkdownEditor.vue',
     'app/pages/admin/catalog.vue',
     'app/components/decorations/AdminImport.vue',
@@ -107,7 +107,7 @@ describe('kazdy upload mowi, czego oczekuje', () => {
     const silent = walk('app')
       .filter(file => file.endsWith('.vue'))
       .map(file => file.split(sep).join('/'))
-      .filter(file => !NOT_UPLOADS.includes(file))
+      .filter(file => !NOT_IMAGE_UPLOADS.includes(file))
       .filter(file => /type="file"/.test(readFileSync(file, 'utf8')))
       .filter(file => !/<UiUploadHint/.test(readFileSync(file, 'utf8')))
 

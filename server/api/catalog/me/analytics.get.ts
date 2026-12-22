@@ -1,3 +1,5 @@
+import { organizationAnalyticsRange } from '../../../../shared/utils/org-analytics-range'
+
 export default defineEventHandler(async (event) => {
   await requireCatalogRead(event)
   const user = await requireUser(event)
@@ -27,6 +29,35 @@ export default defineEventHandler(async (event) => {
 
   if (only && !mine.length) {
     throw createError({ statusCode: 404, statusMessage: 'no such project' })
+  }
+
+  if (query.period !== undefined) {
+    const first = mine.reduce((earliest, p) => Math.min(earliest, Number(p.published ?? p.created)), Date.now())
+    const range = organizationAnalyticsRange(query.period, query.from, query.to, first)
+    if (!range) throw createError({ statusCode: 400, statusMessage: 'invalid analytics date range' })
+
+    const samples = await q<{ project_id: string, day: string, views: number, downloads: number }>(
+      `SELECT project_id, to_char(date_trunc($4, day::date::timestamp), 'YYYY-MM-DD') AS day,
+              sum(views)::float8 AS views, sum(downloads)::float8 AS downloads
+       FROM project_metric WHERE project_id = ANY($1) AND day BETWEEN $2 AND $3
+       GROUP BY project_id, 2 ORDER BY day`,
+      [mine.map(p => p.id), range.start, range.end, range.bucket],
+    )
+    const series = Map.groupBy(samples, sample => sample.project_id)
+    const projects = mine.map((p) => {
+      const points = series.get(p.id) ?? []
+      return {
+        id: p.id, title: p.title, path: projectPath(p.type, p.slug), icon: p.icon,
+        views: points.reduce((sum, point) => sum + point.views, 0),
+        downloads: points.reduce((sum, point) => sum + point.downloads, 0),
+        series: points.map(({ day, views, downloads }) => ({ day, views, downloads })),
+      }
+    }).sort((a, b) => b.views - a.views)
+
+    return { ...range, projects, totals: {
+      views: projects.reduce((sum, p) => sum + p.views, 0),
+      downloads: projects.reduce((sum, p) => sum + p.downloads, 0),
+    } }
   }
 
   const projects = await Promise.all(mine.map(async (project) => {

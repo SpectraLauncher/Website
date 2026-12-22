@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest'
 
 import { externalRef } from '../../server/utils/dependencies'
 import { readArchiveInfo } from '../../server/utils/mod-manifest'
-import { mrpackProblems, MRPACK_DOWNLOAD_HOSTS, readModpackFile } from '../../server/utils/mrpack'
+import { mrpackProblems, MRPACK_DOWNLOAD_HOSTS, readModpackFile, serverPackDependencies } from '../../server/utils/mrpack'
 import { writeZip } from '../../server/utils/zip'
 
 const stored = new Map<string, Uint8Array>()
@@ -121,6 +121,14 @@ describe('lista plikow modpacka pochodzi z samego pliku', () => {
   const pack = (value: unknown, extra: Array<{ name: string, data: Uint8Array }> = []) =>
     writeZip([{ name: 'modrinth.index.json', data: Buffer.from(JSON.stringify(value)) }, ...extra])
 
+  it('accepts a separate ZIP and reads dependencies from a server modpack', () => {
+    const files = [{ name: 'config/server.properties', data: Buffer.from('motd=Test') }]
+    expect(serverPackDependencies(writeZip(files), 'server.zip')).toEqual([])
+    expect(serverPackDependencies(pack(index([good()])), 'server.mrpack')).toMatchObject([{ path: good().path, hashes: good().hashes }])
+    expect(() => serverPackDependencies(writeZip(files), 'server.mrpack')).toThrow('Modrinth index')
+    expect(() => serverPackDependencies(writeZip([]), 'empty.zip')).toThrow('empty')
+  })
+
   it('czyta pliki z indeksu i dopuszcza nasz wlasny magazyn', async () => {
     stored.set('ok', pack(index([good(), { ...good(), path: 'mods/own.jar', downloads: ['https://files.spectra.test/catalog/own.jar'] }])))
     expect((await readModpackFile('ok'))!.map(file => file.path)).toEqual(['mods/sodium.jar', 'mods/own.jar'])
@@ -144,7 +152,7 @@ describe('lista plikow modpacka pochodzi z samego pliku', () => {
     for (const route of ['server/utils/publish-version.ts', 'server/api/admin/catalog/versions/[id]/files.post.ts']) {
       const source = readFileSync(route, 'utf8')
       expect(source, route).toMatch(/packFiles = .*await readModpackFile\(/)
-      expect(source, route).toContain('replaceDependencies(version.id, packFiles)')
+      expect(source, route).toMatch(/replaceDependencies\(version\.id, packFiles(?:, client)?\)/)
       expect(source, route).not.toContain('body.packFiles')
     }
   })

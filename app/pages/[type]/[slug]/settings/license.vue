@@ -69,7 +69,7 @@ const licenseOptions = computed(() => LICENSES.map(value => ({ value, label: val
         />
       </UFormField>
 
-      <UFormField v-if="license === 'other'" :label="t('catalog.licenseUrl')" :help="t('catalog.settingsHint.licenseUrl')">
+      <UFormField :label="t('catalog.licenseUrl')" :help="t('catalog.settingsHint.licenseUrl')">
         <UInput v-model="licenseUrl" class="w-full" placeholder="https://" />
       </UFormField>
 

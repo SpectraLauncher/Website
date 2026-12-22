@@ -119,7 +119,7 @@ useSeoMeta({
                   <span class="min-w-0 flex-1 truncate text-sm text-default">
                     {{ member.username || member.name || '—' }}
                   </span>
-                  <UBadge variant="subtle" size="sm" :label="t(`catalog.org.roles.${member.role}`)" />
+                  <UBadge variant="subtle" size="sm" :label="member.roleLabel || t(`catalog.org.roles.${member.role}`)" />
                 </NuxtLink>
               </li>
             </ul>

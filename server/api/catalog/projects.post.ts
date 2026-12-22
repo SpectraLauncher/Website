@@ -19,6 +19,7 @@ export default defineEventHandler(async (event) => {
     links?: unknown
     categories?: unknown
     authorship?: unknown
+    modgradeReview?: unknown
   }>(event) ?? {}
 
   // The license may wait for the project settings: submitting for review checks
@@ -59,6 +60,7 @@ export default defineEventHandler(async (event) => {
     orgId: orgId || undefined,
     visibility: body.visibility,
     authorship: body.authorship,
+    modgradeReview: body.modgradeReview,
   }
 
   const project = await createProject(input, user.id)

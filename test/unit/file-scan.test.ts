@@ -1,8 +1,10 @@
+import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 
 import { fixture, hasFixtures } from '../fixtures'
 
-import { globalFindingKey, judge, scanArchive, worstSeverity } from '../../server/utils/file-scan'
+import { globalFindingKey, isMalicious, judge, scanArchive, worstSeverity } from '../../server/utils/file-scan'
+import { MODGRADE_MALWARE } from '../../server/utils/modgrade-feed'
 import { writeZip } from '../../server/utils/zip'
 
 const scan = (name: string) => scanArchive(fixture(name))
@@ -151,6 +153,35 @@ describe('zaglada do archiwow w srodku', () => {
   })
 })
 
+describe('server-pack start scripts', () => {
+  const file = (name: string, text: string) => ({ name, data: Buffer.from(text) })
+  const jar = { name: 'server.jar', data: writeZip([file('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\n')]) }
+  const shell = file('start.sh', '#!/bin/sh\nexec java -Xms1G -Xmx4G -jar server.jar nogui\n')
+  const batch = file('run.bat', '@echo off\r\njava -Xmx4G -jar "server.jar" nogui\r\n')
+
+  it('accepts simple Java wrappers in a server pack only', () => {
+    const body = writeZip([jar, shell, batch])
+    expect(scanArchive(body, undefined, { serverPack: true }).verdict).toBe('clean')
+    expect(scanArchive(body).findings.filter(f => f.code === 'executable_entry')).toHaveLength(2)
+  })
+
+  it('still flags additional commands and launchers missing their JAR', () => {
+    const custom = file('start.sh', `${shell.data.toString()}echo Extra\n`)
+    for (const body of [writeZip([jar, custom]), writeZip([batch])]) {
+      expect(scanArchive(body, undefined, { serverPack: true }).findings.map(f => f.code)).toContain('executable_entry')
+    }
+  })
+
+  it('still checks ModGrade hashes on wrappers and bundled JARs', () => {
+    const index = new Map([shell, jar].map(entry => [
+      createHash('sha1').update(entry.data).digest('hex'),
+      'https://modgrade.com/minecraft/mods/example',
+    ]))
+    const result = scanArchive(writeZip([jar, shell]), index, { serverPack: true })
+    expect(result.findings.filter(f => f.code === MODGRADE_MALWARE)).toHaveLength(2)
+  })
+})
+
 describe('werdykty moderatora', () => {
   const host = { code: 'suspicious_host', severity: 'medium' as const, detail: 'a/B.class contacts pastebin.com' }
   const exec = { code: 'capability', severity: 'low' as const, detail: 'exec, first in a/B.class' }
@@ -168,6 +199,42 @@ describe('werdykty moderatora', () => {
   it('werdykt nie dotyczy znalezisk o jednym pliku ani nieczytelnego archiwum', () => {
     expect(judge('flagged', [incomplete], new Map([['scan_incomplete:stopped', 'safe']]))).toBe('flagged')
     expect(judge('unreadable', [], new Map())).toBe('unreadable')
+  })
+})
+
+describe('confirmed ModGrade detections', () => {
+  const sourceUrl = 'https://modgrade.com/minecraft/mods/example'
+  const hash = (body: Uint8Array) => createHash('sha1').update(body).digest('hex')
+
+  it('still scans an archive that matched by its upload hash', () => {
+    const body = fixture('scan-executable.jar')
+    const result = scanArchive(body, new Map([[hash(body), sourceUrl]]))
+    expect(result.findings.map(f => f.code)).toContain('executable_entry')
+    expect(result.findings[0]).toMatchObject({ code: MODGRADE_MALWARE, sourceUrl, sha1: hash(body) })
+  })
+
+  it('blocks an exact file match even when it cannot be read as a ZIP', () => {
+    const body = Buffer.from('not a ZIP')
+    const result = scanArchive(body, new Map([[hash(body), sourceUrl]]))
+    expect(result.verdict).toBe('flagged')
+    expect(result.findings.map(f => f.code)).toEqual([MODGRADE_MALWARE, 'unreadable'])
+    expect(isMalicious(result.findings, new Map())).toBe(true)
+  })
+
+  it('checks embedded bytes and declared downloads without dropping matches after other findings', () => {
+    const embedded = writeZip([{ name: 'data.txt', data: Buffer.from('sample') }])
+    const sha1 = 'a'.repeat(40)
+    const manifest = { formatVersion: 1, game: 'minecraft', files: [{ path: 'mods/sample.jar', hashes: { sha1 } }] }
+    const body = writeZip([
+      ...Array.from({ length: 60 }, (_, i) => ({ name: `helper-${i}.exe`, data: Buffer.from('fixture') })),
+      { name: 'modrinth.index.json', data: Buffer.from(JSON.stringify(manifest)) },
+      { name: 'overrides/mods/disguised.bin', data: embedded },
+    ])
+    const result = scanArchive(body, new Map([[hash(embedded), sourceUrl], [sha1, sourceUrl]]))
+    expect(result.findings.filter(f => f.code === MODGRADE_MALWARE).map(f => f.detail)).toEqual([
+      'modrinth.index.json → mods/sample.jar (declared download)', 'overrides/mods/disguised.bin',
+    ])
+    expect(result.scanned).toBeGreaterThan(1)
   })
 })
 

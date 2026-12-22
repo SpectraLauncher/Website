@@ -1,7 +1,7 @@
 
 import type { ProjectType } from '../../shared/utils/catalog-types'
 import { LISTED_STATUSES } from '../../shared/utils/catalog-types'
-import { exec, q } from './db'
+import { exec, q, type DbClient } from './db'
 import { newId } from './ids'
 import type { PackFile } from './mod-manifest'
 
@@ -28,15 +28,15 @@ export function externalRef(file: PackFile): Record<string, unknown> {
   }
 }
 
-export async function replaceDependencies(versionId: string, files: PackFile[]) {
-  await exec('DELETE FROM version_dependency WHERE version_id = $1', [versionId])
+export async function replaceDependencies(versionId: string, files: PackFile[], client?: DbClient) {
+  await exec('DELETE FROM version_dependency WHERE version_id = $1', [versionId], client)
   if (!files.length) return
 
   // A pack file we already host is linked to our own version rather than to a
   // foreign URL, which is what the sha512 index on version_file is for.
   const hashes = files.map(file => file.hashes.sha512).filter(Boolean)
   const mine = await q<{ sha512: string, version_id: string }>(
-    'SELECT sha512, version_id FROM version_file WHERE sha512 = ANY($1)', [hashes])
+    'SELECT sha512, version_id FROM version_file WHERE sha512 = ANY($1)', [hashes], client)
   const known = new Map(mine.map(row => [row.sha512, row.version_id]))
 
   for (const file of files) {
@@ -51,6 +51,7 @@ export async function replaceDependencies(versionId: string, files: PackFile[]) 
         local ?? null,
         local ? null : JSON.stringify(externalRef(file)),
       ],
+      client,
     )
   }
 }

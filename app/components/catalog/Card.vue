@@ -1,43 +1,25 @@
 <script setup lang="ts">
-defineProps<{
-  hit: CatalogHit
-  fallbackIcon: string
-}>()
-
+defineProps<{ hit: CatalogHit, fallbackIcon: string }>()
+defineEmits<{ follow: [following: boolean] }>()
 const { t } = useI18n()
 const localePath = useLocalePath()
-const { count, when } = useCatalogFormat()
 </script>
 
 <template>
-  <UiPanel :to="localePath(hit.path)" class="flex h-full flex-col p-4 sm:p-5">
-    <span class="flex items-start gap-3">
-      <CatalogThumb :src="hit.icon" :fallback="fallbackIcon" class="size-14" />
-
-      <span class="min-w-0 flex-1">
-        <span class="block truncate font-bold text-highlighted">{{ hit.title }}</span>
-        <span class="mt-0.5 block text-xs text-dimmed">{{ t(`catalog.admin.types.${hit.type}`) }}</span>
+  <UiPanel class="flex h-full flex-col p-4 hover:border-zinc-600 sm:p-5">
+    <NuxtLink :to="localePath(hit.path)"
+      class="flex flex-1 flex-col rounded-lg focus-visible:outline-2 focus-visible:outline-primary">
+      <span class="flex items-start gap-3">
+        <CatalogThumb :src="hit.icon" :fallback="fallbackIcon" class="size-14 shrink-0" />
+        <span class="min-w-0 flex-1">
+          <span class="block truncate font-bold text-highlighted">{{ hit.title }}</span>
+          <span class="mt-0.5 block text-xs text-dimmed">{{ t(`catalog.admin.types.${hit.type}`) }}</span>
+        </span>
       </span>
-    </span>
-
-    <span class="mt-3 line-clamp-2 text-pretty text-sm text-muted">{{ hit.summary }}</span>
-
-    <span v-if="hit.categories.length" class="mt-3 flex flex-wrap gap-1.5">
-      <span
-        v-for="category in hit.categories.slice(0, 3)"
-        :key="category"
-        class="inline-flex items-center gap-1.5 rounded-md border border-raised-line bg-raised px-2 py-0.5 text-xs font-semibold text-muted"
-      >
-        <IconCategory :name="category" />
-        {{ t(`catalog.categoryNames.${category}`) }}
-      </span>
-    </span>
-
-    <span class="flex-1"></span>
-
-    <span class="mt-4 flex items-center justify-between gap-3 border-t border-raised-line pt-3 text-xs text-dimmed">
-      <span class="text-default">{{ t('catalog.downloads', { n: count(hit.downloads) }) }}</span>
-      <span>{{ when(hit.updated) }}</span>
-    </span>
+      <span class="mt-3 line-clamp-2 text-pretty text-sm text-muted">{{ hit.summary }}</span>
+      <CatalogResultBadges :hit="hit" :category-limit="3" class="mt-3" />
+      <CatalogResultStats :hit="hit" class="mt-auto pt-3" />
+    </NuxtLink>
+    <CatalogQuickActions :hit="hit" class="mt-3 justify-end border-t border-raised-line pt-3" @follow="$emit('follow', $event)" />
   </UiPanel>
 </template>

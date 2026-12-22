@@ -52,6 +52,7 @@ interface ScanFinding {
   code: string
   severity: string
   detail: string
+  sourceUrl?: string
   key: string
   carries: boolean
   canDecideGlobally: boolean
@@ -285,6 +286,7 @@ useSeoMeta({ title: () => project.value?.title ?? t('catalog.admin.review'), rob
               <ul v-if="scanOf(file).findings.length" class="mt-1 ml-6 list-disc text-xs text-muted">
                 <li v-for="(finding, i) in scanOf(file).findings" :key="i">
                   <span class="font-mono">{{ finding.code }}</span> — {{ finding.detail }}
+                  <a v-if="finding.sourceUrl" :href="finding.sourceUrl" target="_blank" rel="noopener noreferrer" class="ml-1 underline">ModGrade</a>
                   <span v-if="finding.carries" class="ml-1 inline-flex items-center gap-1 align-middle" :title="t('catalog.case.scan.decisionHint')">
                     <UBadge v-if="finding.decision" variant="subtle" size="sm" :color="finding.decision === 'safe' ? 'success' : 'error'" :label="t(`catalog.case.scan.decision.${finding.decision}${finding.decidedGlobally ? 'Global' : ''}`)" />
                     <template v-if="!finding.decision">

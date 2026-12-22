@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{
-  type: string
+  type?: ProjectType
   prefix: string
   title: string
   sub: string
@@ -32,7 +32,7 @@ const page = ref(Math.max(1, Number(route.query.page) || 1))
 
 const filtersOpen = ref(false)
 
-const sections = computed(() => filterSections(props.type as ProjectType))
+const sections = computed(() => filterSections(props.type))
 const keys = computed(() => filterKeys(sections.value))
 
 const CARDS = ['compatibility', 'content', 'advanced'] as const
@@ -99,19 +99,18 @@ const chips = computed(() => sections.value.flatMap(section =>
       remove: () => { picked[key!] = picked[key!]!.filter(v => v !== value) },
     })))))
 
-const dependsOnType = computed(() => props.type === 'modpack' ? 'mod' : props.type)
-
 const { data: gameVersions } = useFetch<{ versions: Array<{ id: string, type: string }> }>('/api/catalog/game-versions', {
   server: false,
   lazy: true,
   default: () => ({ versions: [] }),
 })
 
-const { data, pending } = await useFetch<{ hits: CatalogHit[], total: number }>(
+const { data, pending, error, refresh } = await useFetch<{ hits: CatalogHit[], total: number }>(
   '/api/catalog/search',
   {
     query: computed(() => ({
       type: props.type,
+      actions: '1',
       q: query.value || undefined,
       ...searchFilters(Object.fromEntries(keys.value.map(key => [key, picked[key] ?? []]))),
       sort: sort.value,
@@ -120,6 +119,17 @@ const { data, pending } = await useFetch<{ hits: CatalogHit[], total: number }>(
     })),
   },
 )
+
+function updateFollowing(hit: CatalogHit, following: boolean) {
+  if (!data.value) return
+  data.value = {
+    ...data.value,
+    hits: data.value.hits.map((entry) => {
+      if (entry.id !== hit.id || Boolean(entry.following) === following) return entry
+      return { ...entry, following, follows: Math.max(0, entry.follows + (following ? 1 : -1)) }
+    }),
+  }
+}
 
 function sync(resetPage = true) {
   if (resetPage) page.value = 1
@@ -161,7 +171,7 @@ defineOgImage('Spectra', { title: () => seoTitle.value, description: () => props
 
 <template>
   <UiPageShell>
-    <CatalogTabs :current="type" />
+    <CatalogTabs :current="type" :depends-on="picked.dep?.join(',')" />
 
     <UiPageHeader :title="title" :description="sub" class="pt-8" />
 
@@ -217,7 +227,6 @@ defineOgImage('Spectra', { title: () => seoTitle.value, description: () => props
               <CatalogDependsOnFilter
                 v-else-if="section.kind === 'project'"
                 v-model="picked.dep!"
-                :type="dependsOnType"
               />
               <div v-else class="flex flex-wrap gap-1.5">
                 <CatalogFilterChip
@@ -335,11 +344,17 @@ defineOgImage('Spectra', { title: () => seoTitle.value, description: () => props
           :class="layout === 'grid' ? 'grid gap-3 sm:grid-cols-2 2xl:grid-cols-3' : 'space-y-3'"
         >
           <li v-for="hit in data.hits" :key="hit.id">
-            <CatalogCard v-if="layout === 'grid'" :hit="hit" :fallback-icon="icon" />
-            <CatalogRow v-else :hit="hit" :fallback-icon="icon" />
+            <CatalogCard v-if="layout === 'grid'" :hit="hit" :fallback-icon="icon" @follow="updateFollowing(hit, $event)" />
+            <CatalogRow v-else :hit="hit" :fallback-icon="icon" @follow="updateFollowing(hit, $event)" />
           </li>
         </ul>
 
+        <UAlert v-else-if="error && !pending" class="mt-4" color="error" variant="subtle"
+          icon="i-uil-exclamation-triangle" :description="t('auth.genericError')">
+          <template #actions>
+            <UButton size="sm" color="error" variant="outline" :label="t('workspace.retry')" @click="refresh()" />
+          </template>
+        </UAlert>
         <div v-else-if="!pending" class="mt-16 text-center">
           <UIcon name="i-uil-search" class="mx-auto size-10 text-dimmed" />
           <p class="mt-3 text-muted">{{ t('catalog.empty') }}</p>

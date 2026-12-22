@@ -1,6 +1,7 @@
 
 import { AUTHORSHIP_TERMS } from './catalog-licensing'
-import { exec, one, q, usePool } from './db'
+import { exec, one, q, usePool, type DbClient } from './db'
+import { MODGRADE_MALWARE } from './modgrade-feed'
 import { newId } from './ids'
 import { dropStoredImage, forgetImage, keyFromUrl } from './images'
 import { contentStorage } from './content-store'
@@ -49,6 +50,7 @@ export interface ProjectRow {
   requested_status: string
   license: string | null
   license_url: string | null
+  modgrade_review?: boolean
   icon: string | null
   categories: string[]
   featured_categories: string[]
@@ -90,6 +92,7 @@ export interface FileRow {
   sha1: string
   sha512: string
   is_primary: boolean
+  is_server_pack?: boolean
   object_key: string
   malicious: boolean
   created: string | number
@@ -105,7 +108,7 @@ export function num(value: string | number | null | undefined): number {
 const PROJECT_COLUMNS = `id, slug, type, owner_id, org_id, title, summary, description,
   status, requested_status, license, license_url, icon, banner, categories, featured_categories,
   game_versions, loaders, environment, links, disclosures, meta, downloads,
-  follows, created, updated, published, approved`
+  follows, created, updated, published, approved, modgrade_review`
 
 // The column list spans lines, so a join that needs it aliased cannot just glue
 // a prefix onto a split on ", ".
@@ -117,7 +120,7 @@ const VERSION_COLUMNS = `id, project_id, number, name, changelog, channel,
   game_versions, loaders, meta, downloads, created, held, awaiting_scan`
 
 const FILE_COLUMNS = `id, version_id, filename, size, sha1, sha512,
-  is_primary, object_key, malicious, created`
+  is_primary, is_server_pack, object_key, malicious, created`
 
 export async function projectBySlug(slug: string): Promise<ProjectRow | undefined> {
   // sql-safe: PROJECT_COLUMNS is a constant column list
@@ -163,7 +166,14 @@ export async function heldVersions(): Promise<Array<VersionRow & { title: string
 export async function releaseVersion(id: string | number) {
   const version = await versionById(id, true)
   if (!version) throw createError({ statusCode: 404, statusMessage: 'no such version' })
-  await exec('UPDATE version SET held = FALSE, awaiting_scan = FALSE, scan_held = NULL WHERE id = $1', [id])
+  const released = await one(
+    `UPDATE version SET held = FALSE, awaiting_scan = FALSE, scan_held = NULL
+     WHERE id = $1 AND NOT EXISTS (
+       SELECT 1 FROM version_file WHERE version_id = $1 AND scan_findings @> $2::jsonb
+     ) RETURNING id`,
+    [id, JSON.stringify([{ code: MODGRADE_MALWARE }])],
+  )
+  if (!released) throw createError({ statusCode: 409, statusMessage: 'Publication blocked by the malware scanner' })
   await refreshProjectFacets(version.project_id)
 }
 
@@ -192,7 +202,7 @@ export async function galleryOf(projectId: string | number) {
 // exist so a listing can filter without touching the version table, which means
 // they have to be recomputed whenever a version changes — there is no trigger,
 // because this repo has none anywhere.
-export async function refreshProjectFacets(projectId: string | number) {
+export async function refreshProjectFacets(projectId: string | number, client?: DbClient) {
   await exec(
     `UPDATE project SET
        game_versions = COALESCE((
@@ -204,6 +214,7 @@ export async function refreshProjectFacets(projectId: string | number) {
        updated = $2
      WHERE id = $1`,
     [projectId, Date.now()],
+    client,
   )
 }
 
@@ -226,6 +237,7 @@ export interface ProjectInput {
   visibility?: unknown
   environment?: unknown
   authorship?: unknown
+  modgradeReview?: unknown
 }
 
 function text(value: unknown, max: number): string {
@@ -291,9 +303,9 @@ export async function createProject(input: ProjectInput, ownerId: string): Promi
     `INSERT INTO project (id, slug, type, owner_id, org_id, title, summary, description,
                           status, requested_status, license, license_url, categories,
                           links, meta, authorship_by, authorship_at, authorship_terms,
-                          created, updated)
+                          created, updated, modgrade_review)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15,
-             $16, $18, $17, $18, $18)
+             $16, $18, $17, $18, $18, $19)
      RETURNING ${PROJECT_COLUMNS}`,
     [
       newId(),
@@ -309,6 +321,7 @@ export async function createProject(input: ProjectInput, ownerId: string): Promi
       ownerId,
       AUTHORSHIP_TERMS,
       now,
+      input.modgradeReview === true,
     ],
   )
 
@@ -375,7 +388,8 @@ export async function updateProject(id: string | number, input: ProjectInput): P
        status = $6, license = $7, license_url = $8, icon = $9, categories = $10,
        links = $11, disclosures = $12, meta = $13, published = $14, updated = $15,
        owner_id = $16, org_id = $17,
-       environment = $18, requested_status = $19, featured_categories = $20, approved = $21
+       environment = $18, requested_status = $19, featured_categories = $20, approved = $21,
+       modgrade_review = COALESCE($22, modgrade_review)
      WHERE id = $1
      RETURNING ${PROJECT_COLUMNS}`,
     [
@@ -409,6 +423,7 @@ export async function updateProject(id: string | number, input: ProjectInput): P
       moved.requested,
       featured,
       approved,
+      typeof input.modgradeReview === 'boolean' ? input.modgradeReview : null,
     ],
   )
 
@@ -498,21 +513,19 @@ export async function createVersion(
   projectId: string | number,
   input: VersionInput,
   hold: 'review' | 'scan' | null = null,
+  client?: DbClient,
 ): Promise<VersionRow> {
   const number = text(input.number, 60)
   if (!number) throw createError({ statusCode: 400, statusMessage: 'version number is required' })
 
   const channel = isVersionChannel(input.channel) ? input.channel : 'release'
 
-  const existing = await one<{ id: string }>(
-    'SELECT id FROM version WHERE project_id = $1 AND number = $2', [projectId, number])
-  if (existing) throw createError({ statusCode: 409, statusMessage: 'version number is taken' })
-
   // sql-safe: VERSION_COLUMNS is a constant column list
   const row = await one<VersionRow>(
     `INSERT INTO version (id, project_id, number, name, changelog, channel,
                           game_versions, loaders, meta, created, held, awaiting_scan)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+     ON CONFLICT (project_id, number) DO NOTHING
      RETURNING ${VERSION_COLUMNS}`,
     [
       newId(), projectId, number, text(input.name, 160), text(input.changelog, 100_000), channel,
@@ -522,10 +535,12 @@ export async function createVersion(
       hold !== null,
       hold === 'scan',
     ],
+    client,
   )
 
-  await refreshProjectFacets(projectId)
-  return row!
+  if (!row) throw createError({ statusCode: 409, statusMessage: 'version number is taken' })
+  await refreshProjectFacets(projectId, client)
+  return row
 }
 
 export async function updateVersion(
@@ -587,6 +602,7 @@ export interface FileInput {
   sha512: string
   key: string
   primary?: boolean
+  serverPack?: boolean
 }
 
 // One file, one project. Launchers identify an unknown file by its hash, so a
@@ -610,26 +626,33 @@ export async function refuseFileOfAnotherProject(projectId: string, sha512: stri
   }
 }
 
-export async function attachFile(versionId: string | number, file: FileInput): Promise<FileRow> {
+export async function attachFile(versionId: string | number, file: FileInput, client?: DbClient): Promise<FileRow> {
   // sql-safe: FILE_COLUMNS is a constant column list
   const row = await one<FileRow>(
     `INSERT INTO version_file (id, version_id, filename, size, sha1, sha512,
-                               is_primary, object_key, created)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+                               is_primary, object_key, created, is_server_pack)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, COALESCE($10, FALSE))
      ON CONFLICT (version_id, filename) DO UPDATE SET
        size = EXCLUDED.size, sha1 = EXCLUDED.sha1, sha512 = EXCLUDED.sha512,
-       is_primary = EXCLUDED.is_primary, object_key = EXCLUDED.object_key
+       is_primary = EXCLUDED.is_primary AND NOT COALESCE($10, version_file.is_server_pack),
+       is_server_pack = COALESCE($10, version_file.is_server_pack), object_key = EXCLUDED.object_key,
+       scan_verdict = CASE WHEN version_file.sha512 = EXCLUDED.sha512 THEN version_file.scan_verdict END,
+       scan_findings = CASE WHEN version_file.sha512 = EXCLUDED.sha512 THEN version_file.scan_findings ELSE '[]'::jsonb END,
+       scanned_at = CASE WHEN version_file.sha512 = EXCLUDED.sha512 THEN version_file.scanned_at END,
+       malicious = version_file.sha512 = EXCLUDED.sha512 AND version_file.malicious
      RETURNING ${FILE_COLUMNS}`,
     [
       newId(), versionId, file.filename, file.size, file.sha1, file.sha512,
-      file.primary ?? true, file.key, Date.now(),
+      file.serverPack ? false : file.primary ?? true, file.key, Date.now(), file.serverPack ?? null,
     ],
+    client,
   )
   return row!
 }
 
 export interface ListQuery {
   ownerId?: string
+  projectIds?: string[]
   type?: string
   /** Which project types the listing may hold at all. Defaults to every active one. */
   types?: readonly ProjectType[]
@@ -673,6 +696,7 @@ export async function listProjects(input: ListQuery): Promise<ListResult> {
   }
 
   if (input.ownerId) add('owner_id = $?', input.ownerId)
+  if (input.projectIds) add('id = ANY($?)', input.projectIds)
   add('type = ANY($?)', input.types ?? ACTIVE_TYPES)
 
   // A project belongs to a listing either because that is its own type or
@@ -706,6 +730,7 @@ export async function listProjects(input: ListQuery): Promise<ListResult> {
       JOIN version_dependency d ON d.version_id = v.id
       LEFT JOIN version dv ON dv.id = d.depends_on
       WHERE v.project_id = project.id
+        AND NOT v.held
         AND COALESCE(d.project_id, dv.project_id) = (SELECT id FROM project WHERE slug = $?))`, slug)
   }
   if (input.assigned?.to === 'me') add('reviewer_id = $?', input.assigned.me)
@@ -810,20 +835,20 @@ export async function catalogFacets(type?: string): Promise<Facets> {
 
 export async function followProject(userId: string, projectId: string) {
   const added = await exec(
-    `INSERT INTO project_follow (user_id, project_id, created) VALUES ($1, $2, $3)
-     ON CONFLICT DO NOTHING`,
+    `WITH added AS (
+       INSERT INTO project_follow (user_id, project_id, created) VALUES ($1, $2, $3)
+       ON CONFLICT DO NOTHING RETURNING project_id
+     ) UPDATE project SET follows = follows + 1 WHERE id IN (SELECT project_id FROM added)`,
     [userId, projectId, Date.now()],
   )
-  if (added) await exec('UPDATE project SET follows = follows + 1 WHERE id = $1', [projectId])
   return added > 0
 }
 
 export async function unfollowProject(userId: string, projectId: string) {
   const removed = await exec(
-    'DELETE FROM project_follow WHERE user_id = $1 AND project_id = $2', [userId, projectId])
-  if (removed) {
-    await exec('UPDATE project SET follows = GREATEST(follows - 1, 0) WHERE id = $1', [projectId])
-  }
+    `WITH removed AS (
+       DELETE FROM project_follow WHERE user_id = $1 AND project_id = $2 RETURNING project_id
+     ) UPDATE project SET follows = GREATEST(follows - 1, 0) WHERE id IN (SELECT project_id FROM removed)`, [userId, projectId])
   return removed > 0
 }
 

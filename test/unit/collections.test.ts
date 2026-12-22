@@ -56,7 +56,7 @@ describe('polka ulubionych', () => {
   const schema = readFileSync('server/utils/schema-catalog.ts', 'utf8')
 
   it('jest osobnym rodzajem kolekcji', () => {
-    expect([...COLLECTION_KINDS]).toEqual(['favourites', 'custom'])
+    expect([...COLLECTION_KINDS]).toEqual(['favourites', 'followed', 'custom'])
   })
 
   // Two quick stars must not make two shelves: the project would land in one
@@ -74,7 +74,7 @@ describe('polka ulubionych', () => {
   // The shelf is where the star puts things; deleting it leaves the button
   // pointing at nothing.
   it('nie da sie jej skasowac', () => {
-    expect(source).toContain(`DELETE FROM collection WHERE id = $1 AND kind <> 'favourites'`)
+    expect(source).toContain(`DELETE FROM collection WHERE id = $1 AND kind = 'custom'`)
   })
 
   it('nie da sie jej przemianowac, bo nazwa idzie z tlumaczenia', () => {

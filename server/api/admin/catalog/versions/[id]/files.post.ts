@@ -1,3 +1,5 @@
+import { refuseModgradeMalware } from '../../../../../utils/modgrade-feed'
+
 export default defineEventHandler(async (event) => {
   await requireCatalogWrite(event)
 
@@ -42,9 +44,11 @@ export default defineEventHandler(async (event) => {
 
   const primary = body.primary !== false
   const packFiles = primary ? await readModpackFile(key) : null
-  if (primary && !packFiles && (await projectByIdOrSlug(version.project_id))?.type === 'modpack') {
+  const project = await projectByIdOrSlug(version.project_id)
+  if (primary && !packFiles && project?.type === 'modpack') {
     throw createError({ statusCode: 400, statusMessage: 'a modpack version needs its .mrpack file' })
   }
+  if (!isDecorationType(project?.type)) await refuseModgradeMalware([{ sha1 }], packFiles ?? [])
 
   const file = await attachFile(version.id, {
     filename,

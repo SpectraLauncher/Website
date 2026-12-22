@@ -32,7 +32,7 @@ const path = computed(() => `/api/catalog/project/${encodeURIComponent(project.v
 const request = useRequestFetch()
 
 const { data, refresh } = await useAsyncData(
-  dataKeys.projectMembers(slug.value),
+  computed(() => dataKeys.projectMembers(slug.value)),
   () => request<{
     members: Member[]
     owner: { kind: 'user' | 'organization', slug: string | null, name: string | null, image: string | null } | null
@@ -40,7 +40,6 @@ const { data, refresh } = await useAsyncData(
     mine: ProjectPermission[]
     isOwner: boolean
   }>(`/api/catalog/project/${encodeURIComponent(slug.value)}/members`),
-  { watch: [id] },
 )
 
 const may = (permission: ProjectPermission) => Boolean(data.value?.mine.includes(permission))

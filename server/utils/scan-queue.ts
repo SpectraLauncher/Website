@@ -17,17 +17,19 @@ import { contentKey, dropContent, moveContent, quarantineKey, readContent } from
 import { projectByIdOrSlug, refreshProjectFacets } from './catalog'
 import { platformPolicy } from './platform-policy'
 import { notifyFollowers, notifyStaff } from './project-notify'
+import { MODGRADE_MALWARE, modgradeIndex } from './modgrade-feed'
 import { DECORATION_TYPES, LINKABLE_STATUSES } from '../../shared/utils/catalog-types'
 
 // Decorations are images and models the team checks by eye, not code a game
 // runs, so the scanner and its gate leave them alone.
 const UNSCANNED_TYPES = DECORATION_TYPES
+const MODGRADE_FINDING = JSON.stringify([{ code: MODGRADE_MALWARE }])
 
 export interface FlaggedFile {
   id: string
   filename: string
   verdict: string
-  findings: Array<{ code: string, severity: string, detail: string }>
+  findings: Finding[]
   scannedAt: number | null
   projectId: string
   projectTitle: string
@@ -41,8 +43,8 @@ export function queueScan(fileId: string) {
 }
 
 export async function scanFile(fileId: string): Promise<void> {
-  const file = await one<{ id: string, object_key: string, project_id: string }>(
-    `SELECT f.id, f.object_key, v.project_id
+  const file = await one<{ object_key: string, sha512: string, project_id: string, is_server_pack: boolean, scan_findings: Finding[] | null }>(
+    `SELECT f.object_key, f.sha512, f.scan_findings, f.is_server_pack, v.project_id
      FROM version_file f JOIN version v ON v.id = f.version_id JOIN project p ON p.id = v.project_id
      WHERE f.id = $1 AND p.type <> ALL($2)`,
     [fileId, UNSCANNED_TYPES],
@@ -50,13 +52,19 @@ export async function scanFile(fileId: string): Promise<void> {
   if (!file) return
 
   const body = await readContent(file.object_key)
+  const known = body ? await modgradeIndex() : undefined
   const result = body
-    ? scanArchive(body)
+    ? scanArchive(body, known, { serverPack: file.is_server_pack })
     : { verdict: 'unreadable' as const, findings: [{ code: 'missing', severity: 'medium' as const, detail: 'the stored object could not be read back' }] }
+  // Only a successful check of these bytes against a feed can clear an old hit.
+  const previous = !known && Array.isArray(file.scan_findings)
+    ? file.scan_findings.filter(f => f.code === MODGRADE_MALWARE)
+    : []
+  const findings = [...previous, ...result.findings]
 
   const decisions = await findingDecisions(file.project_id)
-  const verdict = judge(result.verdict, result.findings, decisions)
-  await store(fileId, verdict, result.findings, isMalicious(result.findings, decisions))
+  const verdict = judge(previous.length ? 'flagged' : result.verdict, findings, decisions)
+  await store(fileId, file.sha512, verdict, findings, isMalicious(findings, decisions))
   await settleVersion(fileId)
 }
 
@@ -121,7 +129,10 @@ export async function decideFinding(
     const next = judge('flagged', findings, decisions.get(file.project_id)!)
     const malicious = isMalicious(findings, decisions.get(file.project_id)!)
     if (malicious === file.malicious && next === file.scan_verdict) continue
-    await exec('UPDATE version_file SET scan_verdict = $2, malicious = $3 WHERE id = $1', [file.id, next, malicious])
+    await exec(
+      'UPDATE version_file SET scan_verdict = $2, malicious = $3 WHERE id = $1 AND scan_findings = $4::jsonb',
+      [file.id, next, malicious, JSON.stringify(findings)],
+    )
     await settleVersion(file.id)
   }
 }
@@ -139,18 +150,19 @@ export async function settleVersion(fileId: string): Promise<void> {
 }
 
 async function holdOrRelease(fileId: string): Promise<string | null> {
-  const state = await one<{ id: string, project_id: string, pending: number, dirty: number }>(
+  const state = await one<{ id: string, project_id: string, pending: number, dirty: number, modgrade: boolean }>(
     `SELECT v.id, v.project_id,
             count(*) FILTER (WHERE f.scan_verdict IS NULL)::int AS pending,
-            count(*) FILTER (WHERE f.scan_verdict <> 'clean')::int AS dirty
+            count(*) FILTER (WHERE f.scan_verdict <> 'clean')::int AS dirty,
+            bool_or(f.scan_findings @> $2::jsonb) AS modgrade
      FROM version v JOIN version_file f ON f.version_id = v.id
      WHERE v.id = (SELECT version_id FROM version_file WHERE id = $1)
-     GROUP BY v.id`, [fileId])
+     GROUP BY v.id`, [fileId, MODGRADE_FINDING])
   if (!state) return null
 
   const gate = (await platformPolicy()).scanGate
 
-  if (gate && state.dirty) {
+  if (state.modgrade || (gate && state.dirty)) {
     const held = await one(
       `UPDATE version SET held = TRUE, awaiting_scan = FALSE,
               scan_held = CASE WHEN awaiting_scan THEN 'unannounced' ELSE 'announced' END
@@ -171,12 +183,16 @@ async function holdOrRelease(fileId: string): Promise<string | null> {
     `UPDATE version v SET held = FALSE, awaiting_scan = FALSE, scan_held = NULL
      FROM version was
      WHERE was.id = v.id AND v.id = $1 AND (v.awaiting_scan OR v.scan_held IS NOT NULL)
-     RETURNING v.number, (was.awaiting_scan OR was.scan_held = 'unannounced') AS announce`, [state.id])
+       AND NOT EXISTS (
+         SELECT 1 FROM version_file f WHERE f.version_id = v.id
+           AND (f.scan_findings @> $2::jsonb OR ($3 AND f.scan_verdict IS DISTINCT FROM 'clean'))
+       )
+     RETURNING v.number, (was.awaiting_scan OR was.scan_held = 'unannounced') AS announce`, [state.id, MODGRADE_FINDING, gate])
   if (!released) return state.id
   await refreshProjectFacets(state.project_id)
   if (!released.announce) return state.id
   const project = await projectByIdOrSlug(state.project_id)
-  if (project) await notifyFollowers(project, { actorId: project.owner_id ?? '', version: released.number })
+  if (project) await notifyFollowers(project, { actorId: project.owner_id ?? '', version: released.number, versionId: state.id })
   return state.id
 }
 
@@ -212,15 +228,15 @@ export async function placeProject(projectId: string): Promise<void> {
   for (const version of versions) await placeVersion(version.id)
 }
 
-function store(fileId: string, verdict: string, findings: unknown, malicious: boolean) {
+function store(fileId: string, sha512: string, verdict: string, findings: unknown, malicious: boolean) {
   return exec(
     `UPDATE version_file SET scan_verdict = $2, scan_findings = $3, scanned_at = $4, malicious = $5
-     WHERE id = $1`,
-    [fileId, verdict, JSON.stringify(findings), Date.now(), malicious],
+     WHERE id = $1 AND sha512 = $6`,
+    [fileId, verdict, JSON.stringify(findings), Date.now(), malicious, sha512],
   )
 }
 
-/** Of the hashes a launcher holds, those a moderator called malicious. */
+/** Of the hashes a launcher holds, those Spectra recorded as malicious. */
 export async function maliciousFiles(hashes: string[], algorithm: 'sha1' | 'sha512'): Promise<string[]> {
   if (!hashes.length) return []
   const column = algorithm === 'sha1' ? 'sha1' : 'sha512'
@@ -305,6 +321,15 @@ export async function blockingScanIssues(projectId: string): Promise<number> {
     [projectId, UNSCANNED_TYPES],
   )
   return row?.n ?? 0
+}
+
+export async function assertNoModgradeBlocks(projectId: string): Promise<void> {
+  const blocked = await one(
+    `SELECT 1 FROM version_file f JOIN version v ON v.id = f.version_id
+     WHERE v.project_id = $1 AND f.scan_findings @> $2::jsonb LIMIT 1`,
+    [projectId, MODGRADE_FINDING],
+  )
+  if (blocked) throw createError({ statusCode: 409, statusMessage: 'Publication blocked by the malware scanner' })
 }
 
 // Files that predate scanning. Nothing enqueues them on its own, so without a

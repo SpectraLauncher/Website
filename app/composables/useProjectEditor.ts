@@ -4,6 +4,7 @@ export interface ProjectEditorPayload {
   project: CatalogProjectData & {
     status: string
     requestedStatus?: string
+    modgradeReview: boolean
     ownerId: string | null
     orgId: string | null
   }

@@ -13,6 +13,9 @@ export interface CatalogHit {
   downloads: number
   follows: number
   updated: number
+  following?: boolean
+  download?: string | null
+  modgradeUrl?: string
 }
 
 /** One entry in a version's dependency list, as the project endpoint sends it. */

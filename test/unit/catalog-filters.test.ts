@@ -10,25 +10,29 @@ const keysOf = (type: Parameters<typeof filterSections>[0]) => filterSections(ty
 describe('filtry katalogu per typ', () => {
   it('mod: wersja, loader, srodowisko, kategorie, zaleznosci, zaawansowane', () => {
     expect(keysOf('mod')).toEqual([
-      'gameVersions', 'loaders', 'environment', 'category-categories', 'dependsOn', 'openSource', 'disclosures',
+      'gameVersions', 'loaders', 'environment', 'category-categories', 'dependsOn', 'openSource', 'modgrade', 'disclosures',
     ])
   })
 
   it('plugin rozdziela loadery od platform proxy', () => {
     const sections = filterSections('plugin')
-    expect(sections.find(s => s.key === 'platforms')?.options).toEqual(['bungeecord', 'velocity', 'waterfall'])
+    expect(sections.find(s => s.key === 'platforms')?.options).toEqual(['bungeecord', 'velocity', 'waterfall', 'geyser'])
     expect(sections.find(s => s.key === 'loaders')?.options).not.toContain('velocity')
     expect(keysOf('plugin')).not.toContain('environment')
   })
 
   it('modpack bierze loadery modow i nazywa zaleznosci zawartoscia', () => {
     const sections = filterSections('modpack')
-    expect(sections.find(s => s.key === 'loaders')?.options).toEqual(['fabric', 'quilt', 'forge', 'neoforge'])
+    expect(sections.find(s => s.key === 'loaders')?.options).toEqual([
+      'fabric', 'quilt', 'forge', 'neoforge', 'modloader', 'babric', 'rift', 'nilloader', 'ornithe',
+      'liteloader', 'legacy-fabric', 'java-agent',
+    ])
     expect(sections.find(s => s.key === 'dependsOn')?.title).toBe('catalog.filter.includedContent')
   })
 
   it('shader i resourcepack dziela kategorie na grupy jak Modrinth', () => {
     expect(keysOf('shader')).toEqual(expect.arrayContaining(['loaders', 'category-categories', 'category-features', 'category-performance']))
+    expect(filterSections('shader').find(s => s.key === 'loaders')?.options).toContain('vanilla')
     expect(keysOf('resourcepack')).toEqual(expect.arrayContaining(['category-categories', 'category-features', 'category-resolutions']))
     expect(keysOf('resourcepack')).not.toContain('loaders')
   })
@@ -86,6 +90,7 @@ describe('wybieranie i wykluczanie', () => {
   })
 
   it('zna kazdy klucz, ktory pisze pasek boczny', () => {
-    expect(filterKeys(filterSections('resourcepack'))).toEqual(['v', 'c', 'nc', 'r', 'nr', 'dep', 'os', 'nos', 'nd'])
+    expect(filterKeys(filterSections('resourcepack'))).toEqual(['v', 'c', 'nc', 'r', 'nr', 'dep', 'os', 'nos', 'mg', 'nd'])
+    expect(searchFilters({ mg: ['modgrade_passed'] })).toEqual({ modgradePassed: 'true' })
   })
 })

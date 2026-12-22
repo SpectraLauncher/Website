@@ -10,6 +10,7 @@ export interface PublicFile {
   size: number
   hashes: { sha1: string, sha512: string }
   primary: boolean
+  serverPack?: true
   url: string | null
 }
 
@@ -23,6 +24,7 @@ export function publicFile(row: FileRow): PublicFile {
     size: num(row.size),
     hashes: { sha1: row.sha1, sha512: row.sha512 },
     primary: row.is_primary,
+    ...(row.is_server_pack ? { serverPack: true as const } : {}),
     url: row.malicious ? null : url,
   }
 }
@@ -91,6 +93,7 @@ export function fullProject(
     description: row.description,
     license: row.license,
     licenseUrl: row.license_url,
+    modgradeReview: row.modgrade_review === true,
     links: row.links,
     disclosures: row.disclosures,
     meta: row.meta,

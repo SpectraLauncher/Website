@@ -48,7 +48,7 @@ export function v2Version(version: VersionRow, files: FileRow[]) {
     version_type: CHANNEL_TO_TYPE[version.channel] ?? 'release',
     status: 'listed',
     requested_status: null,
-    files: files.map(v2File),
+    files: files.filter(file => !file.is_server_pack).map(v2File),
     dependencies: [],
     game_versions: version.game_versions,
     loaders: version.loaders,

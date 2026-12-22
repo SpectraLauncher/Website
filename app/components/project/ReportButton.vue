@@ -4,13 +4,14 @@ const props = defineProps<{
   itemId: string
   label?: string
   size?: 'xs' | 'sm' | 'md'
+  externalTrigger?: boolean
 }>()
 
 const { t } = useI18n()
 const session = useAuthSession()
 const signedIn = computed(() => Boolean(session.value.data))
 
-const open = ref(false)
+const open = defineModel<boolean>('open', { default: false })
 const reason = ref<ReportReason>('spam')
 const body = ref('')
 const busy = ref(false)
@@ -79,6 +80,7 @@ watch(open, (value) => {
 <template>
   <UModal v-if="signedIn" v-model:open="open" :title="t('reports.title')">
     <UButton
+      v-if="!externalTrigger"
       :size="props.size ?? 'xs'"
       variant="ghost"
       color="neutral"

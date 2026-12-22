@@ -1,7 +1,7 @@
 <script setup lang="ts">
 interface Collection {
   id: string
-  kind: 'favourites' | 'custom'
+  kind: 'favourites' | 'followed' | 'custom'
   title: string
   summary: string
   icon: string | null
@@ -88,7 +88,7 @@ async function remove(collection: Collection) {
 // The built-in shelf carries a stored English title it never shows; its label
 // comes from the locale like every other piece of chrome.
 const label = (collection: Collection) =>
-  collection.kind === 'favourites' ? t('collections.favourites') : collection.title
+  collection.kind === 'custom' ? collection.title : t(`collections.${collection.kind}`)
 
 // It is the shelf everything lands on, so it goes first regardless of when it
 // was last touched.
@@ -148,7 +148,7 @@ const VISIBILITIES = computed(() =>
         class="flex flex-wrap items-center gap-4 rounded-2xl border border-panel-line bg-panel p-4"
       >
         <UIcon
-          :name="collection.kind === 'favourites' ? 'i-uil-star' : 'i-uil-bookmark'"
+          :name="collection.kind === 'followed' ? 'i-uil-heart' : collection.kind === 'favourites' ? 'i-uil-star' : 'i-uil-bookmark'"
           class="size-5 shrink-0"
           :class="collection.kind === 'favourites' ? 'text-primary' : 'text-muted'"
         />
@@ -160,7 +160,7 @@ const VISIBILITIES = computed(() =>
           </p>
         </NuxtLink>
         <UButton
-          v-if="collection.kind !== 'favourites'"
+          v-if="collection.kind === 'custom'"
           size="xs"
           variant="ghost"
           color="error"

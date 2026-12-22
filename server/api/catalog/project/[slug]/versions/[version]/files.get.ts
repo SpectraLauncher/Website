@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
 
   const file = await one<{ id: string, object_key: string, pack_tree: PackEntry[] | null }>(
     `SELECT id, object_key, pack_tree FROM version_file
-     WHERE version_id = $1 AND filename ILIKE '%.mrpack' ORDER BY is_primary DESC LIMIT 1`, [version.id])
+     WHERE version_id = $1 AND NOT is_server_pack AND filename ILIKE '%.mrpack' ORDER BY is_primary DESC LIMIT 1`, [version.id])
   if (!file) return { entries: [] }
   if (file.pack_tree) return { entries: file.pack_tree }
 

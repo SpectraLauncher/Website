@@ -188,8 +188,9 @@ export async function analyzeUpload(
   body: Uint8Array,
   filename: string,
   sha512?: string,
+  projectType?: ProjectType,
 ): Promise<UploadAnalysis> {
-  const out = await read(body, filename, sha512)
+  const out = await read(body, filename, sha512, projectType)
 
   // A jar built without the gradle substitution carries the placeholder itself,
   // and a resourcepack has nowhere to put a version at all. The filename is the
@@ -206,6 +207,7 @@ async function read(
   body: Uint8Array,
   filename: string,
   sha512?: string,
+  projectType?: ProjectType,
 ): Promise<UploadAnalysis> {
   try {
     const manifest = readAddonManifest(openZip(body))
@@ -221,7 +223,7 @@ async function read(
   const releases = releaseIds(await minecraftVersions().catch(() => []))
 
   try {
-    return fromArchive(readArchiveInfo(body), releases)
+    return fromArchive(readArchiveInfo(body, projectType === 'shader'), releases)
   } catch {
     // not a readable archive, fall through to the schematic reader
   }
