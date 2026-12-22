@@ -4029,6 +4029,11 @@
     "imageTitle": "Caption",
     "confirmRemoveImage": "Remove this image?",
     "licenseUrl": "Licence address",
+    "laterEditions": {
+      "title": "Later editions",
+      "allow": "Allow later editions",
+      "description": "This license has an “or later” clause. Check this box to let people use your project under later editions of the license."
+    },
     "launcherVersion": "Launcher version",
     "anyLauncher": "any version",
     "launcherFromFile": "Read from the launcher field in addon.json. Change it there and upload the file again.",
@@ -4068,8 +4073,9 @@
       "tags": "How people filter to find something like yours.",
       "categories": "Pick the ones that are actually true. All of them is the same as none.",
       "description": "The page people read before they install anything.",
-      "license": "What other people may do with your work.",
-      "licenseUrl": "Only when the licence is not one of the standard ones.",
+      "license": "Choose a license that fits your Minecraft project from the list or provide a custom license. You can also link to your chosen license. If you leave the URL blank for a standard license, Spectra links to its text. See our {guide} for more information.",
+      "licenseGuide": "licensing guide",
+      "licenseUrl": "Optional for standard licenses. Required for custom licenses.",
       "sourceCode": "An open license needs the code to be public: a repository on GitHub, GitLab or Codeberg.",
       "gallery": "One picture of the thing working saves a paragraph.",
       "links": "Where a bug goes, and where the code lives if it is open.",

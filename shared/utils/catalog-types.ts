@@ -190,13 +190,22 @@ export const LICENSES = [
   'ARR',
   'other',
 ] as const
-export type License = typeof LICENSES[number]
+export const LICENSE_LATER_EDITIONS = {
+  'LGPL-3.0-only': 'LGPL-3.0-or-later',
+  'LGPL-2.1-only': 'LGPL-2.1-or-later',
+  'GPL-3.0-only': 'GPL-3.0-or-later',
+} as const
+
+const LATER_EDITION_LICENSES = Object.values(LICENSE_LATER_EDITIONS)
+const VALID_LICENSES: readonly string[] = [...LICENSES, ...LATER_EDITION_LICENSES]
+export type License = typeof LICENSES[number] | typeof LATER_EDITION_LICENSES[number]
 
 // What the "open source" filter means: licences the OSI has approved. The
 // Creative Commons ones are open but not software licences, so they stay out.
 export const OSI_LICENSES: readonly License[] = [
   'MIT', 'Apache-2.0', 'LGPL-3.0-only', 'LGPL-2.1-only', 'GPL-3.0-only',
   'MPL-2.0', 'BSD-3-Clause', 'ISC', 'Zlib', 'Unlicense',
+  ...LATER_EDITION_LICENSES,
 ]
 
 export function isProjectType(value: unknown): value is ProjectType {
@@ -212,7 +221,7 @@ export function isVersionChannel(value: unknown): value is VersionChannel {
 }
 
 export function isLicense(value: unknown): value is License {
-  return LICENSES.includes(value as License)
+  return typeof value === 'string' && VALID_LICENSES.includes(value)
 }
 
 export const SOURCE_HOSTS: readonly string[] = ['github.com', 'gitlab.com', 'codeberg.org']

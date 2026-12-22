@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 
 import { describe, expect, it } from 'vitest'
 
-import { isSourceUrl, licenseProblem, needsSource } from '../../shared/utils/catalog-types'
+import { LICENSE_LATER_EDITIONS, OSI_LICENSES, isSourceUrl, licenseProblem, needsSource } from '../../shared/utils/catalog-types'
 import { checklistState } from '../../shared/utils/project-checklist'
 
 const github = { source: 'https://github.com/someone/addon' }
@@ -25,6 +25,12 @@ describe('licencja projektu', () => {
   it('ARR nie wymaga kodu', () => {
     expect(needsSource('ARR')).toBe(false)
     expect(licenseProblem({ license: 'ARR' })).toBeNull()
+  })
+
+  it.each(Object.values(LICENSE_LATER_EDITIONS))('%s jest licencją otwartą i zachowuje wymaganie linku do kodu', (license) => {
+    expect(OSI_LICENSES).toContain(license)
+    expect(licenseProblem({ license })).toBe('source-required')
+    expect(licenseProblem({ license, links: github })).toBeNull()
   })
 
   it('inna licencja wymaga linku do jej tresci, nie do kodu', () => {
