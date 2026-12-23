@@ -28,6 +28,9 @@ export function isCatalogEndpoint(route: string): boolean {
 export const API_ENDPOINTS: ApiEndpoint[] = [
   { route: 'GET /api/catalog/decorations/{id}/versions', group: 'projects', auth: 'session', summary: 'Current decoration files and version history, for its approved creator or an administrator' },
   { route: 'POST /api/catalog/decorations/{id}/versions', group: 'projects', auth: 'session', summary: 'Validate a replacement preview or publish corrected decoration files as a new immutable version' },
+  { route: 'GET /api/catalog/decorations/outfits', group: 'projects', auth: 'session', summary: 'The decoration outfits you saved' },
+  { route: 'PUT /api/catalog/decorations/outfits/{id}', group: 'projects', auth: 'session', summary: 'Save an outfit: its name, decorations and their options' },
+  { route: 'DELETE /api/catalog/decorations/outfits/{id}', group: 'projects', auth: 'session', summary: 'Delete a saved outfit' },
   { route: 'GET /api/catalog/search', group: 'catalog', auth: 'none', summary: 'Search projects, with filters and sorting' },
   { route: 'POST /api/catalog/server-ping', group: 'projects', auth: 'session', summary: 'Ask a Minecraft server for its players and version, to check an address' },
   { route: 'POST /api/catalog/project/{slug}/play', group: 'catalog', auth: 'none', summary: 'Count a player joining a server from the launcher, once a day' },

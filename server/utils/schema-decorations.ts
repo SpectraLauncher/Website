@@ -19,6 +19,15 @@ export const DECORATIONS_SCHEMA_SQL = `
     updated BIGINT NOT NULL
   );
   ALTER TABLE cosmetic_wardrobe ADD COLUMN IF NOT EXISTS settings JSONB NOT NULL DEFAULT '{}'::jsonb;
+  CREATE TABLE IF NOT EXISTS cosmetic_outfit (
+    user_id TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    wear TEXT[] NOT NULL,
+    settings JSONB NOT NULL DEFAULT '{}'::jsonb,
+    created BIGINT NOT NULL,
+    PRIMARY KEY (user_id, id)
+  );
   CREATE TABLE IF NOT EXISTS cosmetic_cape_upload (
     user_id TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
     sha512 TEXT NOT NULL,
