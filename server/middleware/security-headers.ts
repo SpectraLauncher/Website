@@ -39,6 +39,7 @@ function policy(): string {
   const extra = umami ? ` ${umami}` : ''
   const paddle = paddleOn() ? ` ${PADDLE_SCRIPT}` : ''
   const paddleFrames = paddle ? ` ${PADDLE_FRAMES}` : ''
+  const board = originOf(String(useRuntimeConfig().public.roadmapUrl || ''))
   const gtm = useRuntimeConfig().public.gtmId ? ` ${GOOGLE_SCRIPT}` : ''
   const gtmConnect = gtm ? ` ${GOOGLE_CONNECT}` : ''
 
@@ -57,7 +58,8 @@ function policy(): string {
     `font-src 'self' data:`,
     `connect-src 'self' ${TURNSTILE}${extra}${paddle}${gtmConnect}`,
     // YouTube players in project descriptions; app/utils/markdown.ts builds only this host.
-    `frame-src ${TURNSTILE} https://www.youtube-nocookie.com${paddleFrames}`,
+    // The board on /roadmap, when its address is set.
+    `frame-src ${TURNSTILE} https://www.youtube-nocookie.com${paddleFrames}${board ? ` ${board}` : ''}`,
     `worker-src 'self' blob:`,
     `manifest-src 'self'`,
   ].join('; ')

@@ -15,7 +15,7 @@ export const SLUG_MAX = 64
 const ROUTES = [
   'decorations',
   'account', 'admin', 'auth', 'badges', 'brand', 'cart', 'cookies', 'creators', 'launcher', 'library', 'login',
-  'dashboard', 'order', 'pay', 'privacy', 'reset-password', 'revenue', 's', 'secret', 'seller', 'terms',
+  'dashboard', 'order', 'pay', 'privacy', 'reset-password', 'revenue', 'roadmap', 's', 'secret', 'seller', 'terms',
   'tools',
   'u', 'verification',
 ]

@@ -24,9 +24,10 @@ describe('content menu', () => {
     }
   })
 
-  it('puts the launcher download and its addons under Launcher', () => {
+  it('puts the launcher download, its changelog and its addons under Launcher', () => {
     expect(launcherMenu(path => `/pl${path}`, key => key)).toEqual([
       { label: 'nav.download', icon: 'i-uil-download-alt', to: '/pl/launcher' },
+      { label: 'nav.changelog', icon: 'i-uil-history', to: '/pl/launcher/changelog' },
       { label: 'nav.addons', icon: 'i-uil-plus-square', to: '/pl/addon' },
     ])
   })

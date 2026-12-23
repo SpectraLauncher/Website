@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const localePath = useLocalePath()
+const catalogOpen = useCatalogOpen()
 const { t, tm, rt } = useI18n()
 
 const { data: release } = useLauncherVersion()
@@ -44,9 +45,11 @@ const list = (key: string) => {
 }
 
 const SHOTS = [
-  'ModalAddModsToInstanceModrinth.png',
-  'InstanceScreen.png',
-  'WorldsScreen.png'
+  'ModalAddModsToInstanceModrinth',
+  'InstanceScreen',
+  'InviteFriends',
+  'CrashHelp',
+  'WorldsScreen'
 ]
 
 const rows = computed(() => list('launcherPage.rows').map((x, i) => ({
@@ -55,20 +58,27 @@ const rows = computed(() => list('launcherPage.rows').map((x, i) => ({
   shot: SHOTS[i] ?? SHOTS[0]!
 })))
 
-const EXTRA_ICONS = [
-  'i-uil-bolt',
-  'i-uil-server',
-  'i-uil-question-circle',
-  'i-uil-download-alt',
-  'i-uil-swatchbook',
-  'i-uil-postcard'
+const DETAILS = [
+  { shot: 'detail-settings', height: 620 },
+  { shot: 'detail-groups', height: 447 },
+  { shot: 'detail-worlds', height: 523 },
+  { shot: 'detail-protection', height: 561 },
+  { shot: 'detail-themes', height: 631 }
 ]
 
-const extras = computed(() => list('launcherPage.extras').map((x, i) => ({
-  title: rt((x as { title: string }).title),
-  body: rt((x as { body: string }).body),
-  icon: EXTRA_ICONS[i] ?? 'i-uil-check'
-})))
+type Feature = { title: string, body: string, badge?: string, gate?: string }
+const features = computed(() => list('launcherPage.features').map((x, i) => {
+  const group = x as { title: string, items: Feature[] }
+  return {
+    ...DETAILS[i]!,
+    title: rt(group.title),
+    items: group.items.filter(item => !item.gate || catalogOpen).map(item => ({
+      title: rt(item.title),
+      body: rt(item.body),
+      badge: item.badge && rt(item.badge)
+    }))
+  }
+}))
 
 const account = computed(() => list('launcherPage.account').map(x => ({
   title: rt((x as { title: string }).title),
@@ -142,9 +152,9 @@ useSchemaOrg(computed(() => [
             <AeroButton :href="primaryHref" variant="primary" size="lg" icon="i-uil-download-alt">{{ t('hero.downloadFor', { os }) }}</AeroButton>
             <AeroButton href="#downloads" variant="ghost" size="lg" icon="i-uil-arrow-down">{{ t('hero.allPlatforms') }}</AeroButton>
           </div>
-          <p class="facts"><span v-if="release?.version" class="mono">{{ release.version }}</span><span>Windows · macOS · Linux</span><span class="mono">AGPLv3</span><span>{{ t('launcherPage.free') }}</span></p>
+          <p class="facts"><NuxtLink :to="localePath('/launcher/changelog')"><span v-if="release?.version" class="mono">{{ release.version }}</span> {{ t('nav.changelog') }}</NuxtLink><span>Windows · macOS · Linux</span><span class="mono">AGPLv3</span><span>{{ t('launcherPage.free') }}</span></p>
         </div>
-        <AeroWindow title="Spectra Launcher" src="/screenshots/MainMenu.png?v=1.1.0" alt="Spectra Launcher" :width="1280" :height="800" class="hero-shot" />
+        <AeroWindow title="Spectra Launcher" :src="screenshot('MainMenu')" alt="Spectra Launcher" :width="1472" :height="862" class="hero-shot" />
       </div>
     </AeroSky>
 
@@ -156,23 +166,26 @@ useSchemaOrg(computed(() => [
               <h2 class="aero-headline">{{ row.title }}</h2>
               <p class="aero-lede">{{ row.body }}</p>
             </div>
-            <AeroWindow v-reveal="{ delay: 0.12 }" title="Spectra Launcher" :src="`/screenshots/${row.shot}?v=1.1.0`" :alt="row.title" :width="1280" :height="800" />
+            <AeroWindow v-reveal="{ delay: 0.12 }" title="Spectra Launcher" :src="screenshot(row.shot)" :alt="row.title" :width="1472" :height="862" />
           </div>
         </div>
       </section>
 
-      <section class="aero-section-tight">
+      <section id="features" class="aero-section-tight features">
         <div class="aero-wrap">
-          <AeroSectionHead v-reveal size="title">{{ t('launcherPage.extrasTitle') }}</AeroSectionHead>
-          <ul class="extras">
-            <li v-for="(item, i) in extras" :key="item.title" v-reveal="{ delay: (i % 3) * 0.08 }">
-              <AeroPanel class="extra">
-                <span class="extra-icon"><UIcon :name="item.icon" aria-hidden="true" /></span>
-                <h3>{{ item.title }}</h3>
-                <p>{{ item.body }}</p>
-              </AeroPanel>
-            </li>
-          </ul>
+          <AeroSectionHead v-reveal>{{ t('launcherPage.featuresTitle') }}</AeroSectionHead>
+          <div v-for="group in features" :key="group.shot" v-reveal class="group">
+            <div>
+              <h3>{{ group.title }}</h3>
+              <img :src="screenshot(group.shot)" alt="" width="1040" :height="group.height" loading="lazy">
+            </div>
+            <dl>
+              <div v-for="item in group.items" :key="item.title">
+                <dt>{{ item.title }}<span v-if="item.badge" class="badge">{{ item.badge }}</span></dt>
+                <dd>{{ item.body }}</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
 
@@ -219,6 +232,7 @@ useSchemaOrg(computed(() => [
           </AeroPanel>
           <p class="dl-links">
             <span v-if="release?.version" class="mono">{{ release.version }}</span>
+            <NuxtLink :to="localePath('/launcher/changelog')">{{ t('changelog.title') }}</NuxtLink>
             <a :href="release?.releasesUrl || GITHUB_REPO">{{ t('launcherPage.dlAll') }}</a>
             <a :href="GITHUB_REPO">{{ t('launcherPage.dlSource') }}</a>
             <span>{{ t('launcherPage.dlNote') }}</span>
@@ -276,14 +290,22 @@ useSchemaOrg(computed(() => [
 
 .rows { display: grid; gap: 88px; }
 .row { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+.row.flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
 .row.flip .row-copy { order: 2; }
 .row-copy { display: grid; gap: 14px; }
 
-.extras { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.extra { display: grid; gap: 8px; height: 100%; }
-.extra-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 6px; border: 1px solid rgb(0 188 255 / 18%); border-radius: 11px; background: rgb(0 188 255 / 10%); color: var(--aero-accent); }
-.extra h3, .account-list h3, .platform h3 { font-weight: 650; }
-.extra p, .account-list p { color: var(--aero-muted); font-size: .93rem; line-height: 1.55; }
+.facts a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.facts a:hover { color: #fff; }
+
+.features { scroll-margin-top: 72px; }
+.group { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 24px 56px; padding: 44px 0; border-top: 1px solid var(--aero-line); }
+.group h3 { margin-bottom: 20px; font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; }
+.group img { display: block; width: 100%; height: auto; border: 1px solid var(--aero-line-strong); border-radius: var(--aero-r); }
+.group dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 26px 36px; margin: 0; }
+.group dt, .account-list h3, .platform h3 { font-weight: 650; }
+.group dd { margin: 4px 0 0; }
+.badge { margin-left: 8px; padding: 1px 7px; border: 1px solid var(--aero-line-strong); border-radius: 6px; color: var(--aero-soft); font-size: .75rem; font-weight: 600; }
+.group dd, .account-list p { color: var(--aero-muted); font-size: .93rem; line-height: 1.55; }
 
 .account { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; background: radial-gradient(80% 90% at 100% 0%, rgb(155 132 255 / 18%), transparent 60%), var(--aero-panel); }
 .account-copy { display: grid; justify-items: start; align-content: start; gap: 16px; }
@@ -312,13 +334,13 @@ useSchemaOrg(computed(() => [
 .closing-copy { display: grid; justify-items: center; gap: 20px; }
 
 @media (max-width: 1000px) {
-  .hero-grid, .row, .account { grid-template-columns: 1fr; }
+  .hero-grid, .row, .row.flip, .account, .group { grid-template-columns: 1fr; }
   .row.flip .row-copy { order: 0; }
   .platforms { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .flyer, .moon, .closing-flyer { display: none; }
   .actions > * { width: 100%; }
-  .account-list { grid-template-columns: 1fr; }
+  .account-list, .group dl { grid-template-columns: 1fr; }
 }
 </style>

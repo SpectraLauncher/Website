@@ -5,12 +5,15 @@ const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const { t, locale, locales } = useI18n()
 const catalogOpen = useCatalogOpen()
+const roadmap = useRuntimeConfig().public.roadmapUrl
 
 const COLUMNS = computed(() => [
   {
     title: t('footer.product'),
     links: [
       { label: t('nav.launcher'), to: '/launcher' },
+      { label: t('changelog.title'), to: '/launcher/changelog' },
+      ...(roadmap ? [{ label: t('roadmap.title'), to: '/roadmap' }] : []),
       ...(catalogOpen ? [{ label: t('nav.decorations'), to: '/decorations' }] : []),
       { label: t('nav.tools'), to: '/tools' },
     ],

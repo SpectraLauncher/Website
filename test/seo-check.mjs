@@ -78,6 +78,7 @@ await page('/tools', { schema: ['CollectionPage', 'ItemList', 'BreadcrumbList'] 
 await page('/tools/gradient', { schema: ['WebApplication', 'BreadcrumbList', 'HowTo', 'FAQPage', 'Question'] })
 await page('/pl/tools/gradient', { schema: ['WebApplication', 'FAQPage'] })
 await page('/launcher', { schema: ['SoftwareApplication', 'BreadcrumbList'] })
+await page('/launcher/changelog', { schema: ['WebPage', 'BreadcrumbList'] })
 await page('/creators', { schema: ['WebPage', 'BreadcrumbList'], canonical: true })
 await page('/pl/creators', { schema: ['WebPage', 'BreadcrumbList'], canonical: true })
 await page('/badges', { schema: ['CollectionPage', 'ItemList'] })

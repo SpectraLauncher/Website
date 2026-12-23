@@ -16,8 +16,8 @@ const TOUR = [
   { id: 'home', shot: 'MainMenu' },
   { id: 'instances', shot: 'InstanceScreen' },
   { id: 'mods', shot: 'ModalAddModsToInstanceModrinth' },
+  { id: 'friends', shot: 'Chat' },
   { id: 'skins', shot: 'SkinsScreen' },
-  { id: 'settings', shot: 'Settings' },
 ] as const
 const tab = ref<typeof TOUR[number]['id']>('home')
 const autoplay = ref(false)
@@ -72,7 +72,7 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
         </ul>
       </div>
 
-      <AeroWindow class="hero-shot" title="Spectra Launcher" src="/screenshots/MainMenu.png?v=1.1.0" :alt="t('aero.home.shotAlt')" :width="1600" :height="1000" />
+      <AeroWindow class="hero-shot" title="Spectra Launcher" :src="screenshot('MainMenu')" :alt="t('aero.home.shotAlt')" :width="1472" :height="862" />
     </AeroSky>
 
     <main>
@@ -94,10 +94,11 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
             <p class="tour-note" aria-hidden="true">{{ t(`aero.home.tour.${tab}.text`) }}</p>
             <AeroWindow id="tour-panel" role="tabpanel" :aria-labelledby="`tour-${tab}`" title="Spectra Launcher">
               <div class="tour-stage">
-                <img v-for="entry in TOUR" :key="entry.id" class="tour-shot" :class="{ on: tab === entry.id }" :src="`/screenshots/${entry.shot}.png?v=1.1.0`" :alt="tab === entry.id ? t(`aero.home.tour.${entry.id}.title`) : ''" width="1600" height="1000" loading="lazy">
+                <img v-for="entry in TOUR" :key="entry.id" class="tour-shot" :class="{ on: tab === entry.id }" :src="screenshot(entry.shot)" :alt="tab === entry.id ? t(`aero.home.tour.${entry.id}.title`) : ''" width="1472" height="862" loading="lazy">
               </div>
             </AeroWindow>
           </div>
+          <NuxtLink :to="`${localePath('/launcher')}#features`" class="more tour-more">{{ t('aero.home.allFeatures') }}<UIcon name="i-uil-angle-right" aria-hidden="true" /></NuxtLink>
           <ul v-reveal class="loaders" :aria-label="t('aero.home.loadersLabel')">
             <li v-for="loader in LOADERS" :key="loader">{{ loader }}</li>
             <li class="sep" aria-hidden="true" />
@@ -223,6 +224,7 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
 .tour-tabs button[aria-selected=true] { border-color: var(--aero-line-strong); background: var(--aero-panel); color: var(--aero-soft); }
 .tour-tabs button[aria-selected=true] b { color: #fff; }
 .tour-note { display: none; }
+.tour-more { margin-top: 28px; }
 .tour-progress { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--aero-accent); transform-origin: left; animation: tour-progress 6s linear both; }
 .tour:hover .tour-progress, .tour:focus-within .tour-progress { animation-play-state: paused; }
 @keyframes tour-progress { from { transform: scaleX(0); } }

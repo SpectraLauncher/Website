@@ -101,6 +101,8 @@ export default defineNuxtConfig({
       // secret: what protects the catalog is the server guard, not the absence
       // of a link. See server/utils/catalog-gate.ts.
       catalogPublic: CATALOG_PUBLIC,
+      // The board shown on /roadmap. Empty hides the page and every link to it.
+      roadmapUrl: process.env.NUXT_PUBLIC_ROADMAP_URL ?? 'https://kanban.denalify.com/embed/da3b3a2fe6749668ee0904002d2ee095c13930037afb2559a21c187e775875d8',
       umamiSrc: process.env.NUXT_PUBLIC_UMAMI_SRC || '',
       umamiId: process.env.NUXT_PUBLIC_UMAMI_ID || '',
       // Google Tag Manager, loaded only after a visitor accepts analytics cookies. Empty turns it off.

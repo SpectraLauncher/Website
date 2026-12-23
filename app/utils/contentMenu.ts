@@ -19,6 +19,7 @@ export const COMPACT_MENU_UI = {
 export function launcherMenu(path: (to: string) => string, t: (key: string) => string) {
   return [
     { label: t('nav.download'), icon: 'i-uil-download-alt', to: path('/launcher') },
+    { label: t('nav.changelog'), icon: 'i-uil-history', to: path('/launcher/changelog') },
     { label: t('nav.addons'), icon: 'i-uil-plus-square', to: path('/addon') },
   ]
 }
