@@ -66,6 +66,7 @@ assert.equal(take('overflow', 2, 60_000, now + 60_000).allowed, true)
 const rule = (path, method = 'GET') => limitFor(path, method)?.name ?? null
 
 assert.equal(rule('/api/telemetry', 'POST'), 'telemetry', 'telemetria ma wlasny limit')
+assert.equal(rule('/api/crash-reports', 'POST'), 'crash-reports', 'raporty awarii maja wlasny limit')
 assert.equal(rule('/api/mc-skin'), 'mojang', 'proxy do Mojanga limitowane')
 assert.equal(rule('/api/mc-capes'), 'mojang', 'kazde mc-* limitowane')
 

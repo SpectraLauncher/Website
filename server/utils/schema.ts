@@ -138,6 +138,25 @@ export async function ensureSchema() {
     CREATE INDEX IF NOT EXISTS idx_events_event   ON events(event);
     CREATE INDEX IF NOT EXISTS idx_events_install ON events(install_id);
 
+    -- Crash reports a player chose to send. No install id and no address: the
+    -- report must not lead back to the anonymous telemetry above or to a person.
+    CREATE TABLE IF NOT EXISTS crash_reports (
+      id        TEXT   PRIMARY KEY,
+      created   BIGINT NOT NULL,
+      signature TEXT   NOT NULL,
+      title     TEXT   NOT NULL,
+      version   TEXT,
+      os        TEXT,
+      arch      TEXT,
+      mc        TEXT,
+      loader    TEXT,
+      code      INTEGER,
+      report    TEXT   NOT NULL,
+      log       TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_crash_reports_created   ON crash_reports(created);
+    CREATE INDEX IF NOT EXISTS idx_crash_reports_signature ON crash_reports(signature, created DESC);
+
     -- Discord. Written by the admin panel, read by the bot process in the
     -- dc-bot repo — the two never call each other, this database is the whole
     -- interface between them. Created here rather than there because this app

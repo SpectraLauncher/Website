@@ -19,6 +19,7 @@
       "posts": "Wpisy",
       "newsletter": "Newsletter",
       "telemetry": "Telemetria",
+      "crashReports": "Raporty awarii",
       "audit": "Dziennik zdarzeń",
       "badges": "Odznaki",
       "discord": "Discord",
@@ -2873,7 +2874,7 @@
   "privacy": {
     "title": "Polityka prywatności",
     "intro": "Co zbieramy, po co, komu to przekazujemy i co możesz z tym zrobić. Bez ogólników — poniżej jest lista konkretnych danych, które przetwarza ta strona i launcher.",
-    "updated": "Ostatnia aktualizacja: 10 grudnia 2026",
+    "updated": "Ostatnia aktualizacja: 23 grudnia 2026",
     "sections": [
       {
         "title": "Kto odpowiada za dane",
@@ -3020,7 +3021,8 @@
         "body": [
           "Launcher wysyła anonimową telemetrię: losowy identyfikator instalacji, wersję aplikacji, system operacyjny, architekturę i język, a także zgrubne liczniki zdarzeń.",
           "Ten identyfikator nie jest powiązany z kontem ani z żadną daną osobową i trzymamy go w osobnej tabeli właśnie po to, żeby takiego powiązania nie dało się zrobić.",
-          "Raport z awarii wysyłany jest wyłącznie wtedy, gdy sam klikniesz, żeby go wysłać. Reszta tego, co launcher wysyła, łącznie ze statusem na Discordzie pokazującym, w co grasz, jest domyślnie włączona i da się wyłączyć — launcher pyta o to przy pierwszym uruchomieniu, a te same przełączniki zostają w jego ustawieniach prywatności."
+          "Raport z awarii wysyłany jest wyłącznie wtedy, gdy sam klikniesz, żeby go wysłać. Zawiera raport zapisany przez Minecrafta, z listą modów i podstawowymi informacjami o komputerze, log launchera oraz wersje gry, loadera i launchera. Przed wysłaniem launcher usuwa nazwy Twoich kont Minecraft, nazwy graczy wymienionych w raporcie, identyfikatory kont, klucze logowania i ścieżkę do Twojego folderu. Raport nie jest powiązany z kontem ani z identyfikatorem instalacji, a po 90 dniach go usuwamy.",
+          "Reszta tego, co launcher wysyła, łącznie ze statusem na Discordzie pokazującym, w co grasz, jest domyślnie włączona i da się wyłączyć — launcher pyta o to przy pierwszym uruchomieniu, a te same przełączniki zostają w jego ustawieniach prywatności."
         ]
       },
       {
@@ -5222,6 +5224,27 @@
     "confirmed": "Jesteś na liście",
     "confirmedBody": "Dostaniesz wiadomość, kiedy wydarzy się coś wartego przeczytania. W każdej jest wypis jednym kliknięciem.",
     "confirmNoToken": "W tym linku brakuje tokenu. Użyj tego z wiadomości."
+  },
+  "crashReports": {
+    "title": "Raporty awarii",
+    "lead": "Wysłane przez graczy z launchera. Przechowywane przez 90 dni.",
+    "number": "Numer raportu",
+    "find": "Otwórz",
+    "back": "Wróć do wszystkich awarii",
+    "failed": "Nie udało się tego wczytać. Sprawdź numer i spróbuj ponownie.",
+    "empty": "Nie ma jeszcze żadnych raportów.",
+    "code": "kod",
+    "report": "Raport awarii",
+    "log": "Log launchera",
+    "noLog": "Ten raport przyszedł bez logu launchera.",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "totals": {
+      "day": "Ostatnie 24 godziny",
+      "week": "Ostatnie 7 dni",
+      "all": "Zapisane raporty",
+      "crashes": "Różne awarie"
+    }
   },
   "audit": {
     "title": "Dziennik działań",

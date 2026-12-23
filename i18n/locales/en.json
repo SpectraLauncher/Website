@@ -19,6 +19,7 @@
       "posts": "Posts",
       "newsletter": "Newsletter",
       "telemetry": "Telemetry",
+      "crashReports": "Crash reports",
       "audit": "Audit log",
       "badges": "Badges",
       "discord": "Discord",
@@ -2873,7 +2874,7 @@
   "privacy": {
     "title": "Privacy policy",
     "intro": "What we collect, why, who we pass it to and what you can do about it. No hand-waving — below is the actual list of data this site and the launcher process.",
-    "updated": "Last updated: 10 December 2026",
+    "updated": "Last updated: 23 December 2026",
     "sections": [
       {
         "title": "Who is responsible",
@@ -3020,7 +3021,8 @@
         "body": [
           "The launcher sends anonymous telemetry: a random install identifier, application version, operating system, architecture and language, plus coarse event counters.",
           "That identifier is tied to no account and no personal data, and we keep it in a separate table precisely so the two cannot be joined.",
-          "A crash report is only ever sent when you click to send it. Everything else the launcher sends, including the Discord status showing what you are playing, is on by default and can be switched off — the launcher asks on first run, and the same switches stay in its privacy settings."
+          "A crash report is only ever sent when you click to send it. It holds the report written by Minecraft, with the list of mods and basic details of your computer, the launcher's own log, plus the versions of the game, mod loader and launcher. Before sending, the launcher removes your Minecraft account names, the names of players listed in the report, account ids, sign-in keys and the path to your folder. The report is not linked to your account or to the install identifier, and we delete it after 90 days.",
+          "Everything else the launcher sends, including the Discord status showing what you are playing, is on by default and can be switched off — the launcher asks on first run, and the same switches stay in its privacy settings."
         ]
       },
       {
@@ -5222,6 +5224,27 @@
     "confirmed": "You are on the list",
     "confirmedBody": "You will get a message when something worth reading happens. Every one of them has a one-click way off.",
     "confirmNoToken": "This link is missing its token. Use the one in the message."
+  },
+  "crashReports": {
+    "title": "Crash reports",
+    "lead": "Sent by players from the launcher. Kept for 90 days.",
+    "number": "Report number",
+    "find": "Open",
+    "back": "Back to all crashes",
+    "failed": "This could not be loaded. Check the number and try again.",
+    "empty": "No reports yet.",
+    "code": "code",
+    "report": "Crash report",
+    "log": "Launcher log",
+    "noLog": "This report came without a launcher log.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "totals": {
+      "day": "Last 24 hours",
+      "week": "Last 7 days",
+      "all": "Stored reports",
+      "crashes": "Different crashes"
+    }
   },
   "audit": {
     "title": "Audit log",

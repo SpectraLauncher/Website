@@ -59,7 +59,7 @@ async function buildStats() {
     wau: await count('SELECT COUNT(DISTINCT install_id)::int AS n FROM events WHERE day >= $1', [since(6)]),
     mau: await count('SELECT COUNT(DISTINCT install_id)::int AS n FROM events WHERE day >= $1', [d30]),
     launches30: await count("SELECT COUNT(*)::int AS n FROM events WHERE event = 'launch' AND day >= $1", [d30]),
-    crashes30: await count("SELECT COUNT(*)::int AS n FROM events WHERE event = 'crash' AND day >= $1", [d30]),
+    crashes30: await count('SELECT COUNT(*)::int AS n FROM crash_reports WHERE created >= $1', [now - 30 * 86_400_000]),
   }
 
   const rawActive = await q<Bucket>(

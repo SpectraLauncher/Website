@@ -35,6 +35,7 @@ export const ADMIN_NAV: readonly AdminNavEntry[] = [
   { id: 'posts', icon: 'i-uil-newspaper', label: 'workspace.staff.posts', group: 'workspace.staff.Content', to: '/admin/posts', need: 'admin' },
   { id: 'newsletter', icon: 'i-uil-envelope', label: 'workspace.staff.newsletter', group: 'workspace.staff.Content', to: '/admin/posts?kind=newsletter', need: 'admin' },
   { id: 'telemetry', icon: 'i-uil-chart-bar', label: 'workspace.staff.telemetry', group: 'workspace.staff.Platform', need: 'admin' },
+  { id: 'crash-reports', icon: 'i-uil-exclamation-triangle', label: 'workspace.staff.crashReports', group: 'workspace.staff.Platform', to: '/admin/crash-reports', need: 'admin' },
   { id: 'audit', icon: 'i-uil-list-ul', label: 'workspace.staff.audit', group: 'workspace.staff.Platform', to: '/admin/audit', need: 'admin' },
   { id: 'badges', icon: 'i-uil-trophy', label: 'workspace.staff.badges', group: 'workspace.staff.Platform', need: 'admin' },
   { id: 'discord', icon: 'i-simple-icons-discord', label: 'workspace.staff.discord', group: 'workspace.staff.Platform', need: 'admin' },
