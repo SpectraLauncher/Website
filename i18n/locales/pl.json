@@ -2385,14 +2385,15 @@
   "launcherPage": {
     "metaTitle": "Darmowy launcher Minecraft z modami na Windows, macOS i Linux",
     "kicker": "Spectra Launcher",
+    "soon": "Wkrótce",
     "title1": "Graj.",
     "title2": "Resztą zajmie się launcher.",
-    "sub": "Mody z Modrinth i CurseForge jednym kliknięciem, znajomi w twoim świecie bez serwera, każda instancja osobno. Java instaluje się sama. Za darmo, z otwartym kodem.",
+    "sub": "Mody z Modrinth i CurseForge jednym kliknięciem, znajomi w twoim świecie bez serwera{soon}, każda instancja osobno. Java instaluje się sama. Za darmo, z otwartym kodem.",
     "free": "Za darmo, bez reklam",
     "rows": [
       {
         "title": "Mody instalujesz, nie polujesz na nie",
-        "body": "Modrinth i CurseForge przeszukujesz z wnętrza launchera. Zaznaczasz, co chcesz, a Spectra dobiera wersje pasujące do twojej instancji i dociąga wszystkie zależności. Pobierania są na jednej liście i możesz je wstrzymać, a gdy któreś się nie uda, instancja wraca do poprzedniego stanu. Całe modpacki wchodzą jednym kliknięciem."
+        "body": "Modrinth i CurseForge przeszukujesz z wnętrza launchera. Zaznaczasz, co chcesz, a Spectra dobiera wersje pasujące do twojej instancji i dociąga wszystkie zależności. Pobierania są na jednej liście i możesz je wstrzymać, a gdy któreś się nie uda, instancja wraca do poprzedniego stanu{soon}. Całe modpacki wchodzą jednym kliknięciem."
       },
       {
         "title": "Każda instancja to osobny świat",
@@ -2400,15 +2401,17 @@
       },
       {
         "title": "Znajomi wchodzą do twojego świata. Bez serwera.",
+        "soon": "1.4.0",
         "body": "Otwierasz świat na LAN i wybierasz znajomego z listy. Dostaje zaproszenie na czacie, klika Graj i ląduje obok ciebie, nawet z innego miasta. Launchery łączą się szyfrowanym połączeniem, a swój adres IP możesz ukryć."
       },
       {
         "title": "Gdy gra się wywali, wiesz dlaczego",
+        "soon": "1.4.0",
         "body": "Launcher czyta raport i mówi po ludzku, co się stało: brakuje zależności, jeden mod jest dwa razy, za mało pamięci, zła Java. Uszkodzone pliki pobierze ponownie jednym kliknięciem, a log udostępnisz temu, kto ci pomaga."
       },
       {
         "title": "Koniec z grzebaniem w AppData",
-        "body": "Wszystkie światy ze wszystkich instancji na jednej liście, gotowe do wejścia jednym kliknięciem. Wszystkie zrzuty ekranu w jednej galerii, gdzie przytniesz je albo coś zasłonisz przed wysłaniem. Skórki z podglądem 3D, pelerynami i zmianą od ręki. Nie musisz nawet wiedzieć, gdzie te pliki leżą."
+        "body": "Wszystkie światy ze wszystkich instancji na jednej liście, gotowe do wejścia jednym kliknięciem. Wszystkie zrzuty ekranu w jednej galerii, gdzie przytniesz je albo coś zasłonisz przed wysłaniem{soon}. Skórki z podglądem 3D, pelerynami i zmianą od ręki. Nie musisz nawet wiedzieć, gdzie te pliki leżą."
       }
     ],
     "accountTitle": "Twoje mody. Twoi znajomi.",
@@ -2430,6 +2433,7 @@
       },
       {
         "title": "Granie w swoich światach",
+        "soon": "1.4.0",
         "body": "Zaproś znajomego do otwartego świata. Bez serwera i bez ustawień routera."
       },
       {
@@ -2460,7 +2464,7 @@
       },
       {
         "q": "Czy konto jest wymagane?",
-        "a": "Nie. Cały launcher (instancje, mody, światy, skórki) działa bez logowania na Spectrze. Konto dokłada to, do czego potrzeba innych ludzi albo drugiego komputera: znajomych i czat, wysyłanie paczek, zapraszanie do świata i synchronizację."
+        "a": "Nie. Cały launcher (instancje, mody, światy, skórki) działa bez logowania na Spectrze. Konto dokłada to, do czego potrzeba innych ludzi albo drugiego komputera: znajomych i czat, wysyłanie paczek, zapraszanie do świata{soon} i synchronizację."
       },
       {
         "q": "Czy launcher coś o mnie zbiera?",
@@ -2492,7 +2496,7 @@
       },
       {
         "q": "Jak znajomi wchodzą do mojego świata bez serwera?",
-        "a": "Otwierasz świat na LAN w grze i zapraszasz ich z launchera. Launchery łączą oba komputery bezpośrednio, a gdy się nie da, przez nasz serwer pośredniczący. Świat jest otwarty tak długo, jak grasz. Oboje potrzebujecie konta Spectry, tej samej wersji Minecrafta i modów oraz kupionej gry."
+        "a": "Otwierasz świat na LAN w grze i zapraszasz ich z launchera{soon}. Launchery łączą oba komputery bezpośrednio, a gdy się nie da, przez nasz serwer pośredniczący. Świat jest otwarty tak długo, jak grasz. Oboje potrzebujecie konta Spectry, tej samej wersji Minecrafta i modów oraz kupionej gry."
       },
       {
         "q": "Czy skiny i peleryny działają?",
@@ -2568,6 +2572,7 @@
         "items": [
           {
             "title": "Zatrzymanie wersji",
+            "soon": "1.4.0",
             "body": "Zablokuj moda na wersji, która działa. Reszta aktualizuje się dalej."
           },
           {
@@ -2580,6 +2585,7 @@
           },
           {
             "title": "Jeden plik, wiele instancji",
+            "soon": "1.4.0",
             "body": "Instancje z tym samym modem dzielą jedną kopię na dysku."
           },
           {
@@ -2601,11 +2607,12 @@
           },
           {
             "title": "Pliki pod ręką",
+            "soon": "1.4.0",
             "body": "Przeglądasz, edytujesz i dodajesz pliki instancji bez wychodzenia z launchera."
           },
           {
             "title": "Miejsce na dysku",
-            "body": "Widzisz, co zajmuje miejsce, czyścisz to albo przenosisz wszystko na inny dysk."
+            "body": "Widzisz, co zajmuje miejsce, czyścisz to albo przenosisz wszystko na inny dysk{soon}."
           }
         ]
       },
@@ -2622,12 +2629,13 @@
           },
           {
             "title": "Serwery na Spectrze",
+            "soon": "1.4.0",
             "body": "Znajdź serwer i dołącz. Launcher przygotuje właściwą wersję i mody.",
             "gate": "catalog"
           },
           {
             "title": "Kilka kont",
-            "body": "Microsoft albo offline. Wybierasz, na którym koncie startuje każda instancja."
+            "body": "Microsoft albo offline. Wybierasz, na którym koncie startuje każda instancja{soon}."
           },
           {
             "title": "Log na żywo",
@@ -2644,11 +2652,13 @@
         "items": [
           {
             "title": "Ochrona przed modami",
+            "soon": "1.4.0",
             "body": "Gra działa w piaskownicy, w której mody mają dostęp tylko do swojej instancji i wybranych folderów.",
             "badge": "Beta"
           },
           {
             "title": "Załatane stare wersje",
+            "soon": "1.4.0",
             "body": "Wersje Minecrafta podatne na Log4Shell startują z zamkniętą luką."
           },
           {
@@ -5619,7 +5629,7 @@
       "shotAlt": "Ekran główny Spectra Launchera z ostatnimi instancjami i przyciskiem Graj",
       "launcherTitle": "Launcher, w którym {hl} ma swoje miejsce.",
       "launcherHl": "wszystko",
-      "launcherLede": "Mody z Modrinth i CurseForge jednym kliknięciem, każda instancja osobno, znajomi w twoim świecie bez serwera. Java instaluje się sama.",
+      "launcherLede": "Mody z Modrinth i CurseForge jednym kliknięciem, każda instancja osobno, znajomi w twoim świecie bez serwera{soon}. Java instaluje się sama.",
       "tourLabel": "Ekrany launchera",
       "tour": {
         "home": {
@@ -5636,7 +5646,7 @@
         },
         "friends": {
           "title": "Znajomi",
-          "text": "Pisz na czacie, wyślij całą paczkę albo zaproś kogoś do świata bez serwera."
+          "text": "Pisz na czacie, wyślij całą paczkę albo zaproś kogoś do świata bez serwera{soon}."
         },
         "skins": {
           "title": "Skiny",

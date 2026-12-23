@@ -39,4 +39,13 @@ export function useLauncherVersion() {
   })
 }
 
+// The pages describe 1.4.0. Until it is the latest release, its features are marked as coming soon.
+export function useLauncherSoon() {
+  const { data } = useLauncherVersion()
+  const { t } = useI18n()
+  const badge = computed(() => data.value?.version?.startsWith('1.3.') ? t('launcherPage.soon') : '')
+  const inline = computed(() => badge.value && ` (${badge.value.toLowerCase()})`)
+  return { badge, inline }
+}
+
 export const GITHUB_REPO = LAUNCHER_REPO_URL

@@ -5,6 +5,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const catalogOpen = useCatalogOpen()
 const { data: release } = useLauncherVersion()
+const { inline: soon } = useLauncherSoon()
 const os = useOs()
 const OS_ICON = { Windows: 'i-simple-icons-windows', macOS: 'i-simple-icons-apple', Linux: 'i-simple-icons-linux' } as const
 const downloadHref = computed(() => {
@@ -82,16 +83,16 @@ const toolPath = (tool: Tool) => tool.page ? localePath(`/tools/${tool.id}`) : `
             <i18n-t keypath="aero.home.launcherTitle" scope="global" tag="span" id="launcher-title">
               <template #hl><span class="aero-hl">{{ t('aero.home.launcherHl') }}</span></template>
             </i18n-t>
-            <template #lede>{{ t('aero.home.launcherLede') }}</template>
+            <template #lede>{{ t('aero.home.launcherLede', { soon }) }}</template>
           </AeroSectionHead>
           <div v-reveal="{ delay: 0.1 }" class="tour">
             <div class="tour-tabs" role="tablist" :aria-label="t('aero.home.tourLabel')" @keydown.down.prevent="moveTab(1)" @keydown.right.prevent="moveTab(1)" @keydown.up.prevent="moveTab(-1)" @keydown.left.prevent="moveTab(-1)">
               <button v-for="entry in TOUR" :id="`tour-${entry.id}`" :key="entry.id" type="button" role="tab" :aria-selected="tab === entry.id" :tabindex="tab === entry.id ? 0 : -1" aria-controls="tour-panel" @click="pickTab(entry.id)">
-                <b>{{ t(`aero.home.tour.${entry.id}.title`) }}</b><span>{{ t(`aero.home.tour.${entry.id}.text`) }}</span>
+                <b>{{ t(`aero.home.tour.${entry.id}.title`) }}</b><span>{{ t(`aero.home.tour.${entry.id}.text`, { soon }) }}</span>
                 <i v-if="autoplay && tab === entry.id" class="tour-progress" aria-hidden="true" @animationend="stepTab(1)" />
               </button>
             </div>
-            <p class="tour-note" aria-hidden="true">{{ t(`aero.home.tour.${tab}.text`) }}</p>
+            <p class="tour-note" aria-hidden="true">{{ t(`aero.home.tour.${tab}.text`, { soon }) }}</p>
             <AeroWindow id="tour-panel" role="tabpanel" :aria-labelledby="`tour-${tab}`" title="Spectra Launcher">
               <div class="tour-stage">
                 <img v-for="entry in TOUR" :key="entry.id" class="tour-shot" :class="{ on: tab === entry.id }" :src="screenshot(entry.shot)" :alt="tab === entry.id ? t(`aero.home.tour.${entry.id}.title`) : ''" width="1472" height="862" loading="lazy">

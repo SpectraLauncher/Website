@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as vue from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import Changelog from '../../app/pages/launcher/changelog.vue'
+import { useLauncherSoon, useLauncherVersion } from '../../app/composables/useLauncherVersion'
 import Launcher from '../../app/pages/launcher/index.vue'
 import Roadmap from '../../app/pages/roadmap.vue'
 import { renderMarkdown } from '../../app/utils/markdown'
@@ -104,7 +105,7 @@ describe('launcher screenshots and features', () => {
       expect(texts.rows).toHaveLength(shots)
       expect(texts.features).toHaveLength(details)
     }
-    const shape = (texts: typeof en) => texts.features.map((group: { items: { gate?: string, badge?: string }[] }) => group.items.map(item => [item.gate, !!item.badge]))
+    const shape = (texts: typeof en) => texts.features.map((group: { items: { gate?: string, badge?: string, soon?: string }[] }) => group.items.map(item => [item.gate, !!item.badge, item.soon]))
     expect(shape(pl)).toEqual(shape(en))
   })
 
@@ -124,18 +125,20 @@ describe('rendered pages', () => {
 
   afterEach(() => vi.unstubAllGlobals())
 
-  function render(page: vue.Component, { catalog = false, roadmapUrl = '', releases = null as unknown } = {}) {
+  const fill = (text: string, values: { soon?: unknown } = {}) => text.replace('{soon}', String(vue.unref(values.soon) ?? '{soon}'))
+
+  function render(page: vue.Component, { catalog = false, roadmapUrl = '', releases = null as unknown, version = '1.3.4' } = {}) {
     for (const [name, value] of Object.entries({
       ref: vue.ref, computed: vue.computed, renderMarkdown, screenshot,
       GITHUB_REPO: 'https://github.com/x',
-      useI18n: () => ({ locale: vue.ref('en'), t: (key: string) => find(key) ?? key, tm: find, rt: (text: string) => text }),
+      useI18n: () => ({ locale: vue.ref('en'), t: (key: string, values?: object) => fill(find(key) ?? key, values), tm: find, rt: fill }),
       useLocalePath: () => (path: string) => path,
       useCatalogOpen: () => catalog,
-      useLauncherVersion: () => ({ data: vue.ref({ version: '1.3.4', releasesUrl: 'https://github.com/x' }) }),
+      useLauncherVersion, useLauncherSoon, dataKeys: { launcherVersion: () => 'launcher-version' },
       useOs: () => vue.ref('Windows'),
       useToast: () => ({}),
       useRuntimeConfig: () => ({ public: { siteUrl: 'https://usespectra.app', roadmapUrl } }),
-      useFetch: async () => ({ data: vue.ref(releases) }),
+      useFetch: (url: string) => ({ data: vue.ref(url === '/api/version' ? { version, releasesUrl: 'https://github.com/x' } : releases) }),
       useSeoMeta: () => {}, defineOgImage: () => {}, useSchemaOrg: () => {},
       defineWebPage: () => {}, defineQuestion: () => {}, defineSoftwareApp: () => {}, defineBreadcrumb: () => {},
     })) vi.stubGlobal(name, value)
@@ -163,6 +166,28 @@ describe('rendered pages', () => {
     expect(html.match(/screenshots\/detail-/g)).toHaveLength(5)
     expect(html).toContain('class="badge"')
     expect(await render(Launcher, { catalog: true })).toContain('<dt>Decorations')
+  })
+
+  it('marks what the latest release does not have yet, until 1.4.0 is out', async () => {
+    const { features, rows, account } = texts.launcherPage
+    const marked = [...rows, ...account, ...features.flatMap((group: { items: { gate?: string }[] }) => group.items.filter(item => !item.gate))].filter(item => item.soon)
+    const before = await render(Launcher)
+    expect(before.match(/class="badge">Soon</g)).toHaveLength(marked.length)
+    expect(before).toContain('friends in your world without a server (soon), every')
+    const after = await render(Launcher, { version: '1.4.0' })
+    expect(after).not.toMatch(/soon/i)
+    expect(after).toContain('friends in your world without a server, every')
+    expect(after).toContain('class="badge">Beta<')
+    for (const html of [before, after]) expect(html).not.toContain('{soon}')
+  })
+
+  it('passes the label to every text that has a place for it', () => {
+    for (const lang of ['en', 'pl']) {
+      const { aero, launcherPage } = JSON.parse(read(`i18n/locales/${lang}.json`))
+      expect(JSON.stringify([aero, launcherPage]).split('{soon}').length - 1, lang).toBe(9)
+    }
+    const home = read('app/pages/index.vue')
+    expect(home.match(/launcherLede', \{ soon \}|\.text`, \{ soon \}/g)).toHaveLength(3)
   })
 
   it('lists the versions, or says where to find them when the list did not load', async () => {

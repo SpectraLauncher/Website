@@ -2385,14 +2385,15 @@
   "launcherPage": {
     "metaTitle": "Free Minecraft Mod Launcher for Windows, macOS & Linux",
     "kicker": "Spectra Launcher",
+    "soon": "Soon",
     "title1": "Play.",
     "title2": "The launcher does the rest.",
-    "sub": "Mods from Modrinth and CurseForge in one click, friends in your world without a server, every instance kept apart. Java installs itself. Free and open source.",
+    "sub": "Mods from Modrinth and CurseForge in one click, friends in your world without a server{soon}, every instance kept apart. Java installs itself. Free and open source.",
     "free": "Free, no ads",
     "rows": [
       {
         "title": "Install mods instead of hunting for them",
-        "body": "Search Modrinth and CurseForge from inside the launcher. Tick what you want and Spectra picks the versions that fit your instance, with every dependency. Downloads sit in one list you can pause, and if one fails, the instance goes back to how it was. Whole modpacks install in one go."
+        "body": "Search Modrinth and CurseForge from inside the launcher. Tick what you want and Spectra picks the versions that fit your instance, with every dependency. Downloads sit in one list you can pause, and if one fails, the instance goes back to how it was{soon}. Whole modpacks install in one go."
       },
       {
         "title": "Every instance is its own world",
@@ -2400,15 +2401,17 @@
       },
       {
         "title": "Friends join your world. No server needed.",
+        "soon": "1.4.0",
         "body": "Open your world to LAN and pick a friend from the list. They get an invitation in the chat, press Play and land next to you, even from another city. The two launchers connect over an encrypted link, and you can hide your IP address."
       },
       {
         "title": "When the game crashes, you learn why",
+        "soon": "1.4.0",
         "body": "The launcher reads the report and says it in plain words: a missing dependency, two copies of one mod, too little memory, the wrong Java. It downloads damaged files again with one click, and you can share the log with whoever is helping you."
       },
       {
         "title": "No more digging through AppData",
-        "body": "Every world from every instance on one list, one click from playing. Every screenshot in one gallery, ready to crop or cover up before you share it. Skins with a 3D preview, capes and instant switching. You never need to know where those files live."
+        "body": "Every world from every instance on one list, one click from playing. Every screenshot in one gallery, ready to crop or cover up before you share it{soon}. Skins with a 3D preview, capes and instant switching. You never need to know where those files live."
       }
     ],
     "accountTitle": "Your mods. Your friends.",
@@ -2430,6 +2433,7 @@
       },
       {
         "title": "Play in each other's worlds",
+        "soon": "1.4.0",
         "body": "Invite a friend to the world you have open. No server and no router settings."
       },
       {
@@ -2460,7 +2464,7 @@
       },
       {
         "q": "Is an account required?",
-        "a": "No. The whole launcher (instances, mods, worlds, skins) works without signing in to Spectra. An account adds what needs other people or another computer: friends and chat, sending packs, inviting someone to your world and sync."
+        "a": "No. The whole launcher (instances, mods, worlds, skins) works without signing in to Spectra. An account adds what needs other people or another computer: friends and chat, sending packs, inviting someone to your world{soon} and sync."
       },
       {
         "q": "Does the launcher collect anything about me?",
@@ -2492,7 +2496,7 @@
       },
       {
         "q": "How do friends join my world without a server?",
-        "a": "You open the world to LAN in the game and invite them from the launcher. The launchers connect the two computers directly, or through our relay when that is not possible. The world is open for as long as you play. You both need a Spectra account, the same Minecraft version and mods, and a bought copy of the game."
+        "a": "You open the world to LAN in the game and invite them from the launcher{soon}. The launchers connect the two computers directly, or through our relay when that is not possible. The world is open for as long as you play. You both need a Spectra account, the same Minecraft version and mods, and a bought copy of the game."
       },
       {
         "q": "Do skins and capes work?",
@@ -2568,6 +2572,7 @@
         "items": [
           {
             "title": "Keep a version",
+            "soon": "1.4.0",
             "body": "Lock a mod on the version that works. The rest still updates."
           },
           {
@@ -2580,6 +2585,7 @@
           },
           {
             "title": "One file, many instances",
+            "soon": "1.4.0",
             "body": "Instances with the same mod share one copy on the disk."
           },
           {
@@ -2601,11 +2607,12 @@
           },
           {
             "title": "Files at hand",
+            "soon": "1.4.0",
             "body": "Browse, edit and add an instance's files without leaving the launcher."
           },
           {
             "title": "Disk space",
-            "body": "See what takes up space, clear it, or move everything to another disk."
+            "body": "See what takes up space, clear it, or move everything to another disk{soon}."
           }
         ]
       },
@@ -2622,12 +2629,13 @@
           },
           {
             "title": "Servers on Spectra",
+            "soon": "1.4.0",
             "body": "Find a server and join it. The launcher prepares the right version and mods.",
             "gate": "catalog"
           },
           {
             "title": "Several accounts",
-            "body": "Microsoft or offline. Choose which one each instance starts with."
+            "body": "Microsoft or offline. Choose which one each instance starts with{soon}."
           },
           {
             "title": "Live log",
@@ -2644,11 +2652,13 @@
         "items": [
           {
             "title": "Protection from mods",
+            "soon": "1.4.0",
             "body": "The game runs in a sandbox, where mods reach only their own instance and the folders you choose.",
             "badge": "Beta"
           },
           {
             "title": "Old versions patched",
+            "soon": "1.4.0",
             "body": "Minecraft versions open to Log4Shell start with the hole closed."
           },
           {
@@ -5619,7 +5629,7 @@
       "shotAlt": "The Spectra Launcher home screen with recent instances and a Play button",
       "launcherTitle": "A launcher that keeps {hl} in its place.",
       "launcherHl": "everything",
-      "launcherLede": "Mods from Modrinth and CurseForge in one click, every instance kept apart, friends in your world without a server. Java installs itself.",
+      "launcherLede": "Mods from Modrinth and CurseForge in one click, every instance kept apart, friends in your world without a server{soon}. Java installs itself.",
       "tourLabel": "Launcher screens",
       "tour": {
         "home": {
@@ -5636,7 +5646,7 @@
         },
         "friends": {
           "title": "Friends",
-          "text": "Chat, send a whole modpack, or invite someone into your world without a server."
+          "text": "Chat, send a whole modpack, or invite someone into your world without a server{soon}."
         },
         "skins": {
           "title": "Skins",

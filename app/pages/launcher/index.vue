@@ -4,6 +4,7 @@ const catalogOpen = useCatalogOpen()
 const { t, tm, rt } = useI18n()
 
 const { data: release } = useLauncherVersion()
+const { badge: soon, inline } = useLauncherSoon()
 const os = useOs()
 
 const primaryHref = computed(() => {
@@ -28,20 +29,26 @@ const seoTitle = computed(() => `${t('launcherPage.metaTitle')}`)
 
 defineOgImage('Spectra', {
   title: () => t('launcherPage.metaTitle'),
-  description: () => t('launcherPage.sub')
+  description: () => t('launcherPage.sub', { soon: inline.value })
 })
 
 useSeoMeta({
   title: () => seoTitle.value,
-  description: () => t('launcherPage.sub'),
+  description: () => t('launcherPage.sub', { soon: inline.value }),
   ogTitle: () => seoTitle.value,
-  ogDescription: () => t('launcherPage.sub'),
+  ogDescription: () => t('launcherPage.sub', { soon: inline.value }),
   ogUrl: () => pageUrl.value
 })
 
 const list = (key: string) => {
   const value = tm(key)
   return Array.isArray(value) ? (value as unknown[]) : []
+}
+
+type Entry = { title: string, body: string, soon?: string }
+const entry = (x: unknown) => {
+  const { title, body, soon: isNew } = x as Entry
+  return { title: rt(title), body: rt(body, { soon: inline.value }), badge: isNew ? soon.value : '' }
 }
 
 const SHOTS = [
@@ -53,8 +60,7 @@ const SHOTS = [
 ]
 
 const rows = computed(() => list('launcherPage.rows').map((x, i) => ({
-  title: rt((x as { title: string }).title),
-  body: rt((x as { body: string }).body),
+  ...entry(x),
   shot: SHOTS[i] ?? SHOTS[0]!
 })))
 
@@ -66,29 +72,25 @@ const DETAILS = [
   { shot: 'detail-themes', height: 631 }
 ]
 
-type Feature = { title: string, body: string, badge?: string, gate?: string }
+type Feature = Entry & { badge?: string, gate?: string }
 const features = computed(() => list('launcherPage.features').map((x, i) => {
   const group = x as { title: string, items: Feature[] }
   return {
     ...DETAILS[i]!,
     title: rt(group.title),
-    items: group.items.filter(item => !item.gate || catalogOpen).map(item => ({
-      title: rt(item.title),
-      body: rt(item.body),
-      badge: item.badge && rt(item.badge)
-    }))
+    items: group.items.filter(item => !item.gate || catalogOpen).map((item) => {
+      const shown = entry(item)
+      return { ...shown, badge: shown.badge || (item.badge && rt(item.badge)) }
+    })
   }
 }))
 
-const account = computed(() => list('launcherPage.account').map(x => ({
-  title: rt((x as { title: string }).title),
-  body: rt((x as { body: string }).body)
-})))
+const account = computed(() => list('launcherPage.account').map(entry))
 
 const faq = computed(() => list('launcherPage.faq').map((x, i) => ({
   value: String(i),
   label: rt((x as { q: string }).q),
-  content: rt((x as { a: string }).a)
+  content: rt((x as { a: string }).a, { soon: inline.value })
 })))
 
 const PLATFORMS = [
@@ -114,7 +116,7 @@ useSchemaOrg(computed(() => [
   ...faq.value.map(entry => defineQuestion({ name: entry.label, acceptedAnswer: entry.content })),
   defineSoftwareApp({
     name: 'Spectra Launcher',
-    description: t('launcherPage.sub'),
+    description: t('launcherPage.sub', { soon: inline.value }),
     applicationCategory: 'GameApplication',
     operatingSystem: 'Windows, macOS, Linux',
     isAccessibleForFree: true,
@@ -147,7 +149,7 @@ useSchemaOrg(computed(() => [
         <div class="hero-copy">
           <p class="kicker"><img src="/logo-transparent.png" width="22" height="22" alt="">{{ t('launcherPage.kicker') }}</p>
           <h1 id="launcher-title" class="aero-display">{{ t('launcherPage.title1') }}<br><span class="aero-hl">{{ t('launcherPage.title2') }}</span></h1>
-          <p class="aero-lede lede">{{ t('launcherPage.sub') }}</p>
+          <p class="aero-lede lede">{{ t('launcherPage.sub', { soon: inline }) }}</p>
           <div class="actions">
             <AeroButton :href="primaryHref" variant="primary" size="lg" icon="i-uil-download-alt">{{ t('hero.downloadFor', { os }) }}</AeroButton>
             <AeroButton href="#downloads" variant="ghost" size="lg" icon="i-uil-arrow-down">{{ t('hero.allPlatforms') }}</AeroButton>
@@ -163,7 +165,7 @@ useSchemaOrg(computed(() => [
         <div class="aero-wrap rows">
           <div v-for="(row, i) in rows" :key="row.title" class="row" :class="{ flip: i % 2 }">
             <div v-reveal class="row-copy">
-              <h2 class="aero-headline">{{ row.title }}</h2>
+              <h2 class="aero-headline">{{ row.title }}<span v-if="row.badge" class="badge">{{ row.badge }}</span></h2>
               <p class="aero-lede">{{ row.body }}</p>
             </div>
             <AeroWindow v-reveal="{ delay: 0.12 }" title="Spectra Launcher" :src="screenshot(row.shot)" :alt="row.title" :width="1472" :height="862" />
@@ -199,7 +201,7 @@ useSchemaOrg(computed(() => [
               <p class="note">{{ t('launcherPage.accountNote') }}</p>
             </div>
             <ul class="account-list">
-              <li v-for="item in account" :key="item.title"><h3>{{ item.title }}</h3><p>{{ item.body }}</p></li>
+              <li v-for="item in account" :key="item.title"><h3>{{ item.title }}<span v-if="item.badge" class="badge">{{ item.badge }}</span></h3><p>{{ item.body }}</p></li>
             </ul>
           </AeroPanel>
         </div>
@@ -304,7 +306,7 @@ useSchemaOrg(computed(() => [
 .group dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 26px 36px; margin: 0; }
 .group dt, .account-list h3, .platform h3 { font-weight: 650; }
 .group dd { margin: 4px 0 0; }
-.badge { margin-left: 8px; padding: 1px 7px; border: 1px solid var(--aero-line-strong); border-radius: 6px; color: var(--aero-soft); font-size: .75rem; font-weight: 600; }
+.badge { margin-left: 8px; padding: 1px 7px; border: 1px solid var(--aero-line-strong); border-radius: 6px; color: var(--aero-soft); font-size: .75rem; font-weight: 600; letter-spacing: normal; line-height: 1.5; white-space: nowrap; vertical-align: middle; }
 .group dd, .account-list p { color: var(--aero-muted); font-size: .93rem; line-height: 1.55; }
 
 .account { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; background: radial-gradient(80% 90% at 100% 0%, rgb(155 132 255 / 18%), transparent 60%), var(--aero-panel); }
