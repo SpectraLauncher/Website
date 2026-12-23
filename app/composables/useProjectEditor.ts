@@ -5,6 +5,7 @@ export interface ProjectEditorPayload {
     status: string
     requestedStatus?: string
     modgradeReview: boolean
+    meta: Record<string, unknown>
     ownerId: string | null
     orgId: string | null
   }

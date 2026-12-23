@@ -18,12 +18,16 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 409, statusMessage: 'this project cannot be submitted' })
   }
 
-  requireLicense({ license: project.license, licenseUrl: project.license_url, links: project.links })
+  if (!hasVersions(project.type)) {
+    if (serverProblem(serverInfo(project))) {
+      throw createError({ statusCode: 409, statusMessage: 'fill in the server details before submitting' })
+    }
+  }
+  else requireLicense({ license: project.license, licenseUrl: project.license_url, links: project.links })
 
   // Nothing to review without a file: an empty submission wastes a moderator's
   // turn and the author cannot tell why it came back.
-  const versions = await versionsOf(project.id)
-  if (!versions.length) {
+  if (hasVersions(project.type) && !(await versionsOf(project.id)).length) {
     throw createError({ statusCode: 409, statusMessage: 'add a version before submitting' })
   }
 

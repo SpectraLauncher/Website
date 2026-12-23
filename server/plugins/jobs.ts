@@ -2,6 +2,7 @@ import { registerJobHandlers } from '../utils/jobs'
 import { pruneJobs, recoverStaleJobs, runJobs } from '../utils/queue'
 import { queueCapeCleanup } from '../utils/decoration-capes'
 import { pruneCrashReports } from '../utils/crash-reports'
+import { pingDueServers } from '../utils/server-projects'
 
 // Polling, not a cron service. The interval is short enough that a queued mail
 // goes out while the person is still looking at the page, and the work itself
@@ -20,6 +21,17 @@ export default defineNitroPlugin(() => {
 
   let ticks = 0
   let stopped = false
+  let pinging = false
+
+  // Beside the queue, not in it: a silent server takes seconds to give up on,
+  // and mail should not wait for that.
+  const pingServers = () => {
+    if (pinging) return
+    pinging = true
+    void pingDueServers()
+      .catch(e => console.error('[servers] ping', e))
+      .finally(() => { pinging = false })
+  }
 
   const tick = async () => {
     if (stopped) return
@@ -34,6 +46,7 @@ export default defineNitroPlugin(() => {
       }
       if (ticks % PRUNE_EVERY === 0) { await pruneJobs(); await queueCapeCleanup(); await pruneCrashReports() }
 
+      pingServers()
       await runJobs()
     }
     catch (e) {

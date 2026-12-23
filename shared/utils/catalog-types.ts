@@ -1,6 +1,6 @@
 
 export const PROJECT_TYPES = [
-  'mod', 'plugin', 'modpack', 'shader', 'resourcepack', 'datapack', 'schematic', 'addon', 'cosmetic',
+  'mod', 'plugin', 'modpack', 'shader', 'resourcepack', 'datapack', 'schematic', 'server', 'addon', 'cosmetic',
 ] as const
 export type ProjectType = typeof PROJECT_TYPES[number]
 
@@ -33,6 +33,7 @@ export const TYPE_PREFIX: Record<ProjectType, string> = {
   resourcepack: 'resourcepack',
   datapack: 'datapack',
   schematic: 'schematic',
+  server: 'server',
   addon: 'addon',
   cosmetic: 'decorations',
 }
@@ -216,6 +217,12 @@ export function isLauncherType(value: unknown): boolean {
   return LAUNCHER_TYPES.includes(value as ProjectType)
 }
 
+// A server is an address, not a file: it has no versions, no licence and no
+// client or server side.
+export function hasVersions(type: unknown): boolean {
+  return type !== 'server'
+}
+
 export function isVersionChannel(value: unknown): value is VersionChannel {
   return VERSION_CHANNELS.includes(value as VersionChannel)
 }
@@ -286,6 +293,21 @@ export const CATEGORY_GROUPS: Partial<Record<ProjectType, Record<string, readonl
     features: ['atmosphere', 'bloom', 'colored-lighting', 'foliage', 'path-tracing', 'pbr', 'performance', 'reflections', 'shadows'],
     performance: ['potato', 'low', 'medium', 'high', 'screenshot'],
   },
+  server: {
+    gameplay: [
+      'anarchy', 'battle-royale', 'bedwars', 'factions', 'gens', 'kitpvp', 'lifesteal', 'minigames', 'oneblock',
+      'parkour', 'prison', 'racing', 'rpg', 'skyblock', 'towns', 'vanilla-like',
+    ],
+    features: [
+      'bosses', 'classes', 'custom-content', 'dungeons', 'economy', 'media', 'personal-worlds', 'plots', 'pokemon',
+      'pve', 'pvp', 'questing', 'teams',
+    ],
+    meta: [
+      'adventure-mode', 'creative-mode', 'hardcore-mode', 'survival-mode', 'crossplay', 'keep-inventory', 'network',
+      'offline-mode', 'whitelisted', 'world-resets',
+    ],
+    community: ['competitive', 'creator-community', 'mmo', 'recording-smp', 'roleplay', 'smp', 'social', 'technical'],
+  },
 }
 
 const grouped = (type: ProjectType) => Object.values(CATEGORY_GROUPS[type] ?? {}).flat()
@@ -305,6 +327,7 @@ export const CATEGORIES: Record<ProjectType, readonly string[]> = {
   ],
   resourcepack: grouped('resourcepack'),
   shader: grouped('shader'),
+  server: grouped('server'),
   datapack: [
     'adventure', 'decoration', 'equipment', 'game-mechanics', 'magic', 'minigame',
     'mobs', 'technology', 'tweaks', 'utility', 'worldgen',

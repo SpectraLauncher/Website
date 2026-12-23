@@ -35,13 +35,13 @@ describe('addon nie pyta o pola Minecrafta', () => {
   })
 
   it('tagi, panel admina i kreator nie pytaja o srodowisko', () => {
-    expect(read('app/pages/[type]/[slug]/settings/tags.vue')).toContain('v-if="!isLauncherType(project?.type)"')
+    expect(read('app/pages/[type]/[slug]/settings/tags.vue')).toContain('v-if="!isLauncherType(project?.type) && hasVersions(project?.type)"')
     expect(read('app/pages/admin/catalog.vue')).toContain('v-if="!isLauncherType(selected.type)"')
     expect(read('app/pages/create/project.vue')).not.toContain('ENVIRONMENTS')
   })
 
   it('serwer nie zapisuje addonowi srodowiska', () => {
-    expect(read('server/utils/catalog.ts')).toMatch(/isLauncherType\(current\.type\)\s*\? \[\]/)
+    expect(read('server/utils/catalog.ts')).toMatch(/isLauncherType\(current\.type\) \|\| !hasVersions\(current\.type\)\s*\? \[\]/)
   })
 
   it('istniejace addony traca loader spectra i srodowisko client', () => {

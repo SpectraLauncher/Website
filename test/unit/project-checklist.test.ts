@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import {
-  CHECKLIST_ITEMS,
+  CHECKLIST_ITEMS, checklistItems,
   REQUIRED,
   checklistState,
   isReadyToSubmit,
@@ -28,7 +28,7 @@ describe('checklistState', () => {
 
   it('pusty projekt nie ma nic', () => {
     const state = checklistState({})
-    for (const item of CHECKLIST_ITEMS) expect(state[item], item).toBe(false)
+    for (const item of checklistItems('mod')) expect(state[item], item).toBe(false)
   })
 
   // A one-word summary passes a "not empty" check and still tells a reader
@@ -65,6 +65,6 @@ describe('co blokuje wyslanie', () => {
   })
 
   it('wypisuje wszystko, czego brakuje, a nie tylko pierwsze', () => {
-    expect(missingRequired(checklistState({}))).toEqual([...REQUIRED])
+    expect(missingRequired(checklistState({}))).toEqual(REQUIRED.filter(item => item !== 'server'))
   })
 })

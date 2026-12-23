@@ -85,7 +85,8 @@ export function getUser(id: string) {
 
 export async function friendsOf(userId: string) {
   const rows = await q<any>(
-    `SELECT u.id, u.name, u.username, u.image, u."mcUsername", u.presence, u."lastSeen", u.playing,
+    `SELECT u.id, u.name, u.username, u.image, u."mcUsername", u.presence, u."lastSeen",
+            u.playing AND (u."playingFor" IS NULL OR $1 = ANY(u."playingFor")) AS playing,
             f.id AS "friendshipId"
      FROM friendship f
      JOIN "user" u ON u.id = CASE WHEN f.requester_id = $1 THEN f.addressee_id ELSE f.requester_id END

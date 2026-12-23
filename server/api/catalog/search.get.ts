@@ -1,4 +1,4 @@
-const SORTS = ['relevance', 'updated', 'created'] as const
+const SORTS = ['relevance', 'updated', 'created', 'players', 'plays', 'follows'] as const
 
 export default defineEventHandler(async (event) => {
   const viewer = await requireCatalogRead(event)
@@ -20,6 +20,11 @@ export default defineEventHandler(async (event) => {
     anyCategories: listParam(query.anyCategories),
     environment: listParam(query.environment)?.filter(isEnvironment),
     dependsOn: listParam(query.dependsOn),
+    languages: listParam(query.languages),
+    regions: listParam(query.regions),
+    notRegions: listParam(query.notRegions),
+    serverKinds: listParam(query.serverKinds),
+    serverStatus: listParam(query.serverStatus),
     openSource: query.openSource === 'true' ? true : query.openSource === 'false' ? false : undefined,
     notDisclosures: listParam(query.notDisclosures)?.filter(isDisclosureKey),
     sort: SORTS.includes(query.sort as never) ? query.sort as typeof SORTS[number] : 'downloads',
@@ -47,6 +52,7 @@ export default defineEventHandler(async (event) => {
          ) file ON TRUE
          WHERE p.id = ANY($1)`, [hitIds, viewer?.id ?? null, gameVersions ?? null, loaders ?? null])
     : []
+  const servers = await serversOf(list.hits)
   const actionsById = new Map(actions.map(action => [action.project_id, action]))
   return {
     hits: list.hits.map((project) => {
@@ -61,6 +67,7 @@ export default defineEventHandler(async (event) => {
       }
       return {
         ...shortProject(project),
+        ...(servers.has(project.id) ? { server: servers.get(project.id) } : {}),
         ...(action ? { following: action.following, download } : {}),
         ...(modgradeUrl ? { modgradeUrl } : {}),
       }

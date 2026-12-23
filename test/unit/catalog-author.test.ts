@@ -92,7 +92,7 @@ describe('strona zakladania projektu', () => {
     for (const field of ['type:', 'title:', 'slug:', 'orgId:', 'visibility:', 'summary:', 'authorship: true']) expect(page).toContain(field)
     for (const later of ['license:', 'description:', 'categories:', '/versions`', '/submit`']) expect(page).not.toContain(later)
     expect(page).toContain('/icon`')
-    expect(page).toContain('/settings`')
+    expect(page).toContain('/settings${')
   })
 
   it('wlasciciel ma awatar: konto albo logo organizacji', () => {

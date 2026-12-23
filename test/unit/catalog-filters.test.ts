@@ -51,7 +51,7 @@ describe('filtry katalogu per typ', () => {
       for (const type of PROJECT_CATALOG_TYPES) {
         for (const section of filterSections(type)) {
           expect(lookup(section.title), `${lang} ${section.title}`).toBeTypeOf('string')
-          for (const option of section.labelKey === 'catalog.loaderNames' ? [] : section.options) {
+          for (const option of !section.labelKey || section.labelKey === 'catalog.loaderNames' ? [] : section.options) {
             expect(lookup(`${section.labelKey}.${option}`), `${lang} ${section.labelKey}.${option}`).toBeTypeOf('string')
           }
         }

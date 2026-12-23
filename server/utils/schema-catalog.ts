@@ -555,6 +555,23 @@ export async function ensureCatalogSchema() {
     )
   `)
 
+  // What a server project answered the last time it was asked. Apart from the
+  // project row, which would otherwise change every five minutes.
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS server_status (
+      project_id TEXT PRIMARY KEY REFERENCES project(id) ON DELETE CASCADE,
+      address    TEXT NOT NULL,
+      checked    BIGINT NOT NULL DEFAULT 0,
+      seen       BIGINT NOT NULL DEFAULT 0,
+      failures   INTEGER NOT NULL DEFAULT 0,
+      players    INTEGER NOT NULL DEFAULT 0,
+      max        INTEGER NOT NULL DEFAULT 0,
+      version    TEXT NOT NULL DEFAULT '',
+      motd       TEXT NOT NULL DEFAULT ''
+    );
+    CREATE INDEX IF NOT EXISTS idx_server_status_checked ON server_status (checked)
+  `)
+
   // Members of an imported organization who had no Spectra account linked to
   // Modrinth yet. Linking one turns the row into an invitation.
   await pool.query(`

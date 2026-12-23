@@ -59,6 +59,18 @@ export async function recordView(event: H3Event, projectId: string): Promise<boo
   return true
 }
 
+/** A join counts where a download does: the total and the daily chart are the same numbers. */
+export async function recordPlay(event: H3Event, projectId: string): Promise<boolean> {
+  const day = metricDay()
+  const first = await exec(
+    `INSERT INTO project_view_seen (project_id, day, visitor) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING`,
+    [projectId, day, `play:${visitorKey(event, day)}`])
+  if (!first) return false
+  await exec('UPDATE project SET downloads = downloads + 1 WHERE id = $1', [projectId])
+  await recordDownload(projectId)
+  return true
+}
+
 // A download redirect is a traffic metric. Settlement requires a separate event
 // whose qualification and deduplication can be audited.
 export async function recordDownload(projectId: string) {

@@ -6,6 +6,7 @@ const localePath = useLocalePath()
 const session = useAuthSession()
 const origin = useRequestURL().origin
 const toast = useToast()
+const { copy: copyAddress } = useCopyAddress()
 const busy = ref(false)
 const followLabel = computed(() => t(props.hit.following ? 'catalog.projectActions.unfollow' : 'catalog.follow'))
 
@@ -39,7 +40,12 @@ async function copy() {
         :to="hit.modgradeUrl" target="_blank" rel="noopener noreferrer"
         :aria-label="t('catalog.insights.viewModgrade')" />
     </UTooltip>
-    <UTooltip :text="t(hit.download ? 'catalog.projectActions.downloadLatest' : 'catalog.noVersions')">
+    <UButton v-if="hit.server" size="sm" color="primary" icon="i-uil-play" :label="t('catalog.server.playShort')" :to="serverPlayLink(hit.slug)" external />
+    <UTooltip v-if="hit.server" :text="t('catalog.server.copy', { address: hit.server.address })">
+      <UButton size="sm" color="neutral" variant="outline" icon="i-uil-copy"
+        :aria-label="t('catalog.server.copy', { address: hit.server.address })" @click="copyAddress(hit.server.address)" />
+    </UTooltip>
+    <UTooltip v-else :text="t(hit.download ? 'catalog.projectActions.downloadLatest' : 'catalog.noVersions')">
       <span class="inline-flex">
         <UButton size="sm" color="neutral" variant="outline" icon="i-uil-download-alt"
           :to="hit.download ?? undefined" :disabled="!hit.download" external no-prefetch

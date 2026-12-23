@@ -7,6 +7,7 @@ export interface CatalogHit {
   title: string
   summary: string
   icon: string | null
+  banner?: string | null
   categories: string[]
   gameVersions: string[]
   loaders: string[]
@@ -16,6 +17,7 @@ export interface CatalogHit {
   following?: boolean
   download?: string | null
   modgradeUrl?: string
+  server?: PublicServer
 }
 
 /** One entry in a version's dependency list, as the project endpoint sends it. */

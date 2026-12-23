@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
   // The body is the only thing edit_body covers, and somebody may hold that
   // without edit_details — a translator, say. Two guards, one route.
   const wantsBody = 'description' in body
-  const wantsDetails = DETAILS.some(key => key in body)
+  const wantsDetails = 'server' in body || DETAILS.some(key => key in body)
 
   const { project } = await editableProject(event, wantsDetails ? 'edit_details' : 'edit_body')
   if (wantsBody && wantsDetails) {
@@ -34,6 +34,8 @@ export default defineEventHandler(async (event) => {
       links: 'links' in input ? cleanLinks(input.links) : project.links,
     })
   }
+
+  if ('server' in body) await saveServer(project, body.server)
 
   const updated = await updateProject(project.id, input)
 

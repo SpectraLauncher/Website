@@ -15,6 +15,10 @@ export function addonInstallLink(slug: string): string {
   return `spectra://addon/${encodeURIComponent(slug)}`
 }
 
+export function serverPlayLink(slug: string): string {
+  return `spectra://server/${encodeURIComponent(slug)}`
+}
+
 export const ADDON_REVIEW_ITEMS = ['permissions', 'network', 'code', 'backend'] as const
 export type AddonReviewItem = typeof ADDON_REVIEW_ITEMS[number]
 

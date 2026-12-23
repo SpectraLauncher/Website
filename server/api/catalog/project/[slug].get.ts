@@ -6,7 +6,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'no such project' })
   }
 
-  if (notModified(event, project!)) return null
+  // A server's players change without the project changing.
+  if (hasVersions(project!.type) && notModified(event, project!)) return null
 
   const versions = await versionsOf(project!.id)
   const files = await filesForVersions(versions.map(v => v.id))
@@ -14,6 +15,8 @@ export default defineEventHandler(async (event) => {
   const dependents = await dependentsOf(project!.id)
   const gallery = await galleryOf(project!.id)
   const owner = await projectOwner(project!.owner_id, project!.org_id)
+
+  const server = (await serversOf([project!])).get(project!.id)
 
   await recordView(event, project!.id).catch(e => console.error('[attribution] view', e))
   const following = viewer ? await isFollowing(viewer.id, project!.id) : false
@@ -25,6 +28,7 @@ export default defineEventHandler(async (event) => {
       owner,
       following,
       dependents,
+      ...(server ? { server } : {}),
       favourited,
     },
     gallery,

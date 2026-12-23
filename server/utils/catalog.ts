@@ -15,11 +15,13 @@ import {
   MAX_FEATURED_CATEGORIES,
   OSI_LICENSES,
   VISIBILITY_STATUS,
+  CATEGORY_GROUPS,
   applyVisibility,
   approvalAfter,
   categoriesFor,
   CROSS_LISTED_TYPES,
   crossListedLoaders,
+  hasVersions,
   initialStatus,
   isActiveType,
   isEnvironment,
@@ -415,7 +417,7 @@ export async function updateProject(id: string | number, input: ProjectInput): P
       Date.now(),
       ownerId,
       orgId,
-      isLauncherType(current.type)
+      isLauncherType(current.type) || !hasVersions(current.type)
         ? []
         : input.environment === undefined
           ? current.environment
@@ -669,7 +671,13 @@ export interface ListQuery {
   dependsOn?: string[]
   openSource?: boolean
   notDisclosures?: string[]
-  sort?: 'downloads' | 'updated' | 'created' | 'relevance'
+  /** Filters only a server answers to. Languages and regions match any one of theirs. */
+  languages?: string[]
+  regions?: string[]
+  notRegions?: string[]
+  serverKinds?: string[]
+  serverStatus?: string[]
+  sort?: 'downloads' | 'updated' | 'created' | 'relevance' | 'players' | 'plays' | 'follows'
   direction?: 'asc' | 'desc'
   offset?: number
   limit?: number
@@ -681,6 +689,17 @@ export interface ListResult {
   total: number
   offset: number
   limit: number
+}
+
+const SERVER_ONLINE = `EXISTS (SELECT 1 FROM server_status s
+  WHERE s.project_id = project.id AND s.seen > 0 AND s.failures < 3)`
+
+const SERVER_ORDER: Partial<Record<string, string>> = {
+  follows: 'follows DESC, updated DESC',
+  players: `(SELECT CASE WHEN s.seen > 0 AND s.failures < 3 THEN s.players ELSE -1 END
+    FROM server_status s WHERE s.project_id = project.id) DESC NULLS LAST, follows DESC, updated DESC`,
+  plays: `(SELECT SUM(m.downloads) FROM project_metric m WHERE m.project_id = project.id
+    AND m.day > to_char(now() AT TIME ZONE 'UTC' - interval '14 days', 'YYYY-MM-DD')) DESC NULLS LAST, follows DESC, updated DESC`,
 }
 
 // One query shape for the admin panel, the site and the v2 API. Filters are
@@ -716,7 +735,22 @@ export async function listProjects(input: ListQuery): Promise<ListResult> {
   if (input.licenses?.length) add('license = ANY($?)', input.licenses)
   if (input.notLoaders?.length) add('NOT (loaders && $?)', input.notLoaders)
   if (input.notCategories?.length) add('NOT (categories && $?)', input.notCategories)
-  if (input.anyCategories?.length) add('categories && $?', input.anyCategories)
+  if (input.anyCategories?.length) {
+    // Any of a heading, but every heading: "PvP or PvE" and "Survival mode".
+    const headings = Object.values(CATEGORY_GROUPS[input.type as ProjectType] ?? {})
+      .map(group => input.anyCategories!.filter(category => group.includes(category)))
+      .filter(picked => picked.length)
+    for (const picked of headings.length ? headings : [input.anyCategories]) add('categories && $?', picked)
+  }
+  if (input.languages?.length) add(`meta->'server'->'languages' ?| $?::text[]`, input.languages)
+  if (input.regions?.length) add(`meta->'server'->>'region' = ANY($?)`, input.regions)
+  if (input.notRegions?.length) add(`COALESCE(meta->'server'->>'region', '') <> ALL($?)`, input.notRegions)
+  const kind = input.serverKinds?.length === 1 ? input.serverKinds[0] : ''
+  if (kind === 'modpack') where.push(`meta->'server'->>'packVersion' IS NOT NULL`)
+  if (kind === 'vanilla') where.push(`meta->'server'->>'packVersion' IS NULL`)
+  const state = input.serverStatus?.length === 1 ? input.serverStatus[0] : ''
+  if (state === 'online') where.push(SERVER_ONLINE)
+  if (state === 'offline') where.push(`NOT ${SERVER_ONLINE}`) // sql-safe: a constant fragment
   if (input.openSource !== undefined) {
     add(input.openSource ? 'license = ANY($?)' : '(license IS NULL OR NOT (license = ANY($?)))', OSI_LICENSES)
   }
@@ -759,7 +793,7 @@ export async function listProjects(input: ListQuery): Promise<ListResult> {
       : input.sort === 'relevance' && searchParam
         // sql-safe: searchParam is a placeholder number this function generated
         ? `ts_rank_cd(search, plainto_tsquery('simple', $${searchParam})) DESC, downloads DESC`
-        : 'downloads DESC, updated DESC'
+        : SERVER_ORDER[input.sort ?? ''] ?? 'downloads DESC, updated DESC'
 
   const limit = Math.min(Math.max(Number(input.limit) || 20, 1), 100)
   const offset = Math.max(Number(input.offset) || 0, 0)

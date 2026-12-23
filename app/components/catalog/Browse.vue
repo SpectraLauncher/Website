@@ -7,12 +7,18 @@ const props = defineProps<{
   icon: string
 }>()
 
-const { t, te } = useI18n()
+const { t, te, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const { count } = useCatalogFormat()
 
-const SORTS = ['relevance', 'downloads', 'updated', 'created'] as const
+const forServers = props.type === 'server'
+const DEFAULT_SORT = forServers ? 'relevance' : 'downloads'
+const SORTS: readonly string[] = forServers
+  ? ['relevance', 'plays', 'players', 'follows', 'created', 'updated']
+  : ['relevance', 'downloads', 'updated', 'created']
+const DEFAULTS = (props.type && DEFAULT_FILTERS[props.type]) || {}
+const isDefault = (key: string, values: readonly string[] = []) => (DEFAULTS[key] ?? []).join() === values.join()
 const PER_PAGE = [20, 50, 100]
 
 const list = (value: unknown): string[] =>
@@ -22,10 +28,10 @@ const list = (value: unknown): string[] =>
 // someone can send, and the back button walks the filters rather than the page.
 const query = ref(String(route.query.q ?? ''))
 const picked = reactive<Record<string, string[]>>(
-  Object.fromEntries(Object.keys(FILTER_PARAMS).map(key => [key, list(route.query[key])])))
+  Object.fromEntries(Object.keys(FILTER_PARAMS).map(key => [key, route.query[key] === undefined ? [...DEFAULTS[key] ?? []] : list(route.query[key]).filter(value => value !== 'any')])))
 const showAllVersions = ref(route.query.h === '1')
 
-const sort = ref(SORTS.includes(route.query.sort as never) ? String(route.query.sort) : 'downloads')
+const sort = ref(SORTS.includes(String(route.query.sort)) ? String(route.query.sort) : DEFAULT_SORT)
 const perPage = ref(PER_PAGE.includes(Number(route.query.per)) ? Number(route.query.per) : 20)
 const layout = ref(route.query.view === 'grid' ? 'grid' : 'rows')
 const page = ref(Math.max(1, Number(route.query.page) || 1))
@@ -55,7 +61,7 @@ function clearSection(section: FilterSection) {
   }
 }
 
-const activeCount = computed(() => keys.value.reduce((total, key) => total + (picked[key]?.length ?? 0), 0))
+const activeCount = computed(() => keys.value.reduce((total, key) => total + (isDefault(key, picked[key]) ? 0 : picked[key]?.length || 1), 0))
 
 const advancedOpen = ref(sections.value.some(section => section.card === 'advanced' && sectionCount(section)))
 const advancedCounts = computed(() => {
@@ -69,10 +75,16 @@ const advancedCounts = computed(() => {
 const QUICK_CHIPS = 8
 const MIN_HIDDEN = 3
 const expandedSections = ref<string[]>([])
+const needles = reactive<Record<string, string>>({})
 
 // Picked chips always stay in view; the rest fold away once enough of them
 // would, as there is no point hiding two chips behind a button.
 function shownOptions(section: FilterSection): readonly string[] {
+  if (section.searchable) {
+    const needle = (needles[section.key] ?? '').trim().toLocaleLowerCase(locale.value)
+    return sortedLanguages(section.options, locale.value)
+      .filter(option => !needle || label(section, option).toLocaleLowerCase(locale.value).includes(needle))
+  }
   if (expandedSections.value.includes(section.key)) return section.options
   const tail = section.options.slice(QUICK_CHIPS).filter(option => chipState(section, picked, option) === 'off')
   if (tail.length < MIN_HIDDEN) return section.options
@@ -86,6 +98,7 @@ function toggleExpanded(key: string) {
 }
 
 function label(section: FilterSection, value: string): string {
+  if (section.searchable) return languageName(value, locale.value)
   const key = section.labelKey ? `${section.labelKey}.${value}` : ''
   return key && te(key) ? t(key) : value
 }
@@ -137,9 +150,9 @@ function sync(resetPage = true) {
   router.replace({
     query: {
       q: query.value || undefined,
-      ...Object.fromEntries(keys.value.map(key => [key, picked[key]?.join(',') || undefined])),
+      ...Object.fromEntries(keys.value.map(key => [key, isDefault(key, picked[key]) ? undefined : picked[key]?.join(',') || 'any'])),
       h: showAllVersions.value ? '1' : undefined,
-      sort: sort.value === 'downloads' ? undefined : sort.value,
+      sort: sort.value === DEFAULT_SORT ? undefined : sort.value,
       per: perPage.value === 20 ? undefined : perPage.value,
       view: layout.value === 'rows' ? undefined : layout.value,
       page: page.value > 1 ? page.value : undefined,
@@ -155,7 +168,7 @@ watch(page, () => {
 })
 
 function clearFilters() {
-  for (const key of keys.value) picked[key] = []
+  for (const key of keys.value) picked[key] = [...DEFAULTS[key] ?? []]
 }
 
 const seoTitle = computed(() => te(`catalogSeo.${props.prefix}`) ? t(`catalogSeo.${props.prefix}`) : props.title)
@@ -228,7 +241,9 @@ defineOgImage('Spectra', { title: () => seoTitle.value, description: () => props
                 v-else-if="section.kind === 'project'"
                 v-model="picked.dep!"
               />
-              <div v-else class="flex flex-wrap gap-1.5">
+              <div v-else class="flex flex-wrap gap-1.5" :class="section.searchable && 'max-h-52 overflow-y-auto'">
+                <UInput v-if="section.searchable" v-model="needles[section.key]" size="sm" icon="i-uil-search"
+                  class="sticky top-0 z-10 w-full bg-panel" :placeholder="t('catalog.search')" :aria-label="`${t('catalog.search')}: ${t(section.title)}`" />
                 <CatalogFilterChip
                   v-for="option in shownOptions(section)"
                   :key="option"
@@ -241,7 +256,7 @@ defineOgImage('Spectra', { title: () => seoTitle.value, description: () => props
                   @exclude="toggleChip(section, picked, option, true)"
                 />
                 <button
-                  v-if="expandedSections.includes(section.key) || shownOptions(section).length < section.options.length"
+                  v-if="!section.searchable && (expandedSections.includes(section.key) || shownOptions(section).length < section.options.length)"
                   type="button"
                   class="h-7 cursor-pointer rounded-lg px-2 text-xs font-semibold text-dimmed transition-colors hover:bg-white/5 hover:text-highlighted"
                   @click="toggleExpanded(section.key)"

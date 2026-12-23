@@ -71,7 +71,7 @@ defineOgImage('Entity', {
   image: () => project.value?.icon || undefined,
   facts: () => (project.value
     ? [
-        { value: count(project.value.downloads), label: t('catalog.downloadsLabel') },
+        ...(project.value.server ? [] : [{ value: count(project.value.downloads), label: t('catalog.downloadsLabel') }]),
         { value: count(project.value.follows), label: t('catalog.followers') },
         ...(project.value.gameVersions.length
           ? [{ value: project.value.gameVersions[project.value.gameVersions.length - 1]!, label: 'Minecraft' }]

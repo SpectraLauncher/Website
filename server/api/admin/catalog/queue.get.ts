@@ -44,6 +44,8 @@ export default defineEventHandler(async (event) => {
       // The same rules the author saw before submitting, so a moderator is not
       // reading a second opinion about the same project.
       checks: checklistState({
+        type: row.type,
+        meta: row.meta,
         summary: row.summary,
         description: row.description,
         icon: row.icon,

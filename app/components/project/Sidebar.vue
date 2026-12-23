@@ -26,9 +26,9 @@ const packFormat = computed(() => latest.value?.meta?.packFormat)
 
 const launcher = computed(() => (latest.value ? launcherRequirement(latest.value.meta) : null))
 
-const hasCompatibility = computed(() =>
+const hasCompatibility = computed(() => !props.project.server && (
   props.project.gameVersions.length || props.project.loaders.length
-  || props.project.environment?.length || packFormat.value || launcher.value)
+  || props.project.environment?.length || packFormat.value || launcher.value))
 
 const links = computed(() => Object.entries(props.project.links ?? {}).filter(([, url]) => url))
 

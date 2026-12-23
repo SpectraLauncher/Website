@@ -6,7 +6,7 @@ const { count, when } = useCatalogFormat()
 
 <template>
   <span class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted">
-    <span class="inline-flex items-center gap-1.5" :title="t('catalog.downloads', { n: count(hit.downloads) })">
+    <span v-if="!hit.server" class="inline-flex items-center gap-1.5" :title="t('catalog.downloads', { n: count(hit.downloads) })">
       <UIcon name="i-uil-download-alt" class="size-4 shrink-0" aria-hidden="true" />
       <span class="sr-only">{{ t('catalog.downloads', { n: count(hit.downloads) }) }}</span>
       <span class="tabular-nums" aria-hidden="true">{{ count(hit.downloads) }}</span>

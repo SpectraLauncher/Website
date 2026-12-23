@@ -102,7 +102,7 @@ async function create() {
       }).catch(() => {})
     }
 
-    await navigateTo(localePath(`${project.path}/settings`))
+    await navigateTo(localePath(`${project.path}/settings${hasVersions(type.value) ? '' : '/server'}`))
   }
   catch (e: any) {
     problem.value = e?.data?.statusMessage || t('auth.genericError')

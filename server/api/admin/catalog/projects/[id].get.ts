@@ -13,6 +13,7 @@ export default defineEventHandler(async (event) => {
   return {
     project: { ...fullProject(project, versions, files), owner, requestedStatus: project.requested_status ?? null },
     gallery,
+    server: (await serversOf([project])).get(project.id) ?? null,
     scans,
     reviewer: reviewers[project.id] ?? null,
   }

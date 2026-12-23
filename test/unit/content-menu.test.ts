@@ -8,13 +8,13 @@ const navbar = readFileSync('app/components/site/Navbar.vue', 'utf8')
 
 describe('content menu', () => {
   it('lists the Minecraft content kinds in the agreed order, without launcher addons', () => {
-    expect(CONTENT_MENU).toEqual(['mod', 'modpack', 'resourcepack', 'datapack', 'schematic', 'plugin'])
+    expect(CONTENT_MENU).toEqual(['mod', 'modpack', 'resourcepack', 'datapack', 'schematic', 'plugin', 'server'])
   })
 
   it('links open types, greys out the rest and carries no descriptions', () => {
     const items = contentMenu(path => `/pl${path}`, key => key)
     expect(items.map(item => item.label)).toEqual([
-      'nav.mods', 'nav.modpacks', 'nav.resourcepacks', 'nav.datapacks', 'nav.schematics', 'nav.plugins',
+      'nav.mods', 'nav.modpacks', 'nav.resourcepacks', 'nav.datapacks', 'nav.schematics', 'nav.plugins', 'nav.servers',
     ])
     for (const [i, type] of CONTENT_MENU.entries()) {
       expect(items[i], type).not.toHaveProperty('description')

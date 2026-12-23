@@ -15,6 +15,7 @@ export interface PublishedFile {
 
 /** A version and its files, checked, created and sent to the scanner: the upload form and an import share it. */
 export async function publishVersion(project: ProjectRow, userId: string, body: VersionInput, files: PublishedFile[]) {
+  if (!hasVersions(project.type)) throw createError({ statusCode: 400, statusMessage: 'a server has no versions' })
   const [serverPack, extraServerPack] = files.filter(file => file.serverPack)
   if (serverPack) {
     if (project.type !== 'modpack' || extraServerPack) {

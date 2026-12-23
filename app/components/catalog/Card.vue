@@ -6,7 +6,9 @@ const localePath = useLocalePath()
 </script>
 
 <template>
-  <UiPanel class="flex h-full flex-col p-4 hover:border-zinc-600 sm:p-5">
+  <UiPanel class="flex h-full flex-col overflow-hidden p-4 hover:border-zinc-600 sm:p-5">
+    <img v-if="hit.server && hit.banner" :src="hit.banner" alt="" loading="lazy"
+      class="-mx-4 -mt-4 mb-4 aspect-[2/1] w-[calc(100%+2rem)] max-w-none border-b border-raised-line object-cover sm:-mx-5 sm:-mt-5 sm:w-[calc(100%+2.5rem)]">
     <NuxtLink :to="localePath(hit.path)"
       class="flex flex-1 flex-col rounded-lg focus-visible:outline-2 focus-visible:outline-primary">
       <span class="flex items-start gap-3">

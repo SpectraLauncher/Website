@@ -32,6 +32,7 @@ export const CATALOG_TYPES: CatalogTypeInfo[] = [
   { type: 'shader', prefix: 'shader', icon: 'i-uil-sun', key: 'shaders' },
   { type: 'modpack', prefix: 'pack', icon: 'i-uil-archive', key: 'modpacks' },
   { type: 'schematic', prefix: 'schematic', icon: 'i-uil-cube', key: 'schematics' },
+  { type: 'server', prefix: 'server', icon: 'i-uil-server', key: 'servers' },
 ]
 
 export const ACTIVE_CATALOG_TYPES = CATALOG_TYPES.filter(entry => isActiveType(entry.type))

@@ -32,10 +32,10 @@ async function copyProject(value: string) {
   catch { toast.add({ title: t('auth.genericError'), color: 'error' }) }
 }
 
-const actions = computed<DropdownMenuItem[][]>(() => [[
+const actions = computed<DropdownMenuItem[][]>(() => [hasVersions(props.project.type) ? [
   { label: t('catalog.projectActions.dependents'), icon: 'i-uil-layer-group', to: localePath({ path: '/search', query: { dep: props.project.slug } }) },
   { label: t('catalog.projectActions.modpacks'), icon: 'i-uil-archive', to: localePath({ path: '/pack', query: { dep: props.project.slug } }) },
-], [
+] : [], [
   { label: t('reports.title'), icon: 'i-uil-exclamation-octagon', color: 'error', onSelect: () => {
     if (account.value) reportOpen.value = true
     else void navigateTo(localePath('/auth/login'))
@@ -161,7 +161,8 @@ async function toggleFollow() {
           <p class="mt-2 max-w-2xl text-pretty text-muted">{{ project.summary }}</p>
 
           <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-dimmed">
-            <span class="inline-flex items-center gap-1.5">
+            <CatalogServerDetails v-if="project.server" :server="project.server" />
+            <span v-else class="inline-flex items-center gap-1.5">
               <UIcon name="i-uil-download-alt" class="size-4" />
               {{ t('catalog.downloads', { n: count(project.downloads) }) }}
             </span>
@@ -183,13 +184,15 @@ async function toggleFollow() {
             :disabled="!primaryFile"
             external
           />
+          <UButton v-if="project.server" size="lg" color="primary" icon="i-uil-play" :label="t('catalog.server.play')"
+            :to="serverPlayLink(project.slug)" external />
           <!-- A project that ships for several game versions or loaders offers
                the choice here rather than making somebody read the table. -->
           <ProjectDownloadPicker
-            v-if="hasDownload"
+            v-else-if="hasDownload"
             :versions="project.versions"
           />
-          <UTooltip v-else :text="t('catalog.noReleaseYet')">
+          <UTooltip v-else-if="hasVersions(project.type)" :text="t('catalog.noReleaseYet')">
             <UButton
               size="lg"
               color="primary"
@@ -284,6 +287,7 @@ async function toggleFollow() {
 
       <div class="flex min-w-0 flex-col gap-4">
         <slot name="sidebar" />
+        <ProjectServerFacts v-if="project.server" :server="project.server" :game-versions="project.gameVersions" />
         <ProjectSidebar :project="project" />
         <ProjectDependents :dependents="project.dependents ?? []" />
       </div>

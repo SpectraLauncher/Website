@@ -71,6 +71,8 @@ export interface CatalogProjectData {
   versions: CatalogVersion[]
   follows: number
   following?: boolean
+  /** Only on a project of type `server`. */
+  server?: PublicServer
   dependents?: DependentProject[]
   favourited?: boolean
   owner?: {

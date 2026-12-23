@@ -35,6 +35,7 @@ const WHERE: Record<ChecklistItem, string> = {
   categories: '/tags',
   license: '/license',
   version: '/versions',
+  server: '/server',
   links: '/links',
   disclosures: '/disclosures',
 }
@@ -85,7 +86,7 @@ const collapsed = ref(false)
     </p>
 
     <ul v-if="!collapsed && !isPrivate" class="mt-5 space-y-2.5">
-      <li v-for="item in CHECKLIST_ITEMS" :key="item" class="flex gap-2.5">
+      <li v-for="item in checklistItems(project.type)" :key="item" class="flex gap-2.5">
         <UIcon
           :name="state[item] ? 'i-uil-check' : 'i-uil-circle'"
           class="mt-0.5 size-4 shrink-0"

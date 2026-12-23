@@ -374,6 +374,8 @@ export async function ensureSchema() {
     -- The wide picture behind a profile, the way a project wears its feature
     -- image. Null is the normal state and the page falls back to the site's own.
     ALTER TABLE "user" ADD COLUMN IF NOT EXISTS banner TEXT;
+    -- Friends who may see that this person is playing. Null means all of them.
+    ALTER TABLE "user" ADD COLUMN IF NOT EXISTS "playingFor" TEXT[];
   `)
 }
 

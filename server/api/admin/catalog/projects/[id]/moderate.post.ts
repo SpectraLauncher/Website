@@ -32,7 +32,7 @@ export default defineEventHandler(async (event) => {
     : cleanBody(body.body)
 
   if (decision === 'approve') {
-    requireLicense({ license: project.license, licenseUrl: project.license_url, links: project.links })
+    if (hasVersions(project.type)) requireLicense({ license: project.license, licenseUrl: project.license_url, links: project.links })
     await assertNoModgradeBlocks(project.id)
   }
 

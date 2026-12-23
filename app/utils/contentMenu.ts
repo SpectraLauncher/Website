@@ -5,7 +5,7 @@ import { CATALOG_TYPES } from './catalogTypes'
 // ACTIVE_TYPES and is shown greyed out until then. To add one, put its id
 // here, e.g. 'shader' — the label, icon and address come from CATALOG_TYPES.
 export const CONTENT_MENU: readonly ProjectType[] = [
-  'mod', 'modpack', 'resourcepack', 'datapack', 'schematic', 'plugin',
+  'mod', 'modpack', 'resourcepack', 'datapack', 'schematic', 'plugin', 'server',
 ]
 
 export const COMPACT_MENU_UI = {

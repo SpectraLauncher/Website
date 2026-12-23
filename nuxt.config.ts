@@ -32,7 +32,7 @@ const TOOL_ARTWORK_VERSION = toolArtworkHash.digest('hex').slice(0, 12)
 // They are never prerendered, which is what keeps them out of llms.txt and the
 // markdown mirrors nuxt-ai-ready writes for prerendered pages.
 const CATALOG_PATHS = [
-  '/mod', '/plugin', '/pack', '/shader', '/resourcepack', '/datapack', '/schematic', '/addon', '/org', '/project',
+  '/mod', '/plugin', '/pack', '/shader', '/resourcepack', '/datapack', '/schematic', '/server', '/addon', '/org', '/project',
   '/collection', '/decorations', '/search'
 ]
 

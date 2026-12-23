@@ -69,6 +69,7 @@ interface CaseData {
   project: CaseProject
   gallery: unknown[]
   scans: Record<string, Scan>
+  server: PublicServer | null
   reviewer: { id: string, username: string | null } | null
 }
 
@@ -248,10 +249,12 @@ useSeoMeta({ title: () => project.value?.title ?? t('catalog.admin.review'), rob
         </dl>
       </section>
 
+      <ProjectServerFacts v-if="data?.server" :server="data.server" :game-versions="project.gameVersions" />
+
       <section class="workspace-panel" data-step="checklist">
         <h2 class="mb-4">{{ t('catalog.case.checklist') }}</h2>
         <ul class="grid gap-2 sm:grid-cols-2">
-          <li v-for="item in CHECKLIST_ITEMS" :key="item" class="flex items-center gap-2 text-sm">
+          <li v-for="item in checklistItems(project.type)" :key="item" class="flex items-center gap-2 text-sm">
             <UIcon :name="checks?.[item] ? 'i-uil-check-circle' : 'i-uil-times-circle'" :class="checks?.[item] ? 'text-success' : REQUIRED.includes(item) ? 'text-error' : 'text-warning'" class="size-5 shrink-0" />
             {{ t(`checklist.items.${item}`) }}
             <span v-if="REQUIRED.includes(item)" class="text-xs text-dimmed">{{ t('checklist.required') }}</span>

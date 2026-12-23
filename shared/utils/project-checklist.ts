@@ -1,4 +1,5 @@
-import { licenseProblem } from './catalog-types'
+import { hasVersions, licenseProblem } from './catalog-types'
+import { serverProblem, type ServerInfo } from './server-project'
 
 // What a project still needs before it is worth a moderator's time. This is a
 // pure read over what the project already has, so the same list drives the
@@ -14,6 +15,7 @@ export const CHECKLIST_ITEMS = [
   'categories',
   'license',
   'version',
+  'server',
   'links',
   'disclosures',
 ] as const
@@ -29,9 +31,17 @@ export const REQUIRED: readonly ChecklistItem[] = [
   'categories',
   'license',
   'version',
+  'server',
 ]
 
+export function checklistItems(type?: string): ChecklistItem[] {
+  const foreign: ChecklistItem[] = hasVersions(type) ? ['server'] : ['license', 'version']
+  return CHECKLIST_ITEMS.filter(item => !foreign.includes(item))
+}
+
 export interface ChecklistInput {
+  type?: string
+  meta?: Record<string, unknown> | null
   summary?: string | null
   description?: string | null
   icon?: string | null
@@ -55,8 +65,10 @@ export function checklistState(input: ChecklistInput): Record<ChecklistItem, boo
     icon: filled(input.icon),
     gallery: (input.gallery?.length ?? 0) > 0,
     categories: (input.categories?.length ?? 0) > 0,
-    license: licenseProblem({ license: input.license, licenseUrl: input.licenseUrl, links: input.links }) === null,
-    version: (input.versions?.length ?? 0) > 0,
+    // What the type has no use for counts as done, so it is never asked for.
+    license: !hasVersions(input.type) || licenseProblem({ license: input.license, licenseUrl: input.licenseUrl, links: input.links }) === null,
+    version: !hasVersions(input.type) || (input.versions?.length ?? 0) > 0,
+    server: hasVersions(input.type) || serverProblem(input.meta?.server as Partial<ServerInfo> | undefined) === null,
     links: Object.values(input.links ?? {}).some(Boolean),
     // Ticking nothing is a valid answer, so this counts as done once the author
     // has been through the form at all — which is what the key being present

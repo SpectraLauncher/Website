@@ -19,6 +19,7 @@ const TABS = [
   // at, and the one an author is most likely to skip.
   { id: 'disclosures', to: '/disclosures', icon: 'i-uil-exclamation-circle', need: 'edit_details' },
   { id: 'general', to: '', icon: 'i-uil-info-circle', need: 'edit_details' },
+  { id: 'server', to: '/server', icon: 'i-uil-server', need: 'edit_details' },
   { id: 'tags', to: '/tags', icon: 'i-uil-label', need: 'edit_details' },
   { id: 'description', to: '/description', icon: 'i-uil-align-left', need: 'edit_body' },
   { id: 'license', to: '/license', icon: 'i-uil-book-open', need: 'edit_details' },
@@ -30,7 +31,7 @@ const TABS = [
 ] as const
 
 const tabs = computed<SideNavItem[]>(() => TABS
-  .filter(tab => may(tab.need))
+  .filter(tab => may(tab.need) && (hasVersions(project.value?.type) ? tab.id !== 'server' : !['license', 'versions'].includes(tab.id)))
   .map(tab => ({
     id: tab.id,
     icon: tab.icon,
@@ -107,6 +108,8 @@ useSeoMeta({
         :settings-path="base"
         :submitting="submitting"
         :project="{
+          type: project.type,
+          meta: project.meta,
           summary: project.summary,
           description: project.description,
           icon: project.icon,
