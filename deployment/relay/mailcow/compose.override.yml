@@ -1,0 +1,36 @@
+# For a machine whose ports 80 and 443 already belong to mailcow. Put this next to ../compose.yml;
+# "docker compose" reads both. mailcow's nginx passes 443 on to 172.22.1.1:8443 (see relay.conf),
+# only 7842/udp is reached directly. The certificate comes from certbot (see renew.sh).
+services:
+  relay:
+    # The mail on this machine keeps the other core.
+    cpus: 1
+    cap_add: !reset []
+    volumes: !override
+      - /opt/mailcow-dockerized/data/conf/nginx/relay-cert:/certs:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/generate_204"]
+
+configs:
+  relay:
+    content: |
+      relay_urls = ["https://${RELAY_HOST:-relay.usespectra.app}"]
+      enable_quic_addr_discovery = true
+      min_protocol_version = "iroh-relay-v3"
+      key_cache_capacity = 65536
+      http_bind_addr = "127.0.0.1:8080"
+      metrics_bind_addr = "127.0.0.1:9090"
+
+      [tls]
+      https_bind_addr = "172.22.1.1:8443"
+      quic_bind_addr = "[::]:7842"
+      cert_mode = "Reloading"
+      manual_cert_path = "/certs/cert.pem"
+      manual_key_path = "/certs/key.pem"
+
+      [limits.client.rx]
+      bytes_per_second = 2000000
+      max_burst_bytes = 4000000
+
+volumes:
+  certs: !reset null

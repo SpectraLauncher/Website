@@ -1,0 +1,54 @@
+# Relay for playing in friends' worlds: helps two launchers find each other and carries their
+# encrypted traffic when they cannot connect directly.
+#
+# Run it on a machine of its own, or next to mailcow with the files in mailcow/. Players connect straight to it, so its address is public, and the
+# name must be "DNS only" in Cloudflare. Open 80/tcp, 443/tcp and 7842/udp. The certificate is
+# fetched and renewed by the relay itself.
+services:
+  relay:
+    image: n0computer/iroh-relay:v1.7.0@sha256:078355bb51c14833cdf023563767df6e76d72d08f19c47e983c27608b4f229c0
+    command: ["--config-path", "/relay.toml"]
+    # Players are told the address the relay sees them at, which Docker's own network would hide.
+    network_mode: host
+    restart: unless-stopped
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    volumes:
+      - certs:/certs
+    configs:
+      - source: relay
+        target: /relay.toml
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/generate_204"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+configs:
+  relay:
+    content: |
+      enable_quic_addr_discovery = true
+      min_protocol_version = "iroh-relay-v3"
+      key_cache_capacity = 65536
+      metrics_bind_addr = "127.0.0.1:9090"
+
+      [tls]
+      hostname = ["${RELAY_HOST:-relay.usespectra.app}"]
+      cert_mode = "LetsEncrypt"
+      cert_dir = "/certs"
+      contact = "${RELAY_CONTACT:-no-reply@usespectra.app}"
+
+      # Per launcher: enough for a host with a few guests, too little to use the relay for anything else.
+      [limits.client.rx]
+      bytes_per_second = 2000000
+      max_burst_bytes = 4000000
+
+volumes:
+  certs:

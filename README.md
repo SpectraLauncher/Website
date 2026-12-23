@@ -61,6 +61,7 @@ environment (Docker, systemd unit, hosting panel).
 | `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID` | the Discord tab in the admin panel |
 | `GITHUB_WEBHOOK_SECRET` | release webhook that announces new launcher versions |
 | `NUXT_PUBLIC_UMAMI_SRC`, `NUXT_PUBLIC_UMAMI_ID` | analytics; omit and no script is injected |
+| `NUXT_PUBLIC_ROADMAP_URL` | another board for `/roadmap` instead of the one in `nuxt.config.ts`; set it empty and the page answers 404 |
 
 `R2_PUBLIC_URL` must be the public CDN domain (`https://cdn.…`), not the S3
 signing endpoint — files served from the signing endpoint 403 in the browser.
@@ -224,6 +225,38 @@ node .output/server/index.mjs
 The build prerenders the tool and legal pages (both locales) and fails on a
 prerender error, so a broken page cannot ship as static HTML. A `Dockerfile` is
 included.
+
+### Relay for friends' worlds
+
+The launcher's "invite friends" needs [`deployment/relay/compose.yml`](deployment/relay/compose.yml)
+on a small server of its own, because its address is public:
+
+1. Point `relay.usespectra.app` at that server with an `A` record (and `AAAA` if it has IPv6),
+   set to **DNS only** in Cloudflare.
+2. Open `80/tcp`, `443/tcp` and `7842/udp`.
+3. Copy the file there and run `docker compose up -d` (Compose 2.23.1 or newer). The certificate
+   arrives by itself; `curl https://relay.usespectra.app/ping` then answers `200`.
+
+`docker compose exec relay wget -qO- http://127.0.0.1:9090/metrics` shows how much it carries.
+To move it, start the new one and change the DNS record; launchers need no update.
+
+If mailcow already holds ports 80 and 443 on that server, only `7842/udp` has to be opened, and
+[`deployment/relay/mailcow`](deployment/relay/mailcow) puts the relay behind mailcow's nginx.
+Copy `compose.yml` and the files from that folder to `/opt/spectra-relay`, then as root:
+
+```sh
+cd /opt/spectra-relay && chmod 700 renew.sh
+apt install certbot
+certbot certonly --webroot -w /opt/mailcow-dockerized/data/web -d relay.usespectra.app --deploy-hook /opt/spectra-relay/renew.sh
+docker compose up -d
+cp relay.conf /opt/mailcow-dockerized/data/conf/nginx/
+docker exec mailcowdockerized-nginx-mailcow-1 nginx -t && docker exec mailcowdockerized-nginx-mailcow-1 nginx -s reload
+cp spectra-limits.service /etc/systemd/system/ && systemctl enable --now spectra-limits
+```
+
+The relay has its own certificate, so it never sees the key of the mail server. certbot renews it.
+`limits.nft` allows 60 open connections per address on 80 and 443, and 200 packets a second on
+7842/udp; `nft list counters table inet spectra_limits` shows how many were turned away.
 
 ## Conventions
 

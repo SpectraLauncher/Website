@@ -1,0 +1,33 @@
+#!/usr/sbin/nft -f
+# Keeps one address from taking every connection of the nginx that mail and the relay share.
+# A table of its own: Docker's and mailcow's rules are not touched.
+table inet spectra_limits
+delete table inet spectra_limits
+table inet spectra_limits {
+  set open4 { type ipv4_addr; size 65535; flags dynamic; }
+  set open6 { type ipv6_addr; size 65535; flags dynamic; }
+  set new4 { type ipv4_addr; size 65535; flags dynamic, timeout; timeout 1m; }
+  set new6 { type ipv6_addr; size 65535; flags dynamic, timeout; timeout 1m; }
+  set udp4 { type ipv4_addr; size 65535; flags dynamic, timeout; timeout 1m; }
+  set udp6 { type ipv6_addr; size 65535; flags dynamic, timeout; timeout 1m; }
+  counter web_dropped { }
+  counter relay_dropped { }
+
+  chain limits {
+    type filter hook prerouting priority mangle; policy accept;
+    iifname != "eth0" accept
+    tcp dport { 80, 443 } ct state new jump web
+    udp dport 7842 jump relay
+  }
+  chain web {
+    update @new4 { ip saddr limit rate over 30/second burst 200 packets } counter name web_dropped drop
+    update @new6 { ip6 saddr and ffff:ffff:ffff:ffff:: limit rate over 30/second burst 200 packets } counter name web_dropped drop
+    add @open4 { ip saddr ct count over 60 } counter name web_dropped drop
+    add @open6 { ip6 saddr and ffff:ffff:ffff:ffff:: ct count over 60 } counter name web_dropped drop
+  }
+  chain relay {
+    update @udp4 { ip saddr limit rate over 200/second burst 400 packets } counter name relay_dropped drop
+    update @udp6 { ip6 saddr and ffff:ffff:ffff:ffff:: limit rate over 200/second burst 400 packets } counter name relay_dropped drop
+    limit rate over 5000/second burst 10000 packets counter name relay_dropped drop
+  }
+}

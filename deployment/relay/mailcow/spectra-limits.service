@@ -1,0 +1,14 @@
+[Unit]
+Description=Limits per address for the relay and mailcow's nginx
+Before=docker.service
+After=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /opt/spectra-relay/limits.nft
+ExecReload=/usr/sbin/nft -f /opt/spectra-relay/limits.nft
+ExecStop=/usr/sbin/nft delete table inet spectra_limits
+
+[Install]
+WantedBy=multi-user.target
