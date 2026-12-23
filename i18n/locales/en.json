@@ -4108,6 +4108,7 @@
     "changelog": "Changelog",
     "created": "Published",
     "creators": "Creators",
+    "publisher": "Publisher",
     "details": "Details",
     "download": "Download",
     "downloadsLabel": "Downloads",
@@ -5180,6 +5181,16 @@
       "icon": "Icon",
       "iconRemove": "Remove icon",
       "ownerOrg": "Organization",
+      "laterHint": "Creating opens the project settings, where you add the rest before sending it for review."
+    },
+    "server": {
+      "title": "New server project",
+      "lead": "Put a Minecraft server on the list. The description, tags and pictures come next, in its settings.",
+      "owner": "Publisher",
+      "ownerHint": "Who puts the server on the list: you, or an organization you can publish for.",
+      "summaryPlaceholder": "On this server you can…",
+      "authorship": "I run this server, or its owner allows me to publish it here.",
+      "submit": "Create server project",
       "laterHint": "Creating opens the project settings, where you add the rest before sending it for review."
     },
     "organization": {

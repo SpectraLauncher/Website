@@ -165,7 +165,7 @@ const owner = computed(() => props.project.owner)
       v-if="owner || members?.length"
       class="rounded-2xl border border-panel-line bg-panel p-5"
     >
-      <h2 class="mb-3 text-sm font-semibold">{{ t('catalog.creators') }}</h2>
+      <h2 class="mb-3 text-sm font-semibold">{{ t(project.type === 'server' ? 'catalog.publisher' : 'catalog.creators') }}</h2>
       <ul class="space-y-2">
         <li v-if="owner?.slug">
           <NuxtLink
@@ -182,7 +182,7 @@ const owner = computed(() => props.project.owner)
             </span>
             <span class="min-w-0 flex-1">
               <span class="block truncate text-sm">{{ owner.name || owner.slug }}</span>
-              <span class="block text-xs text-dimmed">
+              <span v-if="project.type !== 'server' || owner.kind === 'organization'" class="block text-xs text-dimmed">
                 {{ owner.kind === 'organization' ? t('catalog.organization') : t('catalog.owner') }}
               </span>
             </span>
@@ -236,6 +236,6 @@ const owner = computed(() => props.project.owner)
         </div>
       </dl>
     </div>
-    <ProjectInsights :project-id="project.id" :links="project.links" />
+    <ProjectInsights :project-id="project.id" :links="project.links" :files="hasVersions(project.type)" />
   </aside>
 </template>

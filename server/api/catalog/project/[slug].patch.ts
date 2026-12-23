@@ -27,7 +27,9 @@ export default defineEventHandler(async (event) => {
   }
   if (wantsBody) input.description = body.description
 
-  if ('license' in input || 'licenseUrl' in input || 'links' in input) {
+  // Links alone can only break a license that is already chosen, by taking its source away.
+  if (hasVersions(project.type)
+    && ('license' in input || 'licenseUrl' in input || ('links' in input && project.license))) {
     requireLicense({
       license: 'license' in input ? input.license : project.license,
       licenseUrl: 'licenseUrl' in input ? input.licenseUrl : project.license_url,

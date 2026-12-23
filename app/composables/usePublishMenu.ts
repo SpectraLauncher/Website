@@ -10,6 +10,11 @@ export function usePublishMenu() {
       to: localePath('/create/project'),
     },
     {
+      label: t('create.server.title'),
+      icon: 'i-uil-server',
+      to: localePath('/create/server'),
+    },
+    {
       label: t('create.organization.title'),
       icon: 'i-uil-users-alt',
       onSelect: () => { creating.organization.value = true },

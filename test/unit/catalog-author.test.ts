@@ -75,10 +75,12 @@ it('trasa zakladania projektu uzywa straznika autora, panel admina zostaje przy 
 })
 
 describe('strona zakladania projektu', () => {
-  const page = readFileSync('app/pages/create/project.vue', 'utf8')
+  const page = readFileSync('app/components/create/Project.vue', 'utf8')
 
   it('ma wlasna brame po stronie Nuxta, opartą o straznika autora', () => {
-    expect(page).toContain("definePageMeta({ middleware: 'catalog-author' })")
+    for (const name of ['project', 'server']) {
+      expect(readFileSync(`app/pages/create/${name}.vue`, 'utf8')).toContain("definePageMeta({ middleware: 'catalog-author' })")
+    }
     expect(readFileSync('app/middleware/catalog-author.ts', 'utf8')).toContain("gateRoute('/api/catalog/author-gate')")
     expect(readFileSync('server/api/catalog/author-gate.get.ts', 'utf8')).toContain('requireCatalogAuthor(event)')
   })
@@ -92,7 +94,13 @@ describe('strona zakladania projektu', () => {
     for (const field of ['type:', 'title:', 'slug:', 'orgId:', 'visibility:', 'summary:', 'authorship: true']) expect(page).toContain(field)
     for (const later of ['license:', 'description:', 'categories:', '/versions`', '/submit`']) expect(page).not.toContain(later)
     expect(page).toContain('/icon`')
-    expect(page).toContain('/settings${')
+    expect(page).toContain('/settings`')
+  })
+
+  it('serwer ma wlasna strone, a zwykly formularz nie proponuje go jako rodzaju', () => {
+    expect(readFileSync('app/pages/create/server.vue', 'utf8')).toContain('<CreateProject server />')
+    expect(page).toContain('PROJECT_CATALOG_TYPES.filter(hasVersions)')
+    expect(page).toMatch(/<p v-if="!server"[\s\S]*?modgradeReview\.newProject/)
   })
 
   it('wlasciciel ma awatar: konto albo logo organizacji', () => {
@@ -105,6 +113,7 @@ describe('strona zakladania projektu', () => {
       expect(readFileSync(`app/components/${menu}.vue`, 'utf8')).toContain('usePublishMenu()')
     }
     expect(readFileSync('app/composables/usePublishMenu.ts', 'utf8')).toContain("to: localePath('/create/project')")
+    expect(readFileSync('app/composables/usePublishMenu.ts', 'utf8')).toMatch(/create\/project'[\s\S]*?create\/server'/)
     expect(readFileSync('app/app.vue', 'utf8')).not.toContain('<CreateProject')
   })
 })

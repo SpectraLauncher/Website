@@ -7,6 +7,7 @@ import { checklistItems, checklistState, isReadyToSubmit } from '../../shared/ut
 import { SERVER_LANGUAGES, SERVER_REGIONS, cleanServer, parseServerAddress, serverProblem } from '../../shared/utils/server-project'
 import { DEFAULT_FILTERS, FILTER_PARAMS, filterSections, searchFilters } from '../../app/utils/catalogFilters'
 import { sortedLanguages } from '../../app/utils/languageName'
+import { serverBody, serverDraft } from '../../app/utils/serverDraft'
 
 const locales = ['en', 'pl'].map(loc => JSON.parse(readFileSync(`i18n/locales/${loc}.json`, 'utf8')))
 
@@ -146,5 +147,28 @@ describe('server list ping', () => {
   it('does not believe numbers a server made up', () => {
     expect(readAnswer('{"players":{"online":-5,"max":1e99},"version":{"name":"x\\u0000y"}}'))
       .toEqual({ players: 0, max: 1_000_000, version: 'x y', motd: '' })
+  })
+})
+
+describe('the page of a server', () => {
+  const read = (path: string) => readFileSync(path, 'utf8')
+
+  it('names a publisher, not a creator or an owner, and has no file scan', () => {
+    const sidebar = read('app/components/project/Sidebar.vue')
+    expect(sidebar).toContain("project.type === 'server' ? 'catalog.publisher' : 'catalog.creators'")
+    expect(sidebar).toContain(`v-if="project.type !== 'server' || owner.kind === 'organization'"`)
+    expect(sidebar).toContain(':files="hasVersions(project.type)"')
+    expect(read('app/components/project/Insights.vue')).toMatch(/v-if="files"[^>]*>\s*<h2[^>]*>ModGrade/)
+  })
+
+  it('keeps both ways to join in the form but sends only the chosen one', () => {
+    const draft = serverDraft({ address: 'a.com', region: 'europe', packVersion: 'pack-1' }, ['1.21.4'])
+    expect(draft.modded).toBe(true)
+    draft.recommended = '1.21.4'
+    expect(serverBody(draft)).toMatchObject({ packVersion: 'pack-1', recommended: null, gameVersions: ['1.21.4'] })
+    draft.modded = false
+    expect(serverBody(draft)).toMatchObject({ packVersion: null, recommended: '1.21.4' })
+    expect(serverBody(draft)).not.toHaveProperty('modded')
+    expect(serverProblem(serverBody(serverDraft()) as never)).toBe('address')
   })
 })

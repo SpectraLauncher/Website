@@ -114,4 +114,51 @@ describe.runIf(process.env.SPECTRA_POSTGRES_TESTS === 'true')('server projects',
     expect((await servers.serversOf([await project('survival')])).get('survival')!.plays).toBe(2)
     expect((await ids({ sort: 'plays' }))[0]).toBe('survival')
   })
+
+  describe('through the author routes', () => {
+    let body: Record<string, unknown> = {}
+    const call = async (path: string, slug = '') => {
+      const handler = (await import(path)).default as (event: unknown) => Promise<{ project: { links: Record<string, string>, slug: string } }>
+      return handler({ slug })
+    }
+    const edit = (slug: string, input: Record<string, unknown>) => {
+      body = input
+      return call('../../server/api/catalog/project/[slug].patch', slug)
+    }
+    const create = (input: Record<string, unknown>) => {
+      body = { title: 'New one', authorship: true, ...input }
+      return call('../../server/api/catalog/projects.post')
+    }
+
+    beforeAll(async () => {
+      for (const [name, fn] of Object.entries({
+        ...catalog, ...servers, ...await import('../../server/utils/catalog-present'), ...await import('../../shared/utils/links'),
+        defineEventHandler: (fn: unknown) => fn, readBody: async () => body, setResponseStatus: () => {},
+        requireCatalogAuthor: async () => ({ id: 'maker' }), rateLimit: () => {}, requireHeadroom: async () => {},
+        editableProject: async (event: { slug: string }) => ({ project: await project(event.slug) }),
+      })) vi.stubGlobal(name, fn)
+      await pool.query(`INSERT INTO project (id, slug, type, owner_id, title, status, license, links, created, updated) VALUES
+        ('fresh', 'fresh', 'mod', 'maker', 'fresh', 'draft', NULL, '{}', 1, 1),
+        ('licensed', 'licensed', 'mod', 'maker', 'licensed', 'draft', 'MIT', '{"source":"https://github.com/a/b"}', 1, 1)`)
+    })
+
+    it('saves links without a license, but not over one that needs its source', async () => {
+      const links = { discord: 'https://discord.gg/abc' }
+      expect((await edit('survival', { links })).project.links).toMatchObject(links)
+      expect((await edit('fresh', { links })).project.links).toMatchObject(links)
+      await expect(edit('licensed', { links })).rejects.toMatchObject({ statusCode: 400 })
+      await expect(edit('fresh', { license: null })).rejects.toMatchObject({ statusCode: 400 })
+    })
+
+    it('creates a server with its address in one step, or nothing at all', async () => {
+      const server = { address: 'one.example.com', region: 'europe', gameVersions: ['1.21.4'], recommended: '1.21.4' }
+      await expect(create({ type: 'server', slug: 'one-step', server: { ...server, address: 'nope' } })).rejects.toMatchObject({ statusCode: 400 })
+      expect(await catalog.projectBySlug('one-step')).toBeFalsy()
+
+      await create({ type: 'server', slug: 'one-step', server })
+      expect(await project('one-step')).toMatchObject({ type: 'server', game_versions: ['1.21.4'], meta: { server: { address: 'one.example.com' } } })
+      await create({ type: 'mod', slug: 'just-a-mod', server })
+      expect((await project('just-a-mod')).meta).toEqual({})
+    })
+  })
 })

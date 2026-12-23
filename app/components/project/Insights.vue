@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ProjectInsights } from '~~/shared/utils/project-insights'
 
-const props = defineProps<{ projectId: string, links: Record<string, string> }>()
+const props = defineProps<{ projectId: string, links: Record<string, string>, files: boolean }>()
 const { t, locale } = useI18n()
 const { data, status } = useLazyFetch<ProjectInsights>(() => `/api/catalog/project/${encodeURIComponent(props.projectId)}/insights`, { server: false })
 const count = (value: number) => new Intl.NumberFormat(locale.value).format(value)
@@ -69,7 +69,7 @@ const pending = computed(() => status.value === 'pending' || status.value === 'i
     </div>
   </div>
 
-  <div class="rounded-2xl border border-panel-line bg-panel p-5">
+  <div v-if="files" class="rounded-2xl border border-panel-line bg-panel p-5">
     <h2 class="mb-3 text-sm font-semibold">ModGrade</h2>
     <ul v-if="data?.modgrade" class="space-y-2 text-sm text-muted">
       <li v-if="data.modgrade.title" class="flex items-center gap-2">

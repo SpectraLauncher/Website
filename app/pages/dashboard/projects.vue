@@ -56,6 +56,7 @@ useSeoMeta({ title: () => t('nav.account.projects'), robots: 'noindex' })
         <UiStat :label="t('catalog.downloadsLabel')" :value="count(totalDownloads)" />
       </div>
       <UButton icon="i-simple-icons-modrinth" color="neutral" variant="subtle" :label="t('create.modrinth.open')" @click="importing = true" />
+      <UButton icon="i-uil-server" color="neutral" variant="subtle" :label="t('create.server.title')" :to="localePath('/create/server')" />
       <UButton icon="i-uil-plus" :label="t('create.project.title')" :to="localePath('/create/project')" />
     </UiPageHeader>
 

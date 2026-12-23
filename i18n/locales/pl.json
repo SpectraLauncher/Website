@@ -4108,6 +4108,7 @@
     "changelog": "Zmiany",
     "created": "Opublikowano",
     "creators": "Twórcy",
+    "publisher": "Publikujący",
     "details": "Szczegóły",
     "download": "Pobierz",
     "downloadsLabel": "Pobrania",
@@ -5180,6 +5181,16 @@
       "icon": "Ikona",
       "iconRemove": "Usuń ikonę",
       "ownerOrg": "Organizacja",
+      "laterHint": "Po utworzeniu otworzą się ustawienia projektu. Tam dodasz resztę, zanim wyślesz go do przeglądu."
+    },
+    "server": {
+      "title": "Nowy projekt serwera",
+      "lead": "Dodaj serwer Minecrafta do listy. Opis, tagi i obrazy dodasz potem w jego ustawieniach.",
+      "owner": "Publikujący",
+      "ownerHint": "Kto dodaje serwer do listy: ty albo organizacja, w której możesz publikować.",
+      "summaryPlaceholder": "Na tym serwerze możesz…",
+      "authorship": "Prowadzę ten serwer albo jego właściciel pozwala mi go tutaj opublikować.",
+      "submit": "Utwórz projekt serwera",
       "laterHint": "Po utworzeniu otworzą się ustawienia projektu. Tam dodasz resztę, zanim wyślesz go do przeglądu."
     },
     "organization": {

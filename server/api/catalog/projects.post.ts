@@ -20,6 +20,7 @@ export default defineEventHandler(async (event) => {
     categories?: unknown
     authorship?: unknown
     modgradeReview?: unknown
+    server?: unknown
   }>(event) ?? {}
 
   // The license may wait for the project settings: submitting for review checks
@@ -63,7 +64,12 @@ export default defineEventHandler(async (event) => {
     modgradeReview: body.modgradeReview,
   }
 
+  // Checked first, so a wrong address leaves no half-made project holding the slug.
+  const withServer = body.type === 'server' && body.server !== undefined
+  if (withServer) await checkServer(body.server)
+
   const project = await createProject(input, user.id)
+  if (withServer) await saveServer(project, body.server)
 
   setResponseStatus(event, 201)
   return { project: fullProject(project, [], []) }

@@ -26,15 +26,14 @@ const packQuery = `SELECT v.id AS "versionId", v.number, p.slug, p.title, p.icon
   FROM version v JOIN project p ON p.id = v.project_id
   WHERE v.id = ANY($1) AND p.type = 'modpack' AND p.status = ANY($2) AND NOT v.held`
 
-export async function saveServer(project: ProjectRow, input: unknown): Promise<void> {
-  if (project.type !== 'server') throw createError({ statusCode: 400, statusMessage: 'only a server has an address' })
+export async function checkServer(input: unknown, known: string[] = []): Promise<{ server: ServerInfo, versions: string[] }> {
   const body = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>
   const server = cleanServer(body)
   if (typeof server === 'string') throw createError({ statusCode: 400, statusMessage: PROBLEMS[server] })
 
   let versions = Array.isArray(body.gameVersions)
     ? [...new Set(body.gameVersions.filter((v): v is string => typeof v === 'string' && /^[\w. -]{1,40}$/.test(v)))].slice(0, 200)
-    : project.game_versions
+    : known
   if (server.packVersion) {
     const pack = await one<ServerPack>(packQuery, [[server.packVersion], LINKABLE_STATUSES])
     if (!pack) throw createError({ statusCode: 400, statusMessage: 'the modpack version has to be public here' })
@@ -43,6 +42,12 @@ export async function saveServer(project: ProjectRow, input: unknown): Promise<v
   else if (server.recommended && !versions.includes(server.recommended)) {
     throw createError({ statusCode: 400, statusMessage: 'the recommended version has to be one of the supported ones' })
   }
+  return { server, versions }
+}
+
+export async function saveServer(project: ProjectRow, input: unknown): Promise<void> {
+  if (project.type !== 'server') throw createError({ statusCode: 400, statusMessage: 'only a server has an address' })
+  const { server, versions } = await checkServer(input, project.game_versions)
 
   const now = Date.now()
   await exec(

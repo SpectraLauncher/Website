@@ -11,7 +11,8 @@ export default defineEventHandler(async (event) => {
   const [repo, community, modgrade] = await Promise.all([
     repository ? repositoryInsight(repository.hostname, repository.slug) : null,
     discord ? discordInsight(discord) : null,
-    linked && /^[a-z0-9]{8}$/i.test(linked.modrinth_id) ? modgradeInsight('modrinth', linked.modrinth_id)
+    !hasVersions(project.type) ? null
+      : linked && /^[a-z0-9]{8}$/i.test(linked.modrinth_id) ? modgradeInsight('modrinth', linked.modrinth_id)
       : external ? modgradeInsight(...external) : null,
   ])
   return { repository: repo, discord: community, modgrade }
