@@ -1,3 +1,4 @@
+import { isDecorationType } from '../../../../shared/utils/catalog-types'
 import { organizationAnalyticsRange } from '../../../../shared/utils/org-analytics-range'
 
 export default defineEventHandler(async (event) => {
@@ -25,7 +26,9 @@ export default defineEventHandler(async (event) => {
   // One project's own tab. Narrowing what the caller already owns is what keeps
   // this from reading somebody else's numbers.
   const only = typeof query.project === 'string' ? query.project : ''
-  const mine = only ? all.filter(p => p.id === only || p.slug === only) : all
+  const mine = only ? all.filter(p => p.id === only || p.slug === only)
+    // Decorations have a catalog of their own, so they stay out of a person's overview.
+    : wanted ? all : all.filter(p => !isDecorationType(p.type))
 
   if (only && !mine.length) {
     throw createError({ statusCode: 404, statusMessage: 'no such project' })

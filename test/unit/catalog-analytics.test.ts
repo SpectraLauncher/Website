@@ -38,13 +38,39 @@ describe('analytics of an organization and of a person', () => {
     expect(html).toContain('<a href="/mod/better-doors"')
   })
 
-  it('says it in the right words when there is nothing to show', async () => {
-    expect((await render({}, [])).html).toContain('account.noProjects')
-    expect((await render({ org: 'spectra' }, [])).html).toContain('catalog.org.noProjects')
+  it('says when there is nothing to show', async () => {
+    expect((await render({}, [])).html).toContain('catalog.org.noProjects')
   })
 
   it('is what both pages show', () => {
     expect(read('app/pages/dashboard/analytics.vue')).toMatch(/<CatalogAnalytics class="[^"]*" \/>/)
     expect(read('app/pages/org/[slug]/settings/analytics.vue')).toContain('<CatalogAnalytics :org="String(route.params.slug ?? \'\')">')
+  })
+})
+
+describe('decorations in the numbers', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  async function report(query: Record<string, string>) {
+    const mine = [{ id: 'm', slug: 'doors', type: 'mod', title: 'Doors' }, { id: 'c', slug: 'wings', type: 'cosmetic', title: 'Wings' }]
+    for (const [name, value] of Object.entries({
+      defineEventHandler: (handler: unknown) => handler, requireCatalogRead: () => {}, requireUser: () => ({ id: 'u' }), getQuery: () => query,
+      organizationsOf: () => [{ id: 'o', slug: 'spectra' }], ownedProjects: () => mine, orgProjects: () => mine, projectPath: () => '/',
+      q: async (_sql: string, [ids]: [string[]]) => ids.map(id => ({ project_id: id, day: '2026-12-20', views: 5, downloads: 2 })),
+      totalsForProject: () => ({ views: 5, downloads: 2 }), metricsForProject: () => [],
+    })) vi.stubGlobal(name, value)
+    vi.resetModules()
+    const { default: handler } = await import('../../server/api/catalog/me/analytics.get') as unknown as { default: (event: unknown) => Promise<{ projects: { id: string }[], totals: { views: number } }> }
+    const { projects, totals } = await handler({})
+    return [projects.map(row => row.id), totals.views]
+  }
+
+  it('are left out of a person’s overview and its totals', async () => {
+    expect(await report({ period: '30' })).toEqual([['m'], 5])
+  })
+
+  it('stay for an organization and for the page of one decoration', async () => {
+    expect(await report({ period: '30', org: 'spectra' })).toEqual([['m', 'c'], 10])
+    expect(await report({ project: 'wings' })).toEqual([['c'], 5])
   })
 })

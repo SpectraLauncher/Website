@@ -123,7 +123,7 @@ const date = (value: string, detailed = false) => Intl.DateTimeFormat(locale.val
       </div>
 
       <p v-if="!data && status === 'pending'" role="status" class="my-12 text-center text-sm text-muted">{{ t('catalog.insights.loading') }}</p>
-      <p v-else-if="!series.length" class="my-12 text-center text-sm text-muted">{{ t(org ? 'catalog.org.noProjects' : 'account.noProjects') }}</p>
+      <p v-else-if="!series.length" class="my-12 text-center text-sm text-muted">{{ t('catalog.org.noProjects') }}</p>
       <UChart v-else-if="hasTraffic" :type="chart" :data="chartData" index="day" :categories="categories"
         :stacked="chart === 'bar'" curve="monotone" points tooltip :legend="true" :height="300" :format="number"
         :aria-label="t(metric === 'views' ? 'catalog.analytics.viewsOverTime' : 'catalog.analytics.downloadsOverTime')"
