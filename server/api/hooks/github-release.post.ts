@@ -4,6 +4,9 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 const MAX_NOTES = 3800
 
 const SPECTRA_GREEN = 0x3fb877
+const ULTRAVIOLET = 0x8b5cf6
+
+const EARLYBIRD_ROLE = '1130570745492291685'
 
 function changelogOnly(body: string): string {
   const at = body.indexOf("What's Changed")
@@ -72,9 +75,12 @@ export default defineEventHandler(async (event) => {
   const payload = JSON.parse(raw) as ReleasePayload
   const release = payload.release
   if (payload.action !== 'published') return { ok: true, skipped: `action ${payload.action}` }
-  if (!release?.id || release.draft || release.prerelease) {
-    return { ok: true, skipped: 'draft or prerelease' }
-  }
+  if (!release?.id || release.draft) return { ok: true, skipped: 'draft' }
+
+  // The launcher's update channel is a prerelease of its own, tagged "ultraviolet".
+  const tag = String(release.tag_name ?? '')
+  if (!/^v\d/.test(tag)) return { ok: true, skipped: 'not a version' }
+  const beta = release.prerelease === true
 
   const cfg = useDiscord()
   if (!cfg) return { ok: true, skipped: 'Discord is not configured' }
@@ -84,8 +90,6 @@ export default defineEventHandler(async (event) => {
     [cfg.guildId])
   const channelId = row?.release_channel
   if (!channelId) return { ok: true, skipped: 'no release channel set in the panel' }
-
-  const tag = String(release.tag_name ?? '')
 
   const claimed = await exec(
     `INSERT INTO discord_releases (release_id, tag, posted) VALUES ($1, $2, $3)
@@ -97,26 +101,28 @@ export default defineEventHandler(async (event) => {
   const url = release.html_url ?? ''
   const version = tag.replace(/^v/, '')
   const site = process.env.NUXT_PUBLIC_SITE_URL || 'https://usespectra.app'
-  const role = row?.release_role ?? null
+  const roles = [row?.release_role, beta && EARLYBIRD_ROLE].filter(Boolean)
 
   try {
     const sentMessage = await discordRequest<{ id: string }>(
       cfg, 'POST', `/channels/${channelId}/messages`, {
         embeds: [{
           author: { name: 'Spectra Launcher', url: site, icon_url: `${site}/logo.png` },
-          title: `Version ${version} is out`,
+          title: beta ? `Beta ${version} is out` : `Version ${version} is out`,
           ...(url ? { url } : {}),
           description: notes.length > MAX_NOTES
             ? `${notes.slice(0, MAX_NOTES)}…\n\n[Read the rest on GitHub](${url})`
             : notes,
-          color: SPECTRA_GREEN,
+          color: beta ? ULTRAVIOLET : SPECTRA_GREEN,
           thumbnail: { url: `${site}/logo-transparent.png` },
           ...(release.published_at ? { timestamp: release.published_at } : {}),
-          footer: { text: 'Update from inside the launcher, or grab it below' },
+          footer: { text: beta
+            ? 'To get betas, pick Ultraviolet in Settings → Launcher → Update channel'
+            : 'Update from inside the launcher, or grab it below' },
         }],
         components: downloadButtons(release.assets ?? [], url),
-        ...(role ? { content: `<@&${role}>` } : {}),
-        allowed_mentions: role ? { roles: [role] } : { parse: [] },
+        ...(roles.length ? { content: roles.map(role => `<@&${role}>`).join(' ') } : {}),
+        allowed_mentions: roles.length ? { roles } : { parse: [] },
       })
     return { ok: true, messageId: sentMessage.id }
   } catch (e) {
