@@ -36,7 +36,7 @@ useSchemaOrg([
       :key="release.version"
       class="grid scroll-mt-24 gap-x-10 gap-y-4 border-t border-default py-10 md:grid-cols-[180px_minmax(0,1fr)]"
     >
-      <header class="self-start md:sticky md:top-24">
+      <header class="self-start md:sticky md:top-below-nav">
         <h2 class="flex items-center gap-2 text-xl font-bold tracking-tight text-highlighted">
           <a :href="`#v${release.version}`" class="hover:text-primary">{{ release.version }}</a>
           <UBadge v-if="!i" variant="subtle" :label="t('changelog.latest')" />

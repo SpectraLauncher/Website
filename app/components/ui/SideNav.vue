@@ -13,7 +13,7 @@ const link = resolveComponent('NuxtLink')
 </script>
 
 <template>
-  <nav class="spectra-side-nav flex gap-1 overflow-x-auto rounded-xl border border-panel-line bg-panel p-2 lg:sticky lg:top-24 lg:flex-col lg:overflow-x-visible" aria-label="Panel navigation">
+  <nav class="spectra-side-nav flex gap-1 overflow-x-auto rounded-xl border border-panel-line bg-panel p-2 lg:sticky lg:top-below-nav lg:flex-col lg:overflow-x-visible" aria-label="Panel navigation">
     <!-- Whose sidebar this is. Hidden on a narrow screen, where the nav is a
          scrolling row of entries and a card would eat the whole first screen. -->
     <div v-if="$slots.header" class="hidden lg:block">

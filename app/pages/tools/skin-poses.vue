@@ -204,7 +204,7 @@ onMounted(search)
         </div>
 
         <div class="grid gap-4 lg:grid-cols-[1fr_740px] lg:items-start">
-          <div class="rounded-xl border border-zinc-600/50 bg-panel p-6  lg:sticky lg:top-24">
+          <div class="rounded-xl border border-zinc-600/50 bg-panel p-6  lg:sticky lg:top-below-nav">
             <div class="mb-3 text-xs uppercase tracking-[0.12em] text-dimmed">
               {{ t(`skinPoses.poses.${pose}`) }} · {{ t(`skinPoses.crops.${crop}`) }}
             </div>

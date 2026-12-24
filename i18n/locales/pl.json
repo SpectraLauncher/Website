@@ -5563,6 +5563,15 @@
     "title": "Ustawienia platformy",
     "lead": "Polityka, role i przełącznik, który zatrzymuje stronę.",
     "ownerOnly": "Zmieniać może tylko właściciel. Podejrzeć możesz.",
+    "banner": {
+      "title": "Baner na stronie",
+      "hint": "Pasek nad każdą stroną. Tekst sam robi się czarny albo biały, żeby był czytelny na wybranym kolorze.",
+      "show": "Pokaż baner",
+      "text": "Tekst (angielski)",
+      "textPl": "Tekst po polsku (opcjonalny)",
+      "color": "Kolor tła",
+      "save": "Zapisz baner"
+    },
     "review": "Polityka recenzji",
     "reviewHint": "Dotyczy każdego nowego zgłoszenia.",
     "knobs": {

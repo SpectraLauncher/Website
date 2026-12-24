@@ -54,7 +54,7 @@ defineOgImage('Spectra', { title, description: () => (known.value ? t(`docs.page
 
       <section class="mx-auto max-w-6xl px-4 pb-24 pt-40">
         <div class="grid gap-8 lg:grid-cols-[240px_1fr] lg:items-start">
-          <nav class="lg:sticky lg:top-24">
+          <nav class="lg:sticky lg:top-below-nav">
             <NuxtLink
               :to="localePath('/docs')"
               class="mb-4 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-default"

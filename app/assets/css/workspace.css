@@ -30,7 +30,7 @@
 .workspace-content { display: grid; grid-template-columns: 235px minmax(0, 1fr); align-items: start; gap: 32px; padding: 100px 0 54px; }
 .workspace-toggle { display: none; margin-bottom: 16px; }
 .workspace-sidebar, .workspace-panel { background: var(--color-panel); border-radius: 15px; }
-.workspace-sidebar { padding: 12px; position: sticky; top: 88px; max-height: calc(100dvh - 104px); overflow-y: auto; scrollbar-width: thin; }
+.workspace-sidebar { padding: 12px; position: sticky; top: calc(88px + var(--site-banner, 0px)); max-height: calc(100dvh - 104px - var(--site-banner, 0px)); overflow-y: auto; scrollbar-width: thin; }
 .workspace-panel { padding: 21px 24px; }
 .workspace h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.25; letter-spacing: -.032em; }
 .workspace-panel h2 { font-size: 1.25rem; font-weight: 660; line-height: 1.35; letter-spacing: -.024em; color: var(--ui-text-highlighted); }

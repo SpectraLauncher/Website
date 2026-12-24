@@ -155,7 +155,7 @@ async function reload() { await refresh(); discard(); failure.value = false }
 
 <style scoped>
 .wardrobe-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: start; border: 1px solid var(--color-panel-line); border-radius: 12px; background: var(--color-panel); }
-.wardrobe-stage { position: sticky; top: 16px; min-width: 0; overflow: hidden; height: min(640px, calc(100vh - 112px)); min-height: 440px; }
+.wardrobe-stage { position: sticky; top: calc(16px + var(--site-banner, 0px)); min-width: 0; overflow: hidden; height: min(640px, calc(100vh - 112px)); min-height: 440px; }
 .wardrobe-stage > :first-child { position: absolute; inset: 0; }
 .wardrobe-controls { display: flex; justify-content: center; gap: 8px; position: absolute; bottom: 20px; inset-inline: 16px; }
 .wardrobe-controls button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--color-raised); border: 1px solid var(--color-raised-line); border-radius: 7px; cursor: pointer; font-size: 12px; }

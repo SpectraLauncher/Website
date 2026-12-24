@@ -61,7 +61,7 @@ const move = (index: number, by: -1 | 1) => run(() => $fetch('/api/admin/decorat
 
 <template>
   <div class="grid items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-    <UiPanel class="p-4 lg:sticky lg:top-24">
+    <UiPanel class="p-4 lg:sticky lg:top-below-nav">
       <div class="flex items-center justify-between gap-2 px-1">
         <h2 class="font-semibold">Bundles</h2>
         <UButton size="sm" icon="i-uil-plus" label="New" :disabled="busy" @click="create" />

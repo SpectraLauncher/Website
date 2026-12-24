@@ -18,6 +18,17 @@
   color-scheme: dark;
 }
 
+/* The bar SiteBanner pins over the page. Whatever else sticks to the top starts below it. */
+:root:has(.site-banner) {
+  --site-banner: 48px;
+  scroll-padding-top: var(--site-banner);
+}
+
+/* Sticky side columns: under the navbar, and under the banner when there is one. */
+@utility top-below-nav {
+  top: calc(6rem + var(--site-banner, 0px));
+}
+
 .spectra-workspace {
   font-family: 'Inter', sans-serif;
   --color-page: #16181c;

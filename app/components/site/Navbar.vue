@@ -281,7 +281,7 @@ defineExpose({ items })
 
 <style scoped>
 .spectra-navigation {
-  top: 14px;
+  top: calc(14px + var(--site-banner, 0px));
   left: max(14px, calc((100vw - 1400px) / 2));
   right: max(14px, calc((100vw - 1400px) / 2));
   border: 1px solid transparent;
@@ -316,7 +316,7 @@ defineExpose({ items })
 .account { background: rgb(255 255 255 / 6%); box-shadow: inset 0 0 0 1px var(--aero-line-strong); }
 .desktop-links, .desktop-actions { display: none; }
 @media (width < 75rem) {
-  .spectra-navigation { max-height: calc(100dvh - 28px); overflow-y: auto; }
+  .spectra-navigation { max-height: calc(100dvh - 28px - var(--site-banner, 0px)); overflow-y: auto; }
 }
 @media (min-width: 75rem) {
   .navigation-row { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); }
@@ -328,7 +328,7 @@ defineExpose({ items })
   .navigation-row { grid-template-columns: minmax(max-content, 1fr) max-content minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  .spectra-navigation { top: 10px; left: 10px; right: 10px; border-radius: 15px; max-height: calc(100dvh - 20px); overflow-y: auto; }
+  .spectra-navigation { top: calc(10px + var(--site-banner, 0px)); left: 10px; right: 10px; border-radius: 15px; max-height: calc(100dvh - 20px - var(--site-banner, 0px)); overflow-y: auto; }
   /* A scrolling header would carry the pseudo-element away with its content,
      and the mobile submenus open inline, so the header blurs itself here. */
   .spectra-navigation.solid { background: rgb(18 20 27 / 82%); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); }

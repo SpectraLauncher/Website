@@ -78,6 +78,7 @@ useSeoMeta({
          column plus flex-1 is what pushes it down on a short page, which is most
          of the account pages. Same shape as error.vue. -->
     <div class="overflow-x-clip relative flex min-h-screen flex-col">
+      <SiteBanner />
       <div class="flex-1">
         <NuxtLayout>
           <NuxtPage />

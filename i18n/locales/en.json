@@ -5563,6 +5563,15 @@
     "title": "Platform settings",
     "lead": "Policy, roles and the switch that stops the site.",
     "ownerOnly": "Only the owner can change these. You can see them.",
+    "banner": {
+      "title": "Site banner",
+      "hint": "The bar above every page. The text turns black or white to stay readable on the color you pick.",
+      "show": "Show the banner",
+      "text": "Text (English)",
+      "textPl": "Polish text (optional)",
+      "color": "Background color",
+      "save": "Save banner"
+    },
     "review": "Review policy",
     "reviewHint": "Applies to every new submission.",
     "knobs": {

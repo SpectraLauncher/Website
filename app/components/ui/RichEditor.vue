@@ -158,7 +158,7 @@ const active = (id: string) => Boolean(editor.value?.isActive(id))
     <!-- Stays under the site bar while a long article scrolls, so formatting is
          never a trip back to the top. overflow-clip above keeps this possible:
          overflow-hidden would make the box a scroller and pin nothing. -->
-    <div class="sticky top-[72px] z-10 flex flex-wrap items-center gap-0.5 border-b border-raised-line bg-raised p-1.5">
+    <div class="sticky top-[calc(72px+var(--site-banner,0px))] z-10 flex flex-wrap items-center gap-0.5 border-b border-raised-line bg-raised p-1.5">
       <UButton
         v-for="mark in MARKS"
         :key="mark.id"

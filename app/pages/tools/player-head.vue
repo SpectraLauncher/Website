@@ -211,7 +211,7 @@ onMounted(search)
         </div>
 
         <div class="grid gap-4 lg:grid-cols-[360px_1fr] lg:items-start">
-          <div class="flex flex-col gap-4 lg:sticky lg:top-24">
+          <div class="flex flex-col gap-4 lg:sticky lg:top-below-nav">
             <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-3 flex items-center justify-between gap-3">
                 <div class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('playerHead.preview') }}</div>

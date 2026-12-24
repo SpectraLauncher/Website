@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PlatformPolicy } from '~~/shared/utils/platform-policy'
+import { BANNER_TEXT_MAX, DEFAULT_BANNER, type BannerSettings } from '~~/shared/utils/site-banner'
 
 definePageMeta({ middleware: 'admin', layout: 'admin' })
 
@@ -8,6 +9,7 @@ const localePath = useLocalePath()
 
 const { data, refresh } = await useFetch<{
   policy: PlatformPolicy
+  banner: BannerSettings
   staff: Record<string, number>
   catalogPublic: boolean
 }>('/api/admin/platform')
@@ -34,6 +36,23 @@ async function set(key: keyof PlatformPolicy, value: boolean) {
   try {
     await $fetch('/api/admin/platform', { method: 'PATCH', body: { [key]: value } })
     await refresh()
+  }
+  catch (e: any) {
+    problem.value = e?.data?.statusMessage || t('auth.genericError')
+  }
+  finally { busy.value = '' }
+}
+
+const { invalidate } = useInvalidate()
+const banner = ref<BannerSettings>({ ...(data.value?.banner ?? DEFAULT_BANNER) })
+
+async function saveBanner() {
+  busy.value = 'banner'
+  problem.value = ''
+
+  try {
+    await $fetch('/api/admin/banner', { method: 'PUT', body: banner.value })
+    await invalidate(dataKeys.siteBanner())
   }
   catch (e: any) {
     problem.value = e?.data?.statusMessage || t('auth.genericError')
@@ -76,6 +95,33 @@ useSeoMeta({ title: () => t('platform.title'), robots: 'noindex' })
     />
 
     <div class="flex flex-col gap-4">
+      <!-- The bar above every page. Saving redraws the one on this page too. -->
+      <UiPanel class="p-5 sm:p-6">
+        <form @submit.prevent="saveBanner">
+          <div class="flex items-start gap-4">
+            <div class="min-w-0 flex-1">
+              <h2 class="text-lg font-bold text-highlighted">{{ t('platform.banner.title') }}</h2>
+              <p class="mt-1 text-sm text-muted">{{ t('platform.banner.hint') }}</p>
+            </div>
+            <USwitch v-model="banner.enabled" :disabled="!mayEdit" :aria-label="t('platform.banner.show')" />
+          </div>
+
+          <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            <UFormField :label="t('platform.banner.text')">
+              <UInput v-model="banner.text" :maxlength="BANNER_TEXT_MAX" :required="banner.enabled" :disabled="!mayEdit" class="w-full" />
+            </UFormField>
+            <UFormField :label="t('platform.banner.textPl')">
+              <UInput v-model="banner.textPl" :maxlength="BANNER_TEXT_MAX" :placeholder="banner.text" :disabled="!mayEdit" class="w-full" />
+            </UFormField>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+            <UiColorField v-model="banner.color" :label="t('platform.banner.color')" :default-value="DEFAULT_BANNER.color" />
+            <UButton type="submit" :disabled="!mayEdit" :loading="busy === 'banner'" :label="t('platform.banner.save')" />
+          </div>
+        </form>
+      </UiPanel>
+
       <!-- Review policy -->
       <UiPanel class="p-5 sm:p-6">
         <h2 class="text-lg font-bold text-highlighted">{{ t('platform.review') }}</h2>

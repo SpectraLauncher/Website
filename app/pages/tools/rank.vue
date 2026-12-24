@@ -135,7 +135,7 @@ const faq = computed(() => (tm('rank.faq') as unknown[]).map((x, i) => ({
         <ToolsRankTagCanvas ref="canvasRef" :state="s" @rendered="onRendered" />
 
         <div class="grid gap-4 lg:grid-cols-[1fr_400px] lg:items-start">
-          <div class="flex flex-col gap-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+          <div class="flex flex-col gap-4 lg:sticky lg:top-below-nav lg:max-h-[calc(100vh-7rem-var(--site-banner,0px))] lg:overflow-y-auto">
             <div class="rounded-xl border border-zinc-600/50 bg-panel p-6 ">
               <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div class="text-xs uppercase tracking-[0.12em] text-dimmed">{{ t('rank.preview') }}</div>

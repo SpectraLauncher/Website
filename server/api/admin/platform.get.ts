@@ -12,6 +12,7 @@ export default defineEventHandler(async (event) => {
 
   return {
     policy: await platformPolicy(),
+    banner: await siteBanner(),
     staff: Object.fromEntries(staff.map(row => [row.role, row.n])),
     // Baked at build time on purpose; shown so the panel does not look like it
     // is hiding the one flag people ask about. See the note in nuxt.config.
