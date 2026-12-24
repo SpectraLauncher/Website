@@ -22,6 +22,7 @@ const PRIVATE = [
   /^\/api\/__sitemap__/,
   /^\/api\/telemetry$/,
   /^\/api\/crash-reports$/,
+  /^\/api\/launcher\/mod-sides$/,
   /^\/api\/internal\//,
   // The launcher's chat: signed-in sessions only, never API tokens.
   /^\/api\/chats/,

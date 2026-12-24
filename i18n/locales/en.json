@@ -20,6 +20,7 @@
       "newsletter": "Newsletter",
       "telemetry": "Telemetry",
       "crashReports": "Crash reports",
+      "modSides": "Mod sides",
       "audit": "Audit log",
       "badges": "Badges",
       "discord": "Discord",
@@ -5507,6 +5508,36 @@
       "crashes": "Different crashes"
     }
   },
+  "modSides": {
+    "title": "Mod sides",
+    "lead": "Where mods run, set by hand. The launcher believes this list before the mod's own file and its page.",
+    "search": "Name, link or mod id",
+    "searchLabel": "Find a mod",
+    "addId": "Mod with the id “{id}”",
+    "addIdHint": "For mods that are in neither catalog.",
+    "says": "The page says: client {client}, server {server}",
+    "saved": "Your list",
+    "empty": "The list is empty. Pick a side for a mod from Modrinth or Spectra.",
+    "noMatch": "Nothing matches.",
+    "sideOf": "Side of {name}",
+    "remove": "Remove {name}",
+    "added": "{name}: {side} ({ids})",
+    "failed": "It did not work. Try again.",
+    "noId": "The files of this mod do not say its id. Type it yourself in “Your list”.",
+    "sides": {
+      "client": "Client",
+      "server": "Server",
+      "both": "Both"
+    },
+    "support": {
+      "required": "required",
+      "optional": "optional",
+      "unsupported": "not supported",
+      "unknown": "not stated",
+      "supported": "supported"
+    }
+  },
+
   "audit": {
     "title": "Audit log",
     "lead": "Every staff action, written once and never edited.",

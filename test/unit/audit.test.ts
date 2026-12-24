@@ -59,6 +59,8 @@ describe('co trafia do dziennika', () => {
     'server/api/admin/users/[id].delete.ts',
     'server/api/admin/verification/[id].post.ts',
     'server/api/admin/badges/award.post.ts',
+    'server/api/admin/mod-sides.post.ts',
+    'server/api/admin/mod-sides/[id].delete.ts',
     'server/api/admin/posts/[id].delete.ts',
     'server/api/admin/newsletter/[id]/send.post.ts',
   ]

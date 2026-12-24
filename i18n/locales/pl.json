@@ -20,6 +20,7 @@
       "newsletter": "Newsletter",
       "telemetry": "Telemetria",
       "crashReports": "Raporty awarii",
+      "modSides": "Strony modów",
       "audit": "Dziennik zdarzeń",
       "badges": "Odznaki",
       "discord": "Discord",
@@ -5507,6 +5508,36 @@
       "crashes": "Różne awarie"
     }
   },
+  "modSides": {
+    "title": "Strony modów",
+    "lead": "Gdzie działają mody, ustawione ręcznie. Launcher wierzy tej liście bardziej niż plikowi moda i jego stronie.",
+    "search": "Nazwa, link albo identyfikator moda",
+    "searchLabel": "Znajdź moda",
+    "addId": "Mod o identyfikatorze „{id}”",
+    "addIdHint": "Dla modów, których nie ma w żadnym z katalogów.",
+    "says": "Na stronie moda: klient {client}, serwer {server}",
+    "saved": "Twoja lista",
+    "empty": "Lista jest pusta. Wybierz stronę dla moda z Modrinth albo Spectry.",
+    "noMatch": "Nic nie pasuje.",
+    "sideOf": "Strona moda {name}",
+    "remove": "Usuń {name}",
+    "added": "{name}: {side} ({ids})",
+    "failed": "Nie udało się. Spróbuj ponownie.",
+    "noId": "Pliki tego moda nie podają jego identyfikatora. Wpisz go sam w zakładce „Twoja lista”.",
+    "sides": {
+      "client": "Klient",
+      "server": "Serwer",
+      "both": "Oba"
+    },
+    "support": {
+      "required": "wymagany",
+      "optional": "opcjonalny",
+      "unsupported": "nieobsługiwany",
+      "unknown": "nie podano",
+      "supported": "obsługiwany"
+    }
+  },
+
   "audit": {
     "title": "Dziennik działań",
     "lead": "Każde działanie zespołu, zapisane raz i nigdy nieedytowane.",

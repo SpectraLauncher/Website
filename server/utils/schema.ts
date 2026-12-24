@@ -157,6 +157,16 @@ export async function ensureSchema() {
     CREATE INDEX IF NOT EXISTS idx_crash_reports_created   ON crash_reports(created);
     CREATE INDEX IF NOT EXISTS idx_crash_reports_signature ON crash_reports(signature, created DESC);
 
+    -- Where a mod runs, decided by hand in the panel. The launcher trusts it
+    -- over the mod's own file and its page.
+    CREATE TABLE IF NOT EXISTS mod_side (
+      mod_id      TEXT   PRIMARY KEY,
+      name        TEXT   NOT NULL DEFAULT '',
+      side        TEXT   NOT NULL CHECK (side IN ('client', 'server', 'both')),
+      modrinth_id TEXT,
+      updated     BIGINT NOT NULL
+    );
+
     -- Discord. Written by the admin panel, read by the bot process in the
     -- dc-bot repo — the two never call each other, this database is the whole
     -- interface between them. Created here rather than there because this app
