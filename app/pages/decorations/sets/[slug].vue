@@ -67,7 +67,6 @@ function replay() { if (set.value) presentation.value = { id: set.value.bundle.i
         <AeroButton v-if="forSale" variant="violet" size="lg" block :disabled="!!checkout.busy.value" @click="checkout.buy('bundle', set.bundle.id)">{{ checkout.busy.value ? 'Opening checkout…' : `Buy the set for ${price}` }}</AeroButton>
         <AeroButton :to="localePath('/dashboard/decorations')" :variant="forSale ? 'ghost' : 'primary'" size="lg" block icon="i-uil-user">Open your wardrobe</AeroButton>
       </div>
-      <DecorationsPromoField v-if="forSale" v-model="checkout.promo.value" />
       <p v-if="checkout.problem.value" class="note error" role="alert">{{ checkout.problem.value }}</p>
       <p v-else-if="onSale && checkout.needsPremium.value" class="note">Buying needs a premium Minecraft account. Sign in to Spectra Launcher with your Microsoft account and it is linked to this account.</p>
       <p v-else-if="forSale" class="note">Paid once, every decoration in the set is yours on your Spectra account. Paddle handles the payment as our reseller.</p>

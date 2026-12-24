@@ -2,8 +2,8 @@
 // page. The server opens the transaction and prices it; this only shows it.
 
 // Launcher payment links use Initialize defaults, the storefront opens checkout explicitly.
-// Only Spectra accepts promo codes. The Paddle account also sells unrelated products.
-const discountSettings = { showAddDiscounts: false, allowDiscountRemoval: false }
+// Discount codes made in Paddle are typed there. One of ours is already on the transaction, so it cannot be taken off.
+const discountSettings = { showAddDiscounts: true, allowDiscountRemoval: false }
 interface PaddleEvent { name?: string }
 interface PaddleJs {
   Environment: { set: (env: string) => void }
@@ -40,8 +40,6 @@ export function usePaddleCheckout(paid?: () => unknown) {
   const available = Boolean(config.paddleClientToken) && (config.decorationSales === true || config.decorationSales === 'true')
   const busy = ref('')
   const problem = ref('')
-  // A promotional code typed beside the Buy button; the server decides whether it applies.
-  const promo = ref('')
   const session = useAuthSession()
   // Only accounts with a linked premium Minecraft profile can buy; the server checks it too.
   const needsPremium = computed(() => Boolean(session.value.data?.user) && !(session.value.data?.user as { mcUuid?: string | null } | undefined)?.mcUuid)
@@ -62,7 +60,7 @@ export function usePaddleCheckout(paid?: () => unknown) {
     busy.value = `${kind}:${id}`
     problem.value = ''
     try {
-      const { transactionId, email } = await $fetch<{ transactionId: string, email?: string }>('/api/catalog/decorations/checkout', { method: 'POST', body: { kind, id, promo: promo.value.trim() || undefined } })
+      const { transactionId, email } = await $fetch<{ transactionId: string, email?: string }>('/api/catalog/decorations/checkout', { method: 'POST', body: { kind, id } })
       const paddle = await load()
       paddle.Checkout.open({ transactionId, ...(email ? { customer: { email } } : {}), settings: discountSettings })
     }
@@ -73,5 +71,5 @@ export function usePaddleCheckout(paid?: () => unknown) {
     finally { busy.value = '' }
   }
 
-  return { available, busy, problem, promo, needsPremium, buy, load }
+  return { available, busy, problem, needsPremium, buy, load }
 }

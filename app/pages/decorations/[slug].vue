@@ -82,7 +82,6 @@ function replay() { if (item.value) presentation.value = { id: item.value.id, ke
         <AeroButton v-if="item.priceMinor && !owned && checkout.available && !checkout.needsPremium.value" variant="primary" size="lg" block :disabled="!!checkout.busy.value" @click="checkout.buy('item', item.id)">{{ checkout.busy.value ? 'Opening checkout…' : `Buy for ${decorationPrice(item)}` }}</AeroButton>
         <AeroButton :to="tryOn" :variant="item.priceMinor && !owned && checkout.available && !checkout.needsPremium.value ? 'ghost' : 'primary'" size="lg" block icon="i-uil-user">Try on in your wardrobe</AeroButton>
       </div>
-      <DecorationsPromoField v-if="item.priceMinor && !owned && checkout.available && !checkout.needsPremium.value" v-model="checkout.promo.value" />
       <p v-if="checkout.problem.value" class="note error" role="alert">{{ checkout.problem.value }}</p>
       <p v-else-if="item.priceMinor && !owned && checkout.available && checkout.needsPremium.value" class="note">Buying needs a premium Minecraft account. Sign in to Spectra Launcher with your Microsoft account and it is linked to this account.</p>
       <p v-else-if="item.priceMinor && !owned" class="note">{{ checkout.available ? 'Paid once, yours on your Spectra account. Paddle handles the payment as our reseller.' : 'This decoration will be for sale soon.' }}</p>
